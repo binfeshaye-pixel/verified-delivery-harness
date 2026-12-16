@@ -1188,13 +1188,14 @@ class Factory:
                 return None
         backend = agents.model_for("analyse", o.get("model_gateway"))
         reqs, changed, clar, usages, unresolved = discover.analyse_change(mold, text, backend, ask, conv, oid)
+        unconfirmed = []
         if changed and unresolved:
-            # asked once and still not sure (or a number nobody gave): building on a guess could move the wrong
-            # money, so the change is refused and the live version keeps serving
-            self._ledger_usages(pid, oid, run, "analyse", usages, t0, f"changed requirements {changed}; "
-                                f"{len(clar)} clarifications; refused: {unresolved[:3]}")
-            raise RuntimeError("the change order was not applied: after asking the client's people it is still "
-                               f"not clear ({'; '.join(unresolved[:3])}); the live version keeps serving")
+            # asked once and still not sure (or a number nobody stated). The client ordered this change, so the live
+            # version is known to be wrong under the new rules; the new one is at most unsure on the named details.
+            # It is built and gated, and what stayed unconfirmed is recorded (ledger, mold, release notes) instead
+            # of refusing the whole change (refusing cost every later decision in the 2026-12-16 rehearsal).
+            unconfirmed = unresolved[:6]
+            self.log("change_unconfirmed", product_id=pid, order_id=oid, details=unconfirmed)
         if not changed:
             # nothing to build: refuse rather than ship a version that changes nothing (as the template track does)
             self._ledger_usages(pid, oid, run, "analyse", usages, t0, f"no requirement changed; "
@@ -1203,12 +1204,14 @@ class Factory:
                                "nothing was released")
         mold["requirements"] = reqs
         mold.setdefault("changes", []).append({"order_id": oid, "text": text, "changed": changed,
-                                               "clarifications": clar, "at": _now()})
+                                               "clarifications": clar, "unconfirmed": unconfirmed, "at": _now()})
         cur = self.live[pid]
         version = str(int(float(cur.split(".")[0])) + 1)
         self.store.put("mold", pid, mold)
         self._ledger_usages(pid, oid, run, "analyse", usages, t0, f"changed requirements {changed}; "
-                            f"{len(clar)} clarifications", version=version)
+                            f"{len(clar)} clarifications"
+                            + (f"; applied with unconfirmed: {unconfirmed[:3]}" if unconfirmed else ""),
+                            version=version)
         old_path = self.store.get("checks_path", pid)
         old_doc = examiner.load(old_path) if old_path and os.path.exists(old_path) else None
         # the examiner writes the change's checks while the coding harness builds it (the build never needs
@@ -1315,6 +1318,26 @@ class Factory:
                         + base64.b64encode(f"x-access-token:{token}".encode()).decode()})
         return subprocess.run(["git", *args], cwd=repo, env=env, capture_output=True, text=True, check=True).stdout.strip()
 
+    def _ensure_local_repo(self, remote, url):
+        """A remote that is a local folder (a path, or file://) holds one bare repository per product: create the
+        product's if it is missing, so the first push lands. Not when the folder is itself a repository (then the
+        push falls back to it, as before)."""
+        def path_of(u):
+            if u.startswith("file://"):
+                return u[len("file://"):]
+            return None if "://" in u or re.match(r"^[\w.-]+@[\w.-]+:", u) else u
+        base, target = path_of(remote.rstrip("/")), path_of(url)
+        if not base or not target or not target.endswith(".git") or os.path.exists(target):
+            return
+        if os.path.exists(os.path.join(base, "HEAD")) or os.path.exists(os.path.join(base, ".git")):
+            return
+        try:
+            os.makedirs(target, exist_ok=True)
+            subprocess.run(["git", "init", "-q", "--bare", target], capture_output=True, text=True, check=True)
+            self.log("local_remote_created", url=target)
+        except (OSError, subprocess.CalledProcessError) as e:
+            self.log("local_remote_create_failed", url=target, error=str(e)[-200:])
+
     def _ensure_github_repo(self, url):
         """GitHub does not make a repository on push, and Friday's product name is only known at its order: with
         the bot token set, a missing https://github.com/<owner>/<name>.git is created under the token's account
@@ -1412,6 +1435,7 @@ class Factory:
             if round_:
                 time.sleep(5 * round_)
             self._ensure_github_repo(urls[0])     # again each round: creating it can fail on a network blip too
+            self._ensure_local_repo(remote, urls[0])
             for url in urls:
                 for branch in ("main", base):
                     for _ in range(2):                # one retry for a transient network error

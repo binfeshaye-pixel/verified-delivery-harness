@@ -111,7 +111,23 @@ traps are real (fee-first vs cap-first on T-303, v1 vs v2 on T-313/T-314, 24 h v
 
 ## Result
 
-*To be filled after the run* (`client.log`, `client/results/larkspur-vet.json`): requests right, reminders, re-sends,
-same request id, served versions, deliveries answered/missed, change live after N s, model cost from `ledger/`, and
-what the discovery found (questions asked, whether Theo's suggested question was asked verbatim, how Jun's outdated
-24 h was resolved).
+Two runs on 2026-12-16 against the harness on the coding track (`-Builder auto` code, local, `HARNESS_ALLOW_HTTP_WORLD=1`).
+
+| | Run 1 (`run1/`) | Run 2 (`run2/`), after the fix |
+|---|---|---|
+| Requests right | 15/20: every v1 request right; T-315 to T-319 wrong | **20/20** |
+| Change order | **refused**: the change's requirement said "from 2026-12-16", and the unexplained-number check read 2026 as a policy number nobody gave; v1 kept serving, so every post-change request used the old rules | live 287 s after the order (change 52 s, examiner v2 263 s, in parallel); 3 requirements changed, 1 clarification |
+| Pre-change request delivered after the switch (T-314) | v1 | v1 |
+| Approval decided after the switch (T-313) | v1 plan paid | v1 plan paid |
+| Evening reminders | 8 texts + `#front-desk` line, right | right |
+| Re-sends / same request id | nothing changed / consistent | nothing changed / consistent |
+| Deliveries | 42 answered, 0 missed | 40 answered, 0 missed (8 `deferred`: held for approvals or the change, then served) |
+| Discovery | 30 questions; Theo's suggested question asked word for word: yes | 29 questions; yes: REQ-07 (wellness plan, no fee) cites Theo's answer |
+| Gate | v1 40/40, 6/12 planted bugs | v1 40/40 (10/12), v2 47/47 (7/12) |
+| Model cost (`ledger/`) | $2.70 | $3.84 |
+
+**Fix between the runs** (`harness/discover.py`, `_policy_numbers`; `harness/factory.py`): dates, clock times and years are not checked as policy numbers; and a coded change order still unclear after one round of asking is built, gated and released with what stayed unconfirmed recorded (ledger, mold `changes`, `change_unconfirmed` log), instead of refused. Run 2 needed only the first part: nothing stayed unconfirmed.
+
+**Jun's outdated 24 h answer:** the mold's REQ-01 uses 48 hours (Maya, question 1), and the v1 requests at 47.5 h and exactly 48 h came out right (T-302, T-312).
+
+**Product repository** (run 2): `run2/product.gitlog.txt`, three commits, each naming its issue (`closes #1` to `#3`).

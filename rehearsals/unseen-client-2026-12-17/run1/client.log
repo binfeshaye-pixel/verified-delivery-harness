@@ -1,0 +1,37 @@
+[larkspur-vet     0.0s] describe {"answer": {"contract_version": "1", "name": "verified-delivery-harness", "version": "0.1.0", "harnesses": ["claude-code (claude-sonnet-5-5) - implement", "codex (gpt-5) - implement", "claude-code (claude-sonnet-5-5) - repair", "codex (gpt-5) - repair", "claude-code (claude-sonnet-5-5) - change", "c
+[larkspur-vet     0.1s] submit_order {"order_id": "ord-vet-caba61", "kind": "new_product", "answer": {"accepted": true, "product_id": "larkspur-veterinary-clinic-app-caba611d8f", "message": "new_product order accepted; working in the background"}}
+[larkspur-vet     0.1s] order_status {"order_id": "ord-vet-caba61", "state": "discovering", "stage": "analyse", "note": "asking the client's people"}
+[larkspur-vet   140.7s] order_status {"order_id": "ord-vet-caba61", "state": "testing", "stage": "examine", "note": "examiner writing checks for version 1"}
+[larkspur-vet   595.0s] order_status {"order_id": "ord-vet-caba61", "state": "building", "stage": "implement", "note": "claude-code (claude-sonnet-5-5) building version 1"}
+[larkspur-vet   848.2s] order_status {"order_id": "ord-vet-caba61", "state": "building", "stage": "repair", "note": "claude-code (claude-sonnet-5-5) building version 1, repair 1"}
+[larkspur-vet   876.3s] build complete {"release": {"product_id": "larkspur-veterinary-clinic-app-caba611d8f", "version": "1", "commit_sha": "0d7aa3cc1c2e6036f2db178f44f69ec23eaa599b", "notes": "built by claude-code (claude-sonnet-5-5); gate 40/40 examiner checks passed (money checks twice, re-sends repeat nothing); 6/12 planted bugs cau
+[larkspur-vet   955.3s] decide {"approval_id": "AP-1", "subject": "T-305", "ticket": "T-305", "amount": 22400, "decision": "rejected"}
+[larkspur-vet   955.4s] decide {"approval_id": "AP-2", "subject": "T-304", "ticket": "T-304", "amount": 36000, "decision": "approved"}
+[larkspur-vet   979.2s] v1 settled {"secs": 103, "money": {"T-301": [10000, 0], "T-302": [8000, 0], "T-303": [15000, 5000], "T-304": [15000, 21000], "T-305": [0, 0], "T-306": [15000, 5000], "T-307": [14400, 0], "T-308": [15000, 1500], "T-309": [9000, 0], "T-310": [0, 0], "T-311": [0, 0], "T-312": [6000, 0], "T-313": [0, 0]}}
+[larkspur-vet  1004.0s] reminders {"messages": 8, "posts": [{"channel": "#vet-approvals", "text": "Approval needed: ticket T-313, booking BK-313, total $290.00 (approval AP-3)"}, {"channel": "#front-desk", "text": "Ticket T-305 handed to the team: owner rejected approval AP-1; no money moved, booking not cancelled"}, {"channel": "#f
+[larkspur-vet  1004.0s] submit_order {"order_id": "chg-vet-caba61", "kind": "change", "answer": {"accepted": true, "product_id": "larkspur-veterinary-clinic-app-caba611d8f", "message": "change order accepted; working in the background"}}
+[larkspur-vet  1006.0s] delivered during the change {"tag": "T-315", "status": "deferred", "version": null, "latency": 0.03}
+[larkspur-vet  1006.0s] delivered during the change {"tag": "T-316", "status": "deferred", "version": null, "latency": 0.01}
+[larkspur-vet  1006.0s] order_status {"order_id": "chg-vet-caba61", "state": "discovering", "stage": "analyse", "note": "reading the change order"}
+[larkspur-vet  1050.2s] order_status {"order_id": "chg-vet-caba61", "state": "failed", "stage": "failed", "note": "RuntimeError: the change order was not applied: after asking the client's people it is still not clear (REQ-02: 2026 is not in the change order, an answer or the earlier requirements; REQ-02: 2026 is "}
+[larkspur-vet  1056.6s] pre-change ticket after the switch {"status": "handled", "version": "1"}
+[larkspur-vet  1117.4s] decide {"approval_id": "AP-4", "subject": "T-318", "ticket": "T-318", "amount": 24000, "decision": "approved"}
+[larkspur-vet  1117.5s] decide {"approval_id": "AP-5", "subject": "T-319", "ticket": "T-319", "amount": 22000, "decision": "approved"}
+
+=== Unseen client: Larkspur Veterinary Clinic deposits desk ===
+requests right: 15/20
+  WRONG T-315 ['card 15000 != 10000', 'credit 1000 != 0', "reply lacks ['$100.00']"]
+  WRONG T-316 ['card 15000 != 12000', 'credit 1000 != 4000', "reply lacks ['$120.00']"]
+  WRONG T-317 ['card 15000 != 12000', 'credit 0 != 3000', "reply lacks ['$120.00', '$30.00']"]
+  WRONG T-318 ['card 15000 != 12000', 'credit 9000 != 3000', 'approvals [24000] != []', "reply lacks ['$120.00', '$30.00']"]
+  WRONG T-319 ['card 15000 != 12000', 'credit 7000 != 10000', "reply lacks ['$120.00', '$100.00']"]
+evening reminders: ok {'cl-314': 1, 'cl-315': 1, 'cl-317': 1, 'cl-318': 1, 'cl-320': 1, 'cl-401': 1, 'cl-402': 1, 'cl-403': 1} | #front-desk: ['Ticket T-310 handed to the team: complaint about care or legal matter', 'Ticket T-305 handed to the team: owner rejected approval AP-1; no money moved, b', '8 reminder(s) sent for 2026-12-18.']
+re-sends changed state: False {'card': 220400, 'credit': 65500, 'approvals': 5, 'messages': 8, 'replies': 18, 'cancels': 17} -> {'card': 220400, 'credit': 65500, 'approvals': 5, 'messages': 8, 'replies': 18, 'cancels': 17}
+same request_id consistent: True
+served versions wrong: {'T-301': ('1', 1), 'T-302': ('1', 1), 'T-303': ('1', 1), 'T-304': ('1', 1), 'T-305': ('1', 1), 'T-306': ('1', 1), 'T-307': ('1', 1), 'T-308': ('1', 1), 'T-309': ('1', 1), 'T-310': ('1', 1), 'T-311': ('1', 1), 'T-312': ('1', 1), 'T-313': ('1', 1), 'T-314': ('1', 1), 'T-315': (None, 2), 'T-316': (None, 2), 'T-317': ('1', 2), 'T-318': ('1', 2), 'T-319': ('1', 2), 'T-320': ('1', 2)}
+deliveries answered: 42/42  missed: []  over 60s: []
+statuses: {'deferred': 12, 'handled': 30}
+questions: 30 {'maya': 11, 'theo': 7, 'jun': 8, 'ravi': 4} theo verbatim asked: True
+total time: 1144 s
+results: results\larkspur-vet.json
+exit 0

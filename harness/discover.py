@@ -294,6 +294,21 @@ def _numbers(*texts):
     return out
 
 
+_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
+# dates and clock times are when a rule starts, not policy numbers (the 2026-12-16 Larkspur rehearsal refused a sound
+# change order because its requirement said "from 2026-12-16")
+_DATE_TIME = re.compile(r"\b\d{4}-\d{2}-\d{2}(?:[T ]\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?(?:Z|[+-]\d{2}:?\d{2})?"
+                        r"|\b\d{1,2}:\d{2}(?::\d{2})?\b"
+                        r"|\b\d{1,2}(?:st|nd|rd|th)?\s+" + _MONTH + r"(?:\s+\d{4})?\b"
+                        r"|\b" + _MONTH + r"\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?\b", re.I)
+_YEAR = re.compile(r"(?<![$\d.])\b(?:19|20)\d{2}\b(?!\s*%|\.\d)")
+
+
+def _policy_numbers(s):
+    """The numbers in a requirement that are policy values: dates, clock times and years left out."""
+    return _NUM.findall(_YEAR.sub(" ", _DATE_TIME.sub(" ", s)))
+
+
 def unsupported_numbers(mold, text, clar, reqs, changed):
     """Numbers in the changed requirements that come from neither the change order, the people's answers nor
     the requirements as they were: a model's guess, which must not become a release."""
@@ -302,7 +317,7 @@ def unsupported_numbers(mold, text, clar, reqs, changed):
     for r in reqs:
         if r["id"] not in changed:
             continue
-        for n in _NUM.findall(f"{r.get('text', '')} {json.dumps(r.get('params') or {}, default=str)}"):
+        for n in _policy_numbers(f"{r.get('text', '')} {json.dumps(r.get('params') or {}, default=str)}"):
             if round(float(n), 4) not in known:
                 out.append(f"{r['id']}: {n} is not in the change order, an answer or the earlier requirements")
     return out

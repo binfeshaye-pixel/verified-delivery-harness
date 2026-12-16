@@ -1,0 +1,3 @@
+791fa2f 2026-12-16 19:38:29 +0300 v2: Change order chg-vet-d2a6bb: Two changes from today. The most we put bac (closes #3)
+feb9cff 2026-12-16 19:35:09 +0300 v1: repair 1: Release gate failed for version 1 (2 problems) (closes #2)
+fb1cb3f 2026-12-16 19:34:40 +0300 v1: Build the Larkspur Veterinary Clinic vet-cancellation-desk (closes #1)

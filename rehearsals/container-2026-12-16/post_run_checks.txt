@@ -1,0 +1,12 @@
+$ whoami
+harness
+$ git --git-dir=/tmp/remote/halden-trail-refund-desk.git log --format="%H %s" main
+9c675634be8d613e6e79b3a551121e721952caec v2: Change order chg-mock-a77507: Our holiday returns policy starts now. Ord (closes #2)
+dc83fc5f558e1674811ebbdeeda33d8b56eb1469 v1: Build the Halden Trail refund desk from the mold (closes #1)
+$ tail -2 /tmp/work/RELEASES.md
+| halden-trail-refund-desk-a775072510 | 1 | dc83fc5f558e1674811ebbdeeda33d8b56eb1469 | 2026-12-16 16:24:08 | mock-a77507 | ord-mock-a77507 |
+| halden-trail-refund-desk-a775072510 | 2 | 9c675634be8d613e6e79b3a551121e721952caec | 2026-12-16 16:24:23 | mock-a77507 | chg-mock-a77507 |
+$ grep -c git_push_failed /tmp/work/runs/harness.log.jsonl
+0
+$ grep local_remote_created /tmp/work/runs/harness.log.jsonl
+{"ts": 1797438248.6287732, "event": "local_remote_created", "url": "/tmp/remote/halden-trail-refund-desk.git"}

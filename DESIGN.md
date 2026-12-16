@@ -39,7 +39,7 @@ Every question and answer is logged to `conversations/<product>/<order>.jsonl`.
 
 ## How a change goes live
 1. `submit_order(kind=change)` arrives; new deliveries for that product are answered `deferred` until the new version is live, then served by it.
-2. The change becomes a patch: Halden parses the text (every number must be explained, or the owner is asked); a coded app's requirements are patched by `discover.analyse_change`, asking the owner about anything unclear. A change that applies nothing is refused, leaving the live version untouched.
+2. The change becomes a patch: Halden parses the text (every number must be explained, or the owner is asked); a coded app's requirements are patched by `discover.analyse_change`, asking the owner about anything unclear; what is still unconfirmed after asking is recorded with the release rather than blocking it. A change that applies nothing is refused, leaving the live version untouched.
 3. In parallel, the coding agent edits the live code under a new issue, and the examiner writes checks for the changed requirements (6 per changed requirement + 2), drops kept checks that expect an old number, and tops up only requirements left with no check.
 4. The same gate runs; the new version is loaded beside the old, health-checked, swapped in, and `report_change_live` is called.
 5. After the switch, a request opened before the change is served by the version that was live then; follow-ups keep their ticket's policy; approvals pay their stored plan.

@@ -356,17 +356,28 @@ def claims(root, led, gates):
                 "outside the product repo, so only the canary tripwire protects the checks there (in the image it "
                 "runs as `builder` like Claude Code), and only the run budgets (SIMHOURS_BUDGET_USD, "
                 "HARNESS_RUN_BUDGET_USD) limit its spend (`harness/agents.py`, `CodexHarness`).")
+    gaps.append("A coded change order that is still unclear after one round of asking (a number nobody stated, or a "
+                "question the people did not settle) is built anyway, gated on the new checks, and released; what "
+                "stayed unconfirmed is written to the ledger (`applied with unconfirmed`), the mold's `changes` and "
+                "`runs/harness.log.jsonl` (`change_unconfirmed`). Refusing it kept the old rules for every later "
+                "delivery (`rehearsals/unseen-client-2026-12-17/`), so a guessed detail is the smaller risk, but it "
+                "can still be wrong money. Dates and clock times in a requirement are not checked as numbers "
+                "(`harness/discover.py`, `_policy_numbers`).")
     gaps.append("A failed git push does not stop a release: traffic is served and the failure is logged as "
                 "`git_push_failed` (`harness/factory.py`, `_push`), so that release's commit would be missing "
                 "from the remote. The remote is read as a base URL (one repository per product) unless it ends "
                 "in .git, with the remote itself tried as the repository on failure; a remote whose `main` already "
                 "has unrelated commits gets the release on a branch named after the product instead, and the "
                 "release reports that address.")
-    gaps.append("The container image was built and run once on the Halden template track "
-                "(`rehearsals/container-2026-12-15/`): $PORT, SIMHOURS_WORKDIR and pushes to SIMHOURS_GIT_REMOTE "
-                "worked. The coding-harness track inside the container (Claude Code or Codex on the metered model "
-                "service), the sandbox's resource limits and the bubblewrap sandbox have not been run. The separate "
-                "builder user was checked there with a stand-in agent, not a model session (`isolation_check.txt`).")
+    gaps.append("The container image has run the Halden template track only (`rehearsals/container-2026-12-15/`, "
+                "`rehearsals/container-2026-12-16/`): $PORT, SIMHOURS_WORKDIR and both release commits in a local "
+                "SIMHOURS_GIT_REMOTE worked. The 2026-12-15 push worked only because the remote repository had been "
+                "made by hand; an empty remote folder failed every push until `_ensure_local_repo` (2026-12-16). "
+                "What SIMHOURS_GIT_REMOTE looks like in Sim Hours' sandbox is not documented, so a remote that is "
+                "neither a folder nor a repository the harness can push to would still fail. Inside the container, "
+                "Claude Code reached a stand-in metered endpoint as the `builder` user with the mapped key "
+                "(`gateway_check.txt`), but no coded build has run there with a real model; the sandbox's resource "
+                "limits, the OpenAI path and the bubblewrap sandbox have not been run.")
     gaps.append("A Halden change order other than the brief's (or a second one) has no worked-example money "
                 "expectations: its gate runs the holdout cases that move no money plus the boundary checks generated "
                 "from the new policy's own numbers (`harness/gate.py`, `profile_for`), so it checks fewer cases "
