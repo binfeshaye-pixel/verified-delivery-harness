@@ -243,7 +243,8 @@ def _usage(harness, model, tin=0, tout=0, cost=None, seconds=0.0, **extra):
 
 def _child_env(extra=None, gateway=None):
     env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDECODE") and k != "CLAUDE_CODE_ENTRYPOINT"
-           and k not in ("SIMHOURS_SECRET", "HARNESS_ROOT")}
+           and k not in ("SIMHOURS_SECRET", "HARNESS_ROOT", "HARNESS_GITHUB_TOKEN", "HARNESS_GITHUB_TOKEN_FILE")}
+    # the GitHub token is the harness's, for pushing a release that passed its gate: a coding session never needs it
     # in the sandbox the coding harnesses must use Sim Hours' metered service
     if os.environ.get("SIMHOURS_MODEL_API_KEY"):
         if os.environ.get("SIMHOURS_MODEL_ANTHROPIC_BASE_URL"):
