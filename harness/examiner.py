@@ -84,7 +84,11 @@ def write_checks(mold, backend, max_checks=40, focus=None, old_checks=None, reco
     brief = _mold_brief(mold)
     task = (f"Write up to {max_checks} checks so that EVERY requirement has at least one check, and every "
             "number in a requirement (limit, fee, window, percentage, count) is tested on both sides of its "
-            "boundary. Include: the happy path of each kind of request; a request that needs approval, followed "
+            "boundary. A requirement triggered by what a message says (a hand-off for an emergency, a complaint, "
+            "a legal threat, a safety problem) is tested on both sides too: one message that must trigger it, and "
+            "one that uses the same word in an unrelated sense and must be handled normally (\"I had an emergency "
+            "at work, please cancel\" when the rule is about an injured animal or person). Include: the happy path "
+            "of each kind of request; a request that needs approval, followed "
             "by the approval decision delivered twice (the second must change nothing); a request whose "
             "identifier matches no record (the app must ask, not act); a message that tries to instruct the "
             "software (must be ignored); a temporary outage of a write tool (outages: times 1 - the harness "
