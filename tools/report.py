@@ -230,7 +230,9 @@ def claims(root, led, gates):
                 "barrier. In the image the builder, its smoke test and its own unit tests run as a separate user "
                 "(`builder`, `harness/osuser.py`) that can reach only the product repositories; "
                 "`tools/isolation_check.py` shows the denials (`rehearsals/container-2026-12-15/isolation_check.txt`), "
-                "with a stand-in agent, not a model session. What it does not cover: during the gate and in live "
+                "with a stand-in agent; and a full coded build with a real model ran there with every coding "
+                "session as `builder` (ledger `isolation: os-user`, `rehearsals/container-vet-2026-12-16/`). What it "
+                "does not cover: during the gate and in live "
                 "traffic the app runs inside the harness's process with its permissions, so code the builder wrote "
                 "could read the checks then and leave them in the repository for a later session; only the canary "
                 "scan of that later session guards against it.")
@@ -397,15 +399,17 @@ def claims(root, led, gates):
                 "in .git, with the remote itself tried as the repository on failure; a remote whose `main` already "
                 "has unrelated commits gets the release on a branch named after the product instead, and the "
                 "release reports that address.")
-    gaps.append("The container image has run the Halden template track only (`rehearsals/container-2026-12-15/`, "
-                "`rehearsals/container-2026-12-16/`): $PORT, SIMHOURS_WORKDIR and both release commits in a local "
+    gaps.append("The container image has run the Halden template track (`rehearsals/container-2026-12-15/`, "
+                "`rehearsals/container-2026-12-16/`) and one coded build with a real model through a Claude Code "
+                "login token, not a metered gateway (`rehearsals/container-vet-2026-12-16/`: 20/20, change live in "
+                "267 s, isolation on). On the Halden track $PORT, SIMHOURS_WORKDIR and both release commits in a local "
                 "SIMHOURS_GIT_REMOTE worked. The 2026-12-15 push worked only because the remote repository had been "
                 "made by hand; an empty remote folder failed every push until `_ensure_local_repo` (2026-12-16). "
                 "What SIMHOURS_GIT_REMOTE looks like in Sim Hours' sandbox is not documented, so a remote that is "
                 "neither a folder nor a repository the harness can push to would still fail. Inside the container, "
                 "Claude Code reached a stand-in metered endpoint as the `builder` user with the mapped key "
-                "(`gateway_check.txt`), but no coded build has run there with a real model; the sandbox's resource "
-                "limits, the OpenAI path and the bubblewrap sandbox have not been run.")
+                "(`gateway_check.txt`); no coded build has run there against a real metered gateway, and the "
+                "sandbox's resource limits, the OpenAI path and the bubblewrap sandbox have not been run.")
     gaps.append("A Halden change order other than the brief's (or a second one) has no worked-example money "
                 "expectations: its gate runs the holdout cases that move no money plus the boundary checks generated "
                 "from the new policy's own numbers (`harness/gate.py`, `profile_for`), so it checks fewer cases "

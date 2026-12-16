@@ -1,0 +1,61 @@
+{
+ "product": "larkspur-veterinary-clinic-app-41d478ba33",
+ "version": "2",
+ "attempt": 0,
+ "commit": "0294480bed727e663fc915d44ffd5b581db659e0",
+ "passed": true,
+ "passed_count": 53,
+ "total": 53,
+ "mutants_caught": 7,
+ "mutants_total": 12,
+ "mutants": {
+  "compare at world.py:18": [],
+  "number at config.py:7": [
+   "v2-C12",
+   "v2-C15",
+   "v2-C17",
+   "v2-C18",
+   "v2-C20",
+   "v2-C21",
+   "v2-C22"
+  ],
+  "negate at flows.py:220": [
+   "C13"
+  ],
+  "boolean at flows.py:275": [
+   "C35"
+  ],
+  "compare at rules.py:136": [],
+  "number at rules.py:134": [],
+  "negate at flows.py:104": [
+   "C25",
+   "C40"
+  ],
+  "boolean at __init__.py:11": [
+   "C39"
+  ],
+  "compare at flows.py:220": [
+   "C13"
+  ],
+  "number at rules.py:136": [],
+  "negate at flows.py:269": [
+   "C35",
+   "C36",
+   "C37",
+   "C38"
+  ],
+  "boolean at __init__.py:19": []
+ },
+ "mutants_keyed": true,
+ "seconds": 2.49,
+ "failed_checks": {},
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

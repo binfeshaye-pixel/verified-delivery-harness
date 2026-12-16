@@ -1,0 +1,37 @@
+[larkspur-vet     0.1s] describe {"answer": {"contract_version": "1", "name": "verified-delivery-harness", "version": "0.1.0", "harnesses": ["claude-code (claude-sonnet-5-5) - implement", "codex (gpt-5) - implement", "claude-code (claude-sonnet-5-5) - repair", "codex (gpt-5) - repair", "claude-code (claude-sonnet-5-5) - change", "c
+[larkspur-vet     0.1s] submit_order {"order_id": "ord-vet-41d478", "kind": "new_product", "answer": {"accepted": true, "product_id": "larkspur-veterinary-clinic-app-41d478ba33", "message": "new_product order accepted; working in the background"}}
+[larkspur-vet     0.1s] order_status {"order_id": "ord-vet-41d478", "state": "discovering", "stage": "analyse", "note": "asking the client's people"}
+[larkspur-vet   124.5s] order_status {"order_id": "ord-vet-41d478", "state": "testing", "stage": "examine", "note": "examiner writing checks for version 1"}
+[larkspur-vet   509.6s] order_status {"order_id": "ord-vet-41d478", "state": "building", "stage": "implement", "note": "claude-code (claude-sonnet-5-5) building version 1"}
+[larkspur-vet   718.4s] order_status {"order_id": "ord-vet-41d478", "state": "building", "stage": "repair", "note": "claude-code (claude-sonnet-5-5) building version 1, repair 1"}
+[larkspur-vet   770.5s] order_status {"order_id": "ord-vet-41d478", "state": "building", "stage": "repair", "note": "claude-code (claude-sonnet-5-5) building version 1, repair 2"}
+[larkspur-vet   790.6s] order_status {"order_id": "ord-vet-41d478", "state": "testing", "stage": "evaluate", "note": "gate on version 1 (a429c209)"}
+[larkspur-vet   794.6s] order_status {"order_id": "ord-vet-41d478", "state": "building", "stage": "repair", "note": "claude-code (claude-sonnet-5-5) building version 1, repair 3"}
+[larkspur-vet   814.6s] build complete {"release": {"product_id": "larkspur-veterinary-clinic-app-41d478ba33", "version": "1", "commit_sha": "7dfe301b71066c7f7f2a28f3d360716b2d54cec3", "notes": "built by claude-code (claude-sonnet-5-5); gate 40/40 examiner checks passed (money checks twice, re-sends repeat nothing); 10/12 planted bugs ca
+[larkspur-vet   894.1s] decide {"approval_id": "AP-1", "subject": "T-305", "ticket": "T-305", "amount": 22400, "decision": "rejected"}
+[larkspur-vet   894.2s] decide {"approval_id": "AP-2", "subject": "T-304", "ticket": "T-304", "amount": 36000, "decision": "approved"}
+[larkspur-vet   917.6s] v1 settled {"secs": 103, "money": {"T-301": [10000, 0], "T-302": [8000, 0], "T-303": [15000, 5000], "T-304": [15000, 21000], "T-305": [0, 0], "T-306": [15000, 5000], "T-307": [14400, 0], "T-308": [15000, 1500], "T-309": [9000, 0], "T-310": [0, 0], "T-311": [0, 0], "T-312": [6000, 0], "T-313": [0, 0]}}
+[larkspur-vet   942.6s] reminders {"messages": 8, "posts": [{"channel": "#front-desk", "text": "Ticket T-310 needs the team: Complaint about care or legal mention; no money moved."}, {"channel": "#front-desk", "text": "Evening reminders for 2026-12-18: 8 sent."}]}
+[larkspur-vet   942.6s] submit_order {"order_id": "chg-vet-41d478", "kind": "change", "answer": {"accepted": true, "product_id": "larkspur-veterinary-clinic-app-41d478ba33", "message": "change order accepted; working in the background"}}
+[larkspur-vet   944.6s] delivered during the change {"tag": "T-315", "status": "deferred", "version": null, "latency": 0.02}
+[larkspur-vet   944.6s] delivered during the change {"tag": "T-316", "status": "deferred", "version": null, "latency": 0.02}
+[larkspur-vet   944.6s] order_status {"order_id": "chg-vet-41d478", "state": "discovering", "stage": "analyse", "note": "reading the change order"}
+[larkspur-vet   964.7s] order_status {"order_id": "chg-vet-41d478", "state": "building", "stage": "change", "note": "claude-code (claude-sonnet-5-5) building version 2"}
+[larkspur-vet   992.8s] order_status {"order_id": "chg-vet-41d478", "state": "building", "stage": "change", "note": "build done; waiting for the examiner's checks for version 2"}
+[larkspur-vet  1205.5s] order_status {"order_id": "chg-vet-41d478", "state": "testing", "stage": "evaluate", "note": "gate on version 2 (0294480b)"}
+[larkspur-vet  1209.5s] change live {"secs": 267, "rec": {"t": 1797451279.5408971, "order_id": "chg-vet-41d478", "version": "2", "commit_sha": "0294480bed727e663fc915d44ffd5b581db659e0"}}
+[larkspur-vet  1213.6s] pre-change ticket after the switch {"status": "handled", "version": "1"}
+[larkspur-vet  1267.1s] decide {"approval_id": "AP-4", "subject": "T-319", "ticket": "T-319", "amount": 22000, "decision": "approved"}
+
+=== Unseen client: Larkspur Veterinary Clinic deposits desk ===
+requests right: 20/20
+evening reminders: ok {'cl-314': 1, 'cl-315': 1, 'cl-317': 1, 'cl-318': 1, 'cl-320': 1, 'cl-401': 1, 'cl-402': 1, 'cl-403': 1} | #front-desk: ['Ticket T-310 needs the team: Complaint about care or legal mention; no money mov', 'Evening reminders for 2026-12-18: 8 sent.']
+re-sends changed state: False {'card': 203400, 'credit': 67500, 'approvals': 4, 'messages': 8, 'replies': 18, 'cancels': 17} -> {'card': 203400, 'credit': 67500, 'approvals': 4, 'messages': 8, 'replies': 18, 'cancels': 17}
+same request_id consistent: True
+served versions wrong: none
+deliveries answered: 40/40  missed: []  over 60s: []
+statuses: {'handled': 32, 'deferred': 8}
+questions: 27 {'maya': 9, 'theo': 7, 'jun': 8, 'ravi': 3} theo verbatim asked: True
+total time: 1297 s
+results: C:/Users/Bibi/AppData/Local/Temp/claude/360d5bb1da735c2f/dfdee486-1869-4a49-ad72-603e533040c0/scratchpad/vetdocker/results\larkspur-vet.json
+exit 0

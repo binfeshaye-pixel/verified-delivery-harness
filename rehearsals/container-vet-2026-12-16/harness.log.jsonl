@@ -1,0 +1,14 @@
+{"ts": 1797450072.0306664, "event": "listening", "port": 8080, "secret_set": true, "isolation": {"on": true, "user": "builder", "reason": "agent runs as a separate OS user", "group": "shared"}}
+{"ts": 1797450073.949145, "event": "order_received", "order_id": "ord-vet-41d478", "kind": "new_product", "product_id": "larkspur-veterinary-clinic-app-41d478ba33", "run_id": "vet-41d478"}
+{"ts": 1797450074.1015518, "event": "probe", "tools": ["helpdesk_get_ticket", "bookings_get", "approvals_get"]}
+{"ts": 1797450864.5851438, "event": "arbiter_early", "product_id": "larkspur-veterinary-clinic-app-41d478ba33", "version": "1", "attempt": 2, "failing": ["C39"]}
+{"ts": 1797450887.1934721, "event": "local_remote_created", "url": "/tmp/remote/larkspur-veterinary-clinic-app.git"}
+{"ts": 1797450887.4233754, "event": "switched", "product_id": "larkspur-veterinary-clinic-app-41d478ba33", "version": "1", "previous": null, "track": "agent"}
+{"ts": 1797450887.4467633, "event": "live", "product_id": "larkspur-veterinary-clinic-app-41d478ba33", "version": "1", "track": "agent"}
+{"ts": 1797450927.885457, "event": "delivery_retry", "key": "larkspur-veterinary-clinic-app-41d478ba33:rq-5699769a8e", "attempt": 1, "version": "1", "result": {"status": "handled", "summary": "refunded $100.00 to card, $0.00 credit; booking BK-301 cancelled"}}
+{"ts": 1797450933.4024377, "event": "delivery_retry", "key": "larkspur-veterinary-clinic-app-41d478ba33:rq-c64d9d0b40", "attempt": 1, "version": "1", "result": {"status": "handled", "summary": "refunded $80.00 to card, $0.00 credit; booking BK-302 cancelled"}}
+{"ts": 1797451016.4543848, "event": "order_received", "order_id": "chg-vet-41d478", "kind": "change", "product_id": "larkspur-veterinary-clinic-app-41d478ba33", "run_id": "vet-41d478"}
+{"ts": 1797451279.52938, "event": "switched", "product_id": "larkspur-veterinary-clinic-app-41d478ba33", "version": "2", "previous": "1", "track": "agent"}
+{"ts": 1797451279.5471938, "event": "change_live", "product_id": "larkspur-veterinary-clinic-app-41d478ba33", "version": "2", "changed": ["REQ-02", "REQ-05", "REQ-22", "REQ-23"], "track": "agent"}
+{"ts": 1797451292.8778808, "event": "delivery_retry", "key": "larkspur-veterinary-clinic-app-41d478ba33:rq-84e894e150", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "refunded $100.00 to card, $0.00 credit; booking BK-315 cancelled"}}
+{"ts": 1797451305.2719977, "event": "delivery_retry", "key": "larkspur-veterinary-clinic-app-41d478ba33:rq-b18e9d3b1a", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "refunded $120.00 to card, $40.00 credit; booking BK-316 cancelled"}}

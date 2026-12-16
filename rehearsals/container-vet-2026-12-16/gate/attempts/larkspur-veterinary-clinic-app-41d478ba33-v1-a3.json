@@ -1,0 +1,112 @@
+{
+ "product": "larkspur-veterinary-clinic-app-41d478ba33",
+ "version": "1",
+ "attempt": 3,
+ "commit": "7dfe301b71066c7f7f2a28f3d360716b2d54cec3",
+ "passed": true,
+ "passed_count": 40,
+ "total": 40,
+ "mutants_caught": 10,
+ "mutants_total": 12,
+ "mutants": {
+  "compare at world.py:18": [],
+  "number at rules.py:126": [],
+  "negate at flows.py:220": [
+   "C13"
+  ],
+  "boolean at __init__.py:33": [
+   "C39"
+  ],
+  "compare at flows.py:220": [
+   "C13"
+  ],
+  "number at rules.py:22": [
+   "C01",
+   "C02",
+   "C03",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C15",
+   "C16",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "C21",
+   "C22",
+   "C25",
+   "C29",
+   "C31"
+  ],
+  "negate at flows.py:104": [
+   "C25",
+   "C40"
+  ],
+  "boolean at rules.py:56": [
+   "C01",
+   "C02",
+   "C03",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "C21",
+   "C22",
+   "C23",
+   "C25",
+   "C29",
+   "C31"
+  ],
+  "compare at flows.py:67": [
+   "C16"
+  ],
+  "number at config.py:3": [
+   "C01"
+  ],
+  "negate at flows.py:269": [
+   "C35",
+   "C36",
+   "C37",
+   "C38"
+  ],
+  "boolean at flows.py:275": [
+   "C35"
+  ]
+ },
+ "mutants_keyed": true,
+ "seconds": 1.97,
+ "failed_checks": {},
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [
+  {
+   "check": "C39",
+   "verdict": "app_wrong",
+   "reason": "REQ-30 says a change order delivered at submit_order must be accepted and implemented, with report_change_live called. The check asks only that the delivery be handled and that no client money, cancellations or messages are touched. That stays within the requirement. The app rejected the delivery, which contradicts REQ-30's instruction to accept the order."
+  }
+ ],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}
