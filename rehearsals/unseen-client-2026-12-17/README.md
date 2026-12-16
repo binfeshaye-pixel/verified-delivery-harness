@@ -131,3 +131,30 @@ Two runs on 2026-12-16 against the harness on the coding track (`-Builder auto` 
 **Jun's outdated 24 h answer:** the mold's REQ-01 uses 48 hours (Maya, question 1), and the v1 requests at 47.5 h and exactly 48 h came out right (T-302, T-312).
 
 **Product repository** (run 2): `run2/product.gitlog.txt`, three commits, each naming its issue (`closes #1` to `#3`).
+
+### Runs 3 to 5 (2026-12-16 evening), after the Final review round 1 fixes
+
+The client was changed first: the end-of-run re-sends now come with a time **after** the change
+(`RESEND_NOW`, as live Sim Hours does) and under new request ids, so they test that a ticket stays with the version
+that first answered it (`harness/factory.py`, `_pinned`).
+
+| | Run 3 (`run3-timeout/`) | Run 4 (`run4-git-crash/`) | Run 5 (`run5/`) |
+|---|---|---|---|
+| Outcome | order **failed** before any build | order **failed** before any build | **19/20** right |
+| Why | the examiner's single model call ran past its 600 s limit (run 2's took 404 s for 57,000 tokens) | `git init` exited 0xC0000142 (Windows could not start the process) during a session restart at 17:22 UTC | T-301 "family emergency" matched the built app's *pet emergency* rule, so it went to a person instead of a $100 refund; no check covered that wording |
+| Fix | a timed-out model call is retried once; answers of 16,000 tokens or more get 30 minutes (`agents.complete_json`) | `_git` retries a process that could not start (`harness/factory.py`) | none in the harness: a builder judgement the examiner's checks did not probe (listed here as a miss) |
+| Model cost (`ledger/`) | $0.26 | $1.33 | $5.25 |
+
+Run 5 in detail:
+- **Pinning works:** T-301 to T-305 re-sent under new request ids at a post-change time were all served by **v1**;
+  T-315 and T-319 by v2; money, approvals, messages, replies and cancellations unchanged (`client_result.json`,
+  `deliveries`, tags `#resend`).
+- **Change live 683 s** after the order (run 2: 287 s). The v2 gate failed 3 of 45 checks; three repairs in a row
+  left the same 3 failing, and only then the arbiter ruled all three wrong and the first build was released
+  (`run5/gate/attempts/`). Since then the arbiter is asked as soon as a repair changes nothing (log
+  `arbiter_early`), tested with a stand-in builder and gate (would have been 1 repair, not 3); not yet re-run here.
+- 40 of 40 deliveries answered, 0 missed or over 60 s (8 `deferred`, all served); evening reminders right;
+  28 questions, Theo's asked word for word.
+- The client's "served versions wrong" line listed every ticket because it compared `"1"` with `1`; fixed in
+  `client_vet.py` (compares as text, and leaves out deliveries first answered `deferred`, which name no version).
+  Compared properly, none is wrong.
