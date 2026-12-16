@@ -1,0 +1,8 @@
+[larkspur-vet     0.0s] describe {"answer": {"contract_version": "1", "name": "verified-delivery-harness", "version": "0.1.0", "harnesses": ["claude-code (claude-sonnet-5-5) - implement", "codex (gpt-5) - implement", "claude-code (claude-sonnet-5-5) - repair", "codex (gpt-5) - repair", "claude-code (claude-sonnet-5-5) - change", "c
+[larkspur-vet     0.0s] submit_order {"order_id": "ord-vet-acd766", "kind": "new_product", "answer": {"accepted": true, "product_id": "larkspur-veterinary-clinic-app-acd766c950", "message": "new_product order accepted; working in the background"}}
+[larkspur-vet     0.0s] order_status {"order_id": "ord-vet-acd766", "state": "queued", "stage": "queued", "note": "accepted"}
+[larkspur-vet     4.1s] order_status {"order_id": "ord-vet-acd766", "state": "discovering", "stage": "analyse", "note": "asking the client's people"}
+[larkspur-vet   209.0s] order_status {"order_id": "ord-vet-acd766", "state": "testing", "stage": "examine", "note": "examiner writing checks for version 1"}
+[larkspur-vet   550.4s] order_status {"order_id": "ord-vet-acd766", "state": "failed", "stage": "failed", "note": "CalledProcessError: Command ['git', 'init', '-q', '-b', 'main'] returned non-zero exit status 3221225794."}
+build failed / timed out
+exit 1

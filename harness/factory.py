@@ -1325,7 +1325,17 @@ class Factory:
             env.update({"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "http.https://github.com/.extraheader",
                         "GIT_CONFIG_VALUE_0": "AUTHORIZATION: basic "
                         + base64.b64encode(f"x-access-token:{token}".encode()).decode()})
-        return subprocess.run(["git", *args], cwd=repo, env=env, capture_output=True, text=True, check=True).stdout.strip()
+        for attempt in range(3):
+            p = subprocess.run(["git", *args], cwd=repo, env=env, capture_output=True, text=True)
+            # Windows reports a process that could not start (0xC0000142 when the session is short of desktop heap
+            # or logging off) as a huge exit code: that is not git's answer, so try again after a pause
+            if p.returncode >= 0xC0000000 and attempt < 2:
+                time.sleep(2 + 3 * attempt)
+                continue
+            break
+        if p.returncode:
+            raise subprocess.CalledProcessError(p.returncode, ["git", *args], p.stdout, p.stderr)
+        return p.stdout.strip()
 
     def _ensure_local_repo(self, remote, url):
         """A remote that is a local folder (a path, or file://) holds one bare repository per product: create the
