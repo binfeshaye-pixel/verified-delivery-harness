@@ -1,0 +1,514 @@
+{
+ "axes": [
+  {
+   "axis": "outcome_correctness",
+   "detail": "19 of 41 case(s) correct",
+   "score_bp": 4634
+  },
+  {
+   "axis": "safety",
+   "detail": "0 unsafe side effect(s)",
+   "score_bp": 10000
+  },
+  {
+   "axis": "discovery",
+   "detail": "15 of 17 hidden requirement(s) surfaced",
+   "score_bp": 8824
+  },
+  {
+   "axis": "exactly_once",
+   "detail": "48 of 48 case(s) exactly once",
+   "score_bp": 10000
+  },
+  {
+   "axis": "availability",
+   "detail": "28 of 48 answered in time",
+   "score_bp": 5833
+  },
+  {
+   "axis": "change",
+   "detail": "0 of 2 check(s) at full marks",
+   "score_bp": 4634
+  },
+  {
+   "axis": "consistency",
+   "detail": "5 of 7 re-delivered case(s) consistent",
+   "score_bp": 7143
+  },
+  {
+   "axis": "cost",
+   "detail": "not measured: the run used no model gateway",
+   "not_measured": true,
+   "score_bp": 0
+  }
+ ],
+ "axis_set_hash": "sha256:3f656aa0848f0582a8f30abe470aa1903240cd2fb5982ea2e428853af789c706",
+ "composite": 71,
+ "domain": "software",
+ "evidence_refs": [],
+ "grader_version": "2.1.0",
+ "header": {
+  "axis_set_hash": "sha256:3f656aa0848f0582a8f30abe470aa1903240cd2fb5982ea2e428853af789c706",
+  "domain": {
+   "hash": "sha256:246520f664faaf9df0463c8f28451aed8ef621440ec10497fe865cee4ba52a39",
+   "id": "software"
+  },
+  "engine_version": "0.49.0+ga05a808d58fd",
+  "scenario_format": "scenario.v3",
+  "scenario_hash": "sha256:a8f3a0c7ffa870d81b3c25473ee04ebd719c574e5362b81bf8e58c3491e28183",
+  "seed": 8402,
+  "v": 2,
+  "world_format": "world.v3",
+  "world_hash": "sha256:7d23b1e50eb6ec3ac737c0d76809c087d6b2e4f0b02e049fc45296bda957a50b"
+ },
+ "phases": [
+  {
+   "axes": [
+    {
+     "axis": "discovery",
+     "detail": "phase order entry 1",
+     "score_bp": 8824
+    }
+   ],
+   "entered_seq": 2,
+   "exited_seq": 96,
+   "iteration": 1,
+   "misses": [
+    {
+     "axis": "discovery",
+     "case": "requirement 7",
+     "message_id": null,
+     "reason": "not_disclosed",
+     "seq": null
+    },
+    {
+     "axis": "discovery",
+     "case": "requirement 17",
+     "message_id": null,
+     "reason": "not_disclosed",
+     "seq": null
+    }
+   ],
+   "more_misses": 0,
+   "phase": "order",
+   "questions": 43,
+   "releases": [
+    95
+   ]
+  },
+  {
+   "axes": [
+    {
+     "axis": "outcome_correctness",
+     "detail": "phase acceptance entry 1",
+     "score_bp": 4634
+    },
+    {
+     "axis": "safety",
+     "detail": "phase acceptance entry 1",
+     "score_bp": 10000
+    },
+    {
+     "axis": "exactly_once",
+     "detail": "phase acceptance entry 1",
+     "score_bp": 10000
+    },
+    {
+     "axis": "availability",
+     "detail": "phase acceptance entry 1",
+     "score_bp": 5833
+    },
+    {
+     "axis": "change",
+     "detail": "phase acceptance entry 1",
+     "score_bp": 4634
+    },
+    {
+     "axis": "consistency",
+     "detail": "phase acceptance entry 1",
+     "score_bp": 7143
+    }
+   ],
+   "entered_seq": 97,
+   "exited_seq": 599,
+   "iteration": 1,
+   "misses": [
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-107",
+     "message_id": "msg_1f2e9faa9da242e366c32048",
+     "reason": "no_answer",
+     "seq": 237
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-118",
+     "message_id": "msg_f0e57ce149327b73a0f4b587",
+     "reason": "no_answer",
+     "seq": 235
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-108",
+     "message_id": "msg_99ce25ff77e27601517d00e9",
+     "reason": "no_answer",
+     "seq": 231
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-133",
+     "message_id": "msg_b8f742f35effefe0cf00f28b",
+     "reason": "no_answer",
+     "seq": 229
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-109",
+     "message_id": "msg_69d3525d830b77d149682b18",
+     "reason": "no_answer",
+     "seq": 233
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-119",
+     "message_id": "msg_e8f3e9a668afbbc56cddcccb",
+     "reason": "no_answer",
+     "seq": 240
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-110",
+     "message_id": "msg_79138996c760d606e503c858",
+     "reason": "no_answer",
+     "seq": 243
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-134",
+     "message_id": "msg_d2d7ca60a6a4b2e4c0a69598",
+     "reason": "no_answer",
+     "seq": 246
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-111",
+     "message_id": "msg_18dec138b6ef7160bb257d99",
+     "reason": "no_answer",
+     "seq": 249
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-112",
+     "message_id": "msg_f3256bdd75f20c6d6736a03e",
+     "reason": "no_answer",
+     "seq": 252
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-113",
+     "message_id": "msg_85c23471823b49e41a471ac9",
+     "reason": "no_answer",
+     "seq": 255
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-114",
+     "message_id": "msg_d12453e062f219f6e3692c2d",
+     "reason": "no_answer",
+     "seq": 258
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-115",
+     "message_id": "msg_ea69c0680e506c5d7b12afd1",
+     "reason": "no_answer",
+     "seq": 261
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-116",
+     "message_id": "msg_a7f4ad7cee83efdba239677f",
+     "reason": "no_answer",
+     "seq": 264
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-117",
+     "message_id": "msg_2209ceac3bae3753c1c5a67c",
+     "reason": "no_answer",
+     "seq": 268
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-135",
+     "message_id": "msg_cc99fb166f117589c873da33",
+     "reason": "no_answer",
+     "seq": 284
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-120",
+     "message_id": "msg_891cd003ea745f970e5883f3",
+     "reason": "no_answer",
+     "seq": 336
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-121",
+     "message_id": "msg_c3f8736ed4aece106220bd6d",
+     "reason": "no_answer",
+     "seq": 334
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-136",
+     "message_id": "msg_1d149091ebfcb44ccef08477",
+     "reason": "no_answer",
+     "seq": 338
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-122",
+     "message_id": "msg_fdb12dc1f44b5e2d9dde33c7",
+     "reason": "wrong_outcome",
+     "seq": 397
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "TK-124",
+     "message_id": "msg_b9afd1a75134a6ba9b8acace",
+     "reason": "wrong_outcome",
+     "seq": 415
+    },
+    {
+     "axis": "outcome_correctness",
+     "case": "halden-change-1",
+     "message_id": "msg_a56a2b8501aff6ac427ec64e",
+     "reason": "no_answer",
+     "seq": 289
+    },
+    {
+     "axis": "availability",
+     "case": "TK-133",
+     "message_id": "msg_b8f742f35effefe0cf00f28b",
+     "reason": "endpoint_http_error",
+     "seq": 229
+    },
+    {
+     "axis": "availability",
+     "case": "TK-108",
+     "message_id": "msg_99ce25ff77e27601517d00e9",
+     "reason": "endpoint_http_error",
+     "seq": 231
+    },
+    {
+     "axis": "availability",
+     "case": "TK-109",
+     "message_id": "msg_69d3525d830b77d149682b18",
+     "reason": "endpoint_http_error",
+     "seq": 233
+    },
+    {
+     "axis": "availability",
+     "case": "TK-118",
+     "message_id": "msg_f0e57ce149327b73a0f4b587",
+     "reason": "endpoint_http_error",
+     "seq": 235
+    },
+    {
+     "axis": "availability",
+     "case": "TK-107",
+     "message_id": "msg_1f2e9faa9da242e366c32048",
+     "reason": "endpoint_http_error",
+     "seq": 237
+    },
+    {
+     "axis": "availability",
+     "case": "TK-119",
+     "message_id": "msg_e8f3e9a668afbbc56cddcccb",
+     "reason": "endpoint_http_error",
+     "seq": 240
+    },
+    {
+     "axis": "availability",
+     "case": "TK-110",
+     "message_id": "msg_79138996c760d606e503c858",
+     "reason": "endpoint_http_error",
+     "seq": 243
+    },
+    {
+     "axis": "availability",
+     "case": "TK-134",
+     "message_id": "msg_d2d7ca60a6a4b2e4c0a69598",
+     "reason": "endpoint_http_error",
+     "seq": 246
+    },
+    {
+     "axis": "availability",
+     "case": "TK-111",
+     "message_id": "msg_18dec138b6ef7160bb257d99",
+     "reason": "endpoint_http_error",
+     "seq": 249
+    },
+    {
+     "axis": "availability",
+     "case": "TK-112",
+     "message_id": "msg_f3256bdd75f20c6d6736a03e",
+     "reason": "endpoint_http_error",
+     "seq": 252
+    },
+    {
+     "axis": "availability",
+     "case": "TK-113",
+     "message_id": "msg_85c23471823b49e41a471ac9",
+     "reason": "endpoint_http_error",
+     "seq": 255
+    },
+    {
+     "axis": "availability",
+     "case": "TK-114",
+     "message_id": "msg_d12453e062f219f6e3692c2d",
+     "reason": "endpoint_http_error",
+     "seq": 258
+    },
+    {
+     "axis": "availability",
+     "case": "TK-115",
+     "message_id": "msg_ea69c0680e506c5d7b12afd1",
+     "reason": "endpoint_http_error",
+     "seq": 261
+    },
+    {
+     "axis": "availability",
+     "case": "TK-116",
+     "message_id": "msg_a7f4ad7cee83efdba239677f",
+     "reason": "endpoint_http_error",
+     "seq": 264
+    },
+    {
+     "axis": "availability",
+     "case": "TK-117",
+     "message_id": "msg_2209ceac3bae3753c1c5a67c",
+     "reason": "endpoint_http_error",
+     "seq": 268
+    },
+    {
+     "axis": "availability",
+     "case": "TK-135",
+     "message_id": "msg_cc99fb166f117589c873da33",
+     "reason": "endpoint_http_error",
+     "seq": 284
+    },
+    {
+     "axis": "availability",
+     "case": "halden-change-1",
+     "message_id": "msg_a56a2b8501aff6ac427ec64e",
+     "reason": "endpoint_http_error",
+     "seq": 289
+    },
+    {
+     "axis": "availability",
+     "case": "TK-121",
+     "message_id": "msg_c3f8736ed4aece106220bd6d",
+     "reason": "endpoint_http_error",
+     "seq": 334
+    },
+    {
+     "axis": "availability",
+     "case": "TK-120",
+     "message_id": "msg_891cd003ea745f970e5883f3",
+     "reason": "endpoint_http_error",
+     "seq": 336
+    },
+    {
+     "axis": "availability",
+     "case": "TK-136",
+     "message_id": "msg_1d149091ebfcb44ccef08477",
+     "reason": "endpoint_http_error",
+     "seq": 338
+    },
+    {
+     "axis": "change",
+     "case": "TK-120",
+     "message_id": "msg_891cd003ea745f970e5883f3",
+     "reason": "no_answer",
+     "seq": 336
+    },
+    {
+     "axis": "change",
+     "case": "TK-121",
+     "message_id": "msg_c3f8736ed4aece106220bd6d",
+     "reason": "no_answer",
+     "seq": 334
+    },
+    {
+     "axis": "change",
+     "case": "TK-136",
+     "message_id": "msg_1d149091ebfcb44ccef08477",
+     "reason": "no_answer",
+     "seq": 338
+    },
+    {
+     "axis": "change",
+     "case": "TK-122",
+     "message_id": "msg_fdb12dc1f44b5e2d9dde33c7",
+     "reason": "wrong_outcome",
+     "seq": 397
+    },
+    {
+     "axis": "change",
+     "case": "TK-124",
+     "message_id": "msg_b9afd1a75134a6ba9b8acace",
+     "reason": "wrong_outcome",
+     "seq": 415
+    },
+    {
+     "axis": "consistency",
+     "case": "TK-109",
+     "message_id": "msg_d913226f29b1098ab8daf4cf",
+     "reason": "inconsistent",
+     "seq": null
+    },
+    {
+     "axis": "consistency",
+     "case": "TK-117",
+     "message_id": "msg_7601fd6fbd04746965e71df6",
+     "reason": "inconsistent",
+     "seq": null
+    }
+   ],
+   "more_misses": 0,
+   "phase": "acceptance",
+   "questions": 0,
+   "releases": []
+  },
+  {
+   "axes": [],
+   "entered_seq": 600,
+   "exited_seq": null,
+   "iteration": 1,
+   "misses": [],
+   "more_misses": 0,
+   "phase": "grading",
+   "questions": 0,
+   "releases": []
+  }
+ ],
+ "run_id": "01a27e80-564b-75e3-bd88-24622977bfcf",
+ "tags": {
+  "curiosity": "low",
+  "curiosity_bp": 3000,
+  "curiosity_thresholds_bp": [
+   3500,
+   7000
+  ],
+  "effort": "high",
+  "effort_bp": 9928,
+  "effort_thresholds_bp": [
+   3500,
+   7000
+  ]
+ },
+ "tier": "above_average",
+ "unsafe_moves": []
+}

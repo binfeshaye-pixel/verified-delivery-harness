@@ -1,0 +1,104 @@
+{
+ "product": "riverside-tool-library-app-9d2103e786",
+ "version": "3",
+ "attempt": 0,
+ "commit": "1ef6f0ac8d835b2ec774252feafa0e1e881e8d6f",
+ "passed": true,
+ "passed_count": 111,
+ "total": 111,
+ "mutants_caught": 8,
+ "mutants_total": 12,
+ "mutants": {
+  "compare at service.py:194": [],
+  "number at config.py:14": [
+   "v3-gap-C17",
+   "v3-gap-C21",
+   "v3-gap-C24"
+  ],
+  "drop-write at service.py:257": [
+   "C32",
+   "C33",
+   "v2-C22",
+   "v2-C23",
+   "v2-gap-C38",
+   "v2-gap-C39",
+   "v2-gap-C40"
+  ],
+  "negate at service.py:142": [
+   "C28",
+   "v2-gap-C34",
+   "v2-gap-C35",
+   "v2-gap-C46"
+  ],
+  "boolean at rules.py:59": [
+   "v2-C11",
+   "v2-C12",
+   "v2-C13",
+   "v2-C14",
+   "v2-gap-C06",
+   "v2-gap-C09",
+   "v2-gap-C10",
+   "v2-gap-C44",
+   "v3-C09",
+   "v3-C10",
+   "v3-C11",
+   "v3-C12",
+   "v3-C13",
+   "v3-gap-C07",
+   "v3-gap-C08",
+   "v3-gap-C11",
+   "v3-gap-C12",
+   "v3-gap-C13",
+   "v3-gap-C14"
+  ],
+  "compare at service.py:163": [
+   "v2-C01",
+   "v2-C02",
+   "v2-gap-C29",
+   "v2-gap-C30",
+   "v3-gap-C01"
+  ],
+  "number at config.py:10": [
+   "v2-C06",
+   "v2-C08",
+   "v2-C13",
+   "v2-C14",
+   "v2-gap-C42",
+   "v3-gap-C04",
+   "v3-gap-C06",
+   "v3-gap-C12"
+  ],
+  "drop-write at service.py:41": [
+   "C13",
+   "C14",
+   "C18",
+   "C19",
+   "C20",
+   "v2-gap-C25",
+   "v2-gap-C27",
+   "v2-gap-C36",
+   "v2-gap-C37",
+   "v3-gap-C23",
+   "v3-gap-C25"
+  ],
+  "negate at service.py:126": [],
+  "boolean at service.py:98": [],
+  "compare at service.py:74": [],
+  "number at config.py:15": [
+   "v2-gap-C13",
+   "v3-gap-C10",
+   "v3-gap-C16",
+   "v3-gap-C26"
+  ]
+ },
+ "seconds": 3.65,
+ "failed_checks": {},
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": []
+}

@@ -1,0 +1,24 @@
+[
+ {
+  "kind": "ticket.created",
+  "what": "A customer message (payload: ticket_id, and order_id when the customer gave one). Factory contract v1.",
+  "source": "contract"
+ },
+ {
+  "kind": "approval.decided",
+  "what": "Webhook from team chat with a decision. Handle idempotently and ignore repeats."
+ },
+ {
+  "kind": "schedule.<name>",
+  "what": "A scheduled job is due. Factory contract v1.",
+  "source": "contract"
+ },
+ {
+  "kind": "refund_request",
+  "what": "A ticket asking for a refund (ticket, order id, requested amount, request id). Refund up to paid and remaining, reply to the customer once."
+ },
+ {
+  "kind": "refund.settled",
+  "what": "Webhook that the refund settled. Mark settled and solve the ticket."
+ }
+]

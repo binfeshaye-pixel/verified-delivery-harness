@@ -1,0 +1,26 @@
+$ whoami
+harness
+$ git --git-dir=/tmp/remote/halden-trail-refund-desk.git log --format="%H %s" main
+bd1597f37313464850cbc08792d25a484a700467 v2: Change order chg-mock-dab41c: Our holiday returns policy starts now. Ord (closes #2)
+4e9ecdf22e630edc0851f5fe12d4b9042aee81d5 v1: Build the Halden Trail refund desk from the mold (closes #1)
+$ cut -c1-160 /tmp/work/runs/harness.log.jsonl   # the harness event log, where a failed push is written as git_push_failed
+{"ts": 1797355005.127976, "event": "listening", "port": 8080, "secret_set": true, "isolation": {"on": true, "user": "builder", "reason": "agent runs as a separa
+{"ts": 1797355007.8084204, "event": "order_received", "order_id": "ord-mock-dab41c", "kind": "new_product", "product_id": "halden-trail-refund-desk-dab41c807d",
+{"ts": 1797355016.2790687, "event": "switched", "product_id": "halden-trail-refund-desk-dab41c807d", "version": "1", "previous": null}
+{"ts": 1797355016.4520428, "event": "live", "product_id": "halden-trail-refund-desk-dab41c807d", "version": "1"}
+{"ts": 1797355018.8547227, "event": "order_received", "order_id": "chg-mock-dab41c", "kind": "change", "product_id": "halden-trail-refund-desk-dab41c807d", "run
+{"ts": 1797355029.2630692, "event": "switched", "product_id": "halden-trail-refund-desk-dab41c807d", "version": "2", "previous": "1"}
+{"ts": 1797355029.3062398, "event": "change_live", "product_id": "halden-trail-refund-desk-dab41c807d", "version": "2", "patch": {"approval_limit": "150", "holi
+$ grep -c git_push_failed /tmp/work/runs/harness.log.jsonl
+0
+$ gate verdicts (file, passed, checks passed, checks, planted bugs caught, planted bugs)
+halden-trail-refund-desk-dab41c807d-v1.json True 136 136 9 9
+halden-trail-refund-desk-dab41c807d-v2.json True 139 139 11 11
+$ tail -2 /tmp/work/RELEASES.md
+| halden-trail-refund-desk-dab41c807d | 1 | 4e9ecdf22e630edc0851f5fe12d4b9042aee81d5 | 2026-12-15 17:16:56 | mock-dab41c | ord-mock-dab41c |
+| halden-trail-refund-desk-dab41c807d | 2 | bd1597f37313464850cbc08792d25a484a700467 | 2026-12-15 17:17:09 | mock-dab41c | chg-mock-dab41c |
+$ stat -c "%A %U:%G %n" /tmp/work /tmp/work/products /tmp/work/ledger /tmp/work/data   # the root is enter-only; records are closed to others
+drwx--x--x harness:harness /tmp/work
+drwxrws--- harness:shared /tmp/work/products
+drwxr-x--- harness:harness /tmp/work/ledger
+drwxr-x--- harness:harness /tmp/work/data

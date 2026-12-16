@@ -1,0 +1,66 @@
+{
+ "product": "riverside-tool-library-app-9d2103e786",
+ "version": "1",
+ "commit": "20575c4ab34ec429171dd8bdd4f5321c77aafea8",
+ "passed": true,
+ "passed_count": 36,
+ "total": 36,
+ "mutants_caught": 9,
+ "mutants_total": 12,
+ "mutants": {
+  "compare at service.py:250": [
+   "C31"
+  ],
+  "number at config.py:14": [
+   "C10"
+  ],
+  "drop-write at service.py:255": [
+   "C31",
+   "C32",
+   "C33"
+  ],
+  "negate at service.py:139": [
+   "C27",
+   "C28"
+  ],
+  "boolean at rules.py:59": [
+   "C07",
+   "C08",
+   "C09",
+   "C34"
+  ],
+  "compare at service.py:212": [
+   "C12"
+  ],
+  "number at config.py:10": [
+   "C04",
+   "C22"
+  ],
+  "drop-write at service.py:41": [
+   "C12",
+   "C13",
+   "C14",
+   "C18",
+   "C19",
+   "C20"
+  ],
+  "negate at service.py:126": [],
+  "boolean at service.py:98": [],
+  "compare at service.py:182": [],
+  "number at config.py:15": [
+   "C12",
+   "C24"
+  ]
+ },
+ "seconds": 1.7,
+ "failed_checks": {},
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "attempt": 0,
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": []
+}

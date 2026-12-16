@@ -1,0 +1,28 @@
+{
+ "product": "pine-valley-bike-rentals-app-671263d3e8",
+ "version": "2",
+ "attempt": 2,
+ "commit": "da5556d3abeb4e1260e5630d105a50366d71f0c8",
+ "passed": false,
+ "passed_count": 71,
+ "total": 72,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "seconds": 0.36,
+ "failed_checks": {
+  "v2-gap-C25": [
+   "the messages_send call(s) the requirement calls for were missing or wrong (made 2 matching)",
+   "the messages_send call(s) the requirement calls for were missing or wrong (made 2 matching)"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

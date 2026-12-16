@@ -1,0 +1,10 @@
+Source: scratchpad bike2/examiner/pine-valley-bike-rentals-app/checks-v2.json (second local Pine Valley rehearsal, 2026-12-16)
+
+checks in version 2: 41
+  kept from version 1:      19  (ids C06..C34)
+  new for the change:       14  (ids v2-C01..v2-C14; budget 6 x 2 changed requirements + 2 = 14)
+  gap top-up:                8  (ids v2-gap*), written only for REQ-03, REQ-25, REQ-26
+stale checks dropped: C08
+recovered_for: ['REQ-03', 'REQ-25', 'REQ-26']  (requirements whose only checks were stale; no kept check covered them)
+uncovered after the top-up: []
+examine v2: 167.88 s, $0.77 (ledger)

@@ -1,0 +1,80 @@
+{
+  "about": "Which harness/model runs each stage, and why. Read by harness/agents.py (model_for, harness_for). Every change to this file is appended to `history` with its reason and measured effect (see RESULTS.md).",
+  "stages": {
+    "analyse": {
+      "model": "sonnet",
+      "openai_model": "gpt",
+      "reason": "Discovery and change analysis read people's answers and must not miss a stated rule; a mid-size model is accurate enough and runs once per order."
+    },
+    "examine": {
+      "model": "opus",
+      "openai_model": "gpt",
+      "reason": "The examiner writes the checks that gate every release. It runs on a different model from the builder so the checks do not share the builder's blind spots, and on the strongest model because a wrong check either blocks a good release or passes a bad one."
+    },
+    "implement": {
+      "harnesses": [
+        {
+          "harness": "claude-code",
+          "model": "sonnet"
+        },
+        {
+          "harness": "codex",
+          "model": "gpt"
+        }
+      ],
+      "reason": "Writing the app is a multi-file agentic coding task: a coding harness that can read, edit and run its own tests. Sonnet in Claude Code is the cheaper of the two strong coders; Codex is registered as the fallback when only an OpenAI-compatible endpoint exists."
+    },
+    "repair": {
+      "harnesses": [
+        {
+          "harness": "claude-code",
+          "model": "sonnet"
+        },
+        {
+          "harness": "codex",
+          "model": "gpt"
+        }
+      ],
+      "reason": "Same harness as implement so the repair sees the code in the style it was written; gets only the gate's failure reports, never the checks."
+    },
+    "change": {
+      "harnesses": [
+        {
+          "harness": "claude-code",
+          "model": "sonnet"
+        },
+        {
+          "harness": "codex",
+          "model": "gpt"
+        }
+      ],
+      "reason": "A change order edits the live app's code; same coder as implement."
+    },
+    "arbiter": {
+      "model": "opus",
+      "openai_model": "gpt",
+      "reason": "Decides whether a persistently failing check contradicts the mold (check wrong) or not (app wrong). Same family as the examiner, never the builder."
+    },
+    "runtime": {
+      "model": "haiku",
+      "openai_model": "gpt-mini",
+      "reason": "Optional per-delivery reading of ticket text in the Halden template only (HARNESS_TICKET_LLM=on); coded apps are deployed with llm=None and decide in code. Cheapest model: it runs on every delivery and only labels text; code decides."
+    }
+  },
+  "history": [
+    {
+      "when": "2026-12-15",
+      "stage": "examine (re-cover pass of a change order)",
+      "from": "opus",
+      "to": "opus (sonnet tried, not adopted)",
+      "reason": "Sonnet was 54% cheaper and 32% faster, but one of its checks failed on the v2 that the run had accepted; the measurement kept only totals, so whether that check or the app was wrong is not recorded. Either way it would have cost an arbiter call or a repair. It is also the builder's model, so its checks would share the builder's blind spots. One sample each.",
+      "effect": "Measured once each on the tool-library change order 1 (22 requirements whose checks went stale, real v2 mold, gated against the accepted v2; rehearsals/tool-library-2026-12-15/routing_measurement/): opus 316.5 s, $0.94, 46 checks, 22/22 covered, 46/46 pass, 8/12 planted bugs caught; sonnet 214.7 s, $0.43, 46 checks, 22/22 covered, 45/46 pass (one check failed on the accepted app; which check, and whether it or the app was wrong, was not saved), planted bugs not run because the gate failed."
+    }
+  ],
+  "tracks": {
+    "template_clients": [
+      "halden trail"
+    ],
+    "reason": "Halden Trail's refund desk has a hand-written, gated template (product_template/refund_desk) tuned on its policy R1-R12; it is cheaper and more reliable than a fresh build for that one client. Every other client gets the coding-harness track: discovery -> examiner checks -> coding harness -> gate -> deploy. HARNESS_BUILDER=agent|template overrides (e.g. to run Halden through the coding harness)."
+  }
+}

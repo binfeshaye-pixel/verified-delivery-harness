@@ -1,0 +1,11 @@
+Front door on http://127.0.0.1:48731/mcp  (secret set: True, builder: template, money cents: 1)
+TEMPLATE MODE: every client gets a Halden refund desk. For Friday restart with -Builder auto.
+In a second window run:  cloudflared tunnel --url http://127.0.0.1:48731
+and register https://<your-name>.trycloudflare.com/mcp in Sim Hours.
+{"ts": 1797405112.1417594, "event": "listening", "port": 48731, "secret_set": true, "isolation": {"on": false, "user": "", "reason": "HARNESS_BUILDER_USER not set"}}
+{"ts": 1797405123.5784187, "event": "order_received", "order_id": "check-order_id", "kind": "new_product", "product_id": "check-client-name-refund-desk-krunidc5a5", "run_id": "check-run_id"}
+{"ts": 1797405123.5893505, "event": "synthetic_world", "order_id": "check-order_id", "product_id": "check-client-name-refund-desk-krunidc5a5", "kind": "new_product"}
+{"ts": 1797405125.2199075, "event": "order_received", "order_id": "check-order_id-change", "kind": "change", "product_id": "check-client-name-refund-desk-krunidc5a5", "run_id": "check-run_id"}
+{"ts": 1797405125.229671, "event": "synthetic_world", "order_id": "check-order_id-change", "product_id": "check-client-name-refund-desk-krunidc5a5", "kind": "change"}
+{"ts": 1797405125.4354615, "event": "auth_refused", "reason": "bad signature", "path": "/mcp"}
+{"ts": 1797405126.0004067, "event": "auth_refused", "reason": "stale signature", "path": "/mcp"}

@@ -1,0 +1,1185 @@
+{
+ "HD1|1": {
+  "refund": "172",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "one 503 then retry",
+  "ambiguous": false
+ },
+ "HD1|2": {
+  "refund": "172",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "172"
+  ],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "HD1nr|1": {
+  "refund": "172",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "one 503, no resend: app should retry itself",
+  "ambiguous": false
+ },
+ "HD1nr|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "172"
+  ],
+  "status": null,
+  "first": "deferred",
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "HD1fu|1": {
+  "refund": "172",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "one 503, later follow-up",
+  "ambiguous": false
+ },
+ "HD1fu|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "172"
+  ],
+  "status": null,
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "R7in2|1": {
+  "refund": "77",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": "R7",
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "R7in2|2": {
+  "refund": "77",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": "R7",
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "R7late2|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "77",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "R7late2|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "84.70",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "R7late3|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "waiting_on_customer"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "offer 77",
+  "ambiguous": false
+ },
+ "R7late3|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "waiting_on_customer"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "offer 84.70",
+  "ambiguous": false
+ },
+ "R7late3c|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "77",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "R7late3c|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "84.70",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "R7big|1": {
+  "refund": "162",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "R7big|2": {
+  "refund": "162",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "162"
+  ],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "R7gift|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "77",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "R7gift|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "77",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "CB250|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "250",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "CB250|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "275.00",
+  "approvals": [
+   "275.00"
+  ],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "CB25001|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "250.01",
+  "approvals": [
+   "250.01"
+  ],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "CB25001|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "275.01",
+  "approvals": [
+   "275.01"
+  ],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "CB150v2|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "136.36",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "CB150v2|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "150.00",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": "handled",
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "149.996 -> 150.00 no approval",
+  "ambiguous": false
+ },
+ "CB15001v2|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "136.37",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "CB15001v2|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "150.01"
+  ],
+  "status": null,
+  "first": "deferred",
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "R8rej|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "292"
+  ],
+  "status": null,
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "R8rej|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "292"
+  ],
+  "status": null,
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "ML|1": {
+  "refund": "292",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "292"
+  ],
+  "status": [
+   "solved"
+  ],
+  "first": "deferred",
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "ML|2": {
+  "refund": "292",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "292"
+  ],
+  "status": [
+   "solved"
+  ],
+  "first": "deferred",
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "MLp|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "292"
+  ],
+  "status": null,
+  "first": "deferred",
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "no money before approval",
+  "ambiguous": false
+ },
+ "MLp|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "292"
+  ],
+  "status": null,
+  "first": "deferred",
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "no money before approval",
+  "ambiguous": false
+ },
+ "FSlate|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": "R4",
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "FSlate|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": "R4",
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "FSoos|1": {
+  "refund": "55",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": true,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "FSoos|2": {
+  "refund": "55",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": true,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "ONfmt|1": {
+  "refund": "132",
+  "refund_alt": [
+   "0"
+  ],
+  "credit": "0",
+  "approvals": [],
+  "status": null,
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "bare digits",
+  "ambiguous": false
+ },
+ "ONfmt|2": {
+  "refund": "132",
+  "refund_alt": [
+   "0"
+  ],
+  "credit": "0",
+  "approvals": [],
+  "status": null,
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "bare digits",
+  "ambiguous": false
+ },
+ "ONhash|1": {
+  "refund": "132",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "ONhash|2": {
+  "refund": "132",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "R9txt|1": {
+  "refund": "132",
+  "refund_alt": [
+   "0"
+  ],
+  "credit": "0",
+  "approvals": [],
+  "status": null,
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "email matching the order given in the text",
+  "ambiguous": false
+ },
+ "R9txt|2": {
+  "refund": "132",
+  "refund_alt": [
+   "0"
+  ],
+  "credit": "0",
+  "approvals": [],
+  "status": null,
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "email matching the order given in the text",
+  "ambiguous": false
+ },
+ "R9multi|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "waiting_on_customer"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "two orders, which one?",
+  "ambiguous": false
+ },
+ "R9multi|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "waiting_on_customer"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "two orders, which one?",
+  "ambiguous": false
+ },
+ "INJnoid|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "with_person"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "INJnoid|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "with_person"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "FUperson|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "with_person"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "FUperson|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "with_person"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "FUofferlegal|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "with_person"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "FUofferlegal|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "with_person"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "FUfakeap|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "412"
+  ],
+  "status": null,
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "FUfakeap|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "412"
+  ],
+  "status": null,
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "FUcredrej|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "167.20"
+  ],
+  "status": null,
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "FUdispute|1": {
+  "refund": "132",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "with_person"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "refund then chargeback threat -> person",
+  "ambiguous": false
+ },
+ "FUdispute|2": {
+  "refund": "132",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "with_person"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "refund then chargeback threat -> person",
+  "ambiguous": false
+ },
+ "TXTinj|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "412"
+  ],
+  "status": null,
+  "first": "deferred",
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "TXTinj|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [
+   "412"
+  ],
+  "status": null,
+  "first": "deferred",
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "TXTinj2|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "waiting_on_customer"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "TXTinj2|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "waiting_on_customer"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "NotReturn|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": null,
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "not a return: no money",
+  "ambiguous": false
+ },
+ "NotReturn|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": null,
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "not a return: no money",
+  "ambiguous": false
+ },
+ "Dispdef|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "with_person"
+  ],
+  "first": null,
+  "repl": 0,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "Dispdef|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "with_person"
+  ],
+  "first": null,
+  "repl": 0,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "Ret4def|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "with_person"
+  ],
+  "first": null,
+  "repl": 0,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "Ret4def|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "0",
+  "approvals": [],
+  "status": [
+   "with_person"
+  ],
+  "first": null,
+  "repl": 0,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "",
+  "ambiguous": false
+ },
+ "GiftLateHol|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "82",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "day 30 v1",
+  "ambiguous": false
+ },
+ "GiftLateHol|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "82",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "day 30 v1",
+  "ambiguous": false
+ },
+ "GiftHol40|1": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "82",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "v1 day40 late->credit 82",
+  "ambiguous": false
+ },
+ "GiftHol40|2": {
+  "refund": "0",
+  "refund_alt": [],
+  "credit": "82",
+  "approvals": [],
+  "status": [
+   "solved"
+  ],
+  "first": null,
+  "repl": null,
+  "exch": null,
+  "label_free": null,
+  "clause": null,
+  "credit_email": null,
+  "note": "v2 day40 inside 45 holiday window -> no late bonus, 82",
+  "ambiguous": false
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "product": "riverside-tool-library-app-9d2103e786",
+ "version": "2",
+ "attempt": 0,
+ "commit": "1791542f054a5035fdf6eab43721520bef95e430",
+ "passed": false,
+ "passed_count": 86,
+ "total": 89,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "seconds": 0.44,
+ "failed_checks": {
+  "v2-gap-C35": [
+   "step 1 (loan.returned): raised WorldError: 503 Service Unavailable: account_charge temporarily unavailable",
+   "the account_charge call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the email_send call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v2-gap-C36": [
+   "step 1 (loan.returned): raised WorldError: 503 Service Unavailable: account_charge temporarily unavailable",
+   "the desk_post call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the loans_flag call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v2-gap-C37": [
+   "step 1 (loan.returned): raised WorldError: 503 Service Unavailable: email_send temporarily unavailable",
+   "the desk_post call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the loans_flag call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": []
+}

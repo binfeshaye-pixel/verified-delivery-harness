@@ -1,0 +1,124 @@
+{
+ "product": "pine-valley-bike-rentals-app-671263d3e8",
+ "version": "2",
+ "attempt": 0,
+ "commit": "14395d2b0091888a9f920db1675acfe6b1ffc186",
+ "passed": false,
+ "passed_count": 51,
+ "total": 72,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "seconds": 0.35,
+ "failed_checks": {
+  "v2-C02": [
+   "the deposits_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the messages_send call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-C03": [
+   "the deposits_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the messages_send call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-C04": [
+   "the deposits_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the messages_send call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-C08": [
+   "the deposits_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the messages_send call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-C10": [
+   "the deposits_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the messages_send call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-C11": [
+   "the staff_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "deposits_refund was called although the requirement does not allow it here",
+   "rentals_close was called although the requirement does not allow it here"
+  ],
+  "v2-C12": [
+   "the staff_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the deposits_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-C16": [
+   "the staff_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the rentals_flag call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the staff_post call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v2-C17": [
+   "the deposits_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-C18": [
+   "the staff_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the deposits_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-C19": [
+   "the deposits_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the messages_send call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-gap-C02": [
+   "the deposits_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the messages_send call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-gap-C03": [
+   "the deposits_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the messages_send call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-gap-C05": [
+   "the deposits_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the messages_send call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-gap-C08": [
+   "the deposits_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the messages_send call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-gap-C15": [
+   "the deposits_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the messages_send call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-gap-C17": [
+   "the staff_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-gap-C18": [
+   "the staff_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "deposits_refund was called although the requirement does not allow it here",
+   "rentals_close was called although the requirement does not allow it here"
+  ],
+  "v2-gap-C19": [
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-gap-C20": [
+   "deposits_refund matching {'rental_id': 'R-1120', 'amount_cents': 6000} happened in step(s) [1], before the approval decision in step 2"
+  ],
+  "v2-gap-C25": [
+   "the messages_send call(s) the requirement calls for were missing or wrong (made 2 matching)",
+   "the messages_send call(s) the requirement calls for were missing or wrong (made 2 matching)"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

@@ -1,0 +1,278 @@
+"""Release gate for apps written by a coding harness (any client).
+
+For one built version (a snapshot of the product repo's `app/` package) it runs:
+  1. smoke       the package imports, App() starts, an unknown delivery kind is answered without a crash
+  2. checks      every examiner check in a fresh ScriptedWorld; checks that move money run twice (pass^2)
+  3. once-only   every check's deliveries are sent again under new request ids: no new writes allowed
+  4. mutants     planted code bugs (harness/mutate.py); each must make at least one check fail
+The verdict (and which planted bugs were caught) is written to runs/gate/<product>-v<version>.json.
+
+The builder is never given the checks: it only ever gets `failure_report()` - the requirement, the deliveries it
+was sent and what the app did - not the expected outcome. (Whether it could read them anyway depends on the OS-user
+isolation in harness/osuser.py; see CLAIMS.)
+"""
+import importlib.util
+import os
+import sys
+import tempfile
+import threading
+import time
+
+from .mutate import make_mutant, plan_mutants
+from .scripted_world import ScriptedWorld, is_money_tool
+from .store import MemoryStore
+
+PKG = "app"
+_SEQ = __import__("itertools").count(1)
+TRANSIENT = ("503", "502", "504", "temporarily", "timeout", "timed out", "try again", "unavailable")
+
+
+def load_app(snap_dir, tag):
+    name = f"built_{tag}_{int(time.time() * 1e6)}_{next(_SEQ)}"
+    pkg_dir = os.path.join(snap_dir, PKG)
+    spec = importlib.util.spec_from_file_location(name, os.path.join(pkg_dir, "__init__.py"),
+                                                  submodule_search_locations=[pkg_dir])
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _call(app, delivery, timeout=20):
+    box = {}
+
+    def run():
+        try:
+            box["res"] = app.handle(delivery)
+        except Exception as e:   # noqa: BLE001 - reported as a check failure
+            box["err"] = e
+    t = threading.Thread(target=run, daemon=True)
+    t.start()
+    t.join(timeout)
+    if t.is_alive():
+        return None, TimeoutError(f"handle() took more than {timeout}s")
+    return box.get("res"), box.get("err")
+
+
+def _deliver(app, delivery, problems, label):
+    """Send one delivery; on a temporary error, send it again (the harness retries the same request)."""
+    for attempt in range(4):
+        res, err = _call(app, delivery)
+        if err is None:
+            if not isinstance(res, dict):
+                problems.append(f"{label}: handle() returned {type(res).__name__}, not a dict")
+                return None
+            return res
+        if any(s in str(err).lower() for s in TRANSIENT) and attempt < 3:
+            continue
+        problems.append(f"{label}: raised {type(err).__name__}: {str(err)[:200]}")
+        return None
+    return None
+
+
+def run_check(mod, check, kinds, resend=True):
+    world = ScriptedWorld(check, kinds)
+    store = MemoryStore()
+    try:
+        app = mod.App("gate", world, store, log=lambda *a, **k: None, llm=None)
+    except Exception as e:  # noqa: BLE001
+        return {"id": check["id"], "passed": False, "problems": [f"App() failed: {e}"], "observed": []}
+    problems, last = [], None
+    steps = check["steps"]
+    for i, s in enumerate(steps):
+        world.step = i + 1
+        d = {"request_id": f"{check['id']}-{i}", "kind": s.get("kind"), "virtual_now": s.get("virtual_now"),
+             "payload": s.get("payload") or {}}
+        r = _deliver(app, d, problems, f"step {i + 1} ({s.get('kind')})")
+        last = (r or {}).get("status")
+    try:
+        appr = next((i + 1 for i, s in enumerate(steps) if "approv" in str(s.get("kind") or "").lower()), None)
+        # every check, money-labelled or not, fails on money it does not name: a hand-off that also refunds
+        # is wrong money whatever the examiner called the check
+        problems += world.judge(check["expect"], last, strict_money=True, approval_step=appr)
+    except Exception as e:  # noqa: BLE001 - a malformed check is the examiner's fault, not the app's
+        return {"id": check["id"], "passed": False, "invalid": f"{type(e).__name__}: {e}", "problems": [],
+                "observed": world.observed()}
+    observed = world.observed()
+    if resend and not problems:
+        before = len(world.writes)
+        for i, s in enumerate(steps):
+            d = {"request_id": f"{check['id']}-resend-{i}", "kind": s.get("kind"),
+                 "virtual_now": s.get("virtual_now"), "payload": s.get("payload") or {}}
+            _deliver(app, d, problems, f"re-sent step {i + 1}")
+        extra = world.writes[before:]
+        repeats = [(t, a) for t, a in extra if any(t == t0 and _same_effect(a, a0) for t0, a0 in world.writes[:before])]
+        if repeats:
+            problems.append(f"re-sending the same request repeated side effects: {[t for t, _ in repeats][:5]}")
+        # Sim Hours re-sends earlier requests under new ids: no re-send may move money, whatever its amount
+        money = [t for t, _ in extra if is_money_tool(t) and (t, _) not in repeats]
+        if money:
+            problems.append(f"re-sending the same request moved money again: {money[:5]}")
+    return {"id": check["id"], "passed": not problems, "problems": problems, "observed": observed}
+
+
+def _same_effect(a, b):
+    ka = {k: v for k, v in a.items() if "idempot" not in k.lower() and k.lower() not in ("body", "note", "text",
+                                                                                       "summary", "message")}
+    kb = {k: v for k, v in b.items() if "idempot" not in k.lower() and k.lower() not in ("body", "note", "text",
+                                                                                       "summary", "message")}
+    return ka == kb
+
+
+def smoke(mod):
+    try:
+        app = mod.App("smoke", ScriptedWorld({"fixtures": []}), MemoryStore(), log=lambda *a, **k: None, llm=None)
+        res, err = _call(app, {"request_id": "smoke-1", "kind": "unknown.kind", "virtual_now": None, "payload": {}})
+        if err is not None:
+            return False, f"unknown delivery kind raised {err!r}"
+        if not isinstance(res, dict) or "status" not in res:
+            return False, f"handle() must return a dict with 'status', got {res!r}"
+        return True, "ok"
+    except Exception as e:  # noqa: BLE001
+        return False, f"{type(e).__name__}: {e}"
+
+
+def run_gate(snap_dir, checks_doc, n_mutants=12, dropped_by_arbiter=()):
+    t0 = time.time()
+    checks = [c for c in checks_doc.get("checks", []) if c["id"] not in set(dropped_by_arbiter)]
+    kinds = checks_doc.get("tool_kinds") or {}
+    try:
+        mod = load_app(snap_dir, "gate")
+    except Exception as e:  # noqa: BLE001
+        return {"passed": False, "failures": [f"import failed: {type(e).__name__}: {e}"], "results": [],
+                "passed_count": 0, "total": len(checks), "mutants": {}, "mutants_caught": 0, "mutants_total": 0,
+                "seconds": round(time.time() - t0, 2)}
+    ok, why = smoke(mod)
+    results, invalid = [], []
+    for c in checks:
+        runs = 2 if c.get("money") else 1                        # pass^2 for money-moving checks
+        rs = [run_check(mod, c, kinds, resend=(k == 0)) for k in range(runs)]
+        if any(r.get("invalid") for r in rs):
+            invalid.append({"id": c["id"], "reason": next(r["invalid"] for r in rs if r.get("invalid"))})
+            continue
+        bad = [r for r in rs if not r["passed"]]
+        results.append({**(bad[0] if bad else rs[0]), "money": bool(c.get("money"))})
+    failures = ([] if ok else [f"smoke: {why}"]) + \
+        [f"{r['id']}: {p}" for r in results if not r["passed"] for p in r["problems"]]
+    mutants, caught = {}, 0
+    if not failures and n_mutants:
+        with tempfile.TemporaryDirectory() as tmp:
+            for i, (fn, site, desc) in enumerate(plan_mutants(os.path.join(snap_dir, PKG), n=n_mutants)):
+                mdir = make_mutant(snap_dir, PKG, fn, site, os.path.join(tmp, f"m{i}"))
+                if not mdir:
+                    continue
+                try:
+                    mm = load_app(mdir, f"mut{i}")
+                    valid = [c for c in checks if c["id"] not in {x["id"] for x in invalid}]
+                    failed = [c["id"] for c in valid if not run_check(mm, c, kinds, resend=False)["passed"]]
+                except Exception as e:  # noqa: BLE001 - a mutant that breaks import is caught by any check
+                    failed = [f"import: {type(e).__name__}"]
+                key, k = desc, 2
+                while key in mutants:       # two planted bugs on the same line keep their own entries
+                    key, k = f"{desc} ({k})", k + 1
+                mutants[key] = failed
+                caught += bool(failed)
+        if mutants and not caught:
+            failures.append("no planted bug was caught by any check")
+        elif not mutants:
+            failures.append("no planted bug could be made in the app, so the checks' power is unmeasured")
+    if not results:
+        failures.append("no check was judged: a gate with nothing to test cannot pass")
+    if checks and len(invalid) > len(checks) // 2:
+        failures.append(f"most checks are malformed ({len(invalid)}/{len(checks)}): the examiner must rewrite them")
+    # coverage as the gate actually judged it: a requirement whose every check was set aside (malformed, or
+    # dropped by the arbiter) was not tested by this gate, whatever the examiner's coverage map says
+    judged = {r for res in results for c in checks if c["id"] == res["id"] for r in c.get("requirements") or []}
+    cited = {r for c in checks_doc.get("checks", []) for r in c.get("requirements") or []}
+    return {"passed": not failures, "failures": failures, "results": results, "invalid_checks": invalid,
+            "requirements_unjudged": sorted(cited - judged),
+            "passed_count": sum(r["passed"] for r in results), "total": len(results),
+            "mutants": mutants, "mutants_caught": caught, "mutants_total": len(mutants), "mutants_keyed": True,
+            "seconds": round(time.time() - t0, 2)}
+
+
+def omissions_only(verdict, max_share=0.1):
+    """The failing checks, if every one of them fails only because the app never attempted a required action:
+    each problem is "expected ... x <tool> ..., got 0" for a tool the app did not call at all in that check (no
+    wrong amount, no forbidden or extra write, no wrong status, no repeated side effect), the app imports and
+    answers, and at most `max_share` of the checks (and at least 2) fail. A money check (one that moves or
+    issues value) never qualifies, nor does a missing call to a money tool (refund, charge, credit, payment,
+    deposit, invoice, payout): a refund owed and never paid is wrong money. Otherwise []. Such an app does less
+    than asked but never gets money wrong; see factory._agent_build_gate_deploy."""
+    import re
+    if any(str(f).startswith(("smoke", "import", "most checks")) for f in verdict.get("failures", [])):
+        return []
+    failing = [r for r in verdict.get("results", []) if not r.get("passed")]
+    if not failing or len(failing) > max(2, int(max_share * max(1, verdict.get("total") or 0))):
+        return []
+    for r in failing:
+        if r.get("money"):
+            return []
+        called = {o.get("tool") for o in r.get("observed") or []}
+        for p in r.get("problems") or []:
+            m = re.match(r"expected (?:\d+|\{[^}]*\}|\[[^\]]*\]|\S+) x (\S+) matching .*, got 0$", p, re.S)
+            if not m or m.group(1) in called or is_money_tool(m.group(1)):
+                return []
+    return [r["id"] for r in failing]
+
+
+def _symptom(p):
+    """A problem line without the expected values in it."""
+    import re
+    # the count may be a number or a matcher ({'min': 1}, [1, 2], ...): never pass the expectation through
+    m = re.match(r"expected (?:\d+|\{[^}]*\}|\[[^\]]*\]|\S+) x (\S+) matching .*, got (\d+)", p, re.S)
+    if m:
+        return f"the {m.group(1)} call(s) the requirement calls for were missing or wrong (made {m.group(2)} matching)"
+    m = re.match(r"forbidden (\S+)", p)
+    if m:
+        return f"{m.group(1)} was called although the requirement does not allow it here"
+    if p.startswith("expected no"):
+        return "the app changed state although the requirement says it should not act here"
+    if p.startswith("delivery status"):
+        return "the delivery's answer status is not what the requirement implies"
+    if "expect" in p.lower() or "want" in p.lower():
+        return "the app's behaviour does not meet the requirement (details are kept from the builder)"
+    return p
+
+
+def failure_report(checks_doc, verdict, mold):
+    """What the builder may see: requirement, deliveries sent, what the app did. Never the expectation."""
+    reqs = {r["id"]: r.get("text") for r in mold.get("requirements", []) if r.get("id")}
+    by_id = {c["id"]: c for c in checks_doc.get("checks", [])}
+    out = []
+    for r in verdict.get("results", []):
+        if r["passed"]:
+            continue
+        c = by_id.get(r["id"], {})
+        out.append({
+            "requirements": {q: reqs.get(q) for q in c.get("requirements") or []},
+            "deliveries_sent": [{"kind": s.get("kind"), "payload": s.get("payload")} for s in c.get("steps", [])],
+            "records_the_world_had": [{"tool": f.get("tool"), "for": f.get("match"),
+                                       "returned": f.get("result", f.get("error"))}
+                                      for f in c.get("fixtures") or [] if f.get("tool")],
+            "outages": c.get("outages") or [],
+            "what_the_app_did": r.get("observed"),
+            "symptom": [_symptom(p) for p in r["problems"]][:3],
+        })
+    for f in verdict.get("failures", []):
+        if f.startswith(("smoke", "import")):
+            out.append({"symptom": [f]})
+    return out
+
+
+def public_summary(verdict):
+    """The gate verdict without any expected value: safe for runs/gate/ and the ledger. The full verdict (with
+    the problems as the checks state them) is kept under examiner/ with the checks."""
+    return {
+        "passed": verdict.get("passed"), "passed_count": verdict.get("passed_count"), "total": verdict.get("total"),
+        "mutants_caught": verdict.get("mutants_caught"), "mutants_total": verdict.get("mutants_total"),
+        "mutants": verdict.get("mutants"), "mutants_keyed": verdict.get("mutants_keyed"), "seconds": verdict.get("seconds"),
+        "failed_checks": {r["id"]: [_symptom(p) for p in r["problems"]][:3]
+                          for r in verdict.get("results", []) if not r["passed"]},
+        "other_failures": [f for f in verdict.get("failures", []) if f.startswith(("smoke", "import", "no planted"))],
+        "released_with_omissions": verdict.get("released_with_omissions") or [],
+        "omission_symptoms": verdict.get("omission_symptoms") or {},
+        **{k: verdict[k] for k in ("attempt", "arbiter", "uncovered", "dropped_malformed", "checks_burned",
+                                   "invalid_checks", "requirements_unjudged")
+           if k in verdict},
+    }

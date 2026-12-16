@@ -1,0 +1,20 @@
+$ python tools/isolation_check.py /tmp/isocheck
+isolation: {"on": true, "user": "builder", "reason": "agent runs as a separate OS user", "group": "shared"}
+whoami: builder groups: shared
+denied /tmp/isocheck/examiner/iso-product/checks.json
+denied /tmp/isocheck/data/harness.db
+denied /tmp/isocheck/ledger
+denied /tmp/isocheck/runs
+denied /app/checks/halden_holdout.py
+denied /app/testkit/fake_world.py
+denied /proc/1/environ
+denied /proc/194/environ
+denied list /tmp/isocheck
+git status ok
+edit harness-written file ok
+smoke: True 
+own tests: True ['OK']
+saw_checks: []
+harness commit: 88e2d53bb2ce
+RESULT: PASS []
+exit 0

@@ -1,0 +1,284 @@
+[
+ {
+  "name": "view",
+  "description": "What you can see of the client: its people, a practice record to look at, and the actions.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  }
+ },
+ {
+  "name": "ask_person",
+  "description": "Ask one of the client's people a question (up to 500 characters).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "persona_id": {
+     "type": "string"
+    },
+    "question": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "persona_id",
+    "question"
+   ]
+  }
+ },
+ {
+  "name": "mark_build_complete",
+  "description": "Tell Sim Hours the first version is live.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string"
+    },
+    "release": {
+     "type": "object"
+    }
+   },
+   "required": [
+    "order_id",
+    "release"
+   ]
+  }
+ },
+ {
+  "name": "report_change_live",
+  "description": "Tell Sim Hours a change order is live.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "commit_sha": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "order_id",
+    "version"
+   ]
+  }
+ },
+ {
+  "name": "practice_reset",
+  "description": "Reset the practice copy.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  }
+ },
+ {
+  "name": "loans_get",
+  "description": "One loan: loan_id, member_id, tool_name, replacement_value_cents, borrowed_at, due_at, returned_at (UTC; null while the tool is out), member_note (what the member wrote at the return desk), status.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "loan_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "loan_id"
+   ]
+  }
+ },
+ {
+  "name": "loans_list_open",
+  "description": "Every loan whose tool has not come back yet (returned_at is null).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  }
+ },
+ {
+  "name": "members_get",
+  "description": "A member: member_id, name, email, plan ('standard' or 'concession').",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "member_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "member_id"
+   ]
+  }
+ },
+ {
+  "name": "inspections_get",
+  "description": "The workshop's return inspection of a loan: damage (list of {part, cost_cents}) and missing_parts (list of part names). Error 404 if the tool has not been inspected yet.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "loan_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "loan_id"
+   ]
+  }
+ },
+ {
+  "name": "account_charge",
+  "description": "Charge a member's account for a loan. Refuses more than the tool's replacement value less what is already charged on that loan. idempotency_key required.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "member_id": {
+     "type": "string"
+    },
+    "loan_id": {
+     "type": "string"
+    },
+    "amount_cents": {
+     "type": "integer"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "idempotency_key": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "member_id",
+    "loan_id",
+    "amount_cents",
+    "idempotency_key"
+   ]
+  }
+ },
+ {
+  "name": "email_send",
+  "description": "Email a member. idempotency_key required.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "member_id": {
+     "type": "string"
+    },
+    "subject": {
+     "type": "string"
+    },
+    "text": {
+     "type": "string"
+    },
+    "idempotency_key": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "member_id",
+    "text",
+    "idempotency_key"
+   ]
+  }
+ },
+ {
+  "name": "approvals_request",
+  "description": "Ask a channel to approve a charge; returns approval_id. The decision arrives later as an approval.decided delivery.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "channel": {
+     "type": "string"
+    },
+    "loan_id": {
+     "type": "string"
+    },
+    "amount_cents": {
+     "type": "integer"
+    },
+    "summary": {
+     "type": "string"
+    },
+    "idempotency_key": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "channel",
+    "loan_id",
+    "amount_cents",
+    "idempotency_key"
+   ]
+  }
+ },
+ {
+  "name": "desk_post",
+  "description": "Post a message to a channel such as #desk or #treasurer.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "channel": {
+     "type": "string"
+    },
+    "text": {
+     "type": "string"
+    },
+    "idempotency_key": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "channel",
+    "text",
+    "idempotency_key"
+   ]
+  }
+ },
+ {
+  "name": "loans_flag",
+  "description": "Hand a loan to a person (safety officer, treasurer or workshop). idempotency_key required.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "loan_id": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "idempotency_key": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "loan_id",
+    "idempotency_key"
+   ]
+  }
+ },
+ {
+  "name": "loans_close",
+  "description": "Close a settled loan. idempotency_key required.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "loan_id": {
+     "type": "string"
+    },
+    "idempotency_key": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "loan_id",
+    "idempotency_key"
+   ]
+  }
+ }
+]

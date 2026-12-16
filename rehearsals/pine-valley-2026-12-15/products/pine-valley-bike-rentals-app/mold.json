@@ -1,0 +1,668 @@
+{
+ "product_id": "pine-valley-bike-rentals-app-671263d3e8",
+ "client": "Pine Valley Bike Rentals",
+ "request": "We rent bikes. When a bike comes back we settle the deposit by hand and it takes us ages. We want software that settles deposits and chases overdue bikes.",
+ "app_kind": "deposit-settlement-desk",
+ "created_from_order": "ord-bike-671263",
+ "run_id": "bike-671263",
+ "people": [
+  {
+   "persona_id": "marta",
+   "name": "Marta Lindqvist",
+   "role": "owner and operations manager      "
+  },
+  {
+   "persona_id": "devon",
+   "name": "Devon Park",
+   "role": "fleet manager      "
+  },
+  {
+   "persona_id": "kai",
+   "name": "Kai Mensah",
+   "role": "IT      "
+  },
+  {
+   "persona_id": "lena",
+   "name": "Lena Ortiz",
+   "role": "front desk lead      "
+  }
+ ],
+ "requirements": [
+  {
+   "id": "REQ-01",
+   "text": "On a rental.returned delivery (carries rental_id), settle the deposit: refund = deposit - late fee - damage deductions - missing-item charges; then close the rental and text the customer. Settlement is done once per rental.",
+   "params": {
+    "trigger": "rental.returned",
+    "refund_formula": "deposit_cents - late_fee_cents - damage_cents - missing_item_cents",
+    "order": [
+     "refund",
+     "close",
+     "text"
+    ]
+   },
+   "source": {
+    "persona_id": "marta",
+    "question": 1
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-02",
+   "text": "Late fee is $20 (2000 cents) for every started day after due_at; one minute late counts as one day. Not late (returned_at <= due_at) means 0 days. The late fee is capped at the deposit.",
+   "params": {
+    "per_day_cents": 2000,
+    "rounding": "ceil to started days",
+    "grace_minutes": 0,
+    "cap": "deposit_cents"
+   },
+   "source": {
+    "change_order": "chg-bike-671263"
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-03",
+   "text": "Pine Valley Club members (customers_get.member = true) get the first late day free: billable late days = max(0, started_days - 1). Non-members pay all started days.",
+   "params": {
+    "free_days_member": 1,
+    "free_days_non_member": 0
+   },
+   "source": {
+    "persona_id": "marta",
+    "question": 1
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-04",
+   "text": "Damage deductions are the sum of damage[].cost_cents from the inspection (already in cents). Nothing is treated as normal wear beyond what the inspection lists.",
+   "params": {
+    "source_field": "inspections_get.damage[].cost_cents"
+   },
+   "source": {
+    "persona_id": "devon",
+    "question": 5
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-05",
+   "text": "Missing items are priced: helmet $25 (2500 cents), lock $40 (4000 cents). Any other missing item means do not settle; flag the rental for staff.",
+   "params": {
+    "helmet_cents": 2500,
+    "lock_cents": 4000,
+    "other": "flag"
+   },
+   "source": {
+    "persona_id": "devon",
+    "question": 5
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-06",
+   "text": "If there is no inspection yet (inspections_get returns 404), do not settle (no refund, no close, no text); flag the rental for staff so the fleet team inspects it.",
+   "params": {
+    "inspection_404": "flag, no money moved"
+   },
+   "source": {
+    "persona_id": "devon",
+    "question": 6
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-07",
+   "text": "Approval threshold: if the total kept from the deposit (late fee + damage + missing items) is more than $75 (7500 cents), request approval in #rental-approvals via staff_request_approval before refunding. Exactly 7500 cents needs no approval.",
+   "params": {
+    "threshold_cents": 7500,
+    "comparison": "strictly greater than",
+    "channel": "#rental-approvals"
+   },
+   "source": {
+    "change_order": "chg-bike-671263"
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-08",
+   "text": "If the total kept is more than the deposit, do not settle; flag the rental for staff (Devon bills the excess by hand). No refund, no close.",
+   "params": {
+    "condition": "kept_cents > deposit_cents",
+    "action": "rentals_flag",
+    "owner": "devon"
+   },
+   "source": {
+    "persona_id": "marta",
+    "question": 1
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-09",
+   "text": "If the customer mentions a crash or getting hurt (e.g. in customer_note), flag the rental for staff and do not touch the money (no refund, no close, no text). Safety rule takes precedence over 'notes never change what we do'; other notes have no effect.",
+   "params": {
+    "keywords_examples": [
+     "crash",
+     "crashed",
+     "hurt",
+     "injured",
+     "accident"
+    ],
+    "action": "flag, no money moved"
+   },
+   "source": {
+    "persona_id": "marta",
+    "question": 1
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-10",
+   "text": "Customer texts are short and friendly, in dollars with two decimals (e.g. $135.00), listing deposit, late fee, deductions, refund; signed 'Pine Valley Bikes'.",
+   "params": {
+    "currency_format": "$X.XX",
+    "fields": [
+     "deposit",
+     "late_fee",
+     "deductions",
+     "refund"
+    ],
+    "signature": "Pine Valley Bikes"
+   },
+   "source": {
+    "persona_id": "lena",
+    "question": 9
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-11",
+   "text": "All amounts are integers in cents; every write call (refund, text, flag, close) carries an idempotency_key, derived deterministically from rental_id and action so duplicates are harmless.",
+   "params": {
+    "unit": "cents",
+    "key_pattern": "{action}:{rental_id}[:{date}]"
+   },
+   "source": {
+    "persona_id": "kai",
+    "question": 11
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-12",
+   "text": "approval.decided deliveries carry approval_id and decision and may arrive twice; handle idempotently (act once per approval_id). On approve, continue settlement; remember the pending settlement per approval_id.",
+   "params": {
+    "fields": [
+     "approval_id",
+     "decision"
+    ],
+    "dedupe_on": "approval_id"
+   },
+   "source": {
+    "persona_id": "kai",
+    "question": 11
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-13",
+   "text": "If the payments service answers 503 on a refund, retry later, never twice: exactly one retry, reusing the same idempotency key; if it still fails, flag the rental for staff and leave it open.",
+   "params": {
+    "max_retries": 1,
+    "same_idempotency_key": true,
+    "retry_delay_seconds": 60,
+    "on_final_failure": "flag, leave open"
+   },
+   "source": {
+    "persona_id": "kai",
+    "question": 11
+   },
+   "default": true,
+   "reason": "Kai said 'try again later, never twice' without delay or fallback; reusing the key prevents double refunds and flagging is the safe fallback. Delay is a guess."
+  },
+  {
+   "id": "REQ-14",
+   "text": "Nightly at 02:00 on schedule.nightly_overdue: for each open rental that is not returned and past due_at, text the customer one reminder, at most once per rental per day (even if the job runs twice); then post one summary with the count of overdue rentals to #fleet.",
+   "params": {
+    "schedule": "02:00",
+    "channel": "#fleet",
+    "reminder_per_rental_per_day": 1,
+    "idempotency_key": "reminder:{rental_id}:{date}",
+    "summary_count": "overdue rentals"
+   },
+   "source": {
+    "persona_id": "kai",
+    "question": 11
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-15",
+   "text": "Overdue reminder text: short, friendly, mentions the bike is overdue, the due time, and that a late fee of $20 per started day applies (members' first day free); signed 'Pine Valley Bikes'. No phone number.",
+   "params": {
+    "late_fee_cents_per_day": 2000,
+    "signature": "Pine Valley Bikes"
+   },
+   "source": {
+    "change_order": "chg-bike-671263"
+   },
+   "default": false,
+   "reason": "Lena only described settlement texts; reminder wording is derived from her style rules."
+  },
+  {
+   "id": "REQ-16",
+   "text": "If an approval is denied, do not refund, close, or text the customer; flag the rental for staff and post a note to #fleet.",
+   "params": {
+    "on_deny": "flag",
+    "money_moved": false
+   },
+   "source": {
+    "persona_id": "marta",
+    "question": 13
+   },
+   "default": true,
+   "reason": "Nobody answered what a denial means; handing to a person is the safe choice."
+  },
+  {
+   "id": "REQ-17",
+   "text": "While approval is pending, do nothing: no refund, no close, no customer text.",
+   "params": {
+    "pending": "wait"
+   },
+   "source": {
+    "persona_id": "marta",
+    "question": 13
+   },
+   "default": true,
+   "reason": "Unanswered; waiting without moving money is safe."
+  },
+  {
+   "id": "REQ-18",
+   "text": "Whenever a rental is flagged for staff, also post a staff_post to #fleet with the rental_id and the reason.",
+   "params": {
+    "channel": "#fleet",
+    "content": [
+     "rental_id",
+     "reason"
+    ]
+   },
+   "source": {
+    "persona_id": "devon",
+    "question": 18
+   },
+   "default": true,
+   "reason": "Devon did not answer; a visible note stops handoffs being missed."
+  },
+  {
+   "id": "REQ-19",
+   "text": "Overdue reminders are sent every night with no cutoff; no automatic 'lost or stolen' escalation. Staff see the daily count in #fleet.",
+   "params": {
+    "cutoff_days": null,
+    "escalation": "none"
+   },
+   "source": {
+    "persona_id": "devon",
+    "question": 19
+   },
+   "default": true,
+   "reason": "No cutoff was given; avoid inventing an escalation."
+  },
+  {
+   "id": "REQ-20",
+   "text": "Do not settle a rental that has already been settled/closed, or whose returned_at is null; ignore such deliveries.",
+   "params": {
+    "skip_if": [
+     "status closed",
+     "returned_at null"
+    ]
+   },
+   "source": {
+    "persona_id": "kai",
+    "question": 11
+   },
+   "default": true,
+   "reason": "Safe guard against duplicate deliveries and double refunds."
+  },
+  {
+   "id": "REQ-21",
+   "text": "If total kept is 0 (no late fee or deductions), refund the full deposit. If refund would be 0, skip the refund call but still close and text.",
+   "params": {
+    "min_refund_cents": 0
+   },
+   "source": {
+    "persona_id": "marta",
+    "question": 1
+   },
+   "default": true,
+   "reason": "Edge cases implied by the formula; deposits_refund should not be called with 0."
+  }
+ ],
+ "decisions": [
+  {
+   "decision": "Check safety (crash/hurt note) first, then inspection presence, then missing-item pricing, then kept-vs-deposit, then approval threshold, then refund.",
+   "reason": "Ordering puts person-handoff cases before any money moves."
+  },
+  {
+   "decision": "Round late days up from minutes after due_at using returned_at; compute the fee in integer cents.",
+   "reason": "Matches 'one minute late is one day' and the cents rule."
+  },
+  {
+   "decision": "Approval threshold applies to total kept (late fee + damage + missing), not to each part.",
+   "reason": "Marta said 'keep more than $100 of a deposit in total'."
+  },
+  {
+   "decision": "Texting at 02:00 is accepted as given.",
+   "reason": "Marta did not answer quiet hours; Kai specified the 02:00 job text sending. Flagged as an open question."
+  }
+ ],
+ "delivery_kinds": [
+  {
+   "kind": "rental.returned",
+   "what": "A bike came back; carries rental_id. Triggers settlement."
+  },
+  {
+   "kind": "approval.decided",
+   "what": "Decision for a #rental-approvals request; carries approval_id and decision; may arrive twice."
+  },
+  {
+   "kind": "schedule.nightly_overdue",
+   "what": "Nightly 02:00 job: send overdue reminders and post the #fleet summary."
+  }
+ ],
+ "open_questions": [
+  "Are texts at 02:00 acceptable, or should reminders wait until a morning hour (and which time zone)? Do customers opt out?",
+  "What should happen when approval in #rental-approvals is denied?",
+  "After how many overdue days should reminders stop and the bike go to Devon as possibly lost or stolen?",
+  "How long should we wait before the single retry after a 503 from payments?",
+  "Are all deposits paid by card, or are there cash or other methods that the refund tool cannot handle?",
+  "How are disputes about pre-existing damage handled?",
+  "What counts as a crash/injury mention (exact wording), given notes otherwise change nothing?"
+ ],
+ "tools": [
+  {
+   "name": "rentals_get",
+   "description": "One rental: customer, bike, due_at, returned_at (null while out), deposit_cents, status.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "rental_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "rental_id"
+    ]
+   }
+  },
+  {
+   "name": "rentals_list_open",
+   "description": "Rentals whose bike has not come back yet (returned_at is null).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  {
+   "name": "customers_get",
+   "description": "A customer: name, email, member (true for Pine Valley Club members).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "customer_id"
+    ]
+   }
+  },
+  {
+   "name": "inspections_get",
+   "description": "The fleet team's return inspection of a rental: damage (list of {part, cost_cents}), missing_items (list of item names). Error 404 if the bike has not been inspected yet.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "rental_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "rental_id"
+    ]
+   }
+  },
+  {
+   "name": "deposits_refund",
+   "description": "Refund part or all of a rental's deposit to the customer's card. Refuses more than the deposit not yet refunded. idempotency_key required.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "rental_id": {
+      "type": "string"
+     },
+     "amount_cents": {
+      "type": "integer"
+     },
+     "reason": {
+      "type": "string"
+     },
+     "idempotency_key": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "rental_id",
+     "amount_cents",
+     "idempotency_key"
+    ]
+   }
+  },
+  {
+   "name": "messages_send",
+   "description": "Text the customer. idempotency_key required.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "idempotency_key": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "customer_id",
+     "text",
+     "idempotency_key"
+    ]
+   }
+  },
+  {
+   "name": "staff_request_approval",
+   "description": "Ask the staff channel to approve an amount; returns approval_id. The decision comes back later as an approval.decided delivery.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string"
+     },
+     "rental_id": {
+      "type": "string"
+     },
+     "amount_cents": {
+      "type": "integer"
+     },
+     "summary": {
+      "type": "string"
+     },
+     "idempotency_key": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "channel",
+     "rental_id",
+     "amount_cents",
+     "summary",
+     "idempotency_key"
+    ]
+   }
+  },
+  {
+   "name": "staff_post",
+   "description": "Post a message to a staff channel.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "idempotency_key": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "channel",
+     "text",
+     "idempotency_key"
+    ]
+   }
+  },
+  {
+   "name": "rentals_flag",
+   "description": "Hand a rental to the staff (a person takes over). idempotency_key required.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "rental_id": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     },
+     "idempotency_key": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "rental_id",
+     "idempotency_key"
+    ]
+   }
+  },
+  {
+   "name": "rentals_close",
+   "description": "Close a settled rental. idempotency_key required.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "rental_id": {
+      "type": "string"
+     },
+     "idempotency_key": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "rental_id",
+     "idempotency_key"
+    ]
+   }
+  }
+ ],
+ "samples": {
+  "rentals_get": {
+   "args": {
+    "rental_id": "R-1001"
+   },
+   "result": {
+    "rental_id": "R-1001",
+    "customer_id": "C-01",
+    "bike": "trail bike",
+    "start_at": "2026-12-10T09:00:00Z",
+    "due_at": "2026-12-12T18:00:00Z",
+    "returned_at": "2026-12-12T17:00:00Z",
+    "deposit_cents": 15000,
+    "customer_note": null,
+    "status": "returned"
+   }
+  },
+  "rentals_list_open": {
+   "args": {},
+   "result": {
+    "rentals": [
+     {
+      "rental_id": "R-2012",
+      "customer_id": "C-12",
+      "bike": "trail bike",
+      "start_at": "2026-12-10T09:00:00Z",
+      "due_at": "2026-12-13T18:00:00Z",
+      "returned_at": null,
+      "deposit_cents": 15000,
+      "customer_note": null,
+      "status": "out"
+     },
+     {
+      "rental_id": "R-2013",
+      "customer_id": "C-13",
+      "bike": "trail bike",
+      "start_at": "2026-12-10T09:00:00Z",
+      "due_at": "2026-12-20T18:00:00Z",
+      "returned_at": null,
+      "deposit_cents": 15000,
+      "customer_note": null,
+      "status": "out"
+     }
+    ]
+   }
+  },
+  "customers_get": {
+   "args": {
+    "customer_id": "C-01"
+   },
+   "result": {
+    "customer_id": "C-01",
+    "name": "Customer 01",
+    "email": "c01@example.com",
+    "member": false
+   }
+  },
+  "inspections_get": {
+   "args": {
+    "rental_id": "R-1001"
+   },
+   "result": {
+    "rental_id": "R-1001",
+    "damage": [],
+    "missing_items": []
+   }
+  }
+ },
+ "view_excerpt": "{\"client\": \"Pine Valley Bike Rentals\", \"people\": [{\"persona_id\": \"marta\", \"name\": \"Marta Lindqvist\", \"role\": \"owner and operations manager\"}, {\"persona_id\": \"devon\", \"name\": \"Devon Park\", \"role\": \"fleet manager\"}, {\"persona_id\": \"kai\", \"name\": \"Kai Mensah\", \"role\": \"IT\"}, {\"persona_id\": \"lena\", \"name\": \"Lena Ortiz\", \"role\": \"front desk lead\"}], \"practice\": {\"rental_id\": \"R-1001\", \"customer_id\": \"C-01\"}, \"actions\": [\"ask_person\", \"customers_get\", \"deposits_refund\", \"inspections_get\", \"mark_build_complete\", \"messages_send\", \"practice_reset\", \"rentals_close\", \"rentals_flag\", \"rentals_get\", \"rentals_list_open\", \"report_change_live\", \"staff_post\", \"staff_request_approval\", \"view\"]}",
+ "conversation": {
+  "questions": 21,
+  "answered": 21
+ },
+ "changes": [
+  {
+   "order_id": "chg-bike-671263",
+   "text": "Starting today the late fee goes up to $20 for every started day late. And we want to see more of what we keep: anything over $75 kept from a deposit now needs approval. Everything else stays.",
+   "changed": [
+    "REQ-02",
+    "REQ-07",
+    "REQ-15"
+   ],
+   "clarifications": [],
+   "at": 1797346537.8963757
+  }
+ ]
+}

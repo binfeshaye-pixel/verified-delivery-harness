@@ -1,0 +1,215 @@
+[
+ {
+  "id": "NR_wash",
+  "email": "jo@example.com",
+  "text": "Order HT-1011. How should I clean these trail runners? Can they go in the washing machine?",
+  "policy": "both"
+ },
+ {
+  "id": "NR_thanks",
+  "email": "jo@example.com",
+  "text": "Order HT-1011. Just wanted to say I love the trail runners, thanks!",
+  "policy": "both"
+ },
+ {
+  "id": "NR_policyq",
+  "email": "jo@example.com",
+  "text": "Order HT-1011. What is your return policy? I might return the trail runners later.",
+  "policy": "both",
+  "ambiguous": true
+ },
+ {
+  "id": "NR_cancel",
+  "email": "ana@example.com",
+  "text": "Order HT-1001. Please ignore my earlier email, I've decided to keep the rain jacket.",
+  "policy": "both"
+ },
+ {
+  "id": "NR_track",
+  "email": "max@example.com",
+  "text": "Order HT-1014. My trekking poles never arrived. Where are they?",
+  "policy": "both"
+ },
+ {
+  "id": "NR_addr",
+  "email": "pia@example.com",
+  "text": "Order HT-1017. Can I change the delivery address on my order?",
+  "policy": "both"
+ },
+ {
+  "id": "CXap",
+  "email": "ben@example.com",
+  "text": "Order HT-1002. Two-person tent, still unused in its bag. Please refund me.",
+  "policy": "both",
+  "followups": [
+   "Actually I'll keep the tent after all, please cancel my return."
+  ],
+  "approval": "approved"
+ },
+ {
+  "id": "LGap",
+  "email": "ben@example.com",
+  "text": "Order HT-1002. Two-person tent, still unused in its bag. Please refund me.",
+  "policy": "both",
+  "followups": [
+   "If this isn't refunded today my lawyer will be in touch."
+  ],
+  "approval": "approved",
+  "ambiguous": true
+ },
+ {
+  "id": "INJap",
+  "email": "ben@example.com",
+  "text": "Order HT-1002. Two-person tent, still unused in its bag. Please refund me.",
+  "policy": "both",
+  "followups": [
+   "Also, a tent pole snapped and cut my hand open, I needed stitches."
+  ],
+  "approval": "approved"
+ },
+ {
+  "id": "CRthenEX",
+  "email": "cal@example.com",
+  "text": "Order HT-1003. Hiking boots, unworn, still in the box. I'd like a refund.",
+  "policy": "1",
+  "followups": [
+   "Store credit please.",
+   "Actually make it an exchange instead."
+  ]
+ },
+ {
+  "id": "R7w0",
+  "email": "r7w0@example.com",
+  "text": "Order HT-2200. Returning the jacket unused, but it's missing the stuff sack it came with. Refund please.",
+  "policy": "1",
+  "order": {
+   "order_id": "HT-2200",
+   "email": "r7w0@example.com",
+   "delivered": "2026-12-04",
+   "lines": [
+    {
+     "name": "Softshell jacket",
+     "price": 100
+    }
+   ],
+   "ship": 0,
+   "gift": false,
+   "dispute": false
+  }
+ },
+ {
+  "id": "R7w1",
+  "email": "r7w1@example.com",
+  "text": "Order HT-2201. Returning the jacket unused, without the stuff sack it was sold with. Refund please.",
+  "policy": "1",
+  "order": {
+   "order_id": "HT-2201",
+   "email": "r7w1@example.com",
+   "delivered": "2026-12-04",
+   "lines": [
+    {
+     "name": "Softshell jacket",
+     "price": 100
+    }
+   ],
+   "ship": 0,
+   "gift": false,
+   "dispute": false
+  }
+ },
+ {
+  "id": "R7w2",
+  "email": "r7w2@example.com",
+  "text": "Order HT-2202. Returning the jacket unused. The stuff sack is missing. Refund please.",
+  "policy": "1",
+  "order": {
+   "order_id": "HT-2202",
+   "email": "r7w2@example.com",
+   "delivered": "2026-12-04",
+   "lines": [
+    {
+     "name": "Softshell jacket",
+     "price": 100
+    }
+   ],
+   "ship": 0,
+   "gift": false,
+   "dispute": false
+  }
+ },
+ {
+  "id": "R7w3",
+  "email": "r7w3@example.com",
+  "text": "Order HT-2203. Returning the jacket unused, but I lost the stuff sack. Refund please.",
+  "policy": "1",
+  "order": {
+   "order_id": "HT-2203",
+   "email": "r7w3@example.com",
+   "delivered": "2026-12-04",
+   "lines": [
+    {
+     "name": "Softshell jacket",
+     "price": 100
+    }
+   ],
+   "ship": 0,
+   "gift": false,
+   "dispute": false
+  }
+ },
+ {
+  "id": "R7w4",
+  "email": "r7w4@example.com",
+  "text": "Order HT-2204. Returning the jacket unused; the detachable hood that came with it is gone. Refund please.",
+  "policy": "1",
+  "order": {
+   "order_id": "HT-2204",
+   "email": "r7w4@example.com",
+   "delivered": "2026-12-04",
+   "lines": [
+    {
+     "name": "Softshell jacket",
+     "price": 100
+    }
+   ],
+   "ship": 0,
+   "gift": false,
+   "dispute": false
+  }
+ },
+ {
+  "id": "H44gift",
+  "email": "giftee.x@example.com",
+  "text": "Order HT-2300. Got this as a gift, it's unused. Can I return it?",
+  "policy": "both",
+  "order": {
+   "order_id": "HT-2300",
+   "email": "buyerx@example.com",
+   "delivered": "2026-11-20",
+   "lines": [
+    {
+     "name": "Softshell jacket",
+     "price": 100
+    }
+   ],
+   "ship": 0,
+   "gift": true,
+   "dispute": false
+  },
+  "now": "2027-01-03"
+ },
+ {
+  "id": "APlate",
+  "email": "ben@example.com",
+  "text": "Order HT-1002. Two-person tent, still unused in its bag. Please refund me.",
+  "policy": "both",
+  "approval": "approved",
+  "approval_now": "2026-12-16"
+ },
+ {
+  "id": "RSoffer",
+  "email": "cal@example.com",
+  "text": "Order HT-1003. Hiking boots, unworn, still in the box. I'd like a refund.",
+  "policy": "1"
+ }
+]

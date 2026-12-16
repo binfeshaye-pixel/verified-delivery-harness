@@ -1,0 +1,50 @@
+{
+ "product": "contract-check-shop-app-2bf9543833",
+ "version": "1",
+ "attempt": 0,
+ "commit": "a224f39ead7575e7e32f69cef8d908bee573ad78",
+ "passed": false,
+ "passed_count": 23,
+ "total": 30,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.16,
+ "failed_checks": {
+  "C01": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "C12": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "C13": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "C16": [
+   "the teamchat_post call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C21": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C22": [
+   "re-sending the same request repeated side effects: ['helpdesk_reply']"
+  ],
+  "C23": [
+   "re-sending the same request repeated side effects: ['helpdesk_reply']"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

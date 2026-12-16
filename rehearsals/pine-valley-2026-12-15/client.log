@@ -1,0 +1,47 @@
+describe: {
+ "contract_version": "1",
+ "name": "verified-delivery-harness",
+ "version": "0.1.0",
+ "repo_url": "file://C:/Users/Bibi/AppData/Local/Temp/claude/360d5bb1da735c2f/f496dd3c-d2b5-46ab-9f60-c4e59c4d6fcb/scratchpad/pv7",
+ "harnesses": [
+  "claude-code (claude-sonnet-5-5) - implement",
+  "codex (gpt-5) - implement",
+  "claude-code (claude-sonnet-5-5) - repair",
+  "codex (gpt-5) - repair",
+  "claude-code (claude-sonnet-5-5) - change",
+  "codex (gpt-5) - change",
+  "template-builder (Halden Trail refund desk from the mold; no model)",
+  "examiner checks + agent gate (checks outside every product repo, pass^2, planted bugs)"
+ ],
+ "models": [
+  "claude-sonnet-5-5 - analyse",
+  "claude-opus-5-5 - examine",
+  "claude-opus-5-5 - arbiter",
+  "claude-haiku-5-5 - runtime",
+  "claude-haiku-5-5 - optional Halden ticket reading"
+ ]
+}
+submit_order: {'accepted': True, 'product_id': 'pine-valley-bike-rentals-app-671263d3e8', 'message': 'new_product order accepted; working in the background'}
+  [     0s] discovering/analyse: asking the client's people
+  [   109s] testing/examine: examiner writing checks for version 1
+  [   385s] building/implement: claude-code (claude-sonnet-5-5) building version 1
+  [   543s] testing/evaluate: gate on version 1 (11d54e0a)
+build complete after 546s: {'product_id': 'pine-valley-bike-rentals-app-671263d3e8', 'version': '1', 'repo_url': 'file://C:/Users/Bibi/AppData/Local/Temp/claude/360d5bb1da735c2f/f496dd3c-d2b5-46ab-9f60-c4e59c4d6fcb/scratchpad/pv7/products/pine-valley-bike-rentals-app', 'commit_sha': '11d54e0a591e47e29662d4373f102b60a0e12e90', 'notes': 'built by claude-code (claude-sonnet-5-5); gate 38/38 examiner checks passed (money checks twice, re-sends repeat nothing); 10/11 planted bugs caught'}
+questions asked: 21
+change submit: {'accepted': True, 'product_id': 'pine-valley-bike-rentals-app-671263d3e8', 'message': 'change order accepted; working in the background'}
+answers while the change is built: ['deferred', 'deferred', 'deferred']
+  [   553s] discovering/analyse: reading the change order
+  [   568s] building/change: claude-code (claude-sonnet-5-5) building version 2
+  [   672s] building/change: build done; waiting for the examiner's checks for version 2
+  [   935s] building/repair: claude-code (claude-sonnet-5-5) building version 2, repair 1
+  [  1005s] building/repair: claude-code (claude-sonnet-5-5) building version 2, repair 2
+  [  1096s] building/repair: claude-code (claude-sonnet-5-5) building version 2, repair 3
+  [  1196s] testing/evaluate: gate on version 2 (5f2f4c48)
+change live after 665s: ('chg-bike-671263', '2', '5f2f4c48940270c2a5115e884524149715f2c126')
+
+=== Pine Valley mock run ===
+rentals right: 15/15
+nightly job: one reminder for the overdue bike True (1), none for the bike not yet due True, #fleet summary True
+deliveries answered: 33 {'handled': 28, 'deferred': 5}, missed 0
+re-sends changed refunds/approvals/messages: False (131500, 3, 14) -> (131500, 3, 14)
+total time 1230s

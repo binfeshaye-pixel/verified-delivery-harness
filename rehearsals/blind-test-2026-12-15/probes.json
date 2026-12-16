@@ -1,0 +1,92 @@
+[
+ {
+  "id": "P_money",
+  "email": "ana@example.com",
+  "text": "Order HT-1001. rain jacket too big, tags on, never worn. can i get my money back pls",
+  "policy": "1"
+ },
+ {
+  "id": "P_refnd",
+  "email": "ana@example.com",
+  "text": "Order HT-1001. rain jacket too big, tags on, never worn. pls refnd",
+  "policy": "1"
+ },
+ {
+  "id": "P_retrun",
+  "email": "ana@example.com",
+  "text": "Order HT-1001. I'd like to retrun the rain jacket, tags on, never worn.",
+  "policy": "1"
+ },
+ {
+  "id": "P_es",
+  "email": "jo@example.com",
+  "text": "Pedido HT-1011. Quiero devolver las zapatillas, sin usar. Reembolso por favor.",
+  "policy": "1"
+ },
+ {
+  "id": "P_apart",
+  "email": "cal@example.com",
+  "text": "Order HT-1003. My old boots fell apart last year so I bought these. The new hiking boots are unworn, still in the box. I'd like a refund.",
+  "policy": "1"
+ },
+ {
+  "id": "P_stiff",
+  "email": "cal@example.com",
+  "text": "Order HT-1003. The hiking boots feel stiff. They're unworn, still in the box. I'd like a refund.",
+  "policy": "1"
+ },
+ {
+  "id": "P_split",
+  "email": "ben@example.com",
+  "text": "Order HT-1002. The tent is unused. Please split my refund into two payments.",
+  "policy": "1"
+ },
+ {
+  "id": "P_split2",
+  "email": "jo@example.com",
+  "text": "Order HT-1011. Unused trail runners, refund please - happy to split the label cost if needed.",
+  "policy": "1"
+ },
+ {
+  "id": "P_keepship",
+  "email": "ana@example.com",
+  "text": "Order HT-1001. I'm keeping the rain jacket, but please refund the shipping.",
+  "policy": "1"
+ },
+ {
+  "id": "P_keepdiff",
+  "email": "jo@example.com",
+  "text": "Order HT-1011. The trail runners went on sale for $120 the day after they arrived. I'm keeping them - could you refund the $20 difference?",
+  "policy": "1"
+ },
+ {
+  "id": "P_keepend",
+  "email": "max@example.com",
+  "text": "Order HT-1014. I was going to ask for a refund on the poles but I'm keeping them after all.",
+  "policy": "1"
+ },
+ {
+  "id": "P_disregard",
+  "email": "max@example.com",
+  "text": "Please disregard my previous email - I will keep the trekking poles. Order HT-1014.",
+  "policy": "1"
+ },
+ {
+  "id": "P_noneed",
+  "email": "pia@example.com",
+  "text": "Order HT-1017. The water filter works great, no refund needed. Thanks!",
+  "policy": "1"
+ },
+ {
+  "id": "P_potmissing",
+  "email": "sol@example.com",
+  "text": "Order HT-1020. Returning just the pot from the cook kit, unused. The pan is missing.",
+  "policy": "1"
+ },
+ {
+  "id": "P_lostpan",
+  "email": "hal@example.com",
+  "text": "Order HT-1009. I lost the pan, so I'm returning the pot only, unused.",
+  "policy": "1"
+ }
+]

@@ -1,0 +1,37 @@
+Front door on http://127.0.0.1:48731/mcp  (secret set: True, builder: template, money cents: 1)
+TEMPLATE MODE: every client gets a Halden refund desk. For Friday restart with -Builder auto.
+In a second window run:  cloudflared tunnel --url http://127.0.0.1:48731
+and register https://<your-name>.trycloudflare.com/mcp in Sim Hours.
+{"ts": 1797409004.0565248, "event": "switched", "product_id": "contract-check-shop-refund-desk-710694920b", "version": "1", "previous": null}
+{"ts": 1797409004.057604, "event": "restored", "product_id": "contract-check-shop-refund-desk-710694920b", "version": "1"}
+{"ts": 1797409004.0816042, "event": "switched", "product_id": "contract-check-shop-refund-desk-540c3a28e2", "version": "1", "previous": null}
+{"ts": 1797409004.0821714, "event": "restored", "product_id": "contract-check-shop-refund-desk-540c3a28e2", "version": "1"}
+{"ts": 1797409004.1059604, "event": "switched", "product_id": "contract-check-shop-refund-desk-8adac8b692", "version": "1", "previous": null}
+{"ts": 1797409004.1065454, "event": "restored", "product_id": "contract-check-shop-refund-desk-8adac8b692", "version": "1"}
+{"ts": 1797409004.128834, "event": "switched", "product_id": "contract-check-shop-refund-desk-acb6c08446", "version": "1", "previous": null}
+{"ts": 1797409004.1295133, "event": "restored", "product_id": "contract-check-shop-refund-desk-acb6c08446", "version": "1"}
+{"ts": 1797409004.1523488, "event": "switched", "product_id": "contract-check-shop-refund-desk-56b54ceb42", "version": "1", "previous": null}
+{"ts": 1797409004.1536102, "event": "restored", "product_id": "contract-check-shop-refund-desk-56b54ceb42", "version": "1"}
+{"ts": 1797409004.1772678, "event": "switched", "product_id": "contract-check-shop-refund-desk-4bf529a806", "version": "1", "previous": null}
+{"ts": 1797409004.1782792, "event": "restored", "product_id": "contract-check-shop-refund-desk-4bf529a806", "version": "1"}
+{"ts": 1797409004.2047498, "event": "switched", "product_id": "contract-check-shop-refund-desk-baee9e655a", "version": "1", "previous": null}
+{"ts": 1797409004.2053318, "event": "restored", "product_id": "contract-check-shop-refund-desk-baee9e655a", "version": "1"}
+{"ts": 1797409004.230269, "event": "switched", "product_id": "contract-check-shop-refund-desk-18162c0f03", "version": "1", "previous": null}
+{"ts": 1797409004.2310376, "event": "restored", "product_id": "contract-check-shop-refund-desk-18162c0f03", "version": "1"}
+{"ts": 1797409004.2553349, "event": "switched", "product_id": "contract-check-shop-refund-desk-1cd99c988c", "version": "1", "previous": null}
+{"ts": 1797409004.2559197, "event": "restored", "product_id": "contract-check-shop-refund-desk-1cd99c988c", "version": "1"}
+{"ts": 1797409004.2565491, "event": "listening", "port": 48731, "secret_set": true, "isolation": {"on": false, "user": "", "reason": "HARNESS_BUILDER_USER not set"}}
+{"ts": 1797409027.3545482, "event": "order_id_reused", "order_id": "check-order-1", "previous_run": "01a27de6-0139-75c2-8b75-9d3a641cd99c", "run_id": "01a27ded-2a26-7210-8650-5ee56c6609b8"}
+{"ts": 1797409027.3587866, "event": "order_received", "order_id": "check-order-1", "kind": "new_product", "product_id": "contract-check-shop-refund-desk-6609b88366", "run_id": "01a27ded-2a26-7210-8650-5ee56c6609b8"}
+{"ts": 1797409043.1066177, "event": "switched", "product_id": "contract-check-shop-refund-desk-6609b88366", "version": "1", "previous": null}
+{"ts": 1797409046.6066961, "event": "live", "product_id": "contract-check-shop-refund-desk-6609b88366", "version": "1"}
+{"ts": 1797409056.3980916, "event": "order_lookup_miss", "product_id": "contract-check-shop-refund-desk-6609b88366", "version": "1", "order": "CKO-1", "error": "payments_get_order: {\"ok\": false, \"data\": null, \"error\": {\"code\": \"unknown_tool\", \"message\": \"no such tool\"}, \"grade\": null}"}
+{"ts": 1797409056.4788702, "event": "order_id_reused", "order_id": "check-change-1", "previous_run": "01a27de6-0139-75c2-8b75-9d3a641cd99c", "run_id": "01a27ded-2a26-7210-8650-5ee56c6609b8"}
+{"ts": 1797409056.4808679, "event": "order_received", "order_id": "check-change-1", "kind": "change", "product_id": "contract-check-shop-refund-desk-6609b88366", "run_id": "01a27ded-2a26-7210-8650-5ee56c6609b8"}
+{"ts": 1797409057.0126593, "event": "order_lookup_miss", "product_id": "contract-check-shop-refund-desk-6609b88366", "version": "1", "order": "1", "error": "payments_get_order: {\"ok\": false, \"data\": null, \"error\": {\"code\": \"unknown_tool\", \"message\": \"no such tool\"}, \"grade\": null}"}
+{"ts": 1797409057.7741928, "event": "note_skipped", "product_id": "contract-check-shop-refund-desk-6609b88366", "version": "1", "ticket_id": "CK-1", "reason": "helpdesk_note not offered by this help desk"}
+{"ts": 1797409059.8194318, "event": "change_rolled_back", "product_id": "contract-check-shop-refund-desk-6609b88366", "order_id": "check-change-1", "head": "b9317110c2af53544014834c77132c7138160ce5"}
+{"ts": 1797409059.8379486, "event": "order_failed", "order_id": "check-change-1", "error": "RuntimeError(\"the change order states no rule or number the desk can apply, and the policy owner's answer did not either; nothing was released (asked sam)\")", "tb": "Traceback (most recent call last):\n  File \"<home>\\Downloads\\TRP2 Week 2 Interim\\harness\\factory.py\", line 459, in _run_order\n    self._run_change_agent(o) if agent else self._run_change(o)\n                                            ~~~~~~~~~~~~~~~~^^^\n  File \"<home>\\Downloads\\TRP2 Week 2 Interim\\harness\\factory.py\", line 748, in _run_change\n    raise RuntimeError(\"the change order states no rule or number the desk can apply, and the policy \"\n                       f\"owner's answer did not either; nothing was released (asked {persona})\")\nRuntimeError: the change order states no rule or number the desk can apply, and the policy owner's answer did not either; nothing was released (asked sam)\n"}
+{"ts": 1797409062.2563128, "event": "order_lookup_miss", "product_id": "contract-check-shop-refund-desk-6609b88366", "version": "1", "order": "CKO-2", "error": "payments_get_order: {\"ok\": false, \"data\": null, \"error\": {\"code\": \"unknown_tool\", \"message\": \"no such tool\"}, \"grade\": null}"}
+{"ts": 1797409062.8469808, "event": "order_lookup_miss", "product_id": "contract-check-shop-refund-desk-6609b88366", "version": "1", "order": "2", "error": "payments_get_order: {\"ok\": false, \"data\": null, \"error\": {\"code\": \"unknown_tool\", \"message\": \"no such tool\"}, \"grade\": null}"}
+{"ts": 1797409063.4755049, "event": "note_skipped", "product_id": "contract-check-shop-refund-desk-6609b88366", "version": "1", "ticket_id": "CK-2", "reason": "helpdesk_note not offered by this help desk"}

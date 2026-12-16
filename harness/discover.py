@@ -1,0 +1,374 @@
+"""Discovery for any client: ask each person what they know, follow up on gaps, and write the mold.
+
+  round 1    questions written for each person from their role and the client's request
+  round 2+   the analyst model reads every answer so far, lists what is still unknown or contradictory and
+             who would know, and asks follow-ups (at most HARNESS_FOLLOWUPS, default 10, over two rounds)
+  probe      read-only tools are called on the practice copy to learn the real shape of the records
+  mold       requirements, each with the answer it came from (persona + question); anything nobody said is a
+             default, marked `default: true` with the reason it was chosen; decisions with their reasons
+
+Every question and answer is appended to conversations/<product>/<order>.jsonl as it happens.
+Without a model, the role question bank in discovery.py is used and each answer becomes a requirement.
+"""
+import json
+import os
+import re
+import time
+
+from .agents import clip, complete_json
+from .discovery import GENERIC, QUESTION_BANK, _answer_text, people_from_view
+from .scripted_world import guess_kind
+from .shapes import parse_json_text, walk
+
+FACTORY_TOOLS = {"ask_person", "mark_build_complete", "report_change_live", "practice_reset", "view"}
+
+ANALYST = ("You are the analyst of a software factory. A client ordered an app; you find out what the client's "
+           "people know that the request does not say - rules, exact numbers, exceptions, who approves what, "
+           "what must never happen, scheduled work, how replies must look. Ask short, specific questions, one "
+           "topic each, to the person whose role makes them the one who knows. Return only JSON.")
+
+
+def _log(conv_path, rec):
+    os.makedirs(os.path.dirname(conv_path), exist_ok=True)
+    with open(conv_path, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"ts": time.time(), **rec}, default=str) + "\n")
+
+
+def app_tools(tool_list):
+    return [t for t in tool_list or [] if t.get("name") not in FACTORY_TOOLS]
+
+
+def probe(fw, tools, view, log, max_calls=12):
+    """Sample records from read-only tools on the practice copy, so builder and examiner see real shapes."""
+    values = {}
+    for _, d in walk(parse_json_text(view)):
+        for k, v in d.items():
+            if isinstance(v, (str, int)) and not isinstance(v, bool) and (str(k).endswith("id") or
+                                                                        "email" in str(k).lower()):
+                values.setdefault(str(k).lower(), []).append(v)
+    samples, n = {}, 0
+    for t in tools:
+        if n >= max_calls or guess_kind(t["name"]) != "read":
+            continue
+        props = (t.get("inputSchema") or {}).get("properties") or {}
+        req = (t.get("inputSchema") or {}).get("required") or list(props)
+        args = {}
+        for a in req:
+            cand = values.get(a.lower()) or next((v for k, v in values.items() if k.endswith(a.lower()) or
+                                                  a.lower().endswith(k)), None)
+            if cand:
+                args[a] = cand[0]
+        if req and len(args) < len(req):
+            continue
+        try:
+            res = fw.call(t["name"], args, retry=False)
+            samples[t["name"]] = {"args": args, "result": res}
+        except Exception as e:  # noqa: BLE001
+            samples[t["name"]] = {"args": args, "error": str(e)[:300]}
+        n += 1
+    log("probe", tools=list(samples))
+    return samples
+
+
+def _norm_q(q):
+    return " ".join(re.sub(r"[^a-z0-9 ]+", " ", str(q).lower()).split())
+
+
+def _same_q(a, b, threshold=0.6):
+    """Two questions are the same if most of their words are shared (Jaccard similarity)."""
+    wa, wb = set(_norm_q(a).split()), set(_norm_q(b).split())
+    return bool(wa | wb) and len(wa & wb) / len(wa | wb) >= threshold
+
+
+def _ask(fw, conv, oid, persona, q, rnd, why, qa, log):
+    try:
+        ans = _answer_text(fw.call("ask_person", {"persona_id": persona, "question": q[:500]}))
+    except Exception as e:  # noqa: BLE001
+        ans, err = None, str(e)[:300]
+        log("ask_failed", persona=persona, error=err)
+    qa.append({"n": len(qa) + 1, "persona_id": persona, "question": q, "answer": ans, "round": rnd, "why": why})
+    _log(conv, {"order_id": oid, **qa[-1]})
+
+
+def run(fw, order, pid, conv, log, backend, tool_list):
+    """Returns (mold, usages, qa)."""
+    oid = order["order_id"]
+    usages, qa = [], []
+    try:
+        view = parse_json_text(fw.call("view", {}))
+    except Exception as e:  # noqa: BLE001
+        view = {}
+        log("view_failed", error=str(e))
+    people = people_from_view(view)
+    tools = app_tools(tool_list)
+    _log(conv, {"order_id": oid, "request": order.get("request_text"), "people": people,
+                "tools": [t.get("name") for t in tools]})
+    samples = probe(fw, tools, view, log)
+    ctx = {"client": order.get("client_name"), "request": order.get("request_text"),
+           "people": people, "world_view": json.dumps(view, default=str)[:6000],
+           "app_tools": [{"name": t.get("name"), "description": (t.get("description") or "")[:200]} for t in tools]}
+
+    if backend is None:   # no model: the fixed bank
+        for p in people:
+            role = f"{p.get('role', '')} {p.get('name', '')}".lower()
+            qs = next((q for keys, q in QUESTION_BANK if any(k in role for k in keys)), GENERIC)
+            for q in qs:
+                _ask(fw, conv, oid, p["persona_id"], q, 1, "role question bank (no model)", qa, log)
+        reqs = [{"id": f"REQ-{i + 1:02d}", "text": a["answer"], "source": {"persona_id": a["persona_id"],
+                 "question": a["n"]}, "default": False} for i, a in enumerate(qa) if a["answer"]]
+        return _mold(order, pid, people, tools, samples, view, reqs, [], "app", [], qa), usages, qa
+
+    # round 1: role-specific questions
+    obj, us = complete_json(backend, ANALYST, json.dumps(ctx, default=str) + """
+
+Write the first questions: 2 to 4 per person, chosen for their role. Return
+{"questions": [{"persona_id": "...", "question": "...", "why": "what gap this fills"}]}""", max_tokens=4000)
+    usages += us
+    known = {p["persona_id"] for p in people}
+    for q in (obj.get("questions") if isinstance(obj, dict) else obj) or []:
+        if isinstance(q, dict) and q.get("persona_id") in known and q.get("question"):
+            _ask(fw, conv, oid, q["persona_id"], q["question"], 1, q.get("why"), qa, log)
+
+    # rounds 2-3: follow-ups on what is still unknown
+    budget = int(os.environ.get("HARNESS_FOLLOWUPS", "10"))
+    for rnd in (2, 3):
+        if budget <= 0:
+            break
+        obj, us = complete_json(backend, ANALYST, json.dumps({**ctx, "answers_so_far": qa}, default=str) + f"""
+
+List what is still unknown, vague or contradictory for building this app (exact numbers, exceptions, who
+approves, what happens on errors or repeats, scheduled jobs, reply style), and the follow-up question for the
+person most likely to know. Do not repeat a question already asked: if a person already answered without the
+detail, ask someone else or leave it as a default. At most {min(budget, 6)} questions; an empty list if nothing
+important is left.
+Return {{"gaps": ["..."], "questions": [{{"persona_id": "...", "question": "...", "why": "..."}}]}}""",
+                                    max_tokens=3000)
+        usages += us
+        # never re-ask a person (nearly) the question they were already asked: it wastes the question budget
+        qs = [q for q in ((obj or {}).get("questions") or []) if isinstance(q, dict)
+              and q.get("persona_id") in known and q.get("question")
+              and not any(r["persona_id"] == q["persona_id"] and _same_q(r["question"], q["question"])
+                          for r in qa)][:min(budget, 6)]
+        if not qs:
+            break
+        for q in qs:
+            _ask(fw, conv, oid, q["persona_id"], q["question"], rnd, q.get("why"), qa, log)
+        budget -= len(qs)
+
+    # the mold
+    obj, us = complete_json(backend, ANALYST, clip(json.dumps({**ctx, "answers": qa, "sample_records": samples},
+                                                              default=str), 90000, "mold prompt") + """
+
+Write the mold this app will be built from. Every requirement states one rule precisely, with its exact numbers
+in "params", and cites the answer it came from (persona_id and question number n). Use the client's own rule
+labels as ids when they have them (e.g. "R3"), otherwise "REQ-01"... When something the app needs was never
+said, add it as a requirement with "default": true and the "reason" you chose it (prefer the safe choice: hand
+to a person, ask the customer, do nothing). Return
+{"app_kind": "short-slug-like-name (e.g. rental-desk)",
+ "requirements": [{"id": "...", "text": "...", "params": {...}, "source": {"persona_id": "...", "question": n},
+                   "default": false}],
+ "decisions": [{"decision": "...", "reason": "..."}],
+ "delivery_kinds": [{"kind": "...", "what": "..."}],
+ "open_questions": ["..."]}""", max_tokens=16000)
+    usages += us
+    reqs = [r for r in (obj.get("requirements") or []) if isinstance(r, dict) and r.get("text")]
+    for i, r in enumerate(reqs):
+        r.setdefault("id", f"REQ-{i + 1:02d}")
+        r["default"] = bool(r.get("default")) or not r.get("source")
+        if r["default"] and not r.get("reason"):
+            r["reason"] = "nobody stated this; chosen by the analyst as the safe behaviour"
+    kinds = contract_kinds(obj.get("delivery_kinds") or [], view, order)
+    return _mold(order, pid, people, tools, samples, view, reqs, obj.get("decisions") or [],
+                 re.sub(r"[^a-z0-9-]", "-", str(obj.get("app_kind") or "app").lower())[:30] or "app",
+                 kinds, qa, obj.get("open_questions") or []), usages, qa
+
+
+# Factory contract v1 ("Deliveries"): "Common kinds: ticket.created (a customer message), approval.decided (a person
+# approved or rejected a request your app made; it carries an event_id and can arrive twice), and schedule.<name>".
+CONTRACT_KINDS = [
+    {"kind": "ticket.created", "what": "A customer message (payload: ticket_id, and order_id when the customer gave "
+                                       "one). Factory contract v1.", "source": "contract"},
+    {"kind": "approval.decided", "what": "A person approved or rejected a request the app made; carries an event_id "
+                                         "and can arrive twice. Factory contract v1.", "source": "contract"},
+    {"kind": "schedule.<name>", "what": "A scheduled job is due. Factory contract v1.", "source": "contract"},
+]
+# not deliveries at all: contract mechanics a model may list as "kinds" (a change order comes through submit_order;
+# a repeat is the same request_id again)
+_NOT_A_KIND = re.compile(r"^(duplicate|repeat|retry|resend|re_?sent|change_?order|after_change|delivery_after)", re.I)
+_DOTTED_KIND = re.compile(r"`([a-z][a-z_]*\.(?:[a-z][a-z_]*|<[a-z_]+>))`")
+
+
+def contract_kinds(kinds, view=None, order=None):
+    """The mold's delivery kinds: the contract's common kinds and every `x.y` kind the brief names in backticks come
+    first; the analyst's guesses are kept only when they are not contract mechanics. Contract-check rehearsal
+    (2026-12-16): with a brief that named no kinds, the analyst listed "refund_request", "duplicate_request",
+    "change_order" and the coded app rejected `ticket.created`."""
+    text = json.dumps(view, default=str) + " " + str((order or {}).get("request_text") or "")
+    named = []
+    for k in _DOTTED_KIND.findall(text.replace("\\u003c", "<").replace("\\u003e", ">")):
+        if k not in named:
+            named.append(k)
+    out, seen = [], set()
+
+    def add(k):
+        name = str(k.get("kind") if isinstance(k, dict) else k).strip()
+        # "schedule.<name>", "scheduled_job", "schedule": one generic entry; "schedule.daily_summary" stays its own
+        key = "schedule.<name>" if name.startswith("schedule") and ("<" in name or "." not in name) else name
+        if not name or key in seen:
+            return
+        seen.add(key)
+        out.append(k if isinstance(k, dict) else {"kind": name, "what": ""})
+
+    model = {str(k.get("kind") if isinstance(k, dict) else k): k for k in kinds if k}
+    for c in CONTRACT_KINDS:
+        add(model.get(c["kind"]) or c)
+    for n in named:
+        add(model.get(n) or {"kind": n, "what": "Named in the client's brief.", "source": "brief"})
+    for name, k in model.items():
+        if not _NOT_A_KIND.search(name):
+            add(k)
+    return out
+
+
+def _mold(order, pid, people, tools, samples, view, reqs, decisions, app_kind, kinds, qa, open_q=()):
+    return {
+        "product_id": pid, "client": order.get("client_name"), "request": order.get("request_text"),
+        "app_kind": app_kind, "created_from_order": order["order_id"], "run_id": order.get("run_id"),
+        "people": people, "requirements": reqs, "decisions": decisions, "delivery_kinds": kinds,
+        "open_questions": list(open_q), "tools": tools, "samples": samples,
+        "view_excerpt": json.dumps(view, default=str)[:4000],
+        "conversation": {"questions": len(qa), "answered": sum(1 for a in qa if a.get("answer"))},
+        "changes": [],
+    }
+
+
+CHANGE_SYSTEM = ("You update an app's requirements for a change order. Change only what the change says; every "
+                 "number must come from the change text or a person's answer. Return only JSON.")
+
+
+_NUM = re.compile(r"\d+(?:\.\d+)?")
+
+
+_WORDS = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+          "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
+          "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20, "thirty": 30, "forty": 40,
+          "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90, "hundred": 100, "thousand": 1000,
+          "half": 0.5, "quarter": 0.25, "once": 1, "twice": 2, "double": 2, "triple": 3, "daily": 1, "weekly": 7,
+          "fortnight": 14, "a week": 7, "a day": 1, "an hour": 1, "a month": 30, "a year": 365,
+          "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6, "july": 7, "august": 8,
+          "september": 9, "october": 10, "november": 11, "december": 12, "jan": 1, "feb": 2, "mar": 3, "apr": 4,
+          "jun": 6, "jul": 7, "aug": 8, "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12}
+_WORD_RX = re.compile(r"\b(" + "|".join(sorted(map(re.escape, _WORDS), key=len, reverse=True)) + r")\b", re.I)
+
+
+def _numbers(*texts):
+    """Every number the texts state, in words or digits, and what follows from it by a unit or form change a
+    requirement may use: cents, percent as a share or a multiplier (10% -> 0.1, 1.1, 0.9), weeks as days, days
+    as hours, hours as minutes, months of a date (November -> 11)."""
+    base = set()
+    for t in texts:
+        s = json.dumps(t, default=str) if not isinstance(t, str) else t
+        for n in _NUM.findall(s):
+            try:
+                base.add(float(n))
+            except ValueError:
+                pass
+        base |= {float(_WORDS[w.lower()]) for w in _WORD_RX.findall(s)}
+    out = {0.0, 1.0}
+    for v in base:
+        out |= {round(x, 4) for x in (v, v * 100, v / 100, 1 + v / 100, 1 - v / 100, v * 7, v * 24, v * 60,
+                                      v * 12, v / 12, v * 30, v * 365, v / 7)}
+    return out
+
+
+def unsupported_numbers(mold, text, clar, reqs, changed):
+    """Numbers in the changed requirements that come from neither the change order, the people's answers nor
+    the requirements as they were: a model's guess, which must not become a release."""
+    known = _numbers(text, [c.get("answer") for c in clar], mold.get("requirements"))
+    out = []
+    for r in reqs:
+        if r["id"] not in changed:
+            continue
+        for n in _NUM.findall(f"{r.get('text', '')} {json.dumps(r.get('params') or {}, default=str)}"):
+            if round(float(n), 4) not in known:
+                out.append(f"{r['id']}: {n} is not in the change order, an answer or the earlier requirements")
+    return out
+
+
+def analyse_change(mold, text, backend, ask, conv, oid):
+    """Patch the requirements for a change order; ask the owner about anything unclear. Returns
+    (new_requirements, changed_ids, clarifications, usages, unresolved): `unresolved` lists what is still
+    unclear after the one round of questions, or numbers nobody gave; a change with any is not applied."""
+    usages, clar = [], []
+    obj, us = complete_json(backend, CHANGE_SYSTEM, json.dumps(
+        {"requirements": mold["requirements"], "people": mold.get("people"), "change_order": text}, default=str) + """
+
+Return {"changed": [{"id": "existing or new id", "text": "...", "params": {...}}],
+        "removed": ["id"], "unclear": [{"persona_id": "who would know", "question": "..."}]}""", max_tokens=6000)
+    usages += us
+    for q in (obj.get("unclear") or [])[:3]:
+        if isinstance(q, dict) and q.get("question"):
+            ans = ask(q.get("persona_id"), q["question"])
+            clar.append({**q, "answer": ans})
+            _log(conv, {"order_id": oid, "persona_id": q.get("persona_id"), "question": q["question"],
+                        "answer": ans, "round": "change"})
+    if clar:
+        obj2, us = complete_json(backend, CHANGE_SYSTEM, json.dumps(
+            {"requirements": mold["requirements"], "change_order": text, "first_reading": obj,
+             "clarifications": clar}, default=str) + """
+
+Apply the clarifications. Return the same JSON shape (changed, removed; unclear: []).""", max_tokens=6000)
+        usages += us
+        obj = obj2 if isinstance(obj2, dict) else obj
+    def apply(obj):
+        reqs = {r["id"]: dict(r) for r in mold["requirements"]}
+        changed = []
+        for c in obj.get("changed") or []:
+            if not isinstance(c, dict) or not c.get("text"):
+                continue
+            rid = c.get("id") or f"REQ-{len(reqs) + 1:02d}"
+            old = reqs.get(rid)
+            if old and " ".join(str(old.get("text", "")).split()) == " ".join(str(c["text"]).split()) and \
+                    (old.get("params") or {}) == (c.get("params") or {}):
+                continue        # restated as it was: not a change (a no-change order must not trigger a build)
+            reqs[rid] = {**(old or {}), "id": rid, "text": c["text"], "params": c.get("params") or {},
+                         "source": {"change_order": oid}, "default": False}
+            changed.append(rid)
+        for rid in obj.get("removed") or []:
+            if rid in reqs:     # removing a requirement that does not exist changes nothing
+                reqs.pop(rid)
+                changed.append(rid)
+        return reqs, changed
+    reqs, changed = apply(obj)
+    unresolved = [f"still unclear: {q.get('question')}" for q in (obj.get("unclear") or [])
+                  if isinstance(q, dict) and q.get("question")]
+    guessed = unsupported_numbers(mold, text, clar, list(reqs.values()), changed)
+    if guessed and changed:
+        # a number the change order does not state outright: read back what will change and let the owner confirm
+        # or correct it, rather than ship a guess or drop a sound change
+        owner = next((p.get("persona_id") or p.get("id") for p in mold.get("people") or [] if isinstance(p, dict)
+                      and re.search(r"owner|manager|policy|lead", json.dumps(p, default=str), re.I)), None)
+        readback = "; ".join(f"{rid}: {reqs[rid]['text']}" for rid in changed if rid in reqs)[:1200]
+        q = (f"To apply your change we would set: {readback}. Are these numbers right? Please reply with the "
+             f"correct figures, or 'yes, correct' if they are.")
+        ans = ask(owner, q)
+        _log(conv, {"order_id": oid, "persona_id": owner, "question": q, "answer": ans, "round": "change-confirm"})
+        clar.append({"persona_id": owner, "question": q, "answer": ans})
+        if ans and re.search(r"\b(yes|correct|right|confirm(ed)?|that'?s right|exactly)\b", str(ans), re.I) \
+                and not re.search(r"\b(no|not|wrong|incorrect)\b", str(ans), re.I):
+            guessed = []        # the owner confirmed the read-back numbers
+        else:
+            if ans:             # a correction: apply it, then check the numbers again against everything said
+                obj3, us = complete_json(backend, CHANGE_SYSTEM, json.dumps(
+                    {"requirements": mold["requirements"], "change_order": text, "first_reading": obj,
+                     "clarifications": clar}, default=str) + """
+
+Apply the clarifications; the last one corrects the numbers. Return the same JSON shape (changed, removed; unclear: []).""",
+                    max_tokens=6000)
+                usages += us
+                if isinstance(obj3, dict) and obj3.get("changed"):
+                    obj = obj3
+                    reqs, changed = apply(obj)
+            guessed = unsupported_numbers(mold, text, clar, list(reqs.values()), changed)
+    unresolved += guessed
+    return list(reqs.values()), changed, clar, usages, unresolved

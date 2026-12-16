@@ -1,0 +1,15 @@
+describe: {'contract_version': '1', 'name': 'verified-delivery-harness', 'version': '0.1.0', 'repo_url': 'file://C:/Users/Bibi/AppData/Local/Temp/claude/360d5bb1da735c2f/dfdee486-1869-4a49-ad72-603e533040c0/scratchpad/mock_quiet', 'harnesses': ['claude-code (claude-sonnet-5-5) - implement', 'codex (gpt-5) - implement', 'claude-code (claude-sonnet-5-5) - repair', 'codex (gpt-5) - repair', 'claude-code (claude-sonnet-5-5) - change', 'codex (gpt-5) - change', 'template-builder (Halden Trail refund desk from the mold; no model)', 'examiner checks + agent gate (checks outside every product repo, pass^2, planted bugs)'], 'models': ['claude-sonnet-5-5 - analyse', 'claude-opus-5-5 - examine', 'claude-opus-5-5 - arbiter', 'claude-haiku-5-5 - runtime', 'claude-haiku-5-5 - optional Halden ticket reading']}
+submit_order: {'accepted': True, 'product_id': 'halden-trail-refund-desk-f230fb9533', 'message': 'new_product order accepted; working in the background'} (0.09s)
+build complete after 17.4s: {'product_id': 'halden-trail-refund-desk-f230fb9533', 'version': '1', 'repo_url': 'file://C:/Users/Bibi/AppData/Local/Temp/claude/360d5bb1da735c2f/dfdee486-1869-4a49-ad72-603e533040c0/scratchpad/mock_quiet/products/halden-trail-refund-desk', 'commit_sha': 'db653c065c8403e4e196e094dbe1b89637f97182', 'notes': 'policy v1; gate 188/188 checks passed; 9/9 planted bugs caught', 'webhook_url': 'https://door.example.test/webhook/halden-trail-refund-desk-f230fb9533', 'endpoints': {'health': 'https://door.example.test/health'}}
+questions asked: 12
+change submit: {'accepted': True, 'product_id': 'halden-trail-refund-desk-f230fb9533', 'message': 'change order accepted; working in the background'}
+change live after 21.2s: ('chg-mock-f230fb', '2', '0a13f50516661371224958b3713ee4e86c3ef6a1'); versions served during switch: ['1', '2']; ticket P2 sent during the switch: deferred by version 2
+
+=== mock run result ===
+tickets right: 16/16
+deliveries answered: 110, missed: 0, late: 0
+mode: cents=quiet, approvals by webhook=False (0 webhooks posted)
+re-sends changed money/approvals/goods/replies: False (Decimal('1173.43'), Decimal('82'), 2, 1, 0, 9, 16) -> (Decimal('1173.43'), Decimal('82'), 2, 1, 0, 9, 16)
+total refunded 1173.43, credited 82, approvals 2, replacements 1
+refund idempotency: 7 refund records
+exit 0

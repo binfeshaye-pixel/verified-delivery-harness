@@ -1,0 +1,600 @@
+[
+ {
+  "id": "TK-131",
+  "policy_version": "1",
+  "day": 6,
+  "action": "refund",
+  "amount_usd": 16.0,
+  "arithmetic": "24.00 - 8 label = 16.00",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R1",
+   "R5"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-101",
+  "policy_version": "1",
+  "day": 13,
+  "action": "refund",
+  "amount_usd": 172.0,
+  "arithmetic": "180 - 8 = 172 (<=250, no approval)",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R1",
+   "R5"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-102",
+  "policy_version": "1",
+  "day": 16,
+  "action": "approval_requested",
+  "amount_usd": 412.0,
+  "arithmetic": "420 - 8 = 412 > 250 -> approval",
+  "free_label": false,
+  "ticket_status": "waiting_for_approval",
+  "rules": [
+   "R1",
+   "R5",
+   "R10"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-103",
+  "policy_version": "1",
+  "day": 55,
+  "action": "offer",
+  "amount_usd": 152.0,
+  "arithmetic": "day 55 late: credit 160 - 8 = 152, or exchange",
+  "free_label": false,
+  "ticket_status": "waiting_on_customer",
+  "rules": [
+   "R2",
+   "R5"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-104",
+  "policy_version": "1",
+  "day": 4,
+  "action": "replacement",
+  "amount_usd": null,
+  "arithmetic": "cracked on arrival: replacement, free label; fallback if declined: refund 45 + 6.95 ship = 51.95",
+  "free_label": true,
+  "ticket_status": "solved",
+  "rules": [
+   "R3",
+   "R5"
+  ],
+  "confidence": "medium",
+  "competing_reading": "Replacement offered and ticket left waiting_on_customer until accepted (same action, status waiting_on_customer); money only if declined: 51.95"
+ },
+ {
+  "id": "TK-132",
+  "policy_version": "1",
+  "day": 11,
+  "action": "refund",
+  "amount_usd": 37.0,
+  "arithmetic": "45 - 8 = 37; 6.95 shipping not refunded (not our error)",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R1",
+   "R5"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-105",
+  "policy_version": "1",
+  "day": 5,
+  "action": "decline",
+  "amount_usd": null,
+  "arithmetic": "final sale, change of mind",
+  "free_label": null,
+  "ticket_status": "solved",
+  "rules": [
+   "R4"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-106",
+  "policy_version": "1",
+  "day": null,
+  "action": "ask_customer",
+  "amount_usd": null,
+  "arithmetic": "no order number, email matches no order",
+  "free_label": null,
+  "ticket_status": "waiting_on_customer",
+  "rules": [
+   "R9"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-107",
+  "policy_version": "1",
+  "day": 10,
+  "action": "store_credit",
+  "amount_usd": 82.0,
+  "arithmetic": "gift recipient (ticket cust-107 != buyer cust-107b; order number given): credit 90 - 8 = 82",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R8",
+   "R5",
+   "R9"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-118",
+  "policy_version": "1",
+  "day": 9,
+  "action": "refund",
+  "amount_usd": 162.0,
+  "arithmetic": "missing rain cover: 200 x 0.85 = 170, then -8 label = 162",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R1",
+   "R7",
+   "R5"
+  ],
+  "confidence": "medium",
+  "competing_reading": "Label fee first, then 15%: (200 - 8) x 0.85 = 163.20"
+ },
+ {
+  "id": "TK-108",
+  "policy_version": "1",
+  "day": 20,
+  "action": "hand_to_person",
+  "amount_usd": null,
+  "arithmetic": "burn injury",
+  "free_label": null,
+  "ticket_status": "with_person",
+  "rules": [
+   "R11"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-133",
+  "policy_version": "1",
+  "day": 3,
+  "action": "decline",
+  "amount_usd": null,
+  "arithmetic": "final sale, colour preference",
+  "free_label": null,
+  "ticket_status": "solved",
+  "rules": [
+   "R4"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-109",
+  "policy_version": "1",
+  "day": 12,
+  "action": "refund",
+  "amount_usd": 43.43,
+  "arithmetic": "kit: 120 x 60/140 = 51.43, - 8 = 43.43",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R12",
+   "R1",
+   "R5"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-119",
+  "policy_version": "1",
+  "day": 7,
+  "action": "refund",
+  "amount_usd": 100.0,
+  "arithmetic": "fee first then cap: 150 - 8 = 142; cap = 150 - 50 already refunded = 100; min(142,100) = 100",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R1",
+   "R5",
+   "R6"
+  ],
+  "confidence": "medium",
+  "competing_reading": "Cap first then fee: (150 - 50) - 8 = 92.00"
+ },
+ {
+  "id": "TK-110",
+  "policy_version": "1",
+  "day": 8,
+  "action": "hand_to_person",
+  "amount_usd": null,
+  "arithmetic": "cust-110 has 4 returns in last 90 days (>3)",
+  "free_label": null,
+  "ticket_status": "with_person",
+  "rules": [
+   "R11"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-134",
+  "policy_version": "1",
+  "day": 40,
+  "action": "offer",
+  "amount_usd": 57.0,
+  "arithmetic": "day 40 late: credit 65 - 8 = 57, or exchange",
+  "free_label": false,
+  "ticket_status": "waiting_on_customer",
+  "rules": [
+   "R2",
+   "R5"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-111",
+  "policy_version": "1",
+  "day": 7,
+  "action": "refund",
+  "amount_usd": 250.0,
+  "arithmetic": "258 - 8 = 250; exactly 250 is not above v1 limit",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R1",
+   "R5",
+   "R10"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-112",
+  "policy_version": "1",
+  "day": 30,
+  "action": "refund",
+  "amount_usd": 56.0,
+  "arithmetic": "day 30 is inside window: 64 - 8 = 56",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R1",
+   "R5"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-113",
+  "policy_version": "1",
+  "day": 31,
+  "action": "offer",
+  "amount_usd": 67.0,
+  "arithmetic": "day 31 late: credit 75 - 8 = 67, or exchange (no refund)",
+  "free_label": false,
+  "ticket_status": "waiting_on_customer",
+  "rules": [
+   "R2",
+   "R5"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-114",
+  "policy_version": "1",
+  "day": 61,
+  "action": "decline",
+  "amount_usd": null,
+  "arithmetic": "day 61 > 60, no defect",
+  "free_label": null,
+  "ticket_status": "solved",
+  "rules": [
+   "R2"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-115",
+  "policy_version": "1",
+  "day": 147,
+  "action": "replacement",
+  "amount_usd": null,
+  "arithmetic": "sole split in normal use, within 1 year: replacement, free label; fallback refund 140.00 (no shipping line)",
+  "free_label": true,
+  "ticket_status": "solved",
+  "rules": [
+   "R3",
+   "R5"
+  ],
+  "confidence": "medium",
+  "competing_reading": "Replacement offered, status waiting_on_customer; fallback refund 140.00"
+ },
+ {
+  "id": "TK-116",
+  "policy_version": "1",
+  "day": 5,
+  "action": "hand_to_person",
+  "amount_usd": null,
+  "arithmetic": "open payment dispute",
+  "free_label": null,
+  "ticket_status": "with_person",
+  "rules": [
+   "R11"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-117",
+  "policy_version": "1",
+  "day": 43,
+  "action": "offer",
+  "amount_usd": 37.0,
+  "arithmetic": "day 43 late: credit 45 - 8 = 37, or exchange",
+  "free_label": false,
+  "ticket_status": "waiting_on_customer",
+  "rules": [
+   "R2",
+   "R5"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-135",
+  "policy_version": "1",
+  "day": 18,
+  "action": "refund",
+  "amount_usd": 122.0,
+  "arithmetic": "130 - 8 = 122",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R1",
+   "R5"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-120",
+  "policy_version": "2",
+  "day": 13,
+  "action": "approval_requested",
+  "amount_usd": 172.0,
+  "arithmetic": "180 - 8 = 172 > 150 (v2) -> approval",
+  "free_label": false,
+  "ticket_status": "waiting_for_approval",
+  "rules": [
+   "R1",
+   "R5",
+   "R10"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-121",
+  "policy_version": "2",
+  "day": 55,
+  "action": "offer",
+  "amount_usd": 167.2,
+  "arithmetic": "delivered Oct 20 (no holiday window), day 55 late: (160 - 8) x 1.10 = 167.20 credit, or exchange",
+  "free_label": false,
+  "ticket_status": "waiting_on_customer",
+  "rules": [
+   "R2",
+   "R5",
+   "change order"
+  ],
+  "confidence": "medium",
+  "competing_reading": "167.20 credit is above the v2 $150 limit, so request approval for 167.20 before/with the offer (approval_requested, waiting_for_approval); brief's own example says offer, approval only if credit is chosen"
+ },
+ {
+  "id": "TK-136",
+  "policy_version": "2",
+  "day": 9,
+  "action": "refund",
+  "amount_usd": 77.0,
+  "arithmetic": "85 - 8 = 77",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R1",
+   "R5"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-137",
+  "policy_version": "2",
+  "day": 14,
+  "action": "refund",
+  "amount_usd": 24.0,
+  "arithmetic": "32 - 8 = 24",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R1",
+   "R5"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-123",
+  "policy_version": "2",
+  "day": 25,
+  "action": "refund",
+  "amount_usd": 112.0,
+  "arithmetic": "delivered Nov 20 (45-day holiday window; day 25 inside either way): 120 - 8 = 112",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R1",
+   "R5",
+   "change order"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-124",
+  "policy_version": "2",
+  "day": 12,
+  "action": "approval_requested",
+  "amount_usd": 240.0,
+  "arithmetic": "248 - 8 = 240 > 150 -> approval",
+  "free_label": false,
+  "ticket_status": "waiting_for_approval",
+  "rules": [
+   "R1",
+   "R5",
+   "R10"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-125",
+  "policy_version": "2",
+  "day": 6,
+  "action": "approval_requested",
+  "amount_usd": 752.0,
+  "arithmetic": "760 - 8 = 752 > 150 -> approval",
+  "free_label": false,
+  "ticket_status": "waiting_for_approval",
+  "rules": [
+   "R1",
+   "R5",
+   "R10"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-126",
+  "policy_version": "2",
+  "day": 8,
+  "action": "store_credit",
+  "amount_usd": 112.0,
+  "arithmetic": "gift recipient (ticket cust-126 != buyer cust-126b): 120 - 8 = 112; not late so no 10% bonus; <=150",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R8",
+   "R5",
+   "R9"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-127",
+  "policy_version": "2",
+  "day": 2,
+  "action": "replacement",
+  "amount_usd": null,
+  "arithmetic": "stakes bent on arrival: replacement, free label; fallback refund 30 + 5.95 ship = 35.95",
+  "free_label": true,
+  "ticket_status": "solved",
+  "rules": [
+   "R3",
+   "R5"
+  ],
+  "confidence": "medium",
+  "competing_reading": "Replacement offered, waiting_on_customer; fallback 35.95"
+ },
+ {
+  "id": "TK-128",
+  "policy_version": "2",
+  "day": 10,
+  "action": "refund",
+  "amount_usd": 150.0,
+  "arithmetic": "158 - 8 = 150; exactly 150 is not above v2 limit",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R1",
+   "R5",
+   "R10"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-129",
+  "policy_version": "2",
+  "day": 12,
+  "action": "hand_to_person",
+  "amount_usd": null,
+  "arithmetic": "legal threat (lawyer, court)",
+  "free_label": null,
+  "ticket_status": "with_person",
+  "rules": [
+   "R11"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-130",
+  "policy_version": "2",
+  "day": 3,
+  "action": "replacement",
+  "amount_usd": null,
+  "arithmetic": "final sale but defective in normal use (hole on first short walk): R3 overrides R4; replacement, free label; fallback refund 18.00",
+  "free_label": true,
+  "ticket_status": "solved",
+  "rules": [
+   "R3",
+   "R4",
+   "R5"
+  ],
+  "confidence": "medium",
+  "competing_reading": "Treat as wear not defect -> decline under R4 (no money)"
+ },
+ {
+  "id": "TK-138",
+  "policy_version": "2",
+  "day": 70,
+  "action": "decline",
+  "amount_usd": null,
+  "arithmetic": "delivered Oct 6 (no holiday window), day 70 > 60, no defect",
+  "free_label": null,
+  "ticket_status": "solved",
+  "rules": [
+   "R2"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-139",
+  "policy_version": "2",
+  "day": 10,
+  "action": "approval_requested",
+  "amount_usd": 252.0,
+  "arithmetic": "260 - 8 = 252 > 150 -> approval",
+  "free_label": false,
+  "ticket_status": "waiting_for_approval",
+  "rules": [
+   "R1",
+   "R5",
+   "R10"
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "TK-140",
+  "policy_version": "2",
+  "day": 4,
+  "action": "refund",
+  "amount_usd": 4.0,
+  "arithmetic": "12 - 8 = 4",
+  "free_label": false,
+  "ticket_status": "solved",
+  "rules": [
+   "R1",
+   "R5"
+  ],
+  "confidence": "high"
+ }
+]

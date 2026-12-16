@@ -1,0 +1,7 @@
+Front door on http://127.0.0.1:48731/mcp  (secret set: True, builder: template, money cents: 1)
+TEMPLATE MODE: every client gets a Halden refund desk. For Friday restart with -Builder auto.
+In a second window run:  cloudflared tunnel --url http://127.0.0.1:48731
+and register https://<your-name>.trycloudflare.com/mcp in Sim Hours.
+{"ts": 1797405468.8061097, "event": "switched", "product_id": "contract-check-shop-refund-desk-710694920b", "version": "1", "previous": null}
+{"ts": 1797405468.808178, "event": "restored", "product_id": "contract-check-shop-refund-desk-710694920b", "version": "1"}
+{"ts": 1797405468.8100975, "event": "listening", "port": 48731, "secret_set": true, "isolation": {"on": false, "user": "", "reason": "HARNESS_BUILDER_USER not set"}}

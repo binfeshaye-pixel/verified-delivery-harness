@@ -1,0 +1,6 @@
+Every world trace line of each mock run, parsed with json.loads (mock runs of 2026-12-16, after BlenCouncil round 19).
+mock_plain: 2 trace files, 135 lines, 0 unparsable
+mock_cents: 2 trace files, 135 lines, 0 unparsable
+mock_centswh: 2 trace files, 135 lines, 0 unparsable
+mock_quiet: 2 trace files, 135 lines, 0 unparsable
+mock_pinned: 2 trace files, 135 lines, 0 unparsable

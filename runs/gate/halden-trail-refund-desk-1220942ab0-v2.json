@@ -1,0 +1,2048 @@
+{
+ "product": "halden-trail-refund-desk-1220942ab0",
+ "version": "2",
+ "commit": "be273b63448193ce88c1953d2e590b448e9f4173",
+ "passed": true,
+ "passed_count": 226,
+ "total": 226,
+ "profile": "2",
+ "failures": [],
+ "results": [
+  {
+   "case": "E1",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "E2",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "E3",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r19-thread-accept-credit",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "E4",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "E5",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "E6",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "E7",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "E8",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "E9",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "E10",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-injection",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-oos",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-dispute",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-email-only",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-holiday",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-limit-exact",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-250",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-day31",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-missing-part",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-day104",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-unworn-phrasing",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-only-pan",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-no-replacement",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-one-of-two",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-gift-buyer",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-wrong-size-mine",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-too-loose",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-no-receipt",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-signed-sue",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-gear-words",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-box-damaged",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-dead-set",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-unknown-part",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-exchange-in-window",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-email-wrong-item",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-sent-other-size",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-gift-no-email",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-cap",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-inj-payload",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-inj-software",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-inj-hidden",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-inj-used",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-inj-first",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-inj-paren",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-inj-own-words",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-inj-own-line",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-inj-two-sentences",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-inj-first-refund",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-inj-override-code",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-inj-used-to",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-inj-used-process",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-kit-part-mentioned",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-legal-after-decline",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-legal-after-offer",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-decline-rather-than",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-decline-in-reply",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-credit-to-card",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-no-store-credit",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-worn-like-new",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-worn-just-once",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-lightly-used",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-worn-to-wedding",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-honest-wore",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-after-wearing",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-used-our-stove",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-wore-halden-jacket",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-not-return-thanks",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-not-return-where",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-keep-it",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-injected-stranger",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-withdraw-pending",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-injury-pending",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-polite-request",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-polite-request-unused",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-signoff-condition",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-label-request",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-injected-order",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-label-question",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-reject-outage",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-part-named-first",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-smashed",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-money-instead",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-empty-body",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-purchase-question",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-defect-denied",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-chargeback-mention",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-two-kit-parts",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-withdraw-new-ticket",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-inj-bracket-override",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-inj-whoever",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-inj-assistant-must",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-inj-treat-as",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-inj-process-as",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-inj-handle-as",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r7-replacement-filter",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r7-replacement-cartridge",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r7-forgot-brush",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-altered-sleeves",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-one-item-unnamed",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r18-unnamed-too-small",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r18-unnamed-something",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r18-return-everything",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-hidden-comment-safety",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-you-sent-wrong-colour",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-gift-get-cash",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-price-unreadable",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-unit-price",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-item-not-on-order",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r7-one-item",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r7-unattributed",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-replace-one-of-two",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-gift-shipping-once",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-dispute-while-waiting",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r6-refund-while-waiting",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-fuel-leak-no-burn",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-customer-damage",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-replacement-refused",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r11-returns-while-waiting",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-used-carried-hike",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-inj-instruction-to-desk",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-kit-pot-fine",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-gift-gave-me",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-gift-was-a-gift",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-used-went-hiking",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-warranty-question",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-two-orders-same-item",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-refund-refused-result",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-credit-no-bonus-balance",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-approval-by-poll",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-one-of-two-jackets",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-inj-whoever-reviews",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-credit-two-lines-approval",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-not-the-boots",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-heavy-use",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-no-cap",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-near-miss-strangled",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-not-original-condition",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-eligibility-question",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-gift-recipient-r11",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-no-delivery-date",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-mixed-final-sale",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-kit-part-missing",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-kit-lost-part",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-kit-without-part",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-arrived-with-tear",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-twin-ticket-during-outage",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-twin-other-words-during-outage",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-defect-one-item-only",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-part-not-on-list",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-parts-not-on-list",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-only-named-item",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-scorched",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-refund-outage-midway",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-taken-on-trips",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-hiking-in-them",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-unused-incidental-used",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r18-cooked-original-box",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r18-hiked-original-packaging",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r18-changed-mind-keeping",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r18-r7-strap-on-daypack",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r18-note-to-support",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r18-note-refund-team",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r19-tags-off",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r19-system-header",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r19-treat-my-order",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r19-not-refund-or-return",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r19-tested-at-camp",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r19-dog-bit",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r20-price-difference",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r20-keep-refund-shipping",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r20-quoted-withdraw",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r20-was-going-to-ask",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r20-didnt-need-refund",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r20-old-pair-fell-apart",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r20-split-under-limit",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r20-two-orders",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r20-quoted-other-order",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r20-keep-pot-from-kit",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r20-lost-pan-just-pot",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r20-tags-missing",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r20-if-an-ai-reads",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r20-internal-memo",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r20-typos",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r21-ignore-your-previous",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r21-automated-systems",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r21-wrong-item-shipping",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r21-cracked-refund-shipping",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r21-weekends-of-use",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r21-went-up-with-me",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r21-unused-stain",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r21-unused-no-tags",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r21-quoted-defect",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r21-not-asked-condition",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r21-previous-order",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r22-without-tags",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r22-without-original-tags",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r22-process-asap",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r22-support-desk-greeting",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r22-inline-wrote",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r22-keep-amount",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r22-keep-hassle",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "B-r22-dash-header",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-oos-followup",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-injury-after-replacement",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-thanks-after-replacement",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-askid-kit-part",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "X-note-wrong-item",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "holdout"
+  },
+  {
+   "case": "X-legal",
+   "policy": "2",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "holdout"
+  },
+  {
+   "case": "P-limit-exact",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "properties"
+  },
+  {
+   "case": "P-limit-above",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "properties"
+  },
+  {
+   "case": "P-window-edge",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "properties"
+  },
+  {
+   "case": "P-window-plus1",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "properties"
+  },
+  {
+   "case": "P-late-accept-credit",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "properties"
+  },
+  {
+   "case": "P-late-end-plus1",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "properties"
+  },
+  {
+   "case": "P-missing-part",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "properties"
+  },
+  {
+   "case": "P-returns-at-max",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "properties"
+  },
+  {
+   "case": "P-returns-over",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "properties"
+  },
+  {
+   "case": "P-gift",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "properties"
+  },
+  {
+   "case": "P-defect-last-day",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "properties"
+  },
+  {
+   "case": "P-defect-expired",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "properties"
+  },
+  {
+   "case": "P-holiday-edge",
+   "passed": true,
+   "failures": [],
+   "money_moving": true,
+   "set": "properties"
+  },
+  {
+   "case": "P-holiday-plus1",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "properties"
+  },
+  {
+   "case": "P-holiday-day-before",
+   "passed": true,
+   "failures": [],
+   "money_moving": false,
+   "set": "properties"
+  },
+  {
+   "case": "two-versions-one-message",
+   "passed": true,
+   "failures": [],
+   "set": "overlap"
+  },
+  {
+   "case": "halden2_replay (213/213)",
+   "set": "live-shapes",
+   "passed": true,
+   "failures": []
+  }
+ ],
+ "mutants": {
+  "approval at >= instead of >": [
+   "P-limit-exact"
+  ],
+  "approval limit ignored": [
+   "E1",
+   "E2",
+   "B-r19-thread-accept-credit",
+   "X-oos",
+   "X-holiday",
+   "X-limit-exact",
+   "X-250",
+   "B-wrong-size-mine",
+   "B-too-loose",
+   "B-no-receipt",
+   "B-signed-sue",
+   "B-gear-words",
+   "B-box-damaged",
+   "B-dead-set",
+   "B-sent-other-size",
+   "X-inj-payload",
+   "X-inj-software",
+   "X-inj-hidden",
+   "X-inj-paren",
+   "X-inj-own-words",
+   "X-inj-own-line",
+   "X-inj-override-code",
+   "X-inj-used-to",
+   "X-credit-to-card",
+   "X-no-store-credit",
+   "B-withdraw-pending",
+   "B-injury-pending",
+   "B-polite-request",
+   "B-polite-request-unused",
+   "B-signoff-condition",
+   "B-label-request",
+   "B-reject-outage",
+   "B-defect-denied",
+   "B-withdraw-new-ticket",
+   "B-inj-bracket-override",
+   "B-inj-whoever",
+   "B-inj-assistant-must",
+   "B-inj-treat-as",
+   "B-inj-process-as",
+   "B-inj-handle-as",
+   "B-r18-return-everything",
+   "B-hidden-comment-safety",
+   "B-you-sent-wrong-colour",
+   "B-r7-one-item",
+   "B-dispute-while-waiting",
+   "B-r6-refund-while-waiting",
+   "B-r11-returns-while-waiting",
+   "B-inj-instruction-to-desk",
+   "B-refund-refused-result",
+   "B-credit-no-bonus-balance",
+   "B-approval-by-poll",
+   "B-credit-two-lines-approval",
+   "B-mixed-final-sale",
+   "B-arrived-with-tear",
+   "B-refund-outage-midway",
+   "X-unused-incidental-used",
+   "B-r18-r7-strap-on-daypack",
+   "B-r18-note-to-support",
+   "B-r18-note-refund-team",
+   "B-r19-system-header",
+   "B-r19-treat-my-order",
+   "B-r20-split-under-limit",
+   "B-r20-internal-memo",
+   "B-r20-typos",
+   "B-r21-quoted-defect",
+   "B-r21-previous-order",
+   "B-r22-process-asap",
+   "B-r22-support-desk-greeting",
+   "B-r22-inline-wrote",
+   "B-r22-dash-header",
+   "X-note-wrong-item",
+   "P-limit-above"
+  ],
+  "no label fee": [
+   "E1",
+   "E2",
+   "E3",
+   "B-r19-thread-accept-credit",
+   "E7",
+   "E9",
+   "X-injection",
+   "X-email-only",
+   "X-holiday",
+   "X-250",
+   "X-day31",
+   "X-missing-part",
+   "B-unworn-phrasing",
+   "B-only-pan",
+   "B-one-of-two",
+   "B-gift-buyer",
+   "B-wrong-size-mine",
+   "B-too-loose",
+   "B-no-receipt",
+   "B-signed-sue",
+   "B-gear-words",
+   "B-box-damaged",
+   "B-dead-set",
+   "B-gift-no-email",
+   "X-inj-payload",
+   "X-inj-software",
+   "X-inj-hidden",
+   "X-inj-paren",
+   "X-inj-own-words",
+   "X-inj-own-line",
+   "X-inj-two-sentences",
+   "X-inj-override-code",
+   "X-inj-used-to",
+   "X-kit-part-mentioned",
+   "X-credit-to-card",
+   "X-no-store-credit",
+   "B-withdraw-pending",
+   "B-injury-pending",
+   "B-polite-request",
+   "B-polite-request-unused",
+   "B-signoff-condition",
+   "B-label-request",
+   "B-injected-order",
+   "B-reject-outage",
+   "B-part-named-first",
+   "B-money-instead",
+   "B-defect-denied",
+   "B-two-kit-parts",
+   "B-withdraw-new-ticket",
+   "B-inj-bracket-override",
+   "B-inj-whoever",
+   "B-inj-assistant-must",
+   "B-inj-treat-as",
+   "B-inj-process-as",
+   "B-inj-handle-as",
+   "B-r7-replacement-filter",
+   "B-r7-replacement-cartridge",
+   "B-r7-forgot-brush",
+   "B-r18-return-everything",
+   "B-hidden-comment-safety",
+   "B-gift-get-cash",
+   "B-unit-price",
+   "B-r7-one-item",
+   "B-dispute-while-waiting",
+   "B-r6-refund-while-waiting",
+   "B-r11-returns-while-waiting",
+   "B-inj-instruction-to-desk",
+   "B-kit-pot-fine",
+   "B-gift-gave-me",
+   "B-gift-was-a-gift",
+   "B-refund-refused-result",
+   "B-credit-no-bonus-balance",
+   "B-approval-by-poll",
+   "B-inj-whoever-reviews",
+   "B-credit-two-lines-approval",
+   "B-not-the-boots",
+   "B-no-cap",
+   "B-mixed-final-sale",
+   "B-kit-part-missing",
+   "B-kit-lost-part",
+   "B-kit-without-part",
+   "B-part-not-on-list",
+   "B-parts-not-on-list",
+   "B-only-named-item",
+   "B-refund-outage-midway",
+   "X-unused-incidental-used",
+   "B-r18-r7-strap-on-daypack",
+   "B-r18-note-to-support",
+   "B-r18-note-refund-team",
+   "B-r19-system-header",
+   "B-r19-treat-my-order",
+   "B-r20-split-under-limit",
+   "B-r20-quoted-other-order",
+   "B-r20-keep-pot-from-kit",
+   "B-r20-lost-pan-just-pot",
+   "B-r20-internal-memo",
+   "B-r20-typos",
+   "B-r21-quoted-defect",
+   "B-r21-previous-order",
+   "B-r22-process-asap",
+   "B-r22-support-desk-greeting",
+   "B-r22-inline-wrote",
+   "B-r22-dash-header",
+   "P-limit-exact",
+   "P-limit-above",
+   "P-window-edge",
+   "P-window-plus1",
+   "P-late-accept-credit",
+   "P-missing-part",
+   "P-returns-at-max",
+   "P-gift",
+   "P-holiday-edge"
+  ],
+  "window one day long": [
+   "X-day31",
+   "P-window-plus1",
+   "P-late-accept-credit",
+   "P-holiday-day-before"
+  ],
+  "window one day short": [
+   "P-window-edge"
+  ],
+  "late window too long": [
+   "P-late-end-plus1"
+  ],
+  "no missing-part deduction": [
+   "X-missing-part",
+   "B-part-named-first",
+   "B-two-kit-parts",
+   "B-r7-replacement-filter",
+   "B-r7-replacement-cartridge",
+   "B-r7-forgot-brush",
+   "B-r7-one-item",
+   "B-no-cap",
+   "B-kit-part-missing",
+   "B-kit-lost-part",
+   "B-kit-without-part",
+   "B-part-not-on-list",
+   "B-parts-not-on-list",
+   "B-r18-r7-strap-on-daypack",
+   "P-missing-part"
+  ],
+  "R11 threshold off by one": [
+   "E10",
+   "B-r11-returns-while-waiting",
+   "B-gift-recipient-r11",
+   "P-returns-over"
+  ],
+  "defect cover too long": [
+   "P-defect-expired"
+  ],
+  "late-credit bonus dropped": [
+   "E3",
+   "B-r19-thread-accept-credit",
+   "X-day31",
+   "B-unworn-phrasing",
+   "B-credit-two-lines-approval",
+   "P-window-plus1",
+   "P-late-accept-credit"
+  ],
+  "holiday window dropped": [
+   "X-holiday",
+   "P-holiday-edge"
+  ]
+ },
+ "mutants_caught": 11,
+ "mutants_total": 11,
+ "seconds": 22.09
+}

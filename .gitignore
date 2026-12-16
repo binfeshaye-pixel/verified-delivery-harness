@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+/data/
+/deployments/
+# each product is its own git repository, made by the harness (the rehearsals keep theirs as bundles under
+# rehearsals/*/products/, which are tracked)
+/products/
+# raw world traces can hold tokens in args; keep them local. Gate records (which checks ran, which
+# planted bugs were caught) and builder transcripts (scanned for the checks' canaries) are evidence and are kept.
+runs/*
+!runs/*/
+runs/*/*
+!runs/gate/*
+!runs/*/builder/
+# secrets never belong here (endpoint secret, GitHub token, .env files)
+*secret*.txt
+*token*.txt
+.env
+.env.*

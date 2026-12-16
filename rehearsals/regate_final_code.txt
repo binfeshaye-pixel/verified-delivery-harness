@@ -1,0 +1,13 @@
+$ python tools/regate_rehearsals.py rehearsals/pine-valley-2026-12-15 rehearsals/tool-library-2026-12-15
+pine-valley-2026-12-15 pine-valley-bike-rentals-app v1 11d54e0a: pass 38/38 checks, 10/12 planted bugs caught, 0 set aside, arbiter-dropped none, requirements not tested: none
+pine-valley-2026-12-15 pine-valley-bike-rentals-app v2 5f2f4c48: pass 71/71 checks, 11/12 planted bugs caught, 0 set aside, arbiter-dropped ['v2-gap-C25'], requirements not tested: none
+tool-library-2026-12-15 riverside-tool-library-app v1 20575c4a: pass 36/36 checks, 9/12 planted bugs caught, 0 set aside, arbiter-dropped none, requirements not tested: none
+tool-library-2026-12-15 riverside-tool-library-app v2 5b61b78a: pass 89/89 checks, 8/12 planted bugs caught, 0 set aside, arbiter-dropped none, requirements not tested: none
+tool-library-2026-12-15 riverside-tool-library-app v3 1ef6f0ac: pass 111/111 checks, 8/12 planted bugs caught, 0 set aside, arbiter-dropped none, requirements not tested: none
+
+$ python tools/regate_rehearsals.py --rejudge rehearsals/pine-valley-2026-12-15 rehearsals/tool-library-2026-12-15   # also runs the checks the arbiter dropped
+pine-valley-2026-12-15 pine-valley-bike-rentals-app v1 11d54e0a: pass 38/38 checks, 10/12 planted bugs caught, 0 set aside, arbiter-dropped none, requirements not tested: none
+pine-valley-2026-12-15 pine-valley-bike-rentals-app v2 5f2f4c48: pass 72/72 checks, 11/12 planted bugs caught, 0 set aside, arbiter-dropped none, requirements not tested: none
+tool-library-2026-12-15 riverside-tool-library-app v1 20575c4a: pass 36/36 checks, 9/12 planted bugs caught, 0 set aside, arbiter-dropped none, requirements not tested: none
+tool-library-2026-12-15 riverside-tool-library-app v2 5b61b78a: pass 89/89 checks, 8/12 planted bugs caught, 0 set aside, arbiter-dropped none, requirements not tested: none
+tool-library-2026-12-15 riverside-tool-library-app v3 1ef6f0ac: pass 111/111 checks, 8/12 planted bugs caught, 0 set aside, arbiter-dropped none, requirements not tested: none

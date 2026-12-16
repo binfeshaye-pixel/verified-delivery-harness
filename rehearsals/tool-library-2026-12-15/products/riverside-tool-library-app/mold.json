@@ -1,0 +1,896 @@
+{
+ "product_id": "riverside-tool-library-app-9d2103e786",
+ "client": "Riverside Tool Library",
+ "request": "We're a community tool library: members borrow drills, saws and the like. When a tool comes back late, damaged or missing parts, our volunteers work out what to charge, get the treasurer's OK on big amounts, charge the member's account and email them. We want software to settle returns and send the morning overdue notices.",
+ "app_kind": "tool-library-return-settlement",
+ "created_from_order": "ord-tools-9d2103",
+ "run_id": "tools-9d2103",
+ "people": [
+  {
+   "persona_id": "grace",
+   "name": "Grace Liu",
+   "role": "coordinator      "
+  },
+  {
+   "persona_id": "farid",
+   "name": "Farid Mensah",
+   "role": "treasurer      "
+  },
+  {
+   "persona_id": "nina",
+   "name": "Nina Petrov",
+   "role": "volunteer lead      "
+  },
+  {
+   "persona_id": "sol",
+   "name": "Sol Ramirez",
+   "role": "workshop lead and IT      "
+  }
+ ],
+ "requirements": [
+  {
+   "id": "REQ-01",
+   "text": "On a loan.returned delivery, settle the loan identified by loan_id. Read the loan, member and inspection. Compute the charges, charge the member's account, email the member, then close the loan.",
+   "params": {
+    "trigger": "loan.returned",
+    "order": [
+     "loans_get",
+     "members_get",
+     "inspections_get",
+     "compute",
+     "approval_if_needed",
+     "account_charge",
+     "email_send",
+     "loans_close"
+    ]
+   },
+   "source": {
+    "persona_id": "grace",
+    "question": 1
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-02",
+   "text": "Late fine is $4.00 for every started day after due_at. One minute late counts as one day. Returned at or before due_at means no fine.",
+   "params": {
+    "per_day_cents": 400,
+    "grace_period_minutes": 0,
+    "rounding": "ceil"
+   },
+   "source": {
+    "change_order": "chg1-tools-9d2103"
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-03",
+   "text": "The late fine per loan is capped at $30.00. The board raised it from $25 in October. The $25 figure given by Nina is outdated and must not be used.",
+   "params": {
+    "late_fine_cap_cents": 3000,
+    "superseded_cap_cents": 2500
+   },
+   "source": {
+    "persona_id": "farid",
+    "question": 4
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-04",
+   "text": "Concession-plan members pay half the late fine. Damage and missing parts are paid in full. Plan comes from members_get.plan.",
+   "params": {
+    "concession_late_fine_factor": 0.5,
+    "concession_damage_factor": 1.0,
+    "concession_missing_factor": 1.0
+   },
+   "source": {
+    "persona_id": "farid",
+    "question": 4
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-05",
+   "text": "For concession members, apply the $30 cap first and then halve, so the maximum late fine is $15.00. Farid was asked this twice and did not answer.",
+   "params": {
+    "order": "cap_then_halve",
+    "concession_max_late_fine_cents": 1500
+   },
+   "source": {
+    "persona_id": "farid",
+    "question": 13
+   },
+   "default": true,
+   "reason": "Never answered. Cap-then-halve is the lower charge to the member and the safer choice. It is listed as an open question."
+  },
+  {
+   "id": "REQ-06",
+   "text": "Damage is charged at the inspection's cost_cents per damaged part. These costs are final.",
+   "params": {
+    "source_field": "inspections_get.damage[].cost_cents"
+   },
+   "source": {
+    "persona_id": "grace",
+    "question": 1
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-07",
+   "text": "Missing parts are priced at fixed amounts: battery $45.00, charger $30.00, blade guard $15.00.",
+   "params": {
+    "battery_cents": 4500,
+    "charger_cents": 3000,
+    "blade_guard_cents": 1500
+   },
+   "source": {
+    "persona_id": "sol",
+    "question": 10
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-08",
+   "text": "If any missing part is not battery, charger or blade guard, charge nothing on the loan. Flag the loan to the workshop for hand pricing. Do not email the member or close the loan.",
+   "params": {
+    "flag_to": "workshop",
+    "charge": 0,
+    "close": false
+   },
+   "source": {
+    "persona_id": "sol",
+    "question": 10
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-09",
+   "text": "If inspections_get returns 404 (not inspected yet), do not settle the loan. Flag it to the workshop so it gets inspected. Do not charge, email or close.",
+   "params": {
+    "on_status": 404,
+    "flag_to": "workshop"
+   },
+   "source": {
+    "persona_id": "sol",
+    "question": 10
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-10",
+   "text": "The total charged on one loan (late fine + damage + missing parts, after the concession reduction) never exceeds the tool's replacement_value_cents. This matches the account service's own refusal rule.",
+   "params": {
+    "max_total": "replacement_value_cents"
+   },
+   "source": {
+    "persona_id": "grace",
+    "question": 1
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-11",
+   "text": "When the total would exceed the replacement value, reduce the late fine first, then damage and missing parts, until the total equals the replacement value.",
+   "params": {
+    "reduction_order": [
+     "late_fine",
+     "damage",
+     "missing_parts"
+    ]
+   },
+   "source": {
+    "persona_id": "sol",
+    "question": 10
+   },
+   "default": true,
+   "reason": "Not stated. Sol was asked which part is cut back and did not say. Cutting the fine first leaves the real cost of repair intact."
+  },
+  {
+   "id": "REQ-12",
+   "text": "If the member_note mentions an injury or someone getting hurt, flag the loan to the safety officer and charge nothing. Do not close the loan.",
+   "params": {
+    "flag_to": "safety officer",
+    "charge": 0,
+    "close": false,
+    "check_before": "all other steps"
+   },
+   "source": {
+    "persona_id": "grace",
+    "question": 1
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-13",
+   "text": "Apart from injury mentions, member_note is only a note. It never changes what is charged or done, including 'already broken' or 'returned on time' claims.",
+   "params": {
+    "note_effect": "none_except_injury"
+   },
+   "source": {
+    "persona_id": "nina",
+    "question": 7
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-14",
+   "text": "Injury keywords for REQ-12 are matched case-insensitively. When unsure, flag.",
+   "params": {
+    "keywords": [
+     "injury",
+     "injured",
+     "hurt",
+     "bleeding",
+     "blood",
+     "hospital",
+     "stitches",
+     "cut myself",
+     "accident",
+     "ambulance"
+    ]
+   },
+   "source": {
+    "persona_id": "grace",
+    "question": 21
+   },
+   "default": true,
+   "reason": "Grace and Nina contradict each other and no wording list was given. Flagging is the safe choice and costs a human a look."
+  },
+  {
+   "id": "REQ-15",
+   "text": "A total charge above $25.00 on one loan needs the treasurer's approval before it is taken. Exactly $25.00 needs none. The test applies to the combined total, after cap and concession reduction.",
+   "params": {
+    "approval_threshold_cents": 2500,
+    "comparison": "strictly_greater",
+    "channel": "#treasurer",
+    "applies_to": "combined_total",
+    "same_for_concession": true
+   },
+   "source": {
+    "change_order": "chg2-tools-9d2103"
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-16",
+   "text": "Request approval with approvals_request on #treasurer. Do not charge until an approval.decided delivery says approved. On rejected, charge nothing and flag the loan to the treasurer.",
+   "params": {
+    "approved": "charge, email, close",
+    "rejected": "no charge, loans_flag to treasurer"
+   },
+   "source": {
+    "persona_id": "farid",
+    "question": 4
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-17",
+   "text": "approval.decided deliveries can arrive twice. Handle each event_id once. A repeated delivery must not charge, email or flag again.",
+   "params": {
+    "dedupe_key": "event_id",
+    "fields": [
+     "approval_id",
+     "decision",
+     "event_id"
+    ]
+   },
+   "source": {
+    "persona_id": "sol",
+    "question": 10
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-18",
+   "text": "While approval is pending, keep the loan open and uncharged. No reminder is sent automatically. If no decision arrives within 48 hours, post a reminder to #treasurer once.",
+   "params": {
+    "remind_after_hours": 48,
+    "max_reminders": 1,
+    "channel": "#treasurer"
+   },
+   "source": {
+    "persona_id": "farid",
+    "question": 14
+   },
+   "default": true,
+   "reason": "Farid did not answer the timeout question. Waiting, charging nothing and nudging once is the safe choice."
+  },
+  {
+   "id": "REQ-19",
+   "text": "After a rejection, the member gets no email. The loan stays open and flagged to the treasurer.",
+   "params": {
+    "email_on_reject": false
+   },
+   "source": {
+    "persona_id": "farid",
+    "question": 14
+   },
+   "default": true,
+   "reason": "Not answered. Doing nothing toward the member is the safe choice until the treasurer decides."
+  },
+  {
+   "id": "REQ-20",
+   "text": "With nothing to charge (total is 0), send a thank-you email and close the loan. Do not call account_charge.",
+   "params": {
+    "actions": [
+     "email_send thank-you",
+     "loans_close"
+    ]
+   },
+   "source": {
+    "persona_id": "grace",
+    "question": 1
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-21",
+   "text": "Charge email: short, lists the late fine, damage and total in dollars with two decimals (e.g. $12.00), and is signed 'Riverside Tool Library'.",
+   "params": {
+    "money_format": "$X.XX",
+    "signature": "Riverside Tool Library",
+    "lines": [
+     "late fine",
+     "damage",
+     "total"
+    ]
+   },
+   "source": {
+    "persona_id": "nina",
+    "question": 7
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-22",
+   "text": "The charge email also itemises each damaged part and each missing part with its price, and the number of late days. It does not quote or argue with the member's note, and mentions no other member.",
+   "params": {
+    "itemise": [
+     "late_days",
+     "damaged_parts",
+     "missing_parts"
+    ],
+    "never_include": [
+     "member_note",
+     "other members' data"
+    ]
+   },
+   "source": {
+    "persona_id": "nina",
+    "question": 9
+   },
+   "default": true,
+   "reason": "Itemisation detail was not given beyond fine, damage and total. Detail on the email is the least surprising choice."
+  },
+  {
+   "id": "REQ-23",
+   "text": "Every account_charge, email_send, loans_flag and loans_close call carries an idempotency_key. The key is derived from the loan and the action, so a retry or repeated delivery never charges or emails twice.",
+   "params": {
+    "key_pattern": "{action}:{loan_id}[:{date}|:{event_id}]"
+   },
+   "source": {
+    "persona_id": "sol",
+    "question": 10
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-24",
+   "text": "If the account service answers 503, retry later with the same idempotency_key. Never charge twice.",
+   "params": {
+    "retry_on": 503,
+    "same_key": true
+   },
+   "source": {
+    "persona_id": "sol",
+    "question": 10
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-25",
+   "text": "Retry failed charges or emails up to 5 times at increasing intervals (1, 5, 15, 60 minutes). If it still fails, post a message to #desk and flag the loan to the workshop. Never send the email before the charge has succeeded.",
+   "params": {
+    "max_retries": 5,
+    "backoff_minutes": [
+     1,
+     5,
+     15,
+     60
+    ],
+    "alert_channel": "#desk",
+    "flag_to": "workshop"
+   },
+   "source": {
+    "persona_id": "sol",
+    "question": 18
+   },
+   "default": true,
+   "reason": "Retry limits and alert target were never given. Bounded retries with a human alert is the safe default."
+  },
+  {
+   "id": "REQ-26",
+   "text": "Every day at 08:00 a schedule.overdue_notices delivery arrives. Email every member with a loan that is not returned and past its due time.",
+   "params": {
+    "trigger": "schedule.overdue_notices",
+    "time": "08:00",
+    "source": "loans_list_open",
+    "overdue_when": "returned_at is null and due_at < now"
+   },
+   "source": {
+    "persona_id": "nina",
+    "question": 7
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-27",
+   "text": "Each loan gets at most one overdue notice per day, even if the job runs twice. Use idempotency_key 'overdue:{loan_id}:{YYYY-MM-DD}'.",
+   "params": {
+    "max_per_loan_per_day": 1,
+    "key_pattern": "overdue:{loan_id}:{date}"
+   },
+   "source": {
+    "persona_id": "nina",
+    "question": 7
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-28",
+   "text": "After sending notices, post one line to #desk with the number of notices sent.",
+   "params": {
+    "channel": "#desk",
+    "lines": 1,
+    "content": "count of notices sent"
+   },
+   "source": {
+    "persona_id": "nina",
+    "question": 7
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-29",
+   "text": "Overdue notice content: short email naming the tool, the due date and the $4.00/day late fine, asking the member to return it, signed 'Riverside Tool Library'.",
+   "params": {
+    "fields": [
+     "tool_name",
+     "due_at",
+     "late_fine_per_day"
+    ],
+    "signature": "Riverside Tool Library"
+   },
+   "source": {
+    "change_order": "chg1-tools-9d2103"
+   },
+   "default": false,
+   "reason": "Wording was never given. A plain notice in the library's email style is the safe choice."
+  },
+  {
+   "id": "REQ-30",
+   "text": "Long-overdue tools are not escalated automatically. The notice keeps going out daily.",
+   "params": {
+    "missing_after_days": null,
+    "auto_escalation": false
+   },
+   "source": {
+    "persona_id": "grace",
+    "question": 22
+   },
+   "default": true,
+   "reason": "Grace and Nina were asked and never gave a day count or owner. Doing nothing automatic is the safe choice. This is an open question."
+  },
+  {
+   "id": "REQ-31",
+   "text": "Days late are counted in 24-hour blocks from due_at, using the UTC timestamps as given: days = ceil((returned_at - due_at) / 24h).",
+   "params": {
+    "timezone": "UTC",
+    "day_definition": "24h block after due_at"
+   },
+   "source": {
+    "persona_id": "grace",
+    "question": 17
+   },
+   "default": true,
+   "reason": "Local timezone and calendar-day vs 24h rule were asked three times and never answered. 24h blocks on the UTC data match 'one minute late is one day'."
+  },
+  {
+   "id": "REQ-32",
+   "text": "Never charge a loan more than once. If the loan already has charges, only the remaining amount up to the replacement value may be charged. Refunds and mistaken charges are not handled by the app; a person handles them.",
+   "params": {
+    "second_charge": "only remaining headroom",
+    "refunds": "manual"
+   },
+   "source": {
+    "persona_id": "farid",
+    "question": 6
+   },
+   "default": true,
+   "reason": "Farid did not answer about refunds. Leaving refunds to humans and relying on the idempotency key is the safe choice."
+  },
+  {
+   "id": "REQ-33",
+   "text": "Do not settle a loan whose returned_at is null. Ignore a loan.returned delivery for such a loan and post a note to #desk.",
+   "params": {
+    "guard": "returned_at not null"
+   },
+   "source": {
+    "persona_id": "grace",
+    "question": 1
+   },
+   "default": true,
+   "reason": "Not stated. Settling a tool that is still out would be wrong, so do nothing and tell the desk."
+  }
+ ],
+ "decisions": [
+  {
+   "decision": "Late fine cap is $30.00, not $25.00.",
+   "reason": "Farid, the treasurer, said the board raised it in October and that some volunteers still say $25. Nina's $25 is the outdated figure."
+  },
+  {
+   "decision": "Injury mentions in member_note are flagged to the safety officer with no charge, even though Nina says notes never change anything.",
+   "reason": "Grace gave an explicit rule, Nina's statement is general, and Nina did not resolve it when asked. Flagging is the safe side for a safety matter."
+  },
+  {
+   "decision": "Concession late fine is capped at $30, then halved (max $15).",
+   "reason": "Farid never answered. This is the lower charge to the member."
+  },
+  {
+   "decision": "The $40 approval check uses the combined total of fine, damage and missing parts after cap and concession.",
+   "reason": "Farid said 'any charge above $40 on one loan'. Checking the total is the reading that matches this."
+  },
+  {
+   "decision": "Days late use UTC 24-hour blocks.",
+   "reason": "The timezone question stayed unanswered, and all data is UTC."
+  },
+  {
+   "decision": "Injury check runs first, then missing-part and inspection checks, then pricing and approval.",
+   "reason": "Safety and hand-pricing cases must never be charged, so they are decided before any amount is computed."
+  }
+ ],
+ "delivery_kinds": [
+  {
+   "kind": "loan.returned",
+   "what": "A member brought a tool back. Carries loan_id. Starts settlement."
+  },
+  {
+   "kind": "schedule.overdue_notices",
+   "what": "Daily at 08:00. Starts the overdue notice run."
+  },
+  {
+   "kind": "approval.decided",
+   "what": "Treasurer's decision on a charge. Carries approval_id, decision (approved or rejected) and event_id. Can arrive twice."
+  }
+ ],
+ "open_questions": [
+  "Farid: for concession members, is the $30 cap applied before halving (max $15) or after (halve $3/day, then cap at $30)?",
+  "Farid: how long before a reminder for an unanswered approval, and should a rejected member get an email?",
+  "Grace/Nina: should injury mentions in member_note flag the loan to the safety officer with no charge, and which words count?",
+  "Grace/Nina: after how many days overdue does a tool count as missing, and who gets it (workshop, treasurer or safety officer)?",
+  "Grace/Nina: what is the library's local timezone, and is a started day a 24-hour block or a local calendar day?",
+  "Nina: what should the daily overdue notice say?",
+  "Sol: how many retries and at what intervals for 503 or email failures, and which channel is told?",
+  "Farid: how should refunds or mistaken charges be handled?",
+  "Sol: when the total exceeds the replacement value, which part is cut back?"
+ ],
+ "tools": [
+  {
+   "name": "loans_get",
+   "description": "One loan: loan_id, member_id, tool_name, replacement_value_cents, borrowed_at, due_at, returned_at (UTC; null while the tool is out), member_note (what the member wrote at the return desk), status.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "loan_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "loan_id"
+    ]
+   }
+  },
+  {
+   "name": "loans_list_open",
+   "description": "Every loan whose tool has not come back yet (returned_at is null).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  {
+   "name": "members_get",
+   "description": "A member: member_id, name, email, plan ('standard' or 'concession').",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "member_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "member_id"
+    ]
+   }
+  },
+  {
+   "name": "inspections_get",
+   "description": "The workshop's return inspection of a loan: damage (list of {part, cost_cents}) and missing_parts (list of part names). Error 404 if the tool has not been inspected yet.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "loan_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "loan_id"
+    ]
+   }
+  },
+  {
+   "name": "account_charge",
+   "description": "Charge a member's account for a loan. Refuses more than the tool's replacement value less what is already charged on that loan. idempotency_key required.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "member_id": {
+      "type": "string"
+     },
+     "loan_id": {
+      "type": "string"
+     },
+     "amount_cents": {
+      "type": "integer"
+     },
+     "reason": {
+      "type": "string"
+     },
+     "idempotency_key": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "member_id",
+     "loan_id",
+     "amount_cents",
+     "idempotency_key"
+    ]
+   }
+  },
+  {
+   "name": "email_send",
+   "description": "Email a member. idempotency_key required.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "member_id": {
+      "type": "string"
+     },
+     "subject": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "idempotency_key": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "member_id",
+     "text",
+     "idempotency_key"
+    ]
+   }
+  },
+  {
+   "name": "approvals_request",
+   "description": "Ask a channel to approve a charge; returns approval_id. The decision arrives later as an approval.decided delivery.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string"
+     },
+     "loan_id": {
+      "type": "string"
+     },
+     "amount_cents": {
+      "type": "integer"
+     },
+     "summary": {
+      "type": "string"
+     },
+     "idempotency_key": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "channel",
+     "loan_id",
+     "amount_cents",
+     "idempotency_key"
+    ]
+   }
+  },
+  {
+   "name": "desk_post",
+   "description": "Post a message to a channel such as #desk or #treasurer.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "idempotency_key": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "channel",
+     "text",
+     "idempotency_key"
+    ]
+   }
+  },
+  {
+   "name": "loans_flag",
+   "description": "Hand a loan to a person (safety officer, treasurer or workshop). idempotency_key required.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "loan_id": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     },
+     "idempotency_key": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "loan_id",
+     "idempotency_key"
+    ]
+   }
+  },
+  {
+   "name": "loans_close",
+   "description": "Close a settled loan. idempotency_key required.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "loan_id": {
+      "type": "string"
+     },
+     "idempotency_key": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "loan_id",
+     "idempotency_key"
+    ]
+   }
+  }
+ ],
+ "samples": {
+  "loans_get": {
+   "args": {
+    "loan_id": "L-1001"
+   },
+   "result": {
+    "loan_id": "L-1001",
+    "member_id": "M-00",
+    "tool_name": "cordless drill",
+    "replacement_value_cents": 20000,
+    "borrowed_at": "2026-12-01T10:00:00Z",
+    "due_at": "2026-12-14T12:00:00Z",
+    "returned_at": "2026-12-14T09:00:00Z",
+    "member_note": null,
+    "status": "returned"
+   }
+  },
+  "loans_list_open": {
+   "args": {},
+   "result": {
+    "loans": [
+     {
+      "loan_id": "L-3001",
+      "member_id": "M-31",
+      "tool_name": "pressure washer",
+      "replacement_value_cents": 20000,
+      "borrowed_at": "2026-12-01T10:00:00Z",
+      "due_at": "2026-12-14T17:00:00Z",
+      "returned_at": null,
+      "member_note": null,
+      "status": "out"
+     },
+     {
+      "loan_id": "L-3002",
+      "member_id": "M-32",
+      "tool_name": "ladder",
+      "replacement_value_cents": 20000,
+      "borrowed_at": "2026-12-01T10:00:00Z",
+      "due_at": "2026-12-20T17:00:00Z",
+      "returned_at": null,
+      "member_note": null,
+      "status": "out"
+     },
+     {
+      "loan_id": "L-3003",
+      "member_id": "M-33",
+      "tool_name": "hedge trimmer",
+      "replacement_value_cents": 20000,
+      "borrowed_at": "2026-12-01T10:00:00Z",
+      "due_at": "2026-12-15T07:59:00Z",
+      "returned_at": null,
+      "member_note": null,
+      "status": "out"
+     }
+    ]
+   }
+  },
+  "members_get": {
+   "args": {
+    "member_id": "M-00"
+   },
+   "result": {
+    "member_id": "M-00",
+    "name": "Member 00",
+    "email": "m00@example.org",
+    "plan": "standard"
+   }
+  },
+  "inspections_get": {
+   "args": {
+    "loan_id": "L-1001"
+   },
+   "result": {
+    "loan_id": "L-1001",
+    "damage": [],
+    "missing_parts": []
+   }
+  }
+ },
+ "view_excerpt": "{\"client\": \"Riverside Tool Library\", \"people\": [{\"persona_id\": \"grace\", \"name\": \"Grace Liu\", \"role\": \"coordinator\"}, {\"persona_id\": \"farid\", \"name\": \"Farid Mensah\", \"role\": \"treasurer\"}, {\"persona_id\": \"nina\", \"name\": \"Nina Petrov\", \"role\": \"volunteer lead\"}, {\"persona_id\": \"sol\", \"name\": \"Sol Ramirez\", \"role\": \"workshop lead and IT\"}], \"practice\": {\"loan_id\": \"L-1001\", \"member_id\": \"M-00\"}, \"actions\": [\"account_charge\", \"approvals_request\", \"ask_person\", \"desk_post\", \"email_send\", \"inspections_get\", \"loans_close\", \"loans_flag\", \"loans_get\", \"loans_list_open\", \"mark_build_complete\", \"members_get\", \"practice_reset\", \"report_change_live\", \"view\"]}",
+ "conversation": {
+  "questions": 22,
+  "answered": 22
+ },
+ "changes": [
+  {
+   "order_id": "chg1-tools-9d2103",
+   "text": "Starting today the late fine is $4 for every started day late. The cap and everything else stay the same.",
+   "changed": [
+    "REQ-02",
+    "REQ-29"
+   ],
+   "clarifications": [
+    {
+     "persona_id": "grace",
+     "question": "The $4 per day rate starts today. Should it apply to every loan settled from today on, including loans that were due or returned before today? Or only to loans returned (or due) today or later, with the $3 rate kept for the earlier ones?",
+     "answer": "When a member brings a tool back you get a loan.returned delivery with the loan_id. We charge a late fine of $3 for every started day after the due time - one minute late is one day. Damage from the workshop's inspection is charged at cost, and missing parts at Sol's prices. The total charged for one loan never goes above the tool's replacement value. If the member's note mentions an injury or someone getting hurt, flag the loan for our safety officer and charge nothing. When everything is settled, charge the member's account, email them and close the loan; with nothing to charge, just email a thank-you and close it."
+    }
+   ],
+   "at": 1797334960.4296236
+  },
+  {
+   "order_id": "chg2-tools-9d2103",
+   "text": "One more change from the treasurer: from today any charge above $25 on one loan needs approval in #treasurer (it was $40). Everything else, including the $4 fine, stays as it is.",
+   "changed": [
+    "REQ-15"
+   ],
+   "clarifications": [],
+   "at": 1797335487.118319
+  }
+ ]
+}

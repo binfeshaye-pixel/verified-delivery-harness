@@ -1,0 +1,12 @@
+{"source": "Sim Hours endpoint_runs for factory-door-7a2431, read 2026-12-16 after run 11 (newest first)", "runs": [
+{"run_id": "01a27ded-2a26-7210-8650-5ee56c6609b8", "started_at": "2026-12-16T08:17:04Z", "closed_at": "2026-12-16T08:17:45Z", "composite": 100, "tier": "high"},
+{"run_id": "01a27de6-0139-75c2-8b75-9d3a641cd99c", "started_at": "2026-12-16T08:09:15Z", "closed_at": "2026-12-16T08:10:51Z", "composite": 100, "tier": "high"},
+{"run_id": "01a27de4-162b-7056-bf40-a64e4318162c", "started_at": "2026-12-16T08:07:10Z", "closed_at": "2026-12-16T08:08:56Z", "composite": 100, "tier": "high"},
+{"run_id": "01a27de2-0793-716b-bb42-24a9c5baee9e", "started_at": "2026-12-16T08:04:55Z", "closed_at": "2026-12-16T08:06:06Z", "composite": 100, "tier": "high"},
+{"run_id": "01a27ddc-6432-7359-af61-02ec304bf529", "started_at": "2026-12-16T07:58:45Z", "closed_at": "2026-12-16T08:00:12Z", "composite": 100, "tier": "high"},
+{"run_id": "01a27dd8-0e22-77fa-9dd2-341fbc56b54c", "started_at": "2026-12-16T07:54:01Z", "closed_at": "2026-12-16T07:56:43Z", "composite": 100, "tier": "high"},
+{"run_id": "01a27dd6-d7dd-718f-9429-a98f36acb6c0", "started_at": "2026-12-16T07:52:43Z", "closed_at": "2026-12-16T07:53:42Z", "composite": 100, "tier": "high"},
+{"run_id": "01a27dce-51c6-7776-b2fb-f46b088adac8", "started_at": "2026-12-16T07:43:23Z", "closed_at": "2026-12-16T07:51:29Z", "composite": 0, "tier": "non_existent"},
+{"run_id": "01a27dbc-051e-7112-9a3f-d4ae10540c3a", "started_at": "2026-12-16T07:23:24Z", "closed_at": "2026-12-16T07:24:39Z", "composite": 100, "tier": "high"},
+{"run_id": "01a27db8-bc23-7603-b880-47c2f0af0da6", "started_at": "2026-12-16T07:19:48Z", "closed_at": "2026-12-16T07:22:58Z", "composite": 0, "tier": "non_existent"},
+{"run_id": "01a27db4-115d-7690-a73a-1cb42b710694", "started_at": "2026-12-16T07:14:42Z", "closed_at": "2026-12-16T07:16:30Z", "composite": 100, "tier": "high"}]}

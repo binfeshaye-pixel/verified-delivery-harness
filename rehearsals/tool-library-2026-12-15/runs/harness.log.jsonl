@@ -1,0 +1,14 @@
+{"ts": 1797334353.6523015, "event": "listening", "port": 49205, "secret_set": true}
+{"ts": 1797334356.3924353, "event": "order_received", "order_id": "ord-tools-9d2103", "kind": "new_product", "product_id": "riverside-tool-library-app-9d2103e786", "run_id": "tools-9d2103"}
+{"ts": 1797334356.7180748, "event": "probe", "tools": ["loans_get", "loans_list_open", "members_get", "inspections_get"]}
+{"ts": 1797334884.8247492, "event": "switched", "product_id": "riverside-tool-library-app-9d2103e786", "version": "1", "previous": null, "track": "agent"}
+{"ts": 1797334884.8599544, "event": "live", "product_id": "riverside-tool-library-app-9d2103e786", "version": "1", "track": "agent"}
+{"ts": 1797334941.0948462, "event": "order_received", "order_id": "chg1-tools-9d2103", "kind": "change", "product_id": "riverside-tool-library-app-9d2103e786", "run_id": "tools-9d2103"}
+{"ts": 1797335446.6540058, "event": "switched", "product_id": "riverside-tool-library-app-9d2103e786", "version": "2", "previous": "1", "track": "agent"}
+{"ts": 1797335446.6926255, "event": "change_live", "product_id": "riverside-tool-library-app-9d2103e786", "version": "2", "changed": ["REQ-02", "REQ-29"], "track": "agent"}
+{"ts": 1797335453.3551342, "event": "delivery_retry", "key": "riverside-tool-library-app-9d2103e786:rq-60a2b7f328", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "L-2016 settled, total $12.00"}}
+{"ts": 1797335453.5298204, "event": "delivery_retry", "key": "riverside-tool-library-app-9d2103e786:rq-e462d02552", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "L-2017 settled, total $4.00"}}
+{"ts": 1797335481.3930404, "event": "order_received", "order_id": "chg2-tools-9d2103", "kind": "change", "product_id": "riverside-tool-library-app-9d2103e786", "run_id": "tools-9d2103"}
+{"ts": 1797335817.025347, "event": "switched", "product_id": "riverside-tool-library-app-9d2103e786", "version": "3", "previous": "2", "track": "agent"}
+{"ts": 1797335817.063145, "event": "change_live", "product_id": "riverside-tool-library-app-9d2103e786", "version": "3", "changed": ["REQ-15"], "track": "agent"}
+{"ts": 1797335823.589797, "event": "delivery_retry", "key": "riverside-tool-library-app-9d2103e786:rq-0386b6375d", "attempt": 1, "version": "3", "result": {"status": "deferred", "summary": "L-2020 needs treasurer approval for $28.00"}}

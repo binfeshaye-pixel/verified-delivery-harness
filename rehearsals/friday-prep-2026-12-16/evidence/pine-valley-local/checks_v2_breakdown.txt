@@ -1,0 +1,5 @@
+checks 74
+kept from v1 24
+new for the change 18
+re-cover (gap) pass 32
+stale dropped 4 requirements re-covered 15

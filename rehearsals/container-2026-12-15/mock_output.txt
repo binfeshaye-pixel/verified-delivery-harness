@@ -1,0 +1,13 @@
+describe: {'contract_version': '1', 'name': 'verified-delivery-harness', 'version': '0.1.0', 'repo_url': 'file:///tmp/work', 'harnesses': ['claude-code (claude-sonnet-5-5) - implement', 'codex (gpt-5) - implement', 'claude-code (claude-sonnet-5-5) - repair', 'codex (gpt-5) - repair', 'claude-code (claude-sonnet-5-5) - change', 'codex (gpt-5) - change', 'template-builder (Halden Trail refund desk from the mold; no model)', 'examiner checks + agent gate (checks outside every product repo, pass^2, planted bugs)'], 'models': ['claude-sonnet-5-5 - analyse', 'claude-opus-5-5 - examine', 'claude-opus-5-5 - arbiter', 'claude-haiku-5-5 - runtime', 'claude-haiku-5-5 - optional Halden ticket reading']}
+submit_order: {'accepted': True, 'product_id': 'halden-trail-refund-desk-dab41c807d', 'message': 'new_product order accepted; working in the background'} (0.04s)
+build complete after 9.1s: {'product_id': 'halden-trail-refund-desk-dab41c807d', 'version': '1', 'repo_url': '/tmp/remote/halden-trail-refund-desk', 'commit_sha': '4e9ecdf22e630edc0851f5fe12d4b9042aee81d5', 'notes': 'policy v1; gate 136/136 checks passed; 9/9 planted bugs caught'}
+questions asked: 12
+change submit: {'accepted': True, 'product_id': 'halden-trail-refund-desk-dab41c807d', 'message': 'change order accepted; working in the background'}
+change live after 10.7s: ('chg-mock-dab41c', '2', 'bd1597f37313464850cbc08792d25a484a700467'); versions served during switch: ['1']; ticket P2 sent during the switch: deferred by version 2
+
+=== mock run result ===
+tickets right: 16/16
+deliveries answered: 71, missed: 0, late: 0
+re-sends changed money/approvals: False (Decimal('1173.43'), Decimal('82.0'), 2) -> (Decimal('1173.43'), Decimal('82.0'), 2)
+total refunded 1173.43, credited 82.0, approvals 2, replacements 1
+refund idempotency: 7 refund records

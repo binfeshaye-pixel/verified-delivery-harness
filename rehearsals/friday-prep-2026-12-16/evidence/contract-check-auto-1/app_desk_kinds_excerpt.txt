@@ -1,0 +1,5 @@
+OUTAGE = ("503", "temporarily", "timeout")
+STARTED = ("planned", "delayed", "refunded")
+KINDS = ("refund_request", "duplicate_request", "change_order", "delivery_after_change")
+
+

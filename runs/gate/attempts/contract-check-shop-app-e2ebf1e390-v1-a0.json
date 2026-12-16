@@ -1,0 +1,58 @@
+{
+ "product": "contract-check-shop-app-e2ebf1e390",
+ "version": "1",
+ "attempt": 0,
+ "commit": "6dc8bcff9e3d393509c737596a527c1334ff7460",
+ "passed": false,
+ "passed_count": 30,
+ "total": 38,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.18,
+ "failed_checks": {
+  "C20": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "C21": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "payments_refund was called although the requirement does not allow it here"
+  ],
+  "C22": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "C23": [
+   "the teamchat_post call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C24": [
+   "the teamchat_post call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C26": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C27": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C30": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

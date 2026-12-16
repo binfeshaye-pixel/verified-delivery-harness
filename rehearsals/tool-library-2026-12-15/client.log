@@ -1,0 +1,39 @@
+[libraryB     0.1s] describe {"answer": {"contract_version": "1", "name": "verified-delivery-harness", "version": "0.1.0", "repo_url": "file://C:/Users/Bibi/AppData/Local/Temp/claude/360d5bb1da735c2f/f496dd3c-d2b5-46ab-9f60-c4e59c4d6fcb/scratchpad/mc/run4", "harnesses": ["claude-code (claude-sonnet-5-5) - implement", "codex (gp
+[libraryB     0.1s] submit_order {"order_id": "ord-tools-9d2103", "kind": "new_product", "answer": {"accepted": true, "product_id": "riverside-tool-library-app-9d2103e786", "message": "new_product order accepted; working in the background"}}
+[libraryB     0.2s] order_status {"order_id": "ord-tools-9d2103", "state": "discovering", "stage": "analyse", "note": "asking the client's people"}
+[libraryB   109.0s] order_status {"order_id": "ord-tools-9d2103", "state": "testing", "stage": "examine", "note": "examiner writing checks for version 1"}
+[libraryB   359.1s] order_status {"order_id": "ord-tools-9d2103", "state": "building", "stage": "implement", "note": "claude-code (claude-sonnet-5-5) building version 1"}
+[libraryB   528.4s] order_status {"order_id": "ord-tools-9d2103", "state": "testing", "stage": "evaluate", "note": "gate on version 1 (20575c4a)"}
+[libraryB   532.4s] build complete {"release": {"product_id": "riverside-tool-library-app-9d2103e786", "version": "1", "repo_url": "file://C:/Users/Bibi/AppData/Local/Temp/claude/360d5bb1da735c2f/f496dd3c-d2b5-46ab-9f60-c4e59c4d6fcb/scratchpad/mc/run4/products/riverside-tool-library-app", "commit_sha": "20575c4ab34ec429171dd8bdd4f532
+[libraryB   563.5s] decide {"approval_id": "AP-1", "subject": "L-2004", "amount": 4500, "decision": "approved"}
+[libraryB   563.7s] decide {"approval_id": "AP-2", "subject": "L-2012", "amount": 4500, "decision": "rejected"}
+[libraryB   584.8s] v1 settled {"charges": {"L-2001": 0, "L-2002": 600, "L-2003": 600, "L-2004": 4500, "L-2005": 3000, "L-2006": 3000, "L-2007": 4000, "L-2008": 0, "L-2009": 0, "L-2010": 900, "L-2011": 300, "L-2012": 0, "L-2013": 0, "L-2014": 0}}
+[libraryB   584.8s] submit_order {"order_id": "chg1-tools-9d2103", "kind": "change", "answer": {"accepted": true, "product_id": "riverside-tool-library-app-9d2103e786", "message": "change order accepted; working in the background"}}
+[libraryB   586.8s] delivered during CO1 {"tag": "L-2016", "status": "deferred", "version": null, "latency": 0.03}
+[libraryB   586.9s] delivered during CO1 {"tag": "L-2017", "status": "deferred", "version": null, "latency": 0.03}
+[libraryB   586.9s] order_status {"order_id": "chg1-tools-9d2103", "state": "discovering", "stage": "analyse", "note": "reading the change order"}
+[libraryB   607.0s] order_status {"order_id": "chg1-tools-9d2103", "state": "testing", "stage": "examine", "note": "examiner writing checks for version 2"}
+[libraryB  1018.7s] order_status {"order_id": "chg1-tools-9d2103", "state": "building", "stage": "change", "note": "claude-code (claude-sonnet-5-5) building version 2"}
+[libraryB  1055.0s] order_status {"order_id": "chg1-tools-9d2103", "state": "building", "stage": "repair", "note": "claude-code (claude-sonnet-5-5) building version 2, repair 1"}
+[libraryB  1087.3s] order_status {"order_id": "chg1-tools-9d2103", "state": "testing", "stage": "evaluate", "note": "gate on version 2 (5b61b78a)"}
+[libraryB  1091.3s] CO1 live {"secs": 506, "rec": {"t": 1797335446.6801183, "order_id": "chg1-tools-9d2103", "version": "2", "commit_sha": "5b61b78a681f7b0990f2aa0f33c3ac6da365bff2"}}
+[libraryB  1091.5s] pre-CO1 loan after switch {"status": "handled", "version": "1"}
+[libraryB  1125.1s] submit_order {"order_id": "chg2-tools-9d2103", "kind": "change", "answer": {"accepted": true, "product_id": "riverside-tool-library-app-9d2103e786", "message": "change order accepted; working in the background"}}
+[libraryB  1127.1s] delivered during CO2 {"tag": "L-2020", "status": "deferred", "version": null, "latency": 0.03}
+[libraryB  1127.2s] order_status {"order_id": "chg2-tools-9d2103", "state": "discovering", "stage": "analyse", "note": "reading the change order"}
+[libraryB  1131.2s] order_status {"order_id": "chg2-tools-9d2103", "state": "testing", "stage": "examine", "note": "examiner writing checks for version 3"}
+[libraryB  1425.7s] order_status {"order_id": "chg2-tools-9d2103", "state": "building", "stage": "change", "note": "claude-code (claude-sonnet-5-5) building version 3"}
+[libraryB  1458.0s] order_status {"order_id": "chg2-tools-9d2103", "state": "testing", "stage": "evaluate", "note": "gate on version 3 (1ef6f0ac)"}
+[libraryB  1462.0s] CO2 live {"secs": 337, "rec": {"t": 1797335817.0515447, "order_id": "chg2-tools-9d2103", "version": "3", "commit_sha": "1ef6f0ac8d835b2ec774252feafa0e1e881e8d6f"}}
+[libraryB  1462.3s] pre-CO2 loan after switch {"status": "handled", "version": "2"}
+[libraryB  1492.8s] decide {"approval_id": "AP-4", "subject": "L-2020", "amount": 2800, "decision": "approved"}
+
+=== Client B: Riverside Tool Library ===
+cases right: 23/23
+notices: {'M-31': 1, 'M-33': 1, 'M-32': 0} ok
+re-sends changed state: False (42700, 4, 21, 4) -> (42700, 4, 21, 4)
+same request_id consistent: True
+served versions: {'L-2001': '1', 'L-2006': '1', 'L-2007': '1', 'L-2004': '1', 'L-2003': '1', 'L-2002': '1', 'L-2005': '1', 'L-2008': '1', 'L-2009': '1', 'L-2010': '1', 'L-2011': '1', 'L-2012': '1', 'L-2013': '1', 'L-2014': '1', 'L-2016': None, 'L-2017': None, 'L-2015': '1', 'L-2018': '2', 'L-2019': '2', 'L-2020': None, 'L-2023': '2', 'L-2021': '3', 'L-2022': '3'}
+missed: [] over 60s: []
+statuses: {'handled': 37, 'deferred': 6}
+results: results\libraryB.json

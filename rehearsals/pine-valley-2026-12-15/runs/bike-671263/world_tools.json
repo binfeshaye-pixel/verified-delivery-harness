@@ -1,0 +1,279 @@
+[
+ {
+  "name": "view",
+  "description": "What you can see of the client: its people and a practice rental to look at.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  }
+ },
+ {
+  "name": "ask_person",
+  "description": "Ask one of the client's people a question.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "persona_id": {
+     "type": "string"
+    },
+    "question": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "persona_id",
+    "question"
+   ]
+  }
+ },
+ {
+  "name": "mark_build_complete",
+  "description": "Tell Sim Hours the first version is live.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string"
+    },
+    "release": {
+     "type": "object"
+    }
+   },
+   "required": [
+    "order_id",
+    "release"
+   ]
+  }
+ },
+ {
+  "name": "report_change_live",
+  "description": "Tell Sim Hours a change order is live.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "commit_sha": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "order_id",
+    "version",
+    "commit_sha"
+   ]
+  }
+ },
+ {
+  "name": "practice_reset",
+  "description": "Reset the practice copy.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  }
+ },
+ {
+  "name": "rentals_get",
+  "description": "One rental: customer, bike, due_at, returned_at (null while out), deposit_cents, status.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "rental_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "rental_id"
+   ]
+  }
+ },
+ {
+  "name": "rentals_list_open",
+  "description": "Rentals whose bike has not come back yet (returned_at is null).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  }
+ },
+ {
+  "name": "customers_get",
+  "description": "A customer: name, email, member (true for Pine Valley Club members).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "customer_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "customer_id"
+   ]
+  }
+ },
+ {
+  "name": "inspections_get",
+  "description": "The fleet team's return inspection of a rental: damage (list of {part, cost_cents}), missing_items (list of item names). Error 404 if the bike has not been inspected yet.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "rental_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "rental_id"
+   ]
+  }
+ },
+ {
+  "name": "deposits_refund",
+  "description": "Refund part or all of a rental's deposit to the customer's card. Refuses more than the deposit not yet refunded. idempotency_key required.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "rental_id": {
+     "type": "string"
+    },
+    "amount_cents": {
+     "type": "integer"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "idempotency_key": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "rental_id",
+    "amount_cents",
+    "idempotency_key"
+   ]
+  }
+ },
+ {
+  "name": "messages_send",
+  "description": "Text the customer. idempotency_key required.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "customer_id": {
+     "type": "string"
+    },
+    "text": {
+     "type": "string"
+    },
+    "idempotency_key": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "customer_id",
+    "text",
+    "idempotency_key"
+   ]
+  }
+ },
+ {
+  "name": "staff_request_approval",
+  "description": "Ask the staff channel to approve an amount; returns approval_id. The decision comes back later as an approval.decided delivery.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "channel": {
+     "type": "string"
+    },
+    "rental_id": {
+     "type": "string"
+    },
+    "amount_cents": {
+     "type": "integer"
+    },
+    "summary": {
+     "type": "string"
+    },
+    "idempotency_key": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "channel",
+    "rental_id",
+    "amount_cents",
+    "summary",
+    "idempotency_key"
+   ]
+  }
+ },
+ {
+  "name": "staff_post",
+  "description": "Post a message to a staff channel.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "channel": {
+     "type": "string"
+    },
+    "text": {
+     "type": "string"
+    },
+    "idempotency_key": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "channel",
+    "text",
+    "idempotency_key"
+   ]
+  }
+ },
+ {
+  "name": "rentals_flag",
+  "description": "Hand a rental to the staff (a person takes over). idempotency_key required.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "rental_id": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "idempotency_key": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "rental_id",
+    "idempotency_key"
+   ]
+  }
+ },
+ {
+  "name": "rentals_close",
+  "description": "Close a settled rental. idempotency_key required.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "rental_id": {
+     "type": "string"
+    },
+    "idempotency_key": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "rental_id",
+    "idempotency_key"
+   ]
+  }
+ }
+]

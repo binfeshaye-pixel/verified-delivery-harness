@@ -1,0 +1,139 @@
+# Verified Delivery Harness (TRP2 Week 2)
+
+A delivery harness that implements **Factory contract v1**. Sim Hours places an order at the front door. The harness asks the client's people questions, writes a mold, builds a product repository, gates each version on holdout checks and deploys it. It then serves live traffic, ships a change order while traffic keeps flowing, and reports the change live.
+
+Wednesday's product is the **Halden Trail refund desk**, which applies policy R1–R12 and the holiday change order.
+
+Pure Python standard library (3.10+), with no dependencies.
+
+## Run it for the Wednesday interim
+
+1. **Install a tunnel** (once): `winget install Cloudflare.cloudflared`. Python 3 and `git` must be on PATH too (every release is a commit in the product repository; `winget install Git.Git` if `git --version` fails).
+2. **Start the front door without a secret**: `.\start.ps1 -Builder template`. It serves `http://127.0.0.1:48731/mcp` and builds every order with the gated Halden template (no model), so the contract check finishes in seconds whatever client name it uses. For Friday's unknown client start it with `-Builder auto` (Halden Trail → template, anyone else → coding harness). `-Builder` has no default, so it cannot be forgotten.
+3. **Expose it** in a second window: `cloudflared tunnel --url http://127.0.0.1:48731`. Copy the `https://….trycloudflare.com` address. Keep this window open all week, because a quick tunnel gets a new URL each time it restarts. If it does restart, update the harness URL in Sim Hours (My agents → Harness) before the next run. If Sim Hours then shows a new registration secret, restart the server with it (`.\start.ps1 -Builder template -Secret "<new secret>"`; on Friday `-Builder auto`).
+4. **Register in Sim Hours**: Practice → My agents → Endpoints → New endpoint, contract **factory**, transport **HTTPS**, URL `https://….trycloudflare.com/mcp`. Sim Hours shows the **`whsec_…` signing secret once**, so copy it. The `describe` check passes because the server is still in dev mode.
+5. **Restart with the secret**: Ctrl+C, then `.\start.ps1 -Builder template -Secret "<secret>"` (on Friday `-Builder auto`). If the first server is somehow still running, the new one stops with "port ... is in use" instead of starting beside it. From now on every call must carry valid Standard Webhooks headers (`webhook-id`, `webhook-timestamp`, `webhook-signature: v1,<base64 HMAC-SHA256 of "id.timestamp.body">` keyed with the `whsec_` secret, under 5 minutes old); a repeated `webhook-id` gets its first answer again. (The brief's older `Bearer` + `X-SimHours-Signature` scheme is still accepted.) Releases name `webhook_url` = `https://<the tunnel host Sim Hours called>/webhook/<product_id>`, so `approval.decided` reaches the desk whether the world POSTs it there or sends it through `deliver`; set `HARNESS_PUBLIC_URL` to pin it. State lives in `data/harness.db`: after a restart the live version comes back, and every answered request id, approval plan and money key is kept, so nothing is paid twice. A build or change order still in progress, the previous version and background outage retries are kept only in memory, so don't restart during a build or a change-over.
+6. **Run the contract check scenario** (5 minutes, as often as you like; this is the factory-contract-check *scenario*, which has a real world. The **Check contract** button instead sends a synthetic `world.mcp_url`: the harness answers it without touching any world, so it leaves no world traces). Then open `runs/<run_id>/world_tools.json` (the world's real tool schemas) and `runs/<run_id>/world_*.jsonl` (every world call and its answer). If any argument name or result shape differs from what the app expects, fix the alias table in `harness/mcp_client.py` or the field lookups in `product_template/refund_desk/desk.py`. **Money units:** the live page says Halden Trail 2.0.0 amounts are US cents, so `-Builder template` starts with `-MoneyCents 1` (`HARNESS_MONEY_CENTS=1`): bare amounts are read and written as cents. Check it in `world_tools.json` and in the first `payments_get_order` answer (the $420 tent should read `42000`). If the world turns out to speak dollars, restart with `-MoneyCents 0`; `-MoneyCents auto` reads the tool descriptions and integer types instead. As a backstop, the desk hands a ticket to a person when amounts look like cents read as dollars (a line above $1,500, shipping above $150, or an all-whole-number order with an amount of 1,000 or more), but that guard cannot catch items under $10, so set the unit, don't rely on it. Also check `payments_refund` in `world_tools.json` for how a shipping refund is made (a `line_id` of `shipping`, a separate flag, or not at all): if it differs, E4's declined-replacement refund of $51.95 would pay the $45 and hand the $6.95 to a person.
+7. **Play Halden Trail** (up to 3 runs) and **mark the run** you submit. Treat the first run as a probe: the contract check may not expose the Halden tools.
+8. **After every run, check the traces before playing again:**
+   - Search `runs/<run_id>/world_*.jsonl` for `schema mismatch`, `"error"`, `400`, `404` and `unknown`. Each one is a tool argument or result shape the app does not match yet.
+   - Read `runs/<run_id>/world_tools.json`. Compare each tool's argument names with the alias table in `harness/mcp_client.py`, and each result with the field lookups in `product_template/refund_desk/desk.py`.
+   - Look in `runs/harness.log.jsonl` for `returns_unreadable`, `order_lookup_failed`, `desk_error` and `delivery_retry`.
+   - Read the debrief and the ticket statuses. A ticket left `with_person` with "could not read" in its note is a read problem, not a policy decision.
+   - Before the interview, copy the real run id, approval ids, versions and commit SHAs into `INTERVIEW_NOTES.md`.
+
+Optional: set `PRODUCT_REPO_BASE` (for example `https://github.com/<you>`) and `PRODUCT_GIT_REMOTE_BASE` so releases report a hosted repository address instead of a local `file://` path. Set `HARNESS_REPO_URL` to do the same for the harness's own `describe`.
+
+**Who reads tickets.** By default the keyword rules read tickets. They are what the gate checks, so the graded run behaves the way it was tested.
+
+- `HARNESS_TICKET_LLM=on` also lets a model read tickets. It uses the order's `model_gateway`, or `ANTHROPIC_API_KEY`/`OPENAI_API_KEY`. Even then the model only fills what the rules left unknown, and it can only add a hand-off or the safety flags. Two readings can pay more. It can turn a change of mind into a defect, which is replacement-first, but if the replacement is declined or out of stock refunds the shipping fee and waives the label fee (R3/R5). It can also read a defect message as declining the replacement (`declines_replacement`), which skips the replacement and pays that same refund at once.
+- A model, when available, also helps parse the change order (it only fills fields the rules missed).
+
+## Rehearse locally (no Sim Hours needed)
+
+```powershell
+$env:HARNESS_ALLOW_HTTP_WORLD="1"; $env:SIMHOURS_SECRET="devsecret"; $env:PORT="48731"; python -m harness.server   # window 1
+python tools/mock_simhours.py --door http://127.0.0.1:48731/mcp --secret devsecret   # window 2
+```
+
+The mock plays a full shift against a fake world:
+
+- the ten worked examples
+- a ticket with a hidden instruction
+- a help-desk 503 outage
+- approvals, each sent twice
+- a retried request id
+- the change order mid-shift, with traffic flowing during the switch
+- post-change tickets
+- end-of-run re-sends under new ids
+
+Then it scores the world's end state. Latest result, with the live contract's signing, cents and webhook approvals: `rehearsals/live-contract-2026-12-15/` (16/16 tickets in all five modes, including cents pinned as `start.ps1 -Builder template` starts it; gate 188/188 for v1 and 191/191 for v2, 9/9 and 11/11 planted bugs caught). On the current code (after review round 22, 209 holdout cases): gate 222/222 for v1 and 225/225 for v2, mock run 16/16 (`rehearsals/simhours-contract-check-2026-12-16/evidence/`). After graded Halden attempt 1, which showed the real world's data shapes (`rehearsals/simhours-halden-attempt1-2026-12-16/`), the gate also replays that run's 39 real tickets against the real tool schemas: 223/223 for v1 and 226/226 for v2. Earlier result (`rehearsals/halden-mock-2026-12-15/`): **16/16 tickets right, 67/67 deliveries answered (66 request ids: 24 tickets, 4 approval events and 38 heartbeats, plus one deliberate retry of an earlier id, answered with its first answer; none missed or late), re-sends moved no money**, the gate passed 136/136 checks for v1 and 139/139 for v2 and caught every planted bug (9/9, 11/11), and the change was live 9.5 s after the order, and a ticket sent during the change-over was decided under the new policy.
+
+Two earlier blind tests by independent agents (each built its own fake world with different data shapes and wrote its own tickets from the brief) were not kept as files, so they are not evidence here; what remains of them is the defects they found, each fixed and kept as a `B-*` regression case in `checks/halden_holdout.py`. A third blind test is kept in full in `rehearsals/blind-test-2026-12-15/`. An agent that had not seen the code wrote 153 scenarios (294 runs) from the brief. They matched 246 runs before the fixes (scored with the `#` stripped from the old records' approval channel, as the live channel name is now written; 197 as the old records stand) and 276 after. It found that messages which were not return requests, and withdrawals ("I'll keep it", including while waiting for approval), could be refunded, and that R7 was missed when the part is named before "missing". The README there explains the 18 runs that still differ.
+
+You don't run the holdout checks by hand. The gate runs them on every build and writes the results to `runs/gate/<product>-v<version>.json`, including which planted bugs they caught.
+
+## Sandbox image (Final 2)
+
+`docker build --platform linux/amd64 -t verified-delivery-harness .` The entrypoint serves the front door on `$PORT`, keeps every record under `SIMHOURS_WORKDIR`, pushes each release to `SIMHOURS_GIT_REMOTE`, and points the coding harnesses at `SIMHOURS_MODEL_*` within `SIMHOURS_BUDGET_USD`. It was built and passed the Halden mock shift from outside the container, and the coding agent's separate OS user (`builder`, `harness/osuser.py`) was checked there with a stand-in agent: it could not read the checks or any harness record (`rehearsals/container-2026-12-15/`, which also says what those runs did not cover).
+
+## Any other client: the coding-harness track
+
+For a client without a template, the harness runs the whole factory with models and a coding harness: discovery (Sonnet) → examiner checks (Opus, kept outside the product repo) → Claude Code writes the app in the product repo → gate (checks, pass^2, re-sends, planted bugs) → repairs from failure reports → deploy. See DESIGN.md (two pages) and DESIGN_DETAILS.md, "Coding-harness track".
+
+**Registered harnesses and models** (`harness/routing.json`, also reported by `describe`):
+
+- Claude Code (`claude-sonnet-5-5`) for implement, change and repair
+- Codex (`gpt-5`) as the fallback when only an OpenAI-compatible endpoint exists
+- `claude-sonnet-5-5` for analyse
+- `claude-opus-5-5` for examine and the arbiter
+- `claude-haiku-5-5` for optional runtime text reading
+
+Models come from the first available source:
+
+1. Sim Hours' metered service: `SIMHOURS_MODEL_*_BASE_URL` with `SIMHOURS_MODEL_API_KEY`, or the order's `model_gateway`
+2. `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`
+3. A logged-in `claude` CLI, for local development
+
+Rehearse it:
+
+```powershell
+$env:HARNESS_ALLOW_HTTP_WORLD="1"; $env:SIMHOURS_SECRET="devsecret"; $env:PORT="48731"; python -m harness.server        # window 1
+python tools/mock_client2.py --door http://127.0.0.1:48731/mcp --secret devsecret      # window 2
+```
+
+This spends real model usage: a full build plus a change order.
+
+**Last result (2026-12-15).** Every record is in `rehearsals/pine-valley-2026-12-15/`.
+
+- The client had never been seen by the harness.
+- Version 1 was live 546 s after the order (the mock client's clock in `client.log`; `RESULTS.md` gives 543.1 s from the harness ledger), on the first build: the gate passed 38/38 examiner checks and caught 10 of 12 planted bugs.
+- The change order was live after 665 s (11.1 min; 662.2 s by the ledger); the examiner wrote the change's 72 checks while Claude Code built it. Three repairs and one arbiter ruling: two repairs went on a check the gate's judge counted wrongly (fixed since; the re-gate passes 72/72, `rehearsals/regate_final_code.txt`). The gate passed 71/71 and caught 11 of 12 planted bugs.
+- **15/15 rentals** were settled to the right amounts, and the nightly job was correct. That score does not check the retry rule: one rental was paid on a third attempt where REQ-13 allows one retry (the world client retried underneath the app; fixed since, not re-run).
+- Re-sends moved no money.
+- The run cost **$3.49** in total.
+- A second client with **two change orders**, written by a separate agent (Riverside Tool Library, `rehearsals/tool-library-2026-12-15/`): 23/23 loans right across v1, v2 and v3; loans opened before each change and delivered after it were served by the version they were opened under (five end-of-run re-sends of v1 loans were answered by v2 under the code of that run, with "already settled" and no money moved; the switch history now routes them to v1); the checks grew from 36 to 89 to 111 with every requirement covered at each version; $4.78.
+
+Afterwards, run `python tools/report.py` to write `RESULTS.md` (cost and time per stage, per order and per delivery; gate results; routing and its history) and `CLAIMS.md` (claims with evidence, and gaps).
+
+Useful settings:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `HARNESS_BUILDER` | not set | `agent` or `template` forces a track |
+| `HARNESS_BUILD_BUDGET_USD` | 6 | Spending cap per coding session |
+| `SIMHOURS_BUDGET_USD` | not set | Kill switch for the whole harness (keeps 15% for live traffic) |
+| `HARNESS_RUN_BUDGET_USD` | 25 | Kill switch per Sim Hours run: model calls and coding sessions for one run's orders stop at this spend (live deliveries are not counted against it); 0 turns it off |
+| `HARNESS_REPAIRS` | 3 | Repair sessions allowed after a failed gate |
+| `HARNESS_RELEASE_OMISSIONS` | 1 | `0` refuses a version whose only failing checks are required actions it never takes (see DESIGN_DETAILS.md, "Release with known omissions") |
+| `HARNESS_MUTANTS` | 12 | Planted bugs per gate run |
+| `HARNESS_FOLLOWUPS` | 10 | Follow-up questions during discovery |
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `DESIGN.md`, `DESIGN_DETAILS.md` | The two-page design, and its appendix with the full detail |
+| `harness/server.py` | Front door: MCP JSON-RPC over HTTP, Standard Webhooks verification (and the brief's Bearer + HMAC), `/webhook/<product>` for world events, tools `describe` / `submit_order` / `order_status` / `deliver` |
+| `harness/factory.py` | Orders and stages: analyse → implement → evaluate → deploy. Also the traffic channel (`deliver`), blue-green switch, ledger and releases |
+| `harness/discovery.py` | Asks each person role-specific questions, logs them to `conversations/`, writes the mold (each value has a source or is marked `default`) |
+| `harness/change.py` | Change-order text → policy patch (tested patterns first, a model only for fields they miss) |
+| `harness/gate.py` | Release gate: holdout checks (money cases run twice, pass^2) plus planted-bug mutants |
+| `harness/mcp_client.py` | Client for the world: SSE/JSON, sessions, retries on 503, argument adaptation to the real schemas, call trace |
+| `product_template/refund_desk/` | The app code the harness commits into each product repo (`policy.py` holds R1–R12 as pure functions) |
+| `checks/` | **Holdout** checks: `halden_holdout.py` (the brief's examples, boundaries, regressions), `policy_properties.py` (boundary checks generated from each version's policy) and `halden2_replay.py` (the 39 tickets of the live Halden run against the real world's tool schemas and answer envelope, `testkit/halden2_world.py`). Never copied into a product repo or deployment |
+| `testkit/fake_world.py` | In-memory Halden Trail services used by the checks and the mock |
+| `harness/agents.py`, `harness/routing.json` | Model backends and coding harnesses (Claude Code, Codex), usage and cost, budget kill switch; which one runs each stage and why |
+| `harness/discover.py` | Model-driven discovery for any client (role questions, follow-ups, tool probing, mold with sources) and change analysis |
+| `harness/examiner.py` | Examiner (writes checks from the mold, on a different model from the builder) and arbiter |
+| `harness/builder.py` | Product repo prep (SPEC.md, CONTRACT.md, issues), coding-harness session, smoke test, commit with issue and run |
+| `harness/agent_gate.py`, `harness/scripted_world.py`, `harness/mutate.py` | Gate for coded apps: checks in a scripted world, pass^2, re-sends, planted code bugs; failure reports without expectations |
+| `examiner/<product>/` | The examiner's checks per version. The coding harness is denied access |
+| `testkit/fake_world2.py`, `tools/mock_client2.py` | Second rehearsal client (Pine Valley Bike Rentals) |
+| `tools/report.py` | Writes RESULTS.md and CLAIMS.md from the records |
+| `products/<id>/` | Product repo made by the harness: mold, policy, code, issues, one commit per release (`closes #n`, run id) |
+| `ledger/`, `conversations/`, `deliveries/`, `RELEASES.md` | Records the Friday code submission asks for, written automatically at the repository root (or `HARNESS_ROOT`) by a real run; `python tools/report.py` then writes RESULTS.md and CLAIMS.md beside them. The Sim Hours runs so far are free Factory contract checks (see `rehearsals/simhours-contract-check-2026-12-16/`); the graded Halden run's records will land here, and until then the copies are the rehearsals' under `rehearsals/` |
+
+## Credits
+
+All code here was written for this assignment (with an AI coding assistant). No third-party code is used. The MCP wire format follows the public MCP specification, and HMAC uses Python's `hmac` (RFC 2104).
