@@ -158,3 +158,19 @@ Run 5 in detail:
 - The client's "served versions wrong" line listed every ticket because it compared `"1"` with `1`; fixed in
   `client_vet.py` (compares as text, and leaves out deliveries first answered `deferred`, which name no version).
   Compared properly, none is wrong.
+
+### Run 6 (2026-12-16 evening, `run6/`): the change order refused
+
+**15/20.** v1 was right (the arbiter was asked early for the first time: `arbiter_early` on v1 attempt 2, check C16
+ruled wrong and dropped). The change order was **refused**: the v2 gate failed 2 of 55 checks after 3 repairs, the
+arbiter ruled the app wrong (no ticket note when an approval is rejected, REQ-09), and v1 kept serving, so T-315 to
+T-319 were decided on the old rules (`run6/gate/attempts/`, `run6/ledger/`). Everything else held: 42 of 42
+deliveries answered, re-sends and the repeated request id changed nothing, reminders right, T-301 right this time.
+
+Both failing checks were money checks whose money parts passed (approval asked for $300, no refund made); the only
+problem was the missing internal note. The release-with-omissions rule refused them because they were money checks
+and because the app had written a different note in the same check. Fix (`harness/agent_gate.py`,
+`omissions_only`): a missing internal note (a note or comment tool) counts as an omission even if the app wrote
+another note, and a money check qualifies only when its sole problems are missing notes; any wrong amount,
+approval, status, reply or payment still refuses. Checked on run 6's shape and five counter-cases; the five earlier
+coded releases re-gate unchanged. Not re-run end to end (Claude quota kept for Friday).

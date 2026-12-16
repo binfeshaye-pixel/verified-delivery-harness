@@ -229,12 +229,26 @@ def main():
     ap.add_argument("--build-timeout", type=float, default=2400)
     ap.add_argument("--latency", type=float, default=1.0, help="scale of the 2-6 s slow calls (0 = none)")
     ap.add_argument("--out", default="results")
+    ap.add_argument("--world-bind", default=None, help="listen on this address (0.0.0.0 for a harness in Docker)")
+    ap.add_argument("--world-host", default=None, help="host name the harness uses for the world "
+                                                       "(host.docker.internal for a harness in Docker)")
     a = ap.parse_args()
+    if a.world_bind:
+        # mockkit.py stays an unchanged copy: swap its server class for one that binds elsewhere
+        import mockkit
+        base = mockkit.ThreadingHTTPServer
+
+        class _Bound(base):
+            def __init__(self, addr, handler):
+                super().__init__((a.world_bind, addr[1]), handler)
+        mockkit.ThreadingHTTPServer = _Bound
     T0 = time.time()
 
     LIVE, PRACTICE = VetWorld("live", latency=a.latency), VetWorld("practice", latency=a.latency, seed=8)
     LIVE.practice_ref = PRACTICE
     d = Driver("larkspur-vet", a.door, a.secret, LIVE, PRACTICE, "factory-tokV", "app-tokV", a.world_port, a.out)
+    if a.world_host:
+        d.world_url = f"http://{a.world_host}:{a.world_port}/mcp"
     run_id = "vet-" + uuid.uuid4().hex[:6]
     d.ev("describe", answer=d.door.call("describe", {}))
     order = {"order_id": f"ord-{run_id}", "run_id": run_id, "kind": "new_product",

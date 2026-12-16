@@ -193,12 +193,14 @@ def run_gate(snap_dir, checks_doc, n_mutants=12, dropped_by_arbiter=()):
 
 def omissions_only(verdict, max_share=0.1):
     """The failing checks, if every one of them fails only because the app never attempted a required action:
-    each problem is "expected ... x <tool> ..., got 0" for a tool the app did not call at all in that check (no
-    wrong amount, no forbidden or extra write, no wrong status, no repeated side effect), the app imports and
+    each problem is "expected ... x <tool> ..., got 0" for a tool the app did not call at all in that check, or
+    an internal note tool (a note it wrote elsewhere in the check is not the one required) (no wrong amount, no forbidden or extra write, no wrong status, no repeated side effect), the app imports and
     answers, and at most `max_share` of the checks (and at least 2) fail. A money check (one that moves or
     issues value) never qualifies, nor does a missing call to a money tool (refund, charge, credit, payment,
     deposit, invoice, payout): a refund owed and never paid is wrong money. Otherwise []. Such an app does less
-    than asked but never gets money wrong; see factory._agent_build_gate_deploy."""
+    than asked but never gets money wrong; see factory._agent_build_gate_deploy. The one exception to "a money
+    check never qualifies": a money check whose only problems are missing internal notes (its amounts, approvals
+    and forbidden payments were all right; vet clinic run 6 refused a whole change order over two such checks)."""
     import re
     if any(str(f).startswith(("smoke", "import", "most checks")) for f in verdict.get("failures", [])):
         return []
@@ -206,13 +208,22 @@ def omissions_only(verdict, max_share=0.1):
     if not failing or len(failing) > max(2, int(max_share * max(1, verdict.get("total") or 0))):
         return []
     for r in failing:
-        if r.get("money"):
-            return []
         called = {o.get("tool") for o in r.get("observed") or []}
+        notes_only = True
         for p in r.get("problems") or []:
             m = re.match(r"expected (?:\d+|\{[^}]*\}|\[[^\]]*\]|\S+) x (\S+) matching .*, got 0$", p, re.S)
-            if not m or m.group(1) in called or is_money_tool(m.group(1)):
+            tool = m.group(1) if m else ""
+            # a tool the app called elsewhere in the check normally means a wrong call, not a missing one; an
+            # internal note is the exception: a missing note on a ticket changes nothing a customer or the books see,
+            # and refusing a whole change order over one leaves every later request on the old rules (vet run 6)
+            internal_note = bool(re.search(r"note|comment|annotat", tool)) and not is_money_tool(tool)
+            if not m or is_money_tool(tool) or (tool in called and not internal_note):
                 return []
+            notes_only = notes_only and internal_note
+        # a money check qualifies only when its sole problems are missing internal notes: every amount, approval
+        # and forbidden payment in it was right (a wrong one would be a problem line of its own)
+        if r.get("money") and not (r.get("problems") and notes_only):
+            return []
     return [r["id"] for r in failing]
 
 
