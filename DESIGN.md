@@ -23,7 +23,7 @@ Every question and answer is logged to `conversations/<product>/<order>.jsonl`.
 | evaluate | no model (`harness/agent_gate.py`, `harness/gate.py`) | Deterministic |
 | arbiter | Opus | Rules on a check that keeps failing, from the requirements alone |
 
-`SIMHOURS_BUDGET_USD` is a kill switch with 15% kept for live traffic; `HARNESS_RUN_BUDGET_USD` caps one run, `HARNESS_BUILD_BUDGET_USD` one coding session.
+`SIMHOURS_BUDGET_USD` is a kill switch that keeps a share back for live traffic (15% when deliveries call a model, else 2%); `HARNESS_RUN_BUDGET_USD` caps one run, `HARNESS_BUILD_BUDGET_USD` one coding session.
 
 ## Where the checks live and how builders are kept from them
 - **Halden:** `checks/` (209 hold-out cases under policy v1 and v2, boundary checks from each policy, and a 213-check replay of real Sim Hours tickets).

@@ -122,6 +122,13 @@ def _check_ok(res, tool):
     if isinstance(r, dict) and (r.get("ok") is False or r.get("accepted") is False or r.get("success") is False
                                 or (r.get("error") and not r.get("ok"))):
         raise RuntimeError(f"{tool} refused: {str(r)[:300]}")
+    # the live envelope can carry the refusal inside an ok reply: {"ok":true,"data":{"status":"error",...}}
+    d = r.get("data") if isinstance(r, dict) else None
+    if isinstance(d, dict) and str(d.get("status", "")).lower() in ("error", "failed", "rejected"):
+        raise RuntimeError(f"{tool} refused: {str(r)[:300]}")
+    if isinstance(d, dict) and isinstance(d.get("response"), dict) and \
+            (d["response"].get("ok") is False or d["response"].get("accepted") is False):
+        raise RuntimeError(f"{tool} refused: {str(r)[:300]}")
     return res
 
 

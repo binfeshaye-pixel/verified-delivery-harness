@@ -147,11 +147,22 @@ class Spend:
         lim = cls.limit()
         return None if lim is None else max(0.0, lim - cls.total)
 
+    @staticmethod
+    def reserve():
+        """The share of SIMHOURS_BUDGET_USD kept back for live traffic: 15% when deliveries call a model (the Halden
+        ticket reader, HARNESS_TICKET_LLM=on), else 2%. A coded app decides in code, so keeping 15% back from its
+        builds only made a change order's parallel examiner call fail on a small budget."""
+        try:
+            return float(os.environ["HARNESS_LIVE_RESERVE"])
+        except (KeyError, ValueError):
+            return 0.15 if os.environ.get("HARNESS_TICKET_LLM", "").lower() == "on" else 0.02
+
     @classmethod
-    def check(cls, need=None, reserve_frac=0.15):
+    def check(cls, need=None, reserve_frac=None):
         """Refuse new work that would eat the reserve kept for live traffic (or the run's budget), counting what
         calls already running have set aside; on success set this call's own estimate aside."""
         need = cls.call_estimate() if need is None else need
+        reserve_frac = cls.reserve() if reserve_frac is None else reserve_frac
         with cls.lock:
             run, rlim = cls.current_run(), cls.run_limit()
             held_all, held_run = cls._held_locked(run)
@@ -172,11 +183,12 @@ class Spend:
         cls._ctx.share = share
 
     @classmethod
-    def session_cap(cls, cap, reserve_frac=0.15, floor=0.05):
+    def session_cap(cls, cap, reserve_frac=None, floor=0.05):
         """The spending cap for one coding session: the configured per-session cap, lowered to what is left
         before the live-traffic reserve. A per-session cap is a ceiling, not the expected spend, so a $6 cap
         must not refuse a session when the whole run's budget is $5. Raises only when nothing usable is left."""
         share = getattr(cls._ctx, "share", 1.0)
+        reserve_frac = cls.reserve() if reserve_frac is None else reserve_frac
         with cls.lock:
             run, rlim = cls.current_run(), cls.run_limit()
             held_all, held_run = cls._held_locked(run)

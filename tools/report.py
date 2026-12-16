@@ -356,6 +356,13 @@ def claims(root, led, gates):
                 "outside the product repo, so only the canary tripwire protects the checks there (in the image it "
                 "runs as `builder` like Claude Code), and only the run budgets (SIMHOURS_BUDGET_USD, "
                 "HARNESS_RUN_BUDGET_USD) limit its spend (`harness/agents.py`, `CodexHarness`).")
+    gaps.append("Halden discovery's value patterns missed three wordings in the graded run "
+                "(`conversations/halden-trail-refund-desk-ee78c100b3/halden-order-1.jsonl` lines 3, 17, 33): the "
+                "15% incomplete-return deduction (Ivy), the 90-day lookback (Rosa) and the day-60 end of the late "
+                "window (Ivy) were stated, but that run's mold marks them as defaults taken from the brief. The "
+                "values are the same, so no decision changed; the provenance is wrong in that mold "
+                "(`products/halden-trail-refund-desk/mold.json`). The patterns were widened afterwards "
+                "(`harness/discovery.py`, `PROBES`); rebuilt from the same conversation, every value cites its person.")
     gaps.append("A coded change order that is still unclear after one round of asking (a number nobody stated, or a "
                 "question the people did not settle) is built anyway, gated on the new checks, and released; what "
                 "stayed unconfirmed is written to the ledger (`applied with unconfirmed`), the mold's `changes` and "

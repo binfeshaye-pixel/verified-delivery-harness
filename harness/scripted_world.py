@@ -10,6 +10,7 @@ The world answers read tools from the fixtures, records every write tool call (h
 way the real services do: the same key returns the first result and changes nothing), and the gate compares
 what was written with what was expected.
 """
+import json
 import copy
 import re
 from decimal import Decimal, InvalidOperation
@@ -93,6 +94,28 @@ def is_money_tool(tool):
     return bool(MONEY_TOOL.search(str(tool or "")))
 
 
+def refused(res):
+    """The refusal a write's reply carries, or "": {"ok": false}, an "error" beside no "ok", or the live envelope's
+    {"ok": true, "data": {"status": "error", "response": {"error": ...}}}."""
+    r = res
+    if isinstance(r, str):
+        try:
+            r = json.loads(r)
+        except ValueError:
+            return ""
+    if not isinstance(r, dict):
+        return ""
+    if r.get("ok") is False or r.get("success") is False or r.get("accepted") is False or \
+            (r.get("error") and not r.get("ok")):
+        return str(r.get("error") or "refused")[:200]
+    d = r.get("data")
+    if isinstance(d, dict) and str(d.get("status", "")).lower() in ("error", "failed", "rejected", "unavailable"):
+        resp = d.get("response")
+        err = resp.get("error") if isinstance(resp, dict) else resp
+        return str(err or d.get("status"))[:200]
+    return ""
+
+
 class ScriptedWorld:
     def __init__(self, check, tool_kinds=None):
         self.check = check
@@ -142,6 +165,13 @@ class ScriptedWorld:
         self.n += 1
         res = copy.deepcopy(fx.get("result")) if fx and fx.get("result") is not None else \
             {"ok": True, "id": f"{tool}-{self.n}"}
+        why = refused(res)
+        if why:
+            # a business refusal written inside a normal reply ({"ok":true,"data":{"status":"error",...}}): in the
+            # live world nothing happened, so it is not counted as a write (an app that ignores it cannot pass a
+            # check that expects the payment)
+            self.failed.append((len(self.writes), tool, args, why))
+            return res
         self.writes.append((tool, args))
         self.write_steps.append(self.step)
         if key:

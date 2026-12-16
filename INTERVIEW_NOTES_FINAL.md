@@ -32,7 +32,7 @@ Two interviews. Final 1 is about Friday's run, so parts of it can only be filled
 
 ### One routing choice: the examiner runs on Opus
 - `harness/routing.json`, stage `examine`; the measurement in `rehearsals/tool-library-2026-12-15/routing_measurement/` and the `history` entry.
-- **Spoken:** "The examiner writes the checks that decide whether a release can go live, so it runs on Opus, a different model from the Sonnet builder, so the checks don't share the builder's blind spots. I measured Sonnet for one examiner pass. It cost about half as much, but one of its checks rejected a version the run had accepted, so a wrong check would have blocked a good release. That is why the examiner stays on Opus, and the measurement is recorded in the routing history."
+- **Spoken:** "The examiner writes the checks that decide whether a release can go live, so it runs on Opus, a different model from the Sonnet builder, so the checks don't share the builder's blind spots. I measured Sonnet for one examiner pass. It cost about half as much, but one of its checks failed on a version the run had accepted. The record does not say whether that check or the app was wrong, so I could not show Sonnet's checks were as good, and the examiner stays on Opus. The measurement and that open question are in the routing history."
 
 ### One check and the rule it covers: X-cap (rule R6, the refund cap)
 - `checks/halden_holdout.py` line 199, case `X-cap`; the rule is applied in `product_template/refund_desk/policy.py`, `_allocate` (line 768).
