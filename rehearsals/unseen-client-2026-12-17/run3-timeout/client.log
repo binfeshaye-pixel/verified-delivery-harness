@@ -1,0 +1,7 @@
+[larkspur-vet     0.0s] describe {"answer": {"contract_version": "1", "name": "verified-delivery-harness", "version": "0.1.0", "harnesses": ["claude-code (claude-sonnet-5-5) - implement", "codex (gpt-5) - implement", "claude-code (claude-sonnet-5-5) - repair", "codex (gpt-5) - repair", "claude-code (claude-sonnet-5-5) - change", "c
+[larkspur-vet     0.1s] submit_order {"order_id": "ord-vet-bd4c94", "kind": "new_product", "answer": {"accepted": true, "product_id": "larkspur-veterinary-clinic-app-bd4c94e431", "message": "new_product order accepted; working in the background"}}
+[larkspur-vet     0.1s] order_status {"order_id": "ord-vet-bd4c94", "state": "discovering", "stage": "analyse", "note": "asking the client's people"}
+[larkspur-vet   136.7s] order_status {"order_id": "ord-vet-bd4c94", "state": "testing", "stage": "examine", "note": "examiner writing checks for version 1"}
+[larkspur-vet   738.8s] order_status {"order_id": "ord-vet-bd4c94", "state": "failed", "stage": "failed", "note": "TimeoutExpired: Command '['C:\\\\Users\\\\Bibi\\\\AppData\\\\Local\\\\Microsoft\\\\WinGet\\\\Packages\\\\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe\\\\claude.EXE', '-p', '--output-format', 'json', '--mo"}
+build failed / timed out
+exit 1

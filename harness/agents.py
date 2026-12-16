@@ -44,6 +44,10 @@ class BudgetExceeded(RuntimeError):
     pass
 
 
+class ModelTimeout(RuntimeError):
+    """A model call that ran past its time limit (retried once by complete_json)."""
+
+
 class Spend:
     """Spend tracker and kill switches: one for the whole harness (SIMHOURS_BUDGET_USD / HARNESS_BUDGET_USD,
     off unless set) and one per Sim Hours run (HARNESS_RUN_BUDGET_USD, default $25; 0 turns it off). The run is
@@ -373,8 +377,11 @@ class ClaudeCLIModel:
         cmd = [shutil.which("claude"), "-p", "--output-format", "json", "--model", self.model, "--tools", "",
                "--no-session-persistence", "--strict-mcp-config", "--setting-sources", "",
                "--system-prompt", system[:6000]]
-        p = subprocess.run(cmd, input=user, capture_output=True, text=True, encoding="utf-8", timeout=timeout,
-                           env=_child_env(), cwd=os.environ.get("SIMHOURS_WORKDIR") or None)
+        try:
+            p = subprocess.run(cmd, input=user, capture_output=True, text=True, encoding="utf-8", timeout=timeout,
+                               env=_child_env(), cwd=os.environ.get("SIMHOURS_WORKDIR") or None)
+        except subprocess.TimeoutExpired:
+            raise ModelTimeout(f"{self.model} gave no answer within {timeout:.0f} s") from None
         data = _json_from(p.stdout) or {}
         if not isinstance(data, dict) or data.get("is_error") or "result" not in data:
             raise RuntimeError(f"claude cli failed ({p.returncode}): {(p.stderr or p.stdout)[-600:]}")
@@ -403,12 +410,24 @@ def clip(text, limit, what):
     return text[:limit]
 
 
-def complete_json(backend, system, user, max_tokens=8000, attempts=2):
-    """complete() that must return JSON; asks once more on a parse failure. Returns (obj, [usages])."""
-    usages, last = [], ""
-    for i in range(attempts):
+def complete_json(backend, system, user, max_tokens=8000, attempts=2, timeout=None):
+    """complete() that must return JSON; asks once more on a parse failure, and once more after a call that timed
+    out (a long answer can run past the limit on a slow minute; one hang must not fail a whole order). The time
+    limit grows with the answer asked for: 600 s, or 1,800 s for 16,000 tokens and more (the examiner wrote 57,000
+    tokens of output in 404 s on the vet clinic rehearsal). Returns (obj, [usages])."""
+    timeout = timeout or (1800 if max_tokens >= 16000 else 600)
+    usages, last, timed_out = [], "", False
+    i = 0
+    while i < attempts:
         u_text = user if i == 0 else user + "\n\nYour previous answer was not valid JSON. Return ONLY the JSON."
-        text, usage = backend.complete(system, u_text, max_tokens=max_tokens)
+        try:
+            text, usage = backend.complete(system, u_text, max_tokens=max_tokens, timeout=timeout)
+        except ModelTimeout:
+            if timed_out:
+                raise
+            timed_out = True
+            continue
+        i += 1
         usages.append(usage)
         obj = _json_from(text)
         if obj is not None:
