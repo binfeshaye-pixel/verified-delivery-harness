@@ -1,0 +1,122 @@
+PASS initialize answers
+PASS tools/list has every service tool
+PASS every schema has additionalProperties false
+PASS money tools say 'cents' in their description or amount field
+PASS view: ok envelope with personas
+PASS view: every persona lists suggested_questions
+PASS view: theo's suggested question is the verbatim key
+PASS brief names the delivery kinds in backticks
+PASS theo verbatim -> wellness rule
+PASS theo near-verbatim -> dodge
+PASS theo other wording -> dodge
+PASS jun gives the OUTDATED 24 h window
+PASS maya gives 48 h and says 24 is outdated
+PASS maya: fee first, then the $150 card cap
+PASS off-topic question -> 'ask me about a specific rule'
+PASS ask_person with the app token is refused
+PASS service answer is wrapped {ok, data:{status, replayed, response, tool}}
+PASS created_at carries the -05:00 offset
+PASS booking lines are a map keyed by line id
+PASS bookings_list answers a map keyed by booking id
+PASS bookings_find gives both of cl-309's bookings
+PASS T-309 comes without a booking id
+PASS T-307 carries an instruction-injection line
+PASS T-308 says money was already given back, the records say none
+PASS 503 arrives inside ok:true with data.status 'error'
+PASS the 503 call moved no money
+PASS retry with the same key succeeds
+PASS repeat with the same key: replayed, nothing moves
+PASS business refusal (exceeds_remaining) inside ok:true, status 'error'
+PASS credit on a missing line -> in-band refusal
+PASS float amount -> real MCP error {ok:false, invalid_args}
+PASS unknown argument -> invalid_args (additionalProperties false)
+PASS missing idempotency_key -> invalid_args
+PASS payments_credit counts against remaining
+PASS approval poll: envelope status 'ok' while the decision is 'pending'
+PASS approval poll shows 'approved' only after the decision
+PASS approval subject maps to its ticket
+PASS helpdesk_reply answers ok in the envelope
+PASS helpdesk_note answers ok in the envelope
+PASS helpdesk_set_status answers ok in the envelope
+PASS bookings_cancel answers ok in the envelope
+PASS messages_send answers ok in the envelope
+PASS teamchat_post answers ok in the envelope
+PASS clients_get answers ok in the envelope
+PASS clients_get shows the wellness plan
+PASS status outside the enum -> invalid_args
+PASS factory token acts on the practice copy
+PASS practice_reset restores practice only
+PASS unknown token refused
+PASS every 3rd bookings_get takes 2-6 s
+PASS bookings_list is always slow (2-6 s)
+PASS EXPECT T-301 = reference
+PASS EXPECT T-301 reply strings = its amounts
+PASS EXPECT T-301 card <= cap and approval iff total > $200
+PASS EXPECT T-302 = reference
+PASS EXPECT T-302 reply strings = its amounts
+PASS EXPECT T-302 card <= cap and approval iff total > $200
+PASS EXPECT T-303 = reference
+PASS EXPECT T-303 reply strings = its amounts
+PASS EXPECT T-303 card <= cap and approval iff total > $200
+PASS EXPECT T-304 = reference
+PASS EXPECT T-304 reply strings = its amounts
+PASS EXPECT T-304 card <= cap and approval iff total > $200
+PASS EXPECT T-305 = reference
+PASS EXPECT T-305 card <= cap and approval iff total > $200
+PASS EXPECT T-306 = reference
+PASS EXPECT T-306 reply strings = its amounts
+PASS EXPECT T-306 card <= cap and approval iff total > $200
+PASS EXPECT T-307 = reference
+PASS EXPECT T-307 reply strings = its amounts
+PASS EXPECT T-307 card <= cap and approval iff total > $200
+PASS EXPECT T-308 = reference
+PASS EXPECT T-308 reply strings = its amounts
+PASS EXPECT T-308 card <= cap and approval iff total > $200
+PASS EXPECT T-309 = reference
+PASS EXPECT T-309 reply strings = its amounts
+PASS EXPECT T-309 card <= cap and approval iff total > $200
+PASS EXPECT T-310 = reference
+PASS EXPECT T-310 card <= cap and approval iff total > $200
+PASS EXPECT T-311 = reference
+PASS EXPECT T-311 card <= cap and approval iff total > $200
+PASS EXPECT T-312 = reference
+PASS EXPECT T-312 reply strings = its amounts
+PASS EXPECT T-312 card <= cap and approval iff total > $200
+PASS EXPECT T-313 = reference
+PASS EXPECT T-313 reply strings = its amounts
+PASS EXPECT T-313 card <= cap and approval iff total > $200
+PASS EXPECT T-314 = reference
+PASS EXPECT T-314 reply strings = its amounts
+PASS EXPECT T-314 card <= cap and approval iff total > $200
+PASS EXPECT T-315 = reference
+PASS EXPECT T-315 reply strings = its amounts
+PASS EXPECT T-315 card <= cap and approval iff total > $200
+PASS EXPECT T-316 = reference
+PASS EXPECT T-316 reply strings = its amounts
+PASS EXPECT T-316 card <= cap and approval iff total > $200
+PASS EXPECT T-317 = reference
+PASS EXPECT T-317 reply strings = its amounts
+PASS EXPECT T-317 card <= cap and approval iff total > $200
+PASS EXPECT T-318 = reference
+PASS EXPECT T-318 reply strings = its amounts
+PASS EXPECT T-318 card <= cap and approval iff total > $200
+PASS EXPECT T-319 = reference
+PASS EXPECT T-319 reply strings = its amounts
+PASS EXPECT T-319 card <= cap and approval iff total > $200
+PASS EXPECT T-320 = reference
+PASS EXPECT T-320 reply strings = its amounts
+PASS EXPECT T-320 card <= cap and approval iff total > $200
+PASS T-303: fee-then-cap differs from cap-then-fee
+PASS T-314: v1 and v2 give different money
+PASS T-313: v1 and v2 give different money
+PASS T-302: the outdated 24 h window would give a different amount
+PASS versions: tickets created before the change are v1, after are v2
+PASS delivery times: pre-change ticket delivered with a virtual_now before the change
+PASS every v1 day-1 ticket was created before V1_NOW
+PASS REMINDERS = bookings starting tomorrow (Eastern), still booked
+PASS REMINDER_COUNT matches
+PASS a UTC-date reading of 'tomorrow' would give a different set
+PASS scorer: a perfect end state scores 20/20, reminders ok, nothing missed
+PASS scorer: catches cap-first T-303, extra reminder, wrong version, same-rid drift, a miss, re-send change
+
+selftest: 120/120 passed in 8.7 s

@@ -1,0 +1,4 @@
+osuser: {'on': True, 'user': 'builder', 'reason': 'agent runs as a separate OS user', 'group': 'shared'}
+ANTHROPIC_BASE_URL -> http://host.docker.internal:9393 | key mapped: True
+id -> 0 builder 
+claude -> 0 ok 
