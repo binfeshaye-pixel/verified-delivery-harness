@@ -287,6 +287,9 @@ def claims(root, led, gates):
     gaps.append("When every background retry of a deferred delivery fails (5 tries over about 5 minutes; coded "
                 "apps only), the harness logs `delivery_gave_up` in `runs/harness.log.jsonl` but tells nobody in "
                 "the world (`harness/factory.py`, `_retry_later`).")
+    gaps.append("The discovery probe calls the world's list tools first and fills the get tools' ids from what they "
+                "return; a get tool whose id no list or `view` names is still skipped, so the builder then sees that "
+                "tool's shape only from its schema (`harness/discover.py`, `probe`).")
     gaps.append("A coded app is not run against the world's practice services before release. The Halden template "
                 "is, but only on whatever practice tickets the world lists (none in the local mock), so a "
                 "tool-schema mismatch would first show in live traffic in both tracks.")
@@ -305,9 +308,12 @@ def claims(root, led, gates):
                 "`failure_report`).")
     gaps.append("The coded track's model stages have only been run through Claude Code's own login and an API "
                 "key (the Pine Valley ledger shows `claude-cli`), never through a Sim Hours `model_gateway`. They "
-                "ask for fixed model ids (`harness/agents.py`, `ALIASES`, `model_for`) and, unlike the Halden "
-                "ticket reader (`harness/llm.py`), do not fall back to another model if the gateway refuses one: "
-                "the order would fail at that stage.")
+                "ask for fixed model ids (`harness/agents.py`, `ALIASES`, `model_for`). Over HTTP, a model id the "
+                "service refuses (an error naming the model) is replaced by the next of HARNESS_MODEL_FALLBACKS, then "
+                "Sonnet, Haiku, Opus (or the GPT pair), and `model_fallback` is logged; that was tested only against a "
+                "local stub. A coding session has no such fallback: if the gateway refuses its model the stage "
+                "fails. Through a gateway, Claude Code's background fast model is set to the build's own model, so it "
+                "never asks for one the gateway may not serve.")
     gaps.append("A coded app's delivery about a subject the harness has already answered (the payload's "
                 "`ticket_id`, `case_id`, `booking_id`, `reservation_id`, `rental_id`, `loan_id`, `claim_id` or "
                 "`subject_id`) goes to the version that first answered it, while that version is still loaded "

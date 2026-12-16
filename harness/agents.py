@@ -281,6 +281,10 @@ class HTTPModel:
     def __init__(self, provider, base_url, key, model):
         self.provider, self.base_url, self.key, self.model = provider, base_url.rstrip("/"), key, model
         self.name = f"{provider}-api"
+        # if the service refuses the model id, these are tried in turn (HARNESS_MODEL_FALLBACKS first)
+        own = [m.strip() for m in os.environ.get("HARNESS_MODEL_FALLBACKS", "").split(",") if m.strip()]
+        fam = ["sonnet", "haiku", "opus"] if provider == "anthropic" else ["gpt", "gpt-mini"]
+        self.fallbacks = [m for m in dict.fromkeys(own + [model_id(a) for a in fam]) if m != model]
 
     def complete(self, system, user, max_tokens=4000, timeout=600):
         Spend.check()
@@ -301,17 +305,33 @@ class HTTPModel:
             headers = {"content-type": "application/json", "authorization": f"Bearer {self.key}"}
         req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
         data = None
-        for attempt in range(4):        # a busy or briefly down gateway must not fail a whole order
+        tries = 4 + len(self.fallbacks)
+        for attempt in range(tries):    # a busy or briefly down gateway must not fail a whole order
             try:
                 with urllib.request.urlopen(req, timeout=timeout) as r:
                     data = json.loads(r.read())
                 break
             except urllib.error.HTTPError as e:
-                if e.code in (400, 422) and "max_completion_tokens" in body and attempt < 3:
+                try:
+                    err = e.read().decode("utf-8", "replace").lower()
+                except Exception:  # noqa: BLE001
+                    err = ""
+                if e.code in (400, 403, 404, 422) and "model" in err and "max_" not in err and self.fallbacks:
+                    refused, self.model = self.model, self.fallbacks.pop(0)
+                    log_event = on_model_fallback
+                    if log_event:
+                        try:
+                            log_event(refused, self.model, e.code)
+                        except Exception:  # noqa: BLE001
+                            pass
+                    body["model"] = self.model
+                    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
+                    continue
+                if e.code in (400, 422) and "max_completion_tokens" in body and attempt < tries - 1:
                     body["max_tokens"] = body.pop("max_completion_tokens")
                     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
                     continue
-                if e.code not in (408, 409, 425, 429, 500, 502, 503, 504, 529) or attempt == 3:
+                if e.code not in (408, 409, 425, 429, 500, 502, 503, 504, 529) or attempt >= tries - 1:
                     raise
                 try:
                     wait = float(e.headers.get("retry-after") or 0)
@@ -319,7 +339,7 @@ class HTTPModel:
                     wait = 0
                 wait = wait or 2.0 * 2 ** attempt
             except (urllib.error.URLError, TimeoutError, ConnectionError):
-                if attempt == 3:
+                if attempt >= tries - 1:
                     raise
                 wait = 2.0 * 2 ** attempt
             time.sleep(min(wait, 30))
@@ -366,6 +386,7 @@ class ClaudeCLIModel:
         return data["result"], usage
 
 
+on_model_fallback = None   # set by the factory: called with (refused model, next model, http status)
 on_clip = None     # set by the factory: called with (what, length, limit) whenever a prompt part is cut
 
 
@@ -456,7 +477,14 @@ class ClaudeCodeHarness:
                "--settings", json.dumps(settings)]
         if budget_usd:
             cmd += ["--max-budget-usd", f"{budget_usd:.2f}"]
-        cmd, env = osuser.wrap(cmd, _child_env(gateway=self.gateway))    # the agent's own OS user (Linux image)
+        extra = {}
+        if self.gateway or os.environ.get("SIMHOURS_MODEL_ANTHROPIC_BASE_URL"):
+            # Claude Code also calls a small "fast" model in the background; a gateway may not serve it, so it
+            # uses the build's own model unless one is set explicitly
+            for k in ("ANTHROPIC_SMALL_FAST_MODEL", "ANTHROPIC_DEFAULT_HAIKU_MODEL"):
+                if not os.environ.get(k):
+                    extra[k] = self.model
+        cmd, env = osuser.wrap(cmd, _child_env(extra, gateway=self.gateway))    # the agent's own OS user
         p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", timeout=timeout,
                            cwd=cwd, env=env)
         self.last_transcript = p.stdout or ""

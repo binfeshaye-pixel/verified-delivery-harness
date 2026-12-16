@@ -38,20 +38,32 @@ def app_tools(tool_list):
     return [t for t in tool_list or [] if t.get("name") not in FACTORY_TOOLS]
 
 
-def probe(fw, tools, view, log, max_calls=12):
-    """Sample records from read-only tools on the practice copy, so builder and examiner see real shapes."""
-    values = {}
-    for _, d in walk(parse_json_text(view)):
+def _harvest(obj, values):
+    for _, d in walk(obj):
         for k, v in d.items():
             if isinstance(v, (str, int)) and not isinstance(v, bool) and (str(k).endswith("id") or
                                                                         "email" in str(k).lower()):
                 values.setdefault(str(k).lower(), []).append(v)
-    samples, n = {}, 0
-    for t in tools:
-        if n >= max_calls or guess_kind(t["name"]) != "read":
-            continue
+
+
+def probe(fw, tools, view, log, max_calls=12):
+    """Sample records from read-only tools on the practice copy, so builder and examiner see real shapes.
+    Tools that need no arguments (lists) go first; the ids they return then fill the arguments of the get tools,
+    so a `view` that names no ids still yields samples."""
+    values = {}
+    _harvest(parse_json_text(view), values)
+    reads = [t for t in tools if guess_kind(t["name"]) == "read"]
+
+    def needs(t):
         props = (t.get("inputSchema") or {}).get("properties") or {}
-        req = (t.get("inputSchema") or {}).get("required") or list(props)
+        return (t.get("inputSchema") or {}).get("required") or list(props)
+
+    reads.sort(key=lambda t: bool(needs(t)))
+    samples, n = {}, 0
+    for t in reads:
+        if n >= max_calls:
+            break
+        req = needs(t)
         args = {}
         for a in req:
             cand = values.get(a.lower()) or next((v for k, v in values.items() if k.endswith(a.lower()) or
@@ -63,6 +75,7 @@ def probe(fw, tools, view, log, max_calls=12):
         try:
             res = fw.call(t["name"], args, retry=False)
             samples[t["name"]] = {"args": args, "result": res}
+            _harvest(res if isinstance(res, (dict, list)) else parse_json_text(res), values)
         except Exception as e:  # noqa: BLE001
             samples[t["name"]] = {"args": args, "error": str(e)[:300]}
         n += 1

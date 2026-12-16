@@ -326,7 +326,9 @@ class Handler(BaseHTTPRequestHandler):
                                                "error": {"code": -32001, "message": f"unauthorized: {why}"}}).encode())
         # the public https host Sim Hours reached us on (the tunnel), for release.webhook_url
         host = (self.headers.get("X-Forwarded-Host") or self.headers.get("Host") or "").split(",")[0].strip()
-        if SECRET and host and not re.match(r"^(localhost|127\.|0\.0\.0\.0|\[?::1)", host):
+        proto = (self.headers.get("X-Forwarded-Proto") or "https").split(",")[0].strip().lower()
+        # only an https host goes into release links: a proxy that says it was reached on plain http is not used
+        if SECRET and host and proto == "https" and not re.match(r"^(localhost|127\.|0\.0\.0\.0|\[?::1)", host):
             FACTORY.public_base = "https://" + host
         try:
             msg = json.loads(raw or b"{}")

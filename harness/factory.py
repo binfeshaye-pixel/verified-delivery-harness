@@ -271,6 +271,8 @@ class Factory:
             for r, c in by_run.items():
                 agents.Spend.by_run[r] = max(agents.Spend.by_run.get(r, 0.0), c)
         agents.on_clip = lambda what, n, limit: self.log("prompt_clipped", part=what, chars=n, limit=limit)
+        agents.on_model_fallback = lambda refused, nxt, code: self.log("model_fallback", refused=refused, using=nxt,
+                                                                       status=code)
         self._restore()
 
     # ------------------------------------------------------------------ logging
