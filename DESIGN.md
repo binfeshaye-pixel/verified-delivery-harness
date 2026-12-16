@@ -38,7 +38,7 @@ Every question and answer is logged to `conversations/<product>/<order>.jsonl`.
 - **Exactly once:** idempotency keys come from the ticket, order, line and action, never the request id; approval events are de-duplicated on `event_id`; a `paid` record is stored before the reply; per-ticket locks live in the store, so old and new versions share them during a switch.
 
 ## How a change goes live
-1. `submit_order(kind=change)` arrives; new deliveries for that product are answered `deferred` until the new version is live, then served by it.
+1. `submit_order(kind=change)` arrives; new deliveries for that product are answered `deferred` until the new version is live, then served by it (at most 15 minutes; after that the live version serves them). A follow-up on a ticket or booking already answered is not held: it stays on the version that answered it.
 2. The change becomes a patch: Halden parses the text (every number must be explained, or the owner is asked); a coded app's requirements are patched by `discover.analyse_change`, asking the owner about anything unclear; what is still unconfirmed after asking is recorded with the release rather than blocking it. A change that applies nothing is refused, leaving the live version untouched.
 3. In parallel, the coding agent edits the live code under a new issue, and the examiner writes checks for the changed requirements (6 per changed requirement + 2), drops kept checks that expect an old number, and tops up only requirements left with no check.
 4. The same gate runs; the new version is loaded beside the old, health-checked, swapped in, and `report_change_live` is called.

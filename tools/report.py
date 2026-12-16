@@ -269,10 +269,21 @@ def claims(root, led, gates):
     gaps.append("During a coded change order, new deliveries are answered `deferred` (with no serving version) "
                 f"until the new version passes its gate and goes live ({held}), then "
                 "decided on the new version; if the run closes first they are never decided (`harness/factory.py`, "
-                "`deliver`, `HARNESS_CHANGE_HOLD_S`). The Halden template switches in seconds and keeps serving. "
+                "`deliver`, `HARNESS_CHANGE_HOLD_S`). Since review round 1 of the Final rubrics a held delivery waits "
+                "at most 15 minutes (`HARNESS_CHANGE_HOLD_S`, 900 s; it was 1 h), then is served by the live (old) "
+                "version and `change_hold_expired` is logged, and a follow-up about a subject already answered is not "
+                "held (see the next point about pinning). No run with these two changes has met a slow change yet. "
+                "The Halden template switches in seconds and keeps serving. "
                 "As the contract asks, a request id sent again gets its first answer (`deferred`) even after the "
                 "background work finished; the outcome is in the world and in `deliveries/` (a later row for that "
                 "request id), not in the answer.")
+    gaps.append("World webhooks (`/webhook/<product>`) for a coded app are passed to the app as a delivery only "
+                "when their event type is one of the delivery kinds in that app's mold (`harness/server.py`, "
+                "`_mold_kinds`); other events are only noted in the log. An event the mold did not foresee is "
+                "therefore not acted on.")
+    gaps.append("A world whose `mcp_url` is plain http is treated as Sim Hours' synthetic contract-check world, as the "
+                "live contract page says (`mcp_url.startswith(\"https://\")`), unless `HARNESS_ALLOW_HTTP_WORLD=1`; "
+                "every local rehearsal sets that variable, so the local runs do not exercise that switch.")
     gaps.append("When every background retry of a deferred delivery fails (5 tries over about 5 minutes; coded "
                 "apps only), the harness logs `delivery_gave_up` in `runs/harness.log.jsonl` but tells nobody in "
                 "the world (`harness/factory.py`, `_retry_later`).")
@@ -297,10 +308,14 @@ def claims(root, led, gates):
                 "ask for fixed model ids (`harness/agents.py`, `ALIASES`, `model_for`) and, unlike the Halden "
                 "ticket reader (`harness/llm.py`), do not fall back to another model if the gateway refuses one: "
                 "the order would fail at that stage.")
-    gaps.append("A coded app's deliveries are routed by each delivery's own virtual time. A follow-up sent after "
-                "the change about something opened before it goes to the new version, which applies the new rules "
-                "unless the app stored the old ones with the record. The Halden desk does; the change issue asks a "
-                "coded app to, but no check verifies it (`harness/factory.py`, `_version_for`).")
+    gaps.append("A coded app's delivery about a subject the harness has already answered (the payload's "
+                "`ticket_id`, `case_id`, `booking_id`, `reservation_id`, `rental_id`, `loan_id`, `claim_id` or "
+                "`subject_id`) goes to the version that first answered it, while that version is still loaded "
+                "(`harness/factory.py`, `_subject`, `_pinned`, `_version_for`); anything else is routed by its own "
+                "virtual time. A subject named by another field (an order number only, say) is not pinned, so a "
+                "follow-up after the change about it goes to the new version, which applies the new rules unless the "
+                "app stored the old ones with the record; the change issue asks a coded app to, but no check "
+                "verifies it. Approvals and scheduled jobs are never pinned (next point).")
     gaps.append("All runs for the same client share one product repository (`products/<client>/`) and one "
                 "examiner folder (`examiner/<client>/`); every commit names its run, but a second run's build starts "
                 "from the first run's code and overwrites its checks files. Use a fresh HARNESS_ROOT per graded run "

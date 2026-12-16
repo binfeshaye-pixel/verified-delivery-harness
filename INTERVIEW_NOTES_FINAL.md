@@ -35,14 +35,14 @@ Two interviews. Final 1 is about Friday's run, so parts of it can only be filled
 - **Spoken:** "The examiner writes the checks that decide whether a release can go live, so it runs on Opus, a different model from the Sonnet builder, so the checks don't share the builder's blind spots. I measured Sonnet for one examiner pass. It cost about half as much, but one of its checks failed on a version the run had accepted. The record does not say whether that check or the app was wrong, so I could not show Sonnet's checks were as good, and the examiner stays on Opus. The measurement and that open question are in the routing history."
 
 ### One check and the rule it covers: X-cap (rule R6, the refund cap)
-- `checks/halden_holdout.py` line 199, case `X-cap`; the rule is applied in `product_template/refund_desk/policy.py`, `_allocate` (line 768).
+- `checks/halden_holdout.py`, case `X-cap`; the rule is applied in `product_template/refund_desk/policy.py`, `_allocate`.
 - **Spoken:** "Rule R6 says a refund can never be more than what is left unrefunded on the order. In this check the customer paid one hundred eighty dollars and one hundred was already refunded, so eighty is left. The harness applies the cap first, then takes the eight-dollar label fee, so the refund is seventy-two dollars. The check expects seventy-two under both policy versions and runs twice, because it moves money. I learned this order from the graded run: in attempt two the fee came off before the cap, and Sim Hours marked that ticket wrong."
 
 ### The change-over code
 - `harness/factory.py`:
-  - `deploy_version` (line 1539, Halden) and `deploy_app` (line 1282, coded app): load the new snapshot as its own module, health-check it, record the switch with its virtual time, then swap the live pointer under a lock. The old version stays loaded.
-  - `_version_for` (line 1688): a new ticket whose virtual time is before the change order goes to the old version; approvals and scheduled jobs go to the live one.
-  - `deliver` (line 1560) and the hold loop near line 1748: during a coded change, new deliveries are answered `deferred` and retried until the new version is live (`HARNESS_CHANGE_HOLD_S`).
+  - `deploy_version` (Halden) and `deploy_app` (coded app): load the new snapshot as its own module, health-check it, record the switch with its virtual time, then swap the live pointer under a lock. The old version stays loaded.
+  - `_version_for`: a ticket already answered stays on the version that answered it (`_pinned`); a new ticket whose virtual time is before the change order goes to the old version; approvals and scheduled jobs go to the live one.
+  - `deliver` and `_retry_later`: during a coded change, new deliveries are answered `deferred` and retried until the new version is live, for at most 15 minutes (`HARNESS_CHANGE_HOLD_S`), then the live version serves them.
 - **Spoken:** "When a change order comes in, the new version is built and checked while the old one keeps serving. To switch, the harness loads the new version beside the old one, checks it is healthy, writes down the switch time, and moves the live pointer in one step under a lock. Nothing stops. A request opened before the change is still routed to the old version, because the switch history says which version was live at that time. And every delivery is written to `deliveries/` with the version that served it."
 
 ### Where this stops holding (say this if asked)
