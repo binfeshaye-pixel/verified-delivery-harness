@@ -90,6 +90,17 @@ def _ask(fw, conv, oid, persona, q, rnd, why, qa, log):
     _log(conv, {"order_id": oid, **qa[-1]})
 
 
+def _ask_suggested(fw, conv, oid, people, qa, log):
+    """Each person's own suggested questions from `view`, word for word, unless asked in those words already. Some people
+    answer a topic only when asked this way: on Halden this recovered a requirement no other wording reached."""
+    for p in people:
+        for q in p.get("suggested") or []:
+            # skip only an exact repeat: a similar wording is not enough, the exact wording is what unlocks it
+            if not any(r["persona_id"] == p["persona_id"] and _norm_q(r["question"]) == _norm_q(q) for r in qa):
+                _ask(fw, conv, oid, p["persona_id"], q, 1, "the person's suggested question, asked word for word",
+                     qa, log)
+
+
 def run(fw, order, pid, conv, log, backend, tool_list):
     """Returns (mold, usages, qa)."""
     oid = order["order_id"]
@@ -114,6 +125,7 @@ def run(fw, order, pid, conv, log, backend, tool_list):
             qs = next((q for keys, q in QUESTION_BANK if any(k in role for k in keys)), GENERIC)
             for q in qs:
                 _ask(fw, conv, oid, p["persona_id"], q, 1, "role question bank (no model)", qa, log)
+        _ask_suggested(fw, conv, oid, people, qa, log)
         reqs = [{"id": f"REQ-{i + 1:02d}", "text": a["answer"], "source": {"persona_id": a["persona_id"],
                  "question": a["n"]}, "default": False} for i, a in enumerate(qa) if a["answer"]]
         return _mold(order, pid, people, tools, samples, view, reqs, [], "app", [], qa), usages, qa
@@ -128,6 +140,7 @@ Write the first questions: 2 to 4 per person, chosen for their role. Return
     for q in (obj.get("questions") if isinstance(obj, dict) else obj) or []:
         if isinstance(q, dict) and q.get("persona_id") in known and q.get("question"):
             _ask(fw, conv, oid, q["persona_id"], q["question"], 1, q.get("why"), qa, log)
+    _ask_suggested(fw, conv, oid, people, qa, log)
 
     # rounds 2-3: follow-ups on what is still unknown
     budget = int(os.environ.get("HARNESS_FOLLOWUPS", "10"))

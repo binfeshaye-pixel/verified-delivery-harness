@@ -260,6 +260,12 @@ def claims(root, led, gates):
              if any(x.get("stage") == "change" for x in rows) and any(x.get("stage") == "deploy" for x in rows)]
     held = (f"{', '.join(f'{x:.0f} s' for x in spans)} in this record, from the ledger; the examiner's checks, "
             "written alongside the build, and any repairs are most of it") if spans else "no coded change in this record"
+    unlive = [k for k, rows in chg.items() if any(x.get("stage") == "change" for x in rows)
+              and not any(x.get("stage") == "deploy" for x in rows)]
+    if unlive:
+        held += (f"; {len(unlive)} coded change order(s) here never went live before their run closed "
+                 f"(runs {', '.join(sorted({str(k[1])[:8] for k in unlive}))}), so the deliveries held for them "
+                 "were never decided")
     gaps.append("During a coded change order, new deliveries are answered `deferred` (with no serving version) "
                 f"until the new version passes its gate and goes live ({held}), then "
                 "decided on the new version; if the run closes first they are never decided (`harness/factory.py`, "
