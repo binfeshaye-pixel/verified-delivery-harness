@@ -1408,10 +1408,10 @@ class Factory:
         errors = []
         head = self._git(repo, "rev-parse", "HEAD")
         self.__dict__.setdefault("pushed_to", {}).pop(pid, None)
-        self._ensure_github_repo(urls[0])
         for round_ in range(3):                   # the whole sequence again after a pause: a remote that was down
             if round_:
                 time.sleep(5 * round_)
+            self._ensure_github_repo(urls[0])     # again each round: creating it can fail on a network blip too
             for url in urls:
                 for branch in ("main", base):
                     for _ in range(2):                # one retry for a transient network error

@@ -22,7 +22,7 @@ Pure Python standard library (3.10+), with no dependencies.
    - Read the debrief and the ticket statuses. A ticket left `with_person` with "could not read" in its note is a read problem, not a policy decision.
    - Before the interview, copy the real run id, approval ids, versions and commit SHAs into `INTERVIEW_NOTES.md`.
 
-Optional: set `PRODUCT_REPO_BASE` (for example `https://github.com/<you>`) and `PRODUCT_GIT_REMOTE_BASE` so releases report a hosted repository address instead of a local `file://` path. Set `HARNESS_REPO_URL` to do the same for the harness's own `describe`.
+Pushing releases to GitHub: `.\start.ps1 -Builder auto -Secret <whsec> -GitRemoteBase https://github.com/<bot-account> -GitHubTokenFile <file>`. Each product gets its own repository under that account, created on its first gated release (private unless `HARNESS_GITHUB_VISIBILITY=public`); the token is read from the file and handed to git only as an environment header for github.com, never written to a command line, a remote URL or a repository's config. Releases report where the commit was confirmed with `ls-remote`, or the local `file://` repository when the push failed. `PRODUCT_REPO_BASE` overrides the reported address; `HARNESS_REPO_URL` sets the harness's own in `describe`. In the Sim Hours sandbox the remote is `SIMHOURS_GIT_REMOTE` and no token is needed.
 
 **Who reads tickets.** By default the keyword rules read tickets. They are what the gate checks, so the graded run behaves the way it was tested.
 
