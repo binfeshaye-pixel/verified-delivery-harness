@@ -52,6 +52,7 @@ class Spend:
     lock = threading.Lock()
     total = 0.0
     unpriced_calls = 0
+    tight = False       # a call was let through although running calls had set the rest of the budget aside
     by_run = {}
     _ctx = threading.local()
     # money set aside for calls still running: {thread id: (run, amount)}. A thread makes one call at a time; the
@@ -171,8 +172,13 @@ class Spend:
                                      f"(+${held_run:.2f} running) of ${rlim:.2f} (HARNESS_RUN_BUDGET_USD or the order's model_gateway budget)")
             lim = cls.limit()
             if lim is not None and cls.total + held_all + need > lim * (1 - reserve_frac):
-                raise BudgetExceeded(f"budget: spent ${cls.total:.2f} (+${held_all:.2f} running) of ${lim:.2f}; "
-                                     f"refusing ${need:.2f} more")
+                # what other running calls set aside is an estimate (a $1 hold per call, a session's whole cap);
+                # refuse only when what was really spent leaves no room for this call. Refusing on estimates alone
+                # aborted a change order's parallel examiner call on a $5 budget (council review, 2026-12-16)
+                if cls.total + need > lim * (1 - reserve_frac):
+                    raise BudgetExceeded(f"budget: spent ${cls.total:.2f} (+${held_all:.2f} running) of "
+                                         f"${lim:.2f}; refusing ${need:.2f} more")
+                cls.tight = True
             cls._hold_locked(need)
 
     @classmethod
@@ -202,6 +208,9 @@ class Spend:
             lim = cls.limit()
             if lim is not None:
                 usable = lim * (1 - reserve_frac) - cls.total - held_all
+                if usable < floor <= lim * (1 - reserve_frac) - cls.total:
+                    usable = floor * 4 if lim * (1 - reserve_frac) - cls.total >= floor * 4 else floor
+                    cls.tight = True        # only other sessions' estimates are in the way: run small, not never
                 if usable < floor:
                     raise BudgetExceeded(f"budget: spent ${cls.total:.2f} (+${held_all:.2f} running) of "
                                          f"${lim:.2f}; nothing left above the reserve")

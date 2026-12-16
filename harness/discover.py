@@ -326,7 +326,8 @@ def unsupported_numbers(mold, text, clar, reqs, changed):
 def analyse_change(mold, text, backend, ask, conv, oid):
     """Patch the requirements for a change order; ask the owner about anything unclear. Returns
     (new_requirements, changed_ids, clarifications, usages, unresolved): `unresolved` lists what is still
-    unclear after the one round of questions, or numbers nobody gave; a change with any is not applied."""
+    unclear after the one round of questions, or numbers nobody gave; the caller builds the change anyway and
+    records them as unconfirmed."""
     usages, clar = [], []
     obj, us = complete_json(backend, CHANGE_SYSTEM, json.dumps(
         {"requirements": mold["requirements"], "people": mold.get("people"), "change_order": text}, default=str) + """
@@ -359,8 +360,21 @@ Apply the clarifications. Return the same JSON shape (changed, removed; unclear:
             if old and " ".join(str(old.get("text", "")).split()) == " ".join(str(c["text"]).split()) and \
                     (old.get("params") or {}) == (c.get("params") or {}):
                 continue        # restated as it was: not a change (a no-change order must not trigger a build)
-            reqs[rid] = {**(old or {}), "id": rid, "text": c["text"], "params": c.get("params") or {},
-                         "source": {"change_order": oid}, "default": False}
+            new = {**(old or {}), "id": rid, "text": c["text"], "params": c.get("params") or {},
+                   "source": {"change_order": oid}}
+            if old and old.get("source") and "change_order" not in (old.get("source") or {}):
+                new["based_on"] = old["source"]          # who stated the rule before the change patched it
+            elif old and old.get("based_on"):
+                new["based_on"] = old["based_on"]
+            # a default stays a default: the change rewrites what it states, not the part nobody said (REQ-19's
+            # "which line goes to the card first" is still an assumption after the card cap changes)
+            if old and old.get("default"):
+                new["default"] = True
+                new["reason"] = f"{old.get('reason') or 'nobody stated it'}; the change order {oid} changed " \
+                                f"the stated part only"
+            else:
+                new["default"] = False
+            reqs[rid] = new
             changed.append(rid)
         for rid in obj.get("removed") or []:
             if rid in reqs:     # removing a requirement that does not exist changes nothing

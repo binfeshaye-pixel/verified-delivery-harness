@@ -398,8 +398,16 @@ class Handler(BaseHTTPRequestHandler):
                                    "kind": etype, "virtual_now": data.get("virtual_now") or _vclock(pid),
                                    "payload": data})
             out = (200, json.dumps({"received": True, "status": res.get("status")}, default=str).encode())
+        elif etype and etype in _mold_kinds(pid):
+            # a coded app whose mold lists this event kind (discovery found the client expects it) gets it as a
+            # delivery, keyed by the event so a repeat is answered once
+            event_id = data.get("event_id") or env.get("id") or wid
+            res = FACTORY.deliver({"product_id": pid, "request_id": f"webhook-{etype}-{event_id}",
+                                   "kind": etype, "virtual_now": data.get("virtual_now") or _vclock(pid),
+                                   "payload": data})
+            out = (200, json.dumps({"received": True, "status": res.get("status")}, default=str).encode())
         else:
-            # refund.settled and other notices: noted once per refund/event, whatever the webhook id
+            # refund.settled and other notices no mold asks for: noted once per refund/event, whatever the webhook id
             ref = data.get("refund_id") or data.get("payment_id") or data.get("id") or env.get("id")
             seen = False
             if ref:
@@ -411,6 +419,17 @@ class Handler(BaseHTTPRequestHandler):
                 FACTORY.log("webhook_noted", type=etype, product_id=pid, data=data)
             out = (200, json.dumps({"received": True, "duplicate": seen}).encode())
         return out
+
+
+def _mold_kinds(pid):
+    """The delivery kinds a coded app's mold lists (empty for the Halden template and unknown products)."""
+    try:
+        mold = FACTORY.store.get("mold", pid) or {}
+    except Exception:
+        return set()
+    if (FACTORY.store.get("live", pid) or {}).get("track") != "agent":
+        return set()
+    return {str(k.get("kind") if isinstance(k, dict) else k) for k in (mold.get("delivery_kinds") or [])}
 
 
 class _Server(ThreadingHTTPServer):

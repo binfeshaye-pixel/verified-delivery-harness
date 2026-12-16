@@ -1654,10 +1654,11 @@ class Factory:
             # only a change already in force at the request's virtual time holds it: a ticket opened before every
             # change still being built is served by today's routing, and one opened between two queued changes
             # waits for the first only
-            while self._holding_change(pid, args) and not coded and waited < min(30.0, budget * 0.6):
+            while self._holding_change(pid, args) and not self._pinned(pid, args) and not coded \
+                    and waited < min(30.0, budget * 0.6):
                 time.sleep(0.2)
                 waited += 0.2
-            if self._holding_change(pid, args):
+            if self._holding_change(pid, args) and not self._pinned(pid, args):
                 # a coding harness takes minutes to apply a change (and a template change that outlasts the wait
                 # above): hold the new request (answer "deferred") and serve it from the background once the new
                 # version is live, never under the old rules
@@ -1724,6 +1725,11 @@ class Factory:
         # Any other event (a new ticket, a rental returned, ...) is routed by its virtual time.
         if "approval" in kind or kind.startswith("schedule"):
             return version
+        # a ticket already decided by a version stays with it: a re-send or a follow-up after the switch gets the
+        # same rules even though live Sim Hours sends it with a later virtual time
+        pinned = self._pinned(pid, args)
+        if pinned:
+            return pinned
         # walk back through the switches, newest first: an event from before change order 1 that arrives
         # after v3 is live goes to v1, one from between the two change orders to v2
         for sw in reversed(self.store.get("switches", pid) or []):
@@ -1734,6 +1740,29 @@ class Factory:
             else:
                 break
         return version
+
+    SUBJECT_KEYS = ("ticket_id", "case_id", "booking_id", "reservation_id", "rental_id", "loan_id", "claim_id",
+                    "subject_id")
+
+    def _subject(self, args):
+        """What a delivery is about (its ticket, booking, ...), from the payload's first id field that names one
+        thing a customer asked about. Orders and customers are not subjects: a new ticket on an old order is new."""
+        p = args.get("payload") if isinstance(args.get("payload"), dict) else {}
+        for k in self.SUBJECT_KEYS:
+            if p.get(k) not in (None, ""):
+                return f"{k}:{p[k]}"
+        return None
+
+    def _pinned(self, pid, args):
+        """The version that first decided this delivery's subject, if it is still loaded."""
+        kind = str(args.get("kind") or "").lower()
+        if "approval" in kind or kind.startswith("schedule"):
+            return None
+        subj = self._subject(args)
+        if not subj:
+            return None
+        v = self.store.get("subject_version", f"{pid}|{subj}")
+        return v if v and (pid, v) in self.deployments else None
 
     def _record_switch(self, pid, virtual_now, from_version, to_version):
         with self.lock:
@@ -1775,9 +1804,13 @@ class Factory:
                     k = str(args.get("kind") or "").lower()
                     coded = (self.store.get("live", pid) or {}).get("track") == "agent"
                     if "approval" not in k and (coded or not k.startswith("schedule")) and \
-                            self._holding_change(pid, args):
-                        if _now() - started < float(os.environ.get("HARNESS_CHANGE_HOLD_S", "3600")):
-                            continue               # still building the change: wait, do not use up an attempt
+                            self._holding_change(pid, args) and not self._pinned(pid, args):
+                        # still building the change: wait, do not use up an attempt. After HARNESS_CHANGE_HOLD_S
+                        # (default 15 min; the rehearsed change-overs took 3 to 6) it is served by the live version
+                        # rather than left undecided when the run closes
+                        if _now() - started < float(os.environ.get("HARNESS_CHANGE_HOLD_S", "900")):
+                            continue
+                        self.log("change_hold_expired", key=key, product_id=pid)
                     i += 1
                     # same routing as the first attempt: a ticket opened before the change stays on the old
                     # version even if the switch happened while it waited
@@ -1836,6 +1869,11 @@ class Factory:
                "served_by_version": out["served_by_version"], "summary": out["summary"], "seconds": round(secs, 3)}
         if replay:
             rec["replay"] = True        # the same request id again: answered with the first result
+        elif out.get("served_by_version") is not None:
+            subj = self._subject(args)
+            kind = str(args.get("kind") or "").lower()
+            if subj and "approval" not in kind and not kind.startswith("schedule"):
+                self.store.put_if_absent("subject_version", f"{pid}|{subj}", str(out["served_by_version"]))
         with _APPEND_LOCK, open(os.path.join(self.root, "deliveries", f"{run}.jsonl"), "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, default=str) + "\n")
 

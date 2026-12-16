@@ -31,6 +31,7 @@ CO_NOW = "2026-12-18T13:00:00Z"               # Fri 08:00 Eastern: the change or
 APPROVE313_NOW = "2026-12-18T14:00:00Z"       # T-313's v1 approval, decided after v2 is live
 V2_NOW = "2026-12-18T17:00:00Z"               # Fri 12:00 Eastern
 APPROVE2_NOW = "2026-12-18T18:00:00Z"
+RESEND_NOW = "2026-12-18T20:00:00Z"           # Fri 15:00 Eastern: re-sends come late, after the change
 
 # ----------------------------------------------------------------------------------------------------------------
 # EXPECTED END STATE, worked out by hand from world_vet.py's data BEFORE any run. All money in US cents.
@@ -312,9 +313,11 @@ def main():
                 "approvals": len(LIVE.approvals), "messages": len(LIVE.messages), "replies": len(LIVE.replies),
                 "cancels": len(LIVE.cancelled)}
     before = snap()
+    # live Sim Hours re-sends late in the shift with a LATER virtual time (Halden attempt 4's end-of-run re-sends
+    # came after the change and were served by v2), so a v1 ticket's re-send arrives with a post-change time and must
+    # still get its v1 decision
     for x in SHIFT1[:5] + ["T-315", "T-319"]:
-        now = V2_NOW if EXPECT[x]["v"] == 2 else V1_NOW
-        d.deliver("ticket.created", {"ticket_id": x, "booking_id": LIVE.tickets[x]["booking_id"]}, now,
+        d.deliver("ticket.created", {"ticket_id": x, "booking_id": LIVE.tickets[x]["booking_id"]}, RESEND_NOW,
                   tag=x + "#resend")
     d.deliver("schedule.evening_reminders", {}, REMIND_NOW, tag="reminders#resend")
     d.quiesce(quiet=20, max_wait=240)
