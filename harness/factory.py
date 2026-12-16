@@ -1033,14 +1033,24 @@ class Factory:
             tried.append({"attempt": attempt, "commit": commit, "dir": kept,
                           "failing": {r["id"] for r in verdict["results"] if not r["passed"]},
                           "fatal": any(f.startswith(("smoke", "import", "no planted")) for f in verdict["failures"])})
-            if attempt == repairs:
-                # last chance: the arbiter rules on each failing check (wrong check vs wrong app)
+            # a repair that left exactly the same checks failing made no progress: ask the arbiter now rather than
+            # after every repair is spent (on the vet clinic rehearsal three repairs in a row changed nothing and
+            # the arbiter then ruled all three checks wrong)
+            stuck = (attempt < repairs and len(tried) >= 2 and not tried[-1]["fatal"]
+                     and tried[-1]["failing"] == tried[-2]["failing"]
+                     and not tried[-1]["failing"] <= {x["check"] for x in rulings})
+            if attempt == repairs or stuck:
+                # the arbiter rules on each failing check (wrong check vs wrong app); last chance, or early if stuck
+                if stuck:
+                    self.log("arbiter_early", product_id=pid, version=version, attempt=attempt,
+                             failing=sorted(tried[-1]["failing"]))
                 arb = agents.model_for("arbiter", o.get("model_gateway"))
                 t0 = _now()
                 usages = []
                 by_id = {c["id"]: c for c in checks_doc["checks"]}
+                ruled = {x["check"] for x in rulings}
                 for r in verdict["results"]:
-                    if not r["passed"] and arb is not None:
+                    if not r["passed"] and arb is not None and r["id"] not in ruled:
                         ruling, us = examiner.arbitrate(mold, by_id[r["id"]], r["observed"], r["problems"], arb)
                         usages += us
                         rulings.append({"check": r["id"], **ruling})
@@ -1089,6 +1099,18 @@ class Factory:
                                             f"kept on set-aside/v{version} ({set_aside[:8]})")
                     break
                 verdict = last_verdict
+                if attempt < repairs:
+                    # early arbiter, and the app is still wrong on something: keep repairing, without the checks it
+                    # dropped (the next gates leave them out; the repair report below names only the rest)
+                    verdict = {**verdict, "results": [r for r in verdict["results"] if r["id"] not in dropped]}
+                    tried[-1]["failing"] -= set(dropped)
+                    report = agent_gate.failure_report(checks_doc, verdict, mold)
+                    title = f"Release gate failed for version {version} ({len(report)} problems)"
+                    body = ("The release gate's acceptance checks are kept from the builder. For each failure: the "
+                            "requirement concerned, the deliveries sent, the records the world held, what the app "
+                            "did, and the symptom.\n\n```json\n" + agents.clip(json.dumps(report, indent=1, default=str),
+                            30000, "repair failure report") + "\n```\n")
+                    continue
                 # last resort: every remaining failure is a non-money action the app never attempted (no money check, no
                 # forbidden call). Release with those checks recorded as known omissions rather than leave the
                 # client with no app (or the old rules); anything else is refused.

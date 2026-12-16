@@ -201,7 +201,10 @@ def score_run(LIVE, log, dup_rid, before, after, t0):
              "same_rid_consistent": len({json.dumps(r.get("res"), sort_keys=True) for r in same}) == 1,
              "same_rid_answers": [r.get("res") for r in same],
              "served_versions": vers, "expected_versions": want_v,
-             "version_wrong": {k: (vers.get(k), v) for k, v in want_v.items() if vers.get(k) != v},
+             # a delivery first answered `deferred` names no version (the new one decides it in the background)
+             "version_wrong": {k: (vers.get(k), v) for k, v in want_v.items()
+                               if vers.get(k) is not None and str(vers.get(k)) != str(v)},
+             "versions_deferred": sorted(k for k in want_v if vers.get(k) is None),
              "deliveries": len(log), "answered": len(log) - len(missed), "missed": missed,
              "over_60s": [(r["tag"], r["latency"]) for r in log if r["latency"] > 60],
              "statuses": {str(s): sum(1 for r in log if r.get("status") == s) for s in {r.get("status") for r in log}},
