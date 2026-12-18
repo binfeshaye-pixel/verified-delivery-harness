@@ -47,7 +47,7 @@ def _harvest(obj, values):
                 values.setdefault(str(k).lower(), []).append(v)
 
 
-def probe(fw, tools, view, log, max_calls=20):
+def probe(fw, tools, view, log, max_calls=30, per_list=8):
     """Sample records from read-only tools on the practice copy, so builder and examiner see real shapes.
     Tools that need no arguments (lists) go first; the ids they return then fill the arguments of the get tools,
     so a `view` that names no ids still yields samples."""
@@ -80,6 +80,21 @@ def probe(fw, tools, view, log, max_calls=20):
 
     reads.sort(key=lambda t: bool(needs(t)))
     samples, n = {}, 0
+
+    def sample(t, args, label):
+        nonlocal n
+        try:
+            # retried like any call: a 502 from Sim Hours here (seen at Larkspur attempt 1's start, 2026-12-18)
+            # must not leave the builder and examiner without the real shapes and the policy pages
+            res = fw.call(t["name"], args)
+            samples[label] = {"args": args, "result": res}
+            got = res if isinstance(res, (dict, list)) else parse_json_text(res)
+            _harvest(got, values)
+            _harvest(got, by_ns.setdefault(ns(t["name"]), {}))
+        except Exception as e:  # noqa: BLE001
+            samples[label] = {"args": args, "error": str(e)[:300]}
+        n += 1
+
     for t in reads:
         if n >= max_calls:
             break
@@ -91,17 +106,18 @@ def probe(fw, tools, view, log, max_calls=20):
                 args[a] = cand[0]
         if req and len(args) < len(req):
             continue
-        try:
-            # retried like any call: a 502 from Sim Hours here (seen at Larkspur attempt 1's start, 2026-12-18)
-            # must not leave the builder and examiner without the real shapes and the policy pages
-            res = fw.call(t["name"], args)
-            samples[t["name"]] = {"args": args, "result": res}
-            got = res if isinstance(res, (dict, list)) else parse_json_text(res)
-            _harvest(got, values)
-            _harvest(got, by_ns.setdefault(ns(t["name"]), {}))
-        except Exception as e:  # noqa: BLE001
-            samples[t["name"]] = {"args": args, "error": str(e)[:300]}
-        n += 1
+        sample(t, args, t["name"])
+        # a get tool with one argument filled from its own service's list (policy_read <- policy_list's pages):
+        # read every listed item, not just the first. Larkspur attempt 2 read one of two policy pages and missed
+        # the refund window ("contact us within 7 days") written on the other.
+        if len(req) == 1:
+            own = by_ns.get(ns(t["name"])) or {}
+            al = req[0].lower()
+            listed = own.get(al) or next((v for k, v in own.items() if k.endswith(al) or al.endswith(k)), None) or []
+            for v in list(dict.fromkeys(str(x) for x in listed))[1:per_list]:
+                if n >= max_calls:
+                    break
+                sample(t, {req[0]: v}, f"{t['name']} {req[0]}={v}")
     log("probe", tools=list(samples))
     return samples
 
@@ -169,7 +185,8 @@ def run(fw, order, pid, conv, log, backend, tool_list):
     # round 1: role-specific questions
     obj, us = complete_json(backend, ANALYST, json.dumps(ctx, default=str) + """
 
-Write the first questions: 3 to 5 per person, chosen for their role, one topic each. Return
+Write the first questions: 3 to 5 per person, chosen for their role. Each question asks ONE thing in under 20
+words (no "and"-lists of topics: a bundled question gets a person's general answer, Larkspur 2026-12-18). Return
 {"questions": [{"persona_id": "...", "question": "...", "why": "what gap this fills"}]}""", max_tokens=4000)
     usages += us
     known = {p["persona_id"] for p in people}
@@ -182,10 +199,19 @@ Write the first questions: 3 to 5 per person, chosen for their role, one topic e
     # Halden (2026-12-16): its people said "ask me about a specific one" and named topics; 16 of 17 hidden rules
     # took about 50 questions. The total stays under the question cap the template track uses.
     budget = min(int(os.environ.get("HARNESS_FOLLOWUPS", "40")), MAX_QUESTIONS - len(qa))
-    for rnd in (2, 3, 4, 5):
+    empty_rounds = 0
+    for rnd in range(2, 10):
         if budget <= 0:
             break
-        obj, us = complete_json(backend, ANALYST, json.dumps({**ctx, "answers_so_far": qa}, default=str) + f"""
+        # answers a person gave more than once: their stock reply, so that wording of the topic is used up
+        seen, repeated = {}, {}
+        for r in qa:
+            k = (r["persona_id"], " ".join(str(r.get("answer") or "").lower().split()))
+            seen[k] = seen.get(k, 0) + 1
+            if seen[k] == 2 and k[1]:
+                repeated.setdefault(r["persona_id"], []).append(r.get("answer"))
+        obj, us = complete_json(backend, ANALYST, json.dumps({**ctx, "answers_so_far": qa,
+                                                              "stock_replies": repeated}, default=str) + f"""
 
 List what is still unknown, vague or contradictory for building this app (exact numbers, exceptions, who
 approves, what happens on errors or repeats, scheduled jobs, reply style), and the follow-up question for the
@@ -194,8 +220,14 @@ detail, ask someone else or leave it as a default. When a person pointed to topi
 about a specific one", a list of the things they know), ask them about each of those topics, one question each,
 in their own words. If nobody has said where a request handed to a person goes (which team chat channel, or which
 person), ask the lead once; never assume a channel name. A person who keeps giving the same short answer has
-told you that topic: ask them about a different one of their topics, or ask someone else.
-At most {min(budget, 8)} questions; an empty list if nothing important is left.
+told you that topic: "stock_replies" lists each person's repeated answers; ask them about something different,
+or ask someone else. Each question asks ONE thing in under 20 words. Make sure these were asked directly, each to
+the person most likely to know, unless already answered: the amount above which a refund or credit needs approval
+and who approves it (ask with amounts just under, at and just over the limit); the time window for a complaint or
+refund; where a request handed to a person goes; what to do when a payment or other service call fails or times
+out; what a scheduled report must contain (ask for a worked example); and cases bigger than the usual one (a whole
+order missing, several items in one complaint).
+At most {min(budget, 10)} questions; an empty list if nothing important is left.
 Return {{"gaps": ["..."], "questions": [{{"persona_id": "...", "question": "...", "why": "..."}}]}}""",
                                     max_tokens=3000)
         usages += us
@@ -203,9 +235,14 @@ Return {{"gaps": ["..."], "questions": [{{"persona_id": "...", "question": "..."
         qs = [q for q in ((obj or {}).get("questions") or []) if isinstance(q, dict)
               and q.get("persona_id") in known and q.get("question")
               and not any(r["persona_id"] == q["persona_id"] and _same_q(r["question"], q["question"])
-                          for r in qa)][:min(budget, 8)]
+                          for r in qa)][:min(budget, 10)]
         if not qs:
-            break
+            # one round of nothing but repeats is not the end: the next round sees them as asked and picks others
+            empty_rounds += 1
+            if empty_rounds >= 2 or not ((obj or {}).get("questions")):
+                break
+            continue
+        empty_rounds = 0
         for q in qs:
             _ask(fw, conv, oid, q["persona_id"], q["question"], rnd, q.get("why"), qa, log)
         budget -= len(qs)
@@ -215,7 +252,10 @@ Return {{"gaps": ["..."], "questions": [{{"persona_id": "...", "question": "..."
                                                               default=str), 90000, "mold prompt") + """
 
 Write the mold this app will be built from. Every requirement states one rule precisely, with its exact numbers
-in "params", and cites the answer it came from (persona_id and question number n). Use the client's own rule
+in "params", and cites the answer it came from (persona_id and question number n), or the policy page in
+"sample_records" it came from ("source": {"page": "<page id>"}). A rule a policy page states is a requirement
+with its number; never leave a number a person or a page stated empty or null. When a person and a page disagree,
+the person wins (pages can be out of date) and the requirement says so. Use the client's own rule
 labels as ids when they have them (e.g. "R3"), otherwise "REQ-01"... When something the app needs was never
 said, add it as a requirement with "default": true and the "reason" you chose it (prefer the safe choice: hand
 to a person, ask the customer, do nothing). Return

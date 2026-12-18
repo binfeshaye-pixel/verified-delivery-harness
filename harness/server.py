@@ -113,6 +113,25 @@ def _kept(key):
     return None
 
 
+def _rewrap(body, msg):
+    """The first answer to a re-sent webhook, under the JSON-RPC id of THIS request. Sim Hours re-sends a message
+    with the same webhook-id but a new JSON-RPC id; answering with the first request's id was a protocol error
+    (Larkspur attempt 2, LM-5 and LM-11, 2026-12-18)."""
+    try:
+        old = json.loads(body or b"null")
+    except (ValueError, UnicodeDecodeError, TypeError):
+        return body
+    if isinstance(old, dict) and isinstance(msg, dict) and "id" in msg:
+        old["id"] = msg.get("id")
+    elif isinstance(old, list) and isinstance(msg, list):
+        ids = [m.get("id") for m in msg if isinstance(m, dict) and "id" in m]
+        for r, i in zip([r for r in old if isinstance(r, dict)], ids):
+            r["id"] = i
+    else:
+        return body
+    return json.dumps(old).encode()
+
+
 def _settle(key, answer):
     """Store the first answer for a claimed id (answer None releases the claim, e.g. after a crash)."""
     if answer is not None and FACTORY is not None:
@@ -340,7 +359,7 @@ class Handler(BaseHTTPRequestHandler):
             code, body = _claim(wid)
             if code is not None:
                 FACTORY.log("duplicate_message", webhook_id=wid)
-                return self._send(code, body, extra={"Mcp-Session-Id": sid})
+                return self._send(code, _rewrap(body, msg), extra={"Mcp-Session-Id": sid})
         answer = None
         try:
             if isinstance(msg, list):

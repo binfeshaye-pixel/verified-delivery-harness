@@ -235,7 +235,7 @@ class Factory:
         self.root = root = root or os.environ.get("HARNESS_ROOT") or ROOT
         self.store = Store(os.path.join(root, "data", "harness.db"))
         self.lock = threading.RLock()
-        self.pool = ThreadPoolExecutor(max_workers=int(os.environ.get("HARNESS_WORKERS", "48")))
+        self.pool = ThreadPoolExecutor(max_workers=int(os.environ.get("HARNESS_WORKERS", "128")))
         self.deployments = {}       # (pid, version) -> desk instance
         self.synthetic = set()
         try:
@@ -491,12 +491,17 @@ class Factory:
         finally:
             for q in self._order_queues_for(o):
                 q.leave(oid)        # an order that failed before its turn must not hold up the ones behind it
-            with self.lock:
-                left = [c for c in self.pending_change.get(o.get("product_id")) or [] if c["order_id"] != oid]
-                if left:
-                    self.pending_change[o.get("product_id")] = left
-                else:
-                    self.pending_change.pop(o.get("product_id"), None)
+            self._release_change_hold(o.get("product_id"), oid)
+
+    def _release_change_hold(self, pid, oid):
+        """New tickets stop waiting for this change order: called at the switch to the new version (not after the
+        report to Sim Hours, which may take minutes) and again when the order ends, whatever its outcome."""
+        with self.lock:
+            left = [c for c in self.pending_change.get(pid) or [] if c["order_id"] != oid]
+            if left:
+                self.pending_change[pid] = left
+            else:
+                self.pending_change.pop(pid, None)
 
     def _change_savepoint(self, o):
         """What a change order may move before its gate decides: the stored mold, the checks path and the
@@ -801,6 +806,7 @@ class Factory:
         release = self._build_gate_deploy(o, ctx, mold, new_version, profile,
                                           issue_title=f"Change order {oid}: {o.get('request_text', '')[:80]}",
                                           change_text=o.get("request_text"))
+        self._release_change_hold(o.get("product_id"), oid)
         note = f"version {release['version']} live" + self._report_change_live(ctx, o, release)
         if left:
             note += f"; could not account for {left} in the change text (recorded in the mold)"
@@ -1276,7 +1282,10 @@ class Factory:
                 "A new ticket or request whose virtual time is before the change is served by the previous "
                 "version. Every other delivery from the switch on comes to this version, including a later "
                 "follow-up about something opened before the change: if the old rule should still apply to it, "
-                "store the rule with the record when it is opened.\n")
+                "store the rule with the record when it is opened.\n\nApply every part of the change exactly as "
+                "written. A clarifying question that got no answer is not a \"no\": keep the change's own words. "
+                "A value the change states (a limit, a cutoff, a time) beats the same value read from a service, "
+                "which may still show the old one. Rules the change does not mention stay as they are.\n")
         try:
             release = self._agent_build_gate_deploy(o, ctx, mold, checks, version, "change",
                                                     f"Change order {oid}: {text[:80]}", body, focus=changed,
@@ -1287,7 +1296,9 @@ class Factory:
             except Exception:  # noqa: BLE001 - the build's failure is the one reported
                 pass
             raise
-        # live first (order_status says so at once), then the report, which may wait out a slow Sim Hours
+        # live first (order_status says so at once, held tickets go to the new version now), then the report,
+        # which may wait out a slow Sim Hours
+        self._release_change_hold(pid, oid)
         self._set(oid, state="live", stage="live", note=f"version {release['version']} live", release=release)
         self.log("change_live", product_id=pid, version=release["version"], changed=changed, track="agent")
         note = f"version {release['version']} live" + self._report_change_live(ctx, o, release)
@@ -1759,7 +1770,9 @@ class Factory:
                "summary": res.get("summary", "")[:500]}
         if res.get("retry") or timed_out:
             # not final yet: answer "deferred" now and finish in the background (the outcome is recorded as
-            # "delivery" when it comes); a re-send of this request id gets this first answer again
+            # "delivery" when it comes); a re-send of this request id gets this first answer again. Kept in the
+            # store too, so a restart picks the work up again instead of losing it (_restore)
+            self.store.put("unfinished", key, {"pid": pid, "args": args, "at": _now()})
             if res.get("retry"):
                 self._retry_later(pid, key, args)
             _, first = self.store.put_if_absent("answer", key, out)
@@ -1858,12 +1871,15 @@ class Factory:
                 delays = list(self.RETRY_DELAYS)
                 i = 0
                 while i < len(delays):
-                    delay = delays[i]
-                    time.sleep(delay)
-                    if self.store.get("delivery", key):
-                        return                     # a re-send already finished it
                     k = str(args.get("kind") or "").lower()
                     coded = (self.store.get("live", pid) or {}).get("track") == "agent"
+                    held = "approval" not in k and (coded or not k.startswith("schedule")) and \
+                        self._holding_change(pid, args) and not self._pinned(pid, args)
+                    # waiting for a change: look again every 2 s, so it is served as soon as the new version takes
+                    # over (Larkspur attempt 2: held tickets slept 10-160 s after v2 was already live)
+                    time.sleep(2 if held else delays[i])
+                    if self.store.get("delivery", key):
+                        return                     # a re-send already finished it
                     if "approval" not in k and (coded or not k.startswith("schedule")) and \
                             self._holding_change(pid, args) and not self._pinned(pid, args):
                         # still building the change: wait, do not use up an attempt. After HARNESS_CHANGE_HOLD_S
@@ -1960,7 +1976,20 @@ class Factory:
                     f"| {run} | {oid} |\n")
 
     def _restore(self):
-        """After a restart, bring back the live version of each product (idempotency state is in SQLite)."""
+        """After a restart, bring back the live version of each product (idempotency state is in SQLite), then
+        finish the deliveries that were still being worked on when the process stopped."""
+        self._restore_live()
+        for key, rec in list(self.store.items("unfinished")):
+            try:
+                if self.store.get("delivery", key) or not isinstance(rec, dict) or rec.get("pid") not in self.live:
+                    self.store.delete("unfinished", key)
+                    continue
+                self.log("resumed_delivery", key=key)
+                self._retry_later(rec["pid"], key, rec.get("args") or {})
+            except Exception as e:  # noqa: BLE001 - one bad record must not stop the others
+                self.log("resume_failed", key=key, error=str(e)[:300])
+
+    def _restore_live(self):
         for pid, live in self.store.items("live"):
             try:
                 w = (self.store.get("world", pid) or {}).get("order")

@@ -49,8 +49,7 @@ the answer: read each field from the record and, when it is missing or empty the
 (seen live: a ticket with `response.ticket.text == ""` and the customer's words in `response.text`). The tool
 descriptions in SPEC.md name each record's fields (e.g. an order's `delivered_at` and `tz`): read those names
 first, and when a rule needs a date or amount that the record has under its described name, never hand the
-ticket off as "unknown" (Larkspur attempt 2: a refund handed off as "refund window unknown" with `delivered_at`
-in the order).
+ticket off as "unknown".
 - A temporary outage raises an error whose message contains "503", "temporarily" or "timeout". Let it
   propagate (re-raise): the harness re-sends the same delivery later. Because of that, **every write call must
   carry an idempotency key built from business identifiers** (ticket/order/record ids + action), never from
@@ -93,6 +92,21 @@ Rules every app must follow:
 7. Scheduled jobs (`schedule.*` kinds) are real work when SPEC.md describes them; otherwise answer `handled`
    with "nothing to do".
 8. Keep the rules' numbers in one place (`app/config.py` or `app/config.json`) so a change order is a small edit.
+   Every number SPEC.md states (a person's answer or a policy page) goes there with that value: never `None` for
+   a rule SPEC.md states (Larkspur attempt 2 left the refund window None though a page said 7 days, and handed a
+   plain refund off as "window unknown"). A value SPEC.md gives beats the same value read from a service (a
+   service's list, e.g. of cutoffs, can be out of date).
+9. Evidence the records have no field for (a photo, a receipt): the customer's own words count ("photo attached"
+   yes, "no photo" no), unless SPEC.md says otherwise. Never require a field the tool descriptions do not list.
+10. Approvals: file the request and find it again by the same key the decision carries back (the approval id and
+   its subject); a decision you cannot match moves no money.
+11. Money and progress: take `named_lock(f"order:{order_id}")` around a payment for an order, so two tickets about
+   one order pay once. Keep each step's progress (paid, credited, replied, merged, status set) in the store and
+   mark a step done only when the tool said it succeeded, so a retry finishes exactly the missing steps.
+12. Never tell a customer something was done that was not (an address change with no address: ask for it).
+   Scheduled reports are built from the records, never from placeholder zeros.
+13. Few world calls per delivery: read each record once, never loop over every ticket or order of a customer
+   (one Larkspur ticket made 25 calls while the world took seconds per call).
 """
 
 BUILD_PROMPT = """You are building a production app for a client, inside this repository.

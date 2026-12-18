@@ -146,7 +146,11 @@ def product_lock_uses(snap_dir):
             with open(path, encoding="utf-8", errors="replace") as f:
                 for n, line in enumerate(f, 1):
                     code = line.split("#", 1)[0]
-                    if re.search(r"\bstore\s*\.\s*lock\s*\(", code) or re.search(r"\._?store\.lock\s*\(", code):
+                    # the product-wide store lock, or a lock of the app's own (threading.Lock / RLock / Semaphore /
+                    # Condition, or a bare Lock() imported from threading): any one of them around a delivery
+                    # serialises the desk the same way
+                    if re.search(r"\bstore\s*\.\s*lock\s*\(", code) or re.search(r"\._?store\.lock\s*\(", code) \
+                            or re.search(r"\b(threading\s*\.\s*)?(R?Lock|Semaphore|BoundedSemaphore|Condition)\s*\(", code):
                         out.append(f"{os.path.relpath(path, snap_dir).replace(os.sep, '/')}:{n}")
     return out
 
@@ -173,7 +177,8 @@ def run_gate(snap_dir, checks_doc, n_mutants=12, dropped_by_arbiter=()):
         bad = [r for r in rs if not r["passed"]]
         results.append({**(bad[0] if bad else rs[0]), "money": bool(c.get("money"))})
     failures = ([] if ok else [f"smoke: {why}"]) + \
-        [f"concurrency: {w} takes store.lock(), the lock for the whole product: held across world calls it serves "
+        [f"concurrency: {w} takes a lock for the whole product (store.lock() or a lock of the app's own): held "
+         f"across world calls it serves "
          f"one ticket at a time and most of a busy shift is never answered. Use store.named_lock(f'ticket:{{id}}') "
          f"(or the order / record id) around one record's read-decide-write instead" for w in serial] + \
         [f"{r['id']}: {p}" for r in results if not r["passed"] for p in r["problems"]]
@@ -225,7 +230,7 @@ def omissions_only(verdict, max_share=0.1):
     check never qualifies": a money check whose only problems are missing internal notes (its amounts, approvals
     and forbidden payments were all right; vet clinic run 6 refused a whole change order over two such checks)."""
     import re
-    if any(str(f).startswith(("smoke", "import", "most checks")) for f in verdict.get("failures", [])):
+    if any(str(f).startswith(("smoke", "import", "most checks", "concurrency")) for f in verdict.get("failures", [])):
         return []
     failing = [r for r in verdict.get("results", []) if not r.get("passed")]
     if not failing or len(failing) > max(2, int(max_share * max(1, verdict.get("total") or 0))):
@@ -289,7 +294,7 @@ def failure_report(checks_doc, verdict, mold):
             "symptom": [_symptom(p) for p in r["problems"]][:3],
         })
     for f in verdict.get("failures", []):
-        if f.startswith(("smoke", "import")):
+        if f.startswith(("smoke", "import", "concurrency")):
             out.append({"symptom": [f]})
     return out
 
@@ -303,7 +308,8 @@ def public_summary(verdict):
         "mutants": verdict.get("mutants"), "mutants_keyed": verdict.get("mutants_keyed"), "seconds": verdict.get("seconds"),
         "failed_checks": {r["id"]: [_symptom(p) for p in r["problems"]][:3]
                           for r in verdict.get("results", []) if not r["passed"]},
-        "other_failures": [f for f in verdict.get("failures", []) if f.startswith(("smoke", "import", "no planted"))],
+        "other_failures": [f for f in verdict.get("failures", []) if f.startswith(("smoke", "import", "no planted",
+                                                                                    "concurrency"))],
         "released_with_omissions": verdict.get("released_with_omissions") or [],
         "omission_symptoms": verdict.get("omission_symptoms") or {},
         **{k: verdict[k] for k in ("attempt", "arbiter", "uncovered", "dropped_malformed", "checks_burned",
