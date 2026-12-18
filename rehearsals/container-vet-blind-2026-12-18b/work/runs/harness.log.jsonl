@@ -1,0 +1,13 @@
+{"ts": 1797622112.742385, "event": "listening", "port": 8080, "secret_set": true, "isolation": {"on": true, "user": "builder", "reason": "agent runs as a separate OS user", "group": "shared"}}
+{"ts": 1797622115.0173573, "event": "order_received", "order_id": "ord-vet-0acb86", "kind": "new_product", "product_id": "larkspur-veterinary-clinic-app-0acb8667e0", "run_id": "vet-0acb86"}
+{"ts": 1797622115.1535382, "event": "probe", "tools": ["helpdesk_get_ticket", "bookings_get", "approvals_get"]}
+{"ts": 1797622942.9725947, "event": "local_remote_created", "url": "/tmp/remote/larkspur-veterinary-clinic-app.git"}
+{"ts": 1797622943.0708463, "event": "switched", "product_id": "larkspur-veterinary-clinic-app-0acb8667e0", "version": "1", "previous": null, "track": "agent"}
+{"ts": 1797622943.0882142, "event": "live", "product_id": "larkspur-veterinary-clinic-app-0acb8667e0", "version": "1", "track": "agent"}
+{"ts": 1797622957.15786, "event": "delivery_retry", "key": "larkspur-veterinary-clinic-app-0acb8667e0:rq-be2bbe92ce", "attempt": 1, "version": "1", "result": {"status": "handled", "summary": "cancelled BK-301: card $100.00, credit $0.00"}}
+{"ts": 1797622965.1861396, "event": "delivery_retry", "key": "larkspur-veterinary-clinic-app-0acb8667e0:rq-f48a152cd2", "attempt": 1, "version": "1", "result": {"status": "handled", "summary": "cancelled BK-303: card $150.00, credit $50.00"}}
+{"ts": 1797623039.754475, "event": "order_received", "order_id": "chg-vet-0acb86", "kind": "change", "product_id": "larkspur-veterinary-clinic-app-0acb8667e0", "run_id": "vet-0acb86"}
+{"ts": 1797623260.6435342, "event": "switched", "product_id": "larkspur-veterinary-clinic-app-0acb8667e0", "version": "2", "previous": "1", "track": "agent"}
+{"ts": 1797623260.6483092, "event": "change_live", "product_id": "larkspur-veterinary-clinic-app-0acb8667e0", "version": "2", "changed": ["REQ-02", "REQ-06"], "track": "agent"}
+{"ts": 1797623261.9345374, "event": "delivery_retry", "key": "larkspur-veterinary-clinic-app-0acb8667e0:rq-f45d6951b4", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "cancelled BK-315: card $100.00, credit $0.00"}}
+{"ts": 1797623271.849192, "event": "delivery_retry", "key": "larkspur-veterinary-clinic-app-0acb8667e0:rq-fd6464ea75", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "cancelled BK-316: card $120.00, credit $40.00"}}
