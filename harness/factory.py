@@ -570,7 +570,10 @@ class Factory:
             return ctx
         ctx = {
             "url": url, "run_id": run, "factory_token": w.get("factory_token"),
-            "factory": MCPClient(url, w.get("factory_token"), os.path.join(trace_dir, "world_factory.jsonl")),
+            # the factory door's calls are few and not on a customer's clock: a slow Sim Hours (12-18: answers of
+            # 20-30 s, mark_build_complete cut at the 30 s read timeout) gets 90 s per call before a retry
+            "factory": MCPClient(url, w.get("factory_token"), os.path.join(trace_dir, "world_factory.jsonl"),
+                                 timeout=90),
             "app": MCPClient(url, w.get("app_token"), os.path.join(trace_dir, "world_app.jsonl")),
             "llm": LLM(order.get("model_gateway")),
         }
