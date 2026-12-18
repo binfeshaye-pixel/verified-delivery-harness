@@ -51,9 +51,28 @@ def probe(fw, tools, view, log, max_calls=20):
     """Sample records from read-only tools on the practice copy, so builder and examiner see real shapes.
     Tools that need no arguments (lists) go first; the ids they return then fill the arguments of the get tools,
     so a `view` that names no ids still yields samples."""
-    values = {}
-    _harvest(parse_json_text(view), values)
+    # ids found in a service's own answers fill that service's arguments first (policy_list's page ids for
+    # policy_read); ids from other services next; the view's ids (the scenario's own id, "larkspur-pantry") last.
+    # Larkspur attempt 2 (2026-12-18) asked for ticket, order and page "larkspur-pantry" and sampled no record.
+    values, by_ns, from_view = {}, {}, {}
+    _harvest(parse_json_text(view), from_view)
     reads = [t for t in tools if guess_kind(t["name"]) == "read"]
+
+    def ns(name):
+        return str(name).split("_", 1)[0]
+
+    def candidates(tool_name, a):
+        al = a.lower()
+        own = by_ns.get(ns(tool_name)) or {}
+        for pool in (own, values, from_view):
+            if pool.get(al):
+                return pool[al]
+        # a looser match ("page_id" <- a page list's "id") only within the service's own answers, then the view
+        for pool in (own, from_view):
+            near = next((v for k, v in pool.items() if k.endswith(al) or al.endswith(k)), None)
+            if near:
+                return near
+        return None
 
     def needs(t):
         props = (t.get("inputSchema") or {}).get("properties") or {}
@@ -67,8 +86,7 @@ def probe(fw, tools, view, log, max_calls=20):
         req = needs(t)
         args = {}
         for a in req:
-            cand = values.get(a.lower()) or next((v for k, v in values.items() if k.endswith(a.lower()) or
-                                                  a.lower().endswith(k)), None)
+            cand = candidates(t["name"], a)
             if cand:
                 args[a] = cand[0]
         if req and len(args) < len(req):
@@ -78,7 +96,9 @@ def probe(fw, tools, view, log, max_calls=20):
             # must not leave the builder and examiner without the real shapes and the policy pages
             res = fw.call(t["name"], args)
             samples[t["name"]] = {"args": args, "result": res}
-            _harvest(res if isinstance(res, (dict, list)) else parse_json_text(res), values)
+            got = res if isinstance(res, (dict, list)) else parse_json_text(res)
+            _harvest(got, values)
+            _harvest(got, by_ns.setdefault(ns(t["name"]), {}))
         except Exception as e:  # noqa: BLE001
             samples[t["name"]] = {"args": args, "error": str(e)[:300]}
         n += 1

@@ -1287,30 +1287,37 @@ class Factory:
             except Exception:  # noqa: BLE001 - the build's failure is the one reported
                 pass
             raise
+        # live first (order_status says so at once), then the report, which may wait out a slow Sim Hours
+        self._set(oid, state="live", stage="live", note=f"version {release['version']} live", release=release)
+        self.log("change_live", product_id=pid, version=release["version"], changed=changed, track="agent")
         note = f"version {release['version']} live" + self._report_change_live(ctx, o, release)
         self._set(oid, state="live", stage="live", note=note, release=release)
-        self.log("change_live", product_id=pid, version=release["version"], changed=changed, track="agent")
 
     def _report_change_live(self, ctx, o, release):
         """Tell the world the change is live. By now the new version is serving, so a refusal must not fail the
-        order (that would roll back a version that is live): try a few times, then record it and carry on."""
+        order (that would roll back a version that is live): keep trying for about ten minutes, then record it and
+        carry on."""
         args = {"order_id": o["order_id"], "version": release["version"], "commit_sha": release["commit_sha"]}
         if release.get("endpoints"):
             args["endpoints"] = release["endpoints"]
         err = None
-        for wait in (0, 2, 5):
+        # a slow Sim Hours (Larkspur attempt 2, 2026-12-18: three timeouts within ten seconds, the change never
+        # reported and the change axis scored 0) gets about ten minutes, like mark_build_complete
+        for wait in (0, 5, 10, 20, 30, 45, 60, 60, 60, 60):
             time.sleep(wait)
             try:
                 _check_ok(ctx["factory"].call("report_change_live", args), "report_change_live")
                 return ""
             except Exception as e:  # noqa: BLE001 - any refusal is recorded below
                 err = e
+                if "unknown" in str(e).lower() and "order" in str(e).lower():
+                    break           # the world does not know this order: asking again changes nothing
         self.log("report_change_live_failed", order_id=o["order_id"], product_id=o.get("product_id"),
                  version=release["version"], error=repr(err))
         self.ledger(o.get("product_id"), order_id=o["order_id"], run_id=o.get("run_id"), stage="report",
                     harness="factory", model="none", tokens_in=0, tokens_out=0, cost_usd=0, seconds=0,
                     version=release["version"], commit=release["commit_sha"],
-                    outcome=f"report_change_live refused 3 times ({type(err).__name__}: {str(err)[:200]}); "
+                    outcome=f"report_change_live refused after about ten minutes ({type(err).__name__}: {str(err)[:200]}); "
                             "the version stays live")
         return f"; report_change_live refused ({type(err).__name__}), version kept live"
 

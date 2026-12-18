@@ -132,6 +132,25 @@ def smoke(mod):
         return False, f"{type(e).__name__}: {e}"
 
 
+def product_lock_uses(snap_dir):
+    """file:line of every store.lock() call in the app (Larkspur attempt 2, 2026-12-18: the app held the product
+    lock around each whole delivery and its world calls; 3 of 42 graded cases were answered in the shift)."""
+    import re
+    out = []
+    base = os.path.join(snap_dir, PKG)
+    for dirpath, _, files in os.walk(base):
+        for fn in sorted(files):
+            if not fn.endswith(".py"):
+                continue
+            path = os.path.join(dirpath, fn)
+            with open(path, encoding="utf-8", errors="replace") as f:
+                for n, line in enumerate(f, 1):
+                    code = line.split("#", 1)[0]
+                    if re.search(r"\bstore\s*\.\s*lock\s*\(", code) or re.search(r"\._?store\.lock\s*\(", code):
+                        out.append(f"{os.path.relpath(path, snap_dir).replace(os.sep, '/')}:{n}")
+    return out
+
+
 def run_gate(snap_dir, checks_doc, n_mutants=12, dropped_by_arbiter=()):
     t0 = time.time()
     checks = [c for c in checks_doc.get("checks", []) if c["id"] not in set(dropped_by_arbiter)]
@@ -143,6 +162,7 @@ def run_gate(snap_dir, checks_doc, n_mutants=12, dropped_by_arbiter=()):
                 "passed_count": 0, "total": len(checks), "mutants": {}, "mutants_caught": 0, "mutants_total": 0,
                 "seconds": round(time.time() - t0, 2)}
     ok, why = smoke(mod)
+    serial = product_lock_uses(snap_dir)
     results, invalid = [], []
     for c in checks:
         runs = 2 if c.get("money") else 1                        # pass^2 for money-moving checks
@@ -153,6 +173,9 @@ def run_gate(snap_dir, checks_doc, n_mutants=12, dropped_by_arbiter=()):
         bad = [r for r in rs if not r["passed"]]
         results.append({**(bad[0] if bad else rs[0]), "money": bool(c.get("money"))})
     failures = ([] if ok else [f"smoke: {why}"]) + \
+        [f"concurrency: {w} takes store.lock(), the lock for the whole product: held across world calls it serves "
+         f"one ticket at a time and most of a busy shift is never answered. Use store.named_lock(f'ticket:{{id}}') "
+         f"(or the order / record id) around one record's read-decide-write instead" for w in serial] + \
         [f"{r['id']}: {p}" for r in results if not r["passed"] for p in r["problems"]]
     mutants, caught = {}, 0
     if not failures and n_mutants:
