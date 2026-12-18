@@ -1,0 +1,132 @@
+{
+ "product": "larkspur-veterinary-clinic-app-d8892b0b4c",
+ "version": "1",
+ "attempt": 2,
+ "commit": "db1d467e93800371d45cafc95f9bad0deb106fd5",
+ "passed": true,
+ "passed_count": 39,
+ "total": 39,
+ "mutants_caught": 8,
+ "mutants_total": 12,
+ "mutants": {
+  "compare at core.py:126": [
+   "C23",
+   "C24",
+   "C25"
+  ],
+  "number at rules.py:27": [],
+  "negate at core.py:73": [
+   "C23",
+   "C24",
+   "C25"
+  ],
+  "boolean at core.py:236": [],
+  "compare at core.py:124": [
+   "C23"
+  ],
+  "number at rules.py:19": [],
+  "negate at worldio.py:43": [
+   "C20",
+   "C28",
+   "C37",
+   "C38"
+  ],
+  "boolean at worldio.py:14": [],
+  "compare at core.py:143": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C17",
+   "C18",
+   "C20",
+   "C21",
+   "C22",
+   "C23",
+   "C24",
+   "C25",
+   "C26",
+   "C27",
+   "C28",
+   "C29",
+   "C30",
+   "C31",
+   "C32",
+   "C33",
+   "C34",
+   "C35",
+   "C36",
+   "C37",
+   "C38",
+   "C40"
+  ],
+  "number at rules.py:28": [
+   "C39"
+  ],
+  "negate at rules.py:50": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C17",
+   "C18",
+   "C20",
+   "C21",
+   "C22",
+   "C23",
+   "C28",
+   "C29",
+   "C31",
+   "C33",
+   "C35",
+   "C36",
+   "C37",
+   "C40"
+  ],
+  "boolean at core.py:257": [
+   "C18",
+   "C20"
+  ]
+ },
+ "mutants_keyed": true,
+ "seconds": 1.2,
+ "failed_checks": {},
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [
+  {
+   "check": "C19",
+   "verdict": "check_wrong",
+   "reason": "REQ-23 requires an internal note while waiting for approval, so the app's step-1 note was correct. The check expects a note only in step 2, which contradicts REQ-23. Everything else is correct: the rejection note, with_person status, approval request for 30000, and no money, cancel or reply."
+  }
+ ],
+ "invalid_checks": [],
+ "requirements_unjudged": [
+  "REQ-09"
+ ]
+}

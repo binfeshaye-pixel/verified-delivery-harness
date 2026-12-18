@@ -1,0 +1,45 @@
+{
+ "product": "larkspur-veterinary-clinic-app-d8892b0b4c",
+ "version": "1",
+ "attempt": 0,
+ "commit": "07302c156540d82c120cf41b0612d736d17b4131",
+ "passed": false,
+ "passed_count": 35,
+ "total": 40,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.18,
+ "failed_checks": {
+  "C19": [
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "C28": [
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C29": [
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "payments_refund was called although the requirement does not allow it here",
+   "bookings_cancel was called although the requirement does not allow it here"
+  ],
+  "C33": [
+   "the bookings_cancel call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C39": [
+   "messages_send was called although the requirement does not allow it here"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}
