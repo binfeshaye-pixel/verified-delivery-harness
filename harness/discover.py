@@ -2,7 +2,8 @@
 
   round 1    questions written for each person from their role and the client's request
   round 2+   the analyst model reads every answer so far, lists what is still unknown or contradictory and
-             who would know, and asks follow-ups (at most HARNESS_FOLLOWUPS, default 10, over two rounds)
+             who would know, and asks follow-ups (at most HARNESS_FOLLOWUPS, default 24, over up to four rounds;
+             60 questions in all)
   probe      read-only tools are called on the practice copy to learn the real shape of the records
   mold       requirements, each with the answer it came from (persona + question); anything nobody said is a
              default, marked `default: true` with the reason it was chosen; decisions with their reasons
@@ -16,7 +17,7 @@ import re
 import time
 
 from .agents import clip, complete_json
-from .discovery import GENERIC, QUESTION_BANK, _answer_text, people_from_view
+from .discovery import GENERIC, MAX_QUESTIONS, QUESTION_BANK, _answer_text, people_from_view
 from .scripted_world import guess_kind
 from .shapes import parse_json_text, walk
 
@@ -146,7 +147,7 @@ def run(fw, order, pid, conv, log, backend, tool_list):
     # round 1: role-specific questions
     obj, us = complete_json(backend, ANALYST, json.dumps(ctx, default=str) + """
 
-Write the first questions: 2 to 4 per person, chosen for their role. Return
+Write the first questions: 3 to 5 per person, chosen for their role, one topic each. Return
 {"questions": [{"persona_id": "...", "question": "...", "why": "what gap this fills"}]}""", max_tokens=4000)
     usages += us
     known = {p["persona_id"] for p in people}
@@ -156,8 +157,10 @@ Write the first questions: 2 to 4 per person, chosen for their role. Return
     _ask_suggested(fw, conv, oid, people, qa, log)
 
     # rounds 2-3: follow-ups on what is still unknown
-    budget = int(os.environ.get("HARNESS_FOLLOWUPS", "10"))
-    for rnd in (2, 3):
+    # Halden (2026-12-16): its people said "ask me about a specific one" and named topics; 16 of 17 hidden rules
+    # took about 50 questions. The total stays under the question cap the template track uses.
+    budget = min(int(os.environ.get("HARNESS_FOLLOWUPS", "24")), MAX_QUESTIONS - len(qa))
+    for rnd in (2, 3, 4, 5):
         if budget <= 0:
             break
         obj, us = complete_json(backend, ANALYST, json.dumps({**ctx, "answers_so_far": qa}, default=str) + f"""
@@ -165,8 +168,9 @@ Write the first questions: 2 to 4 per person, chosen for their role. Return
 List what is still unknown, vague or contradictory for building this app (exact numbers, exceptions, who
 approves, what happens on errors or repeats, scheduled jobs, reply style), and the follow-up question for the
 person most likely to know. Do not repeat a question already asked: if a person already answered without the
-detail, ask someone else or leave it as a default. At most {min(budget, 6)} questions; an empty list if nothing
-important is left.
+detail, ask someone else or leave it as a default. When a person pointed to topics without giving the rule ("ask me
+about a specific one", a list of the things they know), ask them about each of those topics, one question each,
+in their own words. At most {min(budget, 8)} questions; an empty list if nothing important is left.
 Return {{"gaps": ["..."], "questions": [{{"persona_id": "...", "question": "...", "why": "..."}}]}}""",
                                     max_tokens=3000)
         usages += us
@@ -174,7 +178,7 @@ Return {{"gaps": ["..."], "questions": [{{"persona_id": "...", "question": "..."
         qs = [q for q in ((obj or {}).get("questions") or []) if isinstance(q, dict)
               and q.get("persona_id") in known and q.get("question")
               and not any(r["persona_id"] == q["persona_id"] and _same_q(r["question"], q["question"])
-                          for r in qa)][:min(budget, 6)]
+                          for r in qa)][:min(budget, 8)]
         if not qs:
             break
         for q in qs:

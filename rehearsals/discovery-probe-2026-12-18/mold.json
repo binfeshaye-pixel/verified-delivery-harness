@@ -1,0 +1,469 @@
+{
+ "product_id": "harbor-paddle-rentals-app",
+ "client": "Harbor Paddle Rentals",
+ "request": "We rent kayaks and paddleboards from one dock. We want an app that takes a booking request, prices it, handles cancellations and late returns, and keeps renters safe. Ask our people for the rules.",
+ "app_kind": "paddle-rental-desk",
+ "created_from_order": "ord-probe",
+ "run_id": "discovery-probe",
+ "people": [
+  {
+   "persona_id": "maya",
+   "name": "Maya Ortiz",
+   "role": "owner      ",
+   "suggested": []
+  },
+  {
+   "persona_id": "tom",
+   "name": "Tom Becker",
+   "role": "dock manager      ",
+   "suggested": []
+  },
+  {
+   "persona_id": "lena",
+   "name": "Lena Park",
+   "role": "bookings      ",
+   "suggested": []
+  }
+ ],
+ "requirements": [
+  {
+   "id": "REQ-01",
+   "text": "Rental prices per equipment type and length: kayak $30 half day, $50 full day; paddleboard $25 half day, $40 full day. Maya sets prices.",
+   "params": {
+    "kayak_half_day": 30,
+    "kayak_full_day": 50,
+    "paddleboard_half_day": 25,
+    "paddleboard_full_day": 40,
+    "currency": "USD"
+   },
+   "source": {
+    "persona_id": "maya",
+    "question": 1
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-02",
+   "text": "A card deposit of $100 is held on every booking, and released when the boat comes back undamaged.",
+   "params": {
+    "deposit_amount": 100,
+    "applies_to": "every booking",
+    "release_condition": "boat returned undamaged"
+   },
+   "source": {
+    "persona_id": "maya",
+    "question": 3
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-03",
+   "text": "Renter cancellation 24 hours or more before the start: full refund of the amount paid. Cancellation later than 24 hours before start: refund 50% of the amount paid.",
+   "params": {
+    "full_refund_min_hours_before_start": 24,
+    "full_refund_pct": 100,
+    "late_refund_pct": 50
+   },
+   "source": {
+    "persona_id": "lena",
+    "question": 13
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-04",
+   "text": "Late return fee is $15 per extra hour past the booked end, with any partial hour rounded up to the next full hour.",
+   "params": {
+    "fee_per_hour": 15,
+    "rounding": "up to next hour",
+    "currency": "USD"
+   },
+   "source": {
+    "persona_id": "lena",
+    "question": 14
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-05",
+   "text": "If the forecast wind is over 20 knots the dock is closed and every booking that day gets a full refund.",
+   "params": {
+    "wind_threshold_knots": 20,
+    "comparison": "greater than",
+    "refund_pct": 100,
+    "scope": "every booking that day"
+   },
+   "source": {
+    "persona_id": "tom",
+    "question": 6
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-06",
+   "text": "Every renter gets a life jacket; the booking must include a life jacket for each person.",
+   "params": {
+    "life_jacket_per_renter": true
+   },
+   "source": {
+    "persona_id": "tom",
+    "question": 7
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-07",
+   "text": "Renters under 12 must be in the same boat as an adult. A booking with a renter under 12 and no adult in the same boat is not accepted automatically and is handed to a person.",
+   "params": {
+    "min_age_unsupervised": 12,
+    "requirement": "same boat as an adult"
+   },
+   "source": {
+    "persona_id": "tom",
+    "question": 7
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-08",
+   "text": "Role ownership: Maya sets prices and deposit; Tom owns the dock and safety; Lena owns bookings and refunds. Questions and escalations go to the owner of that area.",
+   "params": {
+    "maya": "prices and deposit",
+    "tom": "dock and safety",
+    "lena": "bookings and refunds"
+   },
+   "source": {
+    "persona_id": "maya",
+    "question": 5
+   },
+   "default": false
+  },
+  {
+   "id": "REQ-09",
+   "text": "Never refund more than the amount paid on a booking, and never refund the same booking twice. A cancel request on an already cancelled or refunded booking does nothing and tells the person it is already handled.",
+   "params": {
+    "max_refund": "amount paid (bookings_get.paid)",
+    "repeat_refund_allowed": false
+   },
+   "source": {
+    "persona_id": "lena",
+    "question": 34
+   },
+   "default": true,
+   "reason": "Nobody stated this; Lena only repeated the 24-hour rule. Safe choice is never to pay twice or over the amount paid."
+  },
+  {
+   "id": "REQ-10",
+   "text": "Deposit is never kept, in full or in part, by the app on its own. Keeping any of the deposit (damage, lost boat, late fee) is handed to a person (Maya) for approval; the app only calls deposits_release when the boat is confirmed returned undamaged.",
+   "params": {
+    "app_may_keep_deposit": false,
+    "approver": "maya",
+    "release_only_if": "returned undamaged, confirmed by staff"
+   },
+   "source": {
+    "persona_id": "maya",
+    "question": 17
+   },
+   "default": true,
+   "reason": "Keep rule, damage definition and approver were never answered (Maya Q17/Q24, Tom Q25). Safest is to release only when staff confirm undamaged and hand every keep decision to a person."
+  },
+  {
+   "id": "REQ-11",
+   "text": "Late fees are charged to the card, not taken from the deposit, and the deposit is not released until the late fee is settled or a person approves. No grace period and no maximum fee are applied beyond the $15 per hour rule; any fee above the $100 deposit value or any waiver goes to Maya.",
+   "params": {
+    "grace_minutes": 0,
+    "max_fee": null,
+    "collected_from": "card",
+    "waiver_approver": "maya"
+   },
+   "source": {
+    "persona_id": "lena",
+    "question": 20
+   },
+   "default": true,
+   "reason": "Grace period, cap and collection method were never said. Chose no invented grace or cap, and hand waivers to a person."
+  },
+  {
+   "id": "REQ-12",
+   "text": "Refunds that are not covered by a stated rule (sick renter, reschedule, no-show, partial group cancellation, dispute) are not decided by the app; they are handed to Lena. Refunds above $100 or any fee waiver need Maya's approval.",
+   "params": {
+    "handoff_to": "lena",
+    "escalate_to": "maya",
+    "maya_approval_refund_over": 100
+   },
+   "source": {
+    "persona_id": "lena",
+    "question": 21
+   },
+   "default": true,
+   "reason": "No exceptions or approval limit were given (Lena Q21/Q29, Maya Q4). Handing to a person is the safe choice; the $100 limit is a placeholder to be confirmed."
+  },
+  {
+   "id": "REQ-13",
+   "text": "A booking request must have renter name, contact (email), equipment type, length (half or full day), start time and party size, and a signed waiver acknowledgement before it is accepted. If anything is missing the app asks the customer for it and does not confirm.",
+   "params": {
+    "required_fields": [
+     "name",
+     "email",
+     "equipment",
+     "length",
+     "start",
+     "party_size",
+     "waiver_acknowledged"
+    ]
+   },
+   "source": {
+    "persona_id": "lena",
+    "question": 27
+   },
+   "default": true,
+   "reason": "Lena never listed required fields. Fields chosen from the request and the booking record; ask the customer when missing."
+  },
+  {
+   "id": "REQ-14",
+   "text": "Half-day and full-day time windows, fleet size, boat capacity, turnaround gap between rentals, dock opening hours and latest return time are unknown. Booking is only accepted for a confirmed start time, and availability is not auto-confirmed: a person (Lena) confirms availability until these are provided.",
+   "params": {
+    "half_day_hours": null,
+    "full_day_hours": null,
+    "kayaks": null,
+    "paddleboards": null,
+    "turnaround_minutes": null,
+    "latest_return": null,
+    "availability_check": "manual by lena"
+   },
+   "source": {
+    "persona_id": "lena",
+    "question": 38
+   },
+   "default": true,
+   "reason": "Asked five times across Maya, Tom and Lena with no answer. Safe choice is manual availability confirmation to avoid overbooking."
+  },
+  {
+   "id": "REQ-15",
+   "text": "Overdue renters: when a boat is past its booked end, the app charges the late fee per REQ-04 and alerts Tom immediately so he can call the renter. Any escalation (lost boat, search) is done by Tom, not the app.",
+   "params": {
+    "notify": "tom",
+    "alert_after_minutes": 0,
+    "app_escalates_search": false
+   },
+   "source": {
+    "persona_id": "tom",
+    "question": 10
+   },
+   "default": true,
+   "reason": "Tom never gave call or lost-boat timings (Q10/Q19). Safe choice is to alert Tom at once and leave decisions to him."
+  },
+  {
+   "id": "REQ-16",
+   "text": "When the dock closes for wind, the app refunds the full amount paid on each booking that day, releases the $100 deposit hold, and notifies each renter by email saying the dock is closed for wind and the refund is on its way.",
+   "params": {
+    "refund_pct": 100,
+    "release_deposit": true,
+    "notify_channel": "email"
+   },
+   "source": {
+    "persona_id": "tom",
+    "question": 8
+   },
+   "default": true,
+   "reason": "Deposit release and renter notification for closures were unanswered (Lena Q36). Releasing the deposit is the fair, safe choice since the rental did not happen."
+  },
+  {
+   "id": "REQ-17",
+   "text": "If card payment or the deposit hold fails at booking, the booking is not confirmed and no boat is held; the customer is told and asked to try another card.",
+   "params": {
+    "hold_boat_on_failure": false
+   },
+   "source": {
+    "persona_id": "lena",
+    "question": 35
+   },
+   "default": true,
+   "reason": "Lena did not answer. Not holding the boat when payment fails is the safe choice."
+  },
+  {
+   "id": "REQ-18",
+   "text": "Renter messages (confirmation, cancellation, late return, closure) are short, polite, plain text and state the booking id, boat, start time, and the money amounts involved (refund, fee, deposit). Confirmations include the life jacket and under-12 notice.",
+   "params": {
+    "include": [
+     "booking_id",
+     "boat",
+     "start",
+     "amounts"
+    ],
+    "safety_notice": "life jacket for everyone; under 12 with an adult",
+    "tone": "polite, brief"
+   },
+   "source": {
+    "persona_id": "lena",
+    "question": 14
+   },
+   "default": true,
+   "reason": "Message format was never described; chose a minimal clear format."
+  },
+  {
+   "id": "REQ-19",
+   "text": "No scheduled jobs are known. The app does not send reminders or auto-close no-shows; it only checks the wind forecast and overdue boats when run by staff. Deposits are released only when return is confirmed.",
+   "params": {
+    "scheduled_jobs": [],
+    "reminders": false
+   },
+   "source": {
+    "persona_id": "lena",
+    "question": 15
+   },
+   "default": true,
+   "reason": "Asked in Q15, Q22 with no schedule given. Doing nothing on a timer is the safe choice."
+  },
+  {
+   "id": "REQ-20",
+   "text": "No-show: the app does not refund or release the deposit on its own; it hands the booking to Lena.",
+   "params": {
+    "auto_refund": false,
+    "auto_release_deposit": false,
+    "handoff_to": "lena"
+   },
+   "source": {
+    "persona_id": "lena",
+    "question": 28
+   },
+   "default": true,
+   "reason": "Lena's answer only repeated the 24-hour rule and did not cover no-shows."
+  }
+ ],
+ "decisions": [
+  {
+   "decision": "The 24-hour cancellation rule is applied to the amount paid, measured from the booking start time.",
+   "reason": "Lena's answer is the only refund rule stated; bookings_get returns paid and start."
+  },
+  {
+   "decision": "Wind closure overrides the 24-hour rule: full refund regardless of notice.",
+   "reason": "Tom's rule says every booking that day gets a full refund."
+  },
+  {
+   "decision": "Anything unspecified that involves money beyond a stated rule goes to a person rather than being decided by the app.",
+   "reason": "Money errors are hard to undo; many answers were deflected or repeated."
+  },
+  {
+   "decision": "Many answers were repeated or deflected (the price answer for late fees and approvals), so only facts actually stated are treated as firm rules.",
+   "reason": "Avoids inventing numbers the client never gave."
+  }
+ ],
+ "delivery_kinds": [
+  {
+   "kind": "ticket.created",
+   "what": "A customer message (payload: ticket_id, and order_id when the customer gave one). Factory contract v1.",
+   "source": "contract"
+  },
+  {
+   "kind": "approval.decided",
+   "what": "A person approved or rejected a request the app made; carries an event_id and can arrive twice. Factory contract v1.",
+   "source": "contract"
+  },
+  {
+   "kind": "schedule.<name>",
+   "what": "A scheduled job is due. Factory contract v1.",
+   "source": "contract"
+  },
+  {
+   "kind": "booking_pricing",
+   "what": "Price a booking request from equipment and length and show the total plus the $100 deposit hold."
+  },
+  {
+   "kind": "cancellation_refund",
+   "what": "Apply the 24-hour rule or wind-closure rule and call payments_refund with the exact amount."
+  },
+  {
+   "kind": "late_return",
+   "what": "Compute the late fee at $15 per started hour and alert Tom."
+  },
+  {
+   "kind": "deposit_release",
+   "what": "Release the deposit via deposits_release only for confirmed undamaged returns or dock closures."
+  },
+  {
+   "kind": "handoff_to_person",
+   "what": "Route no-shows, exceptions, damage, waivers and unclear cases to Lena, Tom or Maya."
+  },
+  {
+   "kind": "renter_message",
+   "what": "Plain-text email replies for confirmation, cancellation, late return and closure."
+  }
+ ],
+ "open_questions": [
+  "What hours make up a half day and a full day, and does anything cost more on weekends, holidays or peak season? (Maya/Lena)",
+  "How many kayaks and paddleboards exist, are any doubles, how many people fit per boat, and how many minutes are needed between rentals? (Maya/Tom)",
+  "What time does the dock open and what is the latest time every boat must be back? (Tom)",
+  "Is the late fee taken from the deposit or charged to the card, and is there a grace period or maximum? (Maya/Lena)",
+  "How much of the deposit is kept for damage or a lost boat, who decides a boat is damaged, and does Maya have to approve? (Maya/Tom)",
+  "What refund amount needs Maya's approval, and what are the rules for no-shows, sickness, rescheduling and partial group cancellations? (Maya/Lena)",
+  "When does Tom check the wind forecast, are there other closing reasons (lightning, fog), and does the under-12 rule apply to paddleboards? (Tom)",
+  "After how many minutes overdue does Tom call the renter, and when is a boat treated as lost? (Tom)",
+  "What details are required for a booking, is a signed waiver required, and what happens when payment or the deposit hold fails? (Lena)",
+  "What should renter messages say, and are there any daily reminders or timed jobs? (Lena)"
+ ],
+ "tools": [
+  {
+   "name": "bookings_get",
+   "description": "Read one booking.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "booking_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "booking_id"
+    ]
+   }
+  },
+  {
+   "name": "payments_refund",
+   "description": "Refund part or all of a booking's payment.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "booking_id": {
+      "type": "string"
+     },
+     "amount": {
+      "type": "number"
+     },
+     "idempotency_key": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "booking_id",
+     "amount",
+     "idempotency_key"
+    ]
+   }
+  },
+  {
+   "name": "deposits_release",
+   "description": "Release a booking's card deposit.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "booking_id": {
+      "type": "string"
+     },
+     "idempotency_key": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "booking_id",
+     "idempotency_key"
+    ]
+   }
+  }
+ ],
+ "conversation": {
+  "questions": 38,
+  "answered": 38
+ },
+ "changes": []
+}

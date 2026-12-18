@@ -107,7 +107,7 @@ Useful settings:
 | `HARNESS_REPAIRS` | 3 | Repair sessions allowed after a failed gate |
 | `HARNESS_RELEASE_OMISSIONS` | 1 | `0` refuses a version whose only failing checks are required actions it never takes (see DESIGN_DETAILS.md, "Release with known omissions") |
 | `HARNESS_MUTANTS` | 12 | Planted bugs per gate run |
-| `HARNESS_FOLLOWUPS` | 10 | Follow-up questions during discovery |
+| `HARNESS_FOLLOWUPS` | 24 | Follow-up questions during discovery (60 questions in all at most) |
 
 ## Layout
 

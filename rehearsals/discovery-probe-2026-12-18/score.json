@@ -1,0 +1,21 @@
+{
+ "model": "claude-sonnet-5-5",
+ "seconds": 137.6,
+ "cost_usd": 0.335,
+ "questions": 38,
+ "on_topic_answers": 23,
+ "rules_in_mold": "9/9",
+ "found": {
+  "kayak half day $30": "REQ-01",
+  "kayak full day $50": "REQ-01",
+  "paddleboard half day $25": "REQ-01",
+  "paddleboard full day $40": "REQ-01",
+  "$100 deposit": "REQ-02",
+  "wind over 20 knots: full refund": "REQ-05",
+  "under 12 with an adult": "REQ-07",
+  "cancel 24 h ahead: full refund, later: half": "REQ-03",
+  "late return $15 per hour, rounded up": "REQ-04"
+ },
+ "requirements": 20,
+ "defaults": 12
+}
