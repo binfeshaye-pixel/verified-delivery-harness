@@ -46,7 +46,11 @@ returns its JSON result (dict/list/str) as the world sends it. The world may wra
 error (e.g. `{"error": "ticket_unknown"}`) inside a normal answer: read the sample records in SPEC.md and unwrap
 it. A call the world refuses outright raises an exception. A record's fields can sit at more than one level of
 the answer: read each field from the record and, when it is missing or empty there, from the response around it
-(seen live: a ticket with `response.ticket.text == ""` and the customer's words in `response.text`).
+(seen live: a ticket with `response.ticket.text == ""` and the customer's words in `response.text`). The tool
+descriptions in SPEC.md name each record's fields (e.g. an order's `delivered_at` and `tz`): read those names
+first, and when a rule needs a date or amount that the record has under its described name, never hand the
+ticket off as "unknown" (Larkspur attempt 2: a refund handed off as "refund window unknown" with `delivered_at`
+in the order).
 - A temporary outage raises an error whose message contains "503", "temporarily" or "timeout". Let it
   propagate (re-raise): the harness re-sends the same delivery later. Because of that, **every write call must
   carry an idempotency key built from business identifiers** (ticket/order/record ids + action), never from

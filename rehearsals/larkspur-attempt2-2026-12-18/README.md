@@ -28,3 +28,21 @@ Fixes: `da4d875` (per-record locks and a gate check against `store.lock()`, fiel
 channels only, change-live report retried for about ten minutes, sampling uses each service's own ids).
 
 `debrief_grade.json` holds the grade part of Sim Hours' debrief. `work/data` and `work/products` are left out.
+
+## Correction after a closer look (19:20 UTC)
+
+The world's own service stopped answering this run at 17:57 UTC: internal errors from 17:54:45, then every call
+from the app and from the harness (both tokens, and fresh connections) timed out at 30 s until the run closed,
+while Sim Hours' website and its unauthenticated endpoint answered in under a second. The last successful app
+call was at 17:57:39. LK-6 to LK-40 (35 of the 42 graded cases) arrived from 17:56:44 on, so none of them could
+be read whatever the app did. The serial app (cause 1 above) cost only the first quarter hour; the outage cost
+the rest, and the change (report_change_live timed out the same way).
+
+Two things happened shortly before the stall and cannot be ruled out: the harness restart for the hot fix
+(17:53:59, new MCP sessions for both tokens) and three read-only diagnostic sessions opened by hand
+(17:55-17:56; practice copy with the factory token, one live read with the app token). The subscription ids
+`cust-LM9`, `LMO-9`, `sub-LM9`, `LMS-9` seen in Sim Hours' records were those diagnostic reads, not the app.
+Next attempt: no restarts and no hand-made connections while a graded run is open.
+
+Hand-off channel: `#office-orders` is Tomás's channel for office-order approvals and `#accounts` is Aoife's
+(from the change order); neither was described as the general hand-off channel.
