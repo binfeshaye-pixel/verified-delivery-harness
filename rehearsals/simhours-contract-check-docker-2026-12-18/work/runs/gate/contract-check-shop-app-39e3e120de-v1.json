@@ -1,0 +1,100 @@
+{
+ "product": "contract-check-shop-app-39e3e120de",
+ "version": "1",
+ "commit": "7239291c4e5ea346534a9ecf8807cc4a22bba2cc",
+ "passed": true,
+ "passed_count": 30,
+ "total": 30,
+ "mutants_caught": 3,
+ "mutants_total": 12,
+ "mutants": {
+  "compare at desk.py:202": [],
+  "number at config.py:6": [],
+  "negate at desk.py:78": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C16",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "C21",
+   "C22",
+   "C23",
+   "C24",
+   "C25",
+   "C26",
+   "C27",
+   "C28",
+   "C34"
+  ],
+  "boolean at desk.py:156": [],
+  "compare at parse.py:113": [],
+  "number at config.py:5": [],
+  "negate at parse.py:113": [],
+  "boolean at parse.py:23": [],
+  "compare at desk.py:289": [
+   "C19",
+   "C26"
+  ],
+  "number at config.py:10": [
+   "C01",
+   "C03",
+   "C04",
+   "C05",
+   "C12",
+   "C13",
+   "C16",
+   "C17",
+   "C18",
+   "C21",
+   "C25",
+   "C27",
+   "C34"
+  ],
+  "negate at desk.py:89": [],
+  "boolean at desk.py:68": []
+ },
+ "mutants_keyed": true,
+ "seconds": 1.01,
+ "failed_checks": {},
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "attempt": 1,
+ "arbiter": [
+  {
+   "check": "C29",
+   "verdict": "check_wrong",
+   "reason": "REQ-09 requires a short team chat note for each refund issued, so the step-1 post 'Refund issued: 16.00 GBP on order O-131 (ticket T-131)' is required behaviour. The check counts that post as a violation because it expects a T-131 team chat post only in step 2, which goes beyond the requirements. The app's step-2 daily post lists the unsettled refund for T-131 and takes no refund action, which meets REQ-11."
+  },
+  {
+   "check": "C30",
+   "verdict": "check_wrong",
+   "reason": "The only teamchat_post mentioning T-132 is the 'Refund issued' note sent at step 1, right after the refund. REQ-09 requires a short team chat note for each refund issued. The check's forbid rule bans any teamchat_post containing T-132 across the whole run, not just from the step-2 daily job, so it forbids behaviour the requirements demand. The app did not list the refund in the 09:00 job on 2026-12-06 (4d23h after issue), which is consistent with REQ-11."
+  },
+  {
+   "check": "C31",
+   "verdict": "check_wrong",
+   "reason": "The check forbids any teamchat_post that mentions T-133. REQ-09, however, says to 'Post a short note to team chat for each refund issued or escalated.' The app sent that note at step 1 ('Refund issued: 16.00 GBP on order O-133 (ticket T-133).'), which is what the requirements call for. REQ-11 only means the daily job should not list a refund that settled within 5 days. That job did not post anything about T-133. The blanket ban on teamchat posts goes beyond the requirements and conflicts with REQ-09."
+  },
+  {
+   "check": "C32",
+   "verdict": "check_wrong",
+   "reason": "REQ-05 requires that when no amount is given, the app replies asking for the amount and also posts to team chat for a person to handle. REQ-09 also requires a team-chat note for each escalation. So a teamchat_post naming T-134 in step 1 is required behaviour. The check's flagged problem says such a post should happen only in step 2, which contradicts the requirements. Everything else matches: one pending status in step 1, a daily-job post naming T-134 in step 2, and no refund or credit."
+  }
+ ],
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

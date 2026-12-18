@@ -1,0 +1,37 @@
+{
+ "product": "contract-check-shop-app-39e3e120de",
+ "version": "1",
+ "attempt": 3,
+ "commit": "04cc3a9aa3a78973f41dfd34415b739879270372",
+ "passed": false,
+ "passed_count": 30,
+ "total": 34,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.15,
+ "failed_checks": {
+  "C29": [
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "C30": [
+   "teamchat_post was called although the requirement does not allow it here"
+  ],
+  "C31": [
+   "teamchat_post was called although the requirement does not allow it here"
+  ],
+  "C32": [
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

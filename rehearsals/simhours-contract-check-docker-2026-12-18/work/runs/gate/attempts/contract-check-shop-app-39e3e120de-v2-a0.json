@@ -1,0 +1,45 @@
+{
+ "product": "contract-check-shop-app-39e3e120de",
+ "version": "2",
+ "attempt": 0,
+ "commit": "aca02f9739b29f730aa8280338eb83dcd737a813",
+ "passed": false,
+ "passed_count": 31,
+ "total": 36,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.15,
+ "failed_checks": {
+  "v2-C01": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the teamchat_post call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v2-C02": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the teamchat_post call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v2-C06": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the teamchat_post call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v2-C07": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the teamchat_post call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v2-C08": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the teamchat_post call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}
