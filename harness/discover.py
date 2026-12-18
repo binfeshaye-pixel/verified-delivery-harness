@@ -47,7 +47,7 @@ def _harvest(obj, values):
                 values.setdefault(str(k).lower(), []).append(v)
 
 
-def probe(fw, tools, view, log, max_calls=30, per_list=8):
+def probe(fw, tools, view, log, max_calls=45, per_list=25):
     """Sample records from read-only tools on the practice copy, so builder and examiner see real shapes.
     Tools that need no arguments (lists) go first; the ids they return then fill the arguments of the get tools,
     so a `view` that names no ids still yields samples."""
@@ -75,8 +75,12 @@ def probe(fw, tools, view, log, max_calls=30, per_list=8):
         return None
 
     def needs(t):
-        props = (t.get("inputSchema") or {}).get("properties") or {}
-        return (t.get("inputSchema") or {}).get("required") or list(props)
+        # the arguments a tool requires; optional filters are left out (2026-12-19 blind test: a policy list
+        # with an optional "category" was never called). A schema that lists no "required" at all is read as
+        # needing every property it names.
+        schema = t.get("inputSchema") or {}
+        props = schema.get("properties") or {}
+        return list(schema["required"]) if isinstance(schema.get("required"), list) else list(props)
 
     reads.sort(key=lambda t: bool(needs(t)))
     samples, n = {}, 0
@@ -132,13 +136,27 @@ def _same_q(a, b, threshold=0.6):
     return bool(wa | wb) and len(wa & wb) / len(wa | wb) >= threshold
 
 
+# questions kept back for a change order's clarifications: the world's question limit covers the whole run
+QUESTION_CAP = MAX_QUESTIONS - int(os.environ.get("HARNESS_QUESTION_RESERVE", "4"))
+
+
 def _ask(fw, conv, oid, persona, q, rnd, why, qa, log):
+    if len(qa) >= QUESTION_CAP or any(r.get("limit") for r in qa):
+        # never past the world's limit (2026-12-19 blind test: 66 asked against a limit of 60)
+        return
+    limit = False
     try:
-        ans = _answer_text(fw.call("ask_person", {"persona_id": persona, "question": q[:500]}))
+        raw = fw.call("ask_person", {"persona_id": persona, "question": q[:500]})
+        ans = _answer_text(raw)
+        if ans is None:
+            limit = bool(re.search(r"limit|budget|exhaust|too many|quota", json.dumps(raw, default=str), re.I))
+            log("ask_refused", persona=persona, result=json.dumps(raw, default=str)[:300])
     except Exception as e:  # noqa: BLE001
         ans, err = None, str(e)[:300]
+        limit = bool(re.search(r"limit|budget|exhaust|too many|quota", err, re.I))
         log("ask_failed", persona=persona, error=err)
-    qa.append({"n": len(qa) + 1, "persona_id": persona, "question": q, "answer": ans, "round": rnd, "why": why})
+    qa.append({"n": len(qa) + 1, "persona_id": persona, "question": q, "answer": ans, "round": rnd, "why": why,
+               **({"limit": True} if limit else {})})
     _log(conv, {"order_id": oid, **qa[-1]})
 
 
@@ -198,7 +216,7 @@ words (no "and"-lists of topics: a bundled question gets a person's general answ
     # rounds 2-3: follow-ups on what is still unknown
     # Halden (2026-12-16): its people said "ask me about a specific one" and named topics; 16 of 17 hidden rules
     # took about 50 questions. The total stays under the question cap the template track uses.
-    budget = min(int(os.environ.get("HARNESS_FOLLOWUPS", "40")), MAX_QUESTIONS - len(qa))
+    budget = min(int(os.environ.get("HARNESS_FOLLOWUPS", "40")), QUESTION_CAP - len(qa))
     empty_rounds = 0
     for rnd in range(2, 10):
         if budget <= 0:

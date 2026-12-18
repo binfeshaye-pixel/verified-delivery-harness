@@ -68,6 +68,12 @@ def value_matches(matcher, actual):
     return str(actual).strip().lower() == str(matcher).strip().lower()
 
 
+# writes that undo or replace something a customer has: one the check does not name is a wrong action, whatever
+# the check expected besides (2026-12-19 blind test: a check passed when the app also cancelled an unrelated booking)
+DESTRUCTIVE = re.compile(r"cancel|delete|remove|void|revoke|replace|reschedul|rebook|terminate|suspend|reopen", re.I)
+STATE_KEYS = ("status", "state", "ticket_status", "new_status")
+
+
 def args_match(matchers, args):
     return all(value_matches(m, (args or {}).get(k)) for k, m in (matchers or {}).items())
 
@@ -211,6 +217,25 @@ class ScriptedWorld:
                 if early:
                     problems.append(f"{e['tool']} matching {e.get('args')} happened in step(s) {early}, before "
                                     f"the approval decision in step {approval_step}")
+        # the final state counts: a ticket set to "solved" and then put back to "waiting" did not end solved
+        by_tool = {}
+        for e in calls:
+            by_tool.setdefault(e["tool"], []).append(e)
+        for tool, es in by_tool.items():
+            m = es[0].get("args") or {}
+            skeys = [k for k in m if str(k).lower() in STATE_KEYS]
+            if len(es) != 1 or not skeys:
+                continue
+            idkeys = [k for k in m if str(k).lower().endswith("id") and not isinstance(m[k], (dict, list))]
+            same = [a for t, a in self.writes if t == tool
+                    and all(str((a or {}).get(k)) == str(m[k]) for k in idkeys)]
+            if same and not args_match({k: m[k] for k in skeys}, same[-1]):
+                problems.append(f"{tool} ended with {[(k, same[-1].get(k)) for k in skeys]}; the final state "
+                                f"should match {m}")
+        named = {e["tool"] for e in calls} | set(expect.get("allowed_writes") or [])
+        undo = [t for t, _ in self.writes if DESTRUCTIVE.search(str(t)) and t not in named]
+        if undo:
+            problems.append(f"write(s) the check does not expect that undo or replace something: {undo[:5]}")
         for f in expect.get("forbid") or []:
             hits = [a for t, a in self.writes if t == f["tool"] and args_match(f.get("args"), a)]
             if hits:

@@ -126,11 +126,29 @@ def people_from_view(view):
     return people
 
 
+def _refusal(res):
+    """A service refusal or error in a normal-looking result ({"ok": false, "error": ...}, a question limit,
+    {"data": {"status": "error"}}): not something a person said."""
+    for d in (res, res.get("data") if isinstance(res, dict) else None):
+        if not isinstance(d, dict):
+            continue
+        if d.get("ok") is False or d.get("isError") is True:
+            return True
+        if str(d.get("status", "")).lower() in ("error", "failed", "rejected", "unavailable"):
+            return True
+        if d.get("error") and not any(d.get(k) for k in ("answer", "reply", "said")):
+            return True
+    return False
+
+
 def _answer_text(res):
-    """The person's answer from any result shape."""
+    """The person's answer from any result shape; None for a service error or refusal (2026-12-19 blind test:
+    "Service temporarily offline" and "Question budget exhausted" were kept as answers and became requirements)."""
     res = parse_json_text(res)
     if isinstance(res, str):
         return res
+    if _refusal(res):
+        return None
     v = find_value(res, ("answer", "reply", "response", "text", "message", "content", "said"), types=(str,))
     if v:
         return v

@@ -58,6 +58,9 @@ or {"contains": ["a","b"]}, {"approx": 12.5, "tol": 0.01}, {"one_of": [..]}, {"a
 Only put an argument in "args" when the requirement decides it (amounts, ids, statuses, channels). Never require
 exact wording of a message; use {"contains": ...} for the facts a message must carry (an amount, a rule name).
 Match fixture args on the identifier the tool is looked up by. Results must look like the sample records.
+A write that cancels, deletes, voids, replaces, reschedules or reopens something fails any check that does not
+list it in "calls" or "allowed_writes": list it whenever the requirement calls for one. When a check expects a
+status or state ("status": "solved"), the LAST such call for that record must carry it.
 """
 
 SYSTEM = ("You are the examiner of a software factory. You write acceptance checks for an app from what the "

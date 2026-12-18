@@ -478,6 +478,8 @@ class Factory:
             with q_product.turn(oid), q_repo.turn(oid):
                 if o["kind"] == "change":
                     saved = self._change_savepoint(o)
+                    # kept in the store: a restart in the middle of the build rolls back to it and builds again
+                    self.store.put("change_savepoint", oid, saved)
                     try:
                         self._run_change_agent(o) if agent else self._run_change(o)
                     except Exception:
@@ -492,6 +494,8 @@ class Factory:
             for q in self._order_queues_for(o):
                 q.leave(oid)        # an order that failed before its turn must not hold up the ones behind it
             self._release_change_hold(o.get("product_id"), oid)
+            if o.get("kind") == "change":
+                self.store.delete("change_savepoint", oid)
 
     def _release_change_hold(self, pid, oid):
         """New tickets stop waiting for this change order: called at the switch to the new version (not after the
@@ -807,11 +811,12 @@ class Factory:
                                           issue_title=f"Change order {oid}: {o.get('request_text', '')[:80]}",
                                           change_text=o.get("request_text"))
         self._release_change_hold(o.get("product_id"), oid)
-        note = f"version {release['version']} live" + self._report_change_live(ctx, o, release)
+        note = f"version {release['version']} live"
         if left:
             note += f"; could not account for {left} in the change text (recorded in the mold)"
         self._set(oid, state="live", stage="live", note=note, release=release)
         self.log("change_live", product_id=pid, version=release["version"], patch=patch)
+        self._report_change_async(o, release, ctx)
 
     def _policy_owner(self, mold):
         people = mold.get("people") or []
@@ -1301,8 +1306,26 @@ class Factory:
         self._release_change_hold(pid, oid)
         self._set(oid, state="live", stage="live", note=f"version {release['version']} live", release=release)
         self.log("change_live", product_id=pid, version=release["version"], changed=changed, track="agent")
-        note = f"version {release['version']} live" + self._report_change_live(ctx, o, release)
-        self._set(oid, state="live", stage="live", note=note, release=release)
+        self._report_change_async(o, release, ctx)
+
+    def _report_change_async(self, o, release, ctx=None):
+        """report_change_live in the background: a slow Sim Hours (up to ten minutes of retries) must not hold the
+        product's next change order in line, and the pending report is stored so a restart sends it again."""
+        oid = o["order_id"]
+        self.store.put("report_pending", oid, {"release": release})
+
+        def run():
+            try:
+                c = ctx or self._change_world(o)
+                extra = self._report_change_live(c, o, release)
+                if extra:
+                    cur = self.store.get("order", oid) or {}
+                    self._set(oid, note=(cur.get("note") or "") + extra)
+            except Exception as e:  # noqa: BLE001 - the version stays live; the failure is recorded
+                self.log("report_change_live_failed", order_id=oid, product_id=o.get("product_id"), error=repr(e))
+            finally:
+                self.store.delete("report_pending", oid)
+        threading.Thread(target=run, daemon=True).start()
 
     def _report_change_live(self, ctx, o, release):
         """Tell the world the change is live. By now the new version is serving, so a refusal must not fail the
@@ -1347,16 +1370,20 @@ class Factory:
             json.dump({"product": pid, "version": version, "attempt": str(attempt), "commit": commit, **summary},
                       f, indent=1, default=str)
 
-    def deploy_app(self, pid, version, snap, ctx, switch_vnow=None):
-        """Load a coded app's snapshot as its own module, health-check it, switch traffic to it."""
+    def deploy_app(self, pid, version, snap, ctx, switch_vnow=None, make_live=True):
+        """Load a coded app's snapshot as its own module, health-check it, switch traffic to it (make_live=False:
+        load it only, for tickets a restart finds pinned to an older version)."""
         mod = agent_gate.load_app(snap, f"{_slug(pid).replace('-', '_')}_v{version.replace('.', '_')}")
         ok, why = agent_gate.smoke(mod)
         if not ok:
             raise RuntimeError(f"version {version} unhealthy: {why}")
         app = mod.App(version, _GatedWorld(ctx["app"]), ProductStore(self.store, pid),
                       log=lambda ev, **kw: self.log(ev, product_id=pid, version=version, **kw), llm=None)
+        self.store.put("release_snap", f"{pid}|{version}", {"snapshot": snap, "policy": None, "track": "agent"})
         with self.lock:
             self.deployments[(pid, version)] = _AgentDesk(app)
+            if not make_live:
+                return
             old = self.live.get(pid)
             if switch_vnow is not None and old:
                 # recorded before the pointer moves, so no ticket from before the change reaches the new version
@@ -1639,7 +1666,7 @@ class Factory:
         spec.loader.exec_module(mod)
         return mod
 
-    def deploy_version(self, pid, version, snap, policy, ctx, switch_vnow=None):
+    def deploy_version(self, pid, version, snap, policy, ctx, switch_vnow=None, make_live=True):
         mod = self.load_module(snap, version, pid)
         desk = mod.RefundDesk(version, mod.Policy.from_dict(policy), ctx["app"],
                               ProductStore(self.store, pid), llm=ctx.get("desk_llm"),
@@ -1649,8 +1676,11 @@ class Factory:
         ok, why = gate.health_check(mod, policy)
         if not ok:
             raise RuntimeError(f"version {version} unhealthy: {why}")
+        self.store.put("release_snap", f"{pid}|{version}", {"snapshot": snap, "policy": policy, "track": "template"})
         with self.lock:
             self.deployments[(pid, version)] = desk
+            if not make_live:
+                return
             old = self.live.get(pid)
             if switch_vnow is not None and old:
                 # recorded before the pointer moves, so no ticket from before the change reaches the new version
@@ -1704,6 +1734,16 @@ class Factory:
                 time.sleep(0.5)
                 if pid in self.live:
                     break
+            if pid not in self.live and self._building(pid):
+                # the first version is still being built (an approval sent before launch, 2026-12-19 blind test):
+                # never a final "rejected" that a re-send would repeat. Kept and served once it is live.
+                out = {"request_id": rid, "status": "deferred", "served_by_version": None,
+                       "summary": "the product is being released; this request will be handled once it is live"}
+                self.store.put("unfinished", key, {"pid": pid, "args": args, "at": _now()})
+                self._retry_later(pid, key, args)
+                _, out = self.store.put_if_absent("answer", key, out)
+                self._record_delivery(pid, args, out, 0)
+                return out
             if pid not in self.live:
                 new, out = self.store.put_if_absent("answer", key, {"request_id": rid, "status": "rejected",
                                                                     "served_by_version": None,
@@ -1736,6 +1776,8 @@ class Factory:
                 # version is live, never under the old rules
                 out = {"request_id": rid, "status": "deferred", "served_by_version": None,
                        "summary": "a change order is being applied; this request will be handled under it"}
+                # stored before the answer: a restart while the change builds still serves it (_restore)
+                self.store.put("unfinished", key, {"pid": pid, "args": args, "at": _now()})
                 self._retry_later(pid, key, args)
                 _, out = self.store.put_if_absent("answer", key, out)
                 self._record_delivery(pid, args, out, _now() - t_in)
@@ -1785,6 +1827,11 @@ class Factory:
         # a second call that joined the first one's running work is a repeat, not a second delivery
         self._record_delivery(pid, args, first, _now() - t_in, replay=joined)
         return first
+
+    def _building(self, pid):
+        """Is an order for this product still running (not live, not failed)?"""
+        return any(o.get("product_id") == pid and o.get("state") not in ("live", "failed")
+                   for _, o in self.store.items("order"))
 
     def _holding_change(self, pid, args):
         """Is a change order that is in force at this request's virtual time still being built?"""
@@ -1873,13 +1920,20 @@ class Factory:
                 while i < len(delays):
                     k = str(args.get("kind") or "").lower()
                     coded = (self.store.get("live", pid) or {}).get("track") == "agent"
-                    held = "approval" not in k and (coded or not k.startswith("schedule")) and \
-                        self._holding_change(pid, args) and not self._pinned(pid, args)
+                    held = ("approval" not in k and (coded or not k.startswith("schedule")) and
+                            self._holding_change(pid, args) and not self._pinned(pid, args)) or pid not in self.live
                     # waiting for a change: look again every 2 s, so it is served as soon as the new version takes
                     # over (Larkspur attempt 2: held tickets slept 10-160 s after v2 was already live)
                     time.sleep(2 if held else delays[i])
                     if self.store.get("delivery", key):
                         return                     # a re-send already finished it
+                    if pid not in self.live:
+                        # the first version is not live yet: wait for it (up to HARNESS_LIVE_WAIT_S, default 2 h)
+                        if self._building(pid) and \
+                                _now() - started < float(os.environ.get("HARNESS_LIVE_WAIT_S", "7200")):
+                            continue
+                        self.log("delivery_gave_up", key=key, reason="product never went live")
+                        return
                     if "approval" not in k and (coded or not k.startswith("schedule")) and \
                             self._holding_change(pid, args) and not self._pinned(pid, args):
                         # still building the change: wait, do not use up an attempt. After HARNESS_CHANGE_HOLD_S
@@ -1908,6 +1962,7 @@ class Factory:
                         out = {"request_id": str(args.get("request_id")), "status": res.get("status", "handled"),
                                "served_by_version": version, "summary": res.get("summary", "")[:500]}
                         self.store.put_if_absent("delivery", key, out)
+                        self.store.delete("unfinished", key)
                         self._record_delivery(pid, args, out, 0)
                         return
                 # every attempt failed (only a coded app gets here: the Halden desk hands the ticket to a person
@@ -1979,15 +2034,55 @@ class Factory:
         """After a restart, bring back the live version of each product (idempotency state is in SQLite), then
         finish the deliveries that were still being worked on when the process stopped."""
         self._restore_live()
+        self._restore_changes()
         for key, rec in list(self.store.items("unfinished")):
             try:
-                if self.store.get("delivery", key) or not isinstance(rec, dict) or rec.get("pid") not in self.live:
+                if self.store.get("delivery", key) or not isinstance(rec, dict) or \
+                        (rec.get("pid") not in self.live and not self._building(rec.get("pid"))):
                     self.store.delete("unfinished", key)
                     continue
                 self.log("resumed_delivery", key=key)
                 self._retry_later(rec["pid"], key, rec.get("args") or {})
             except Exception as e:  # noqa: BLE001 - one bad record must not stop the others
                 self.log("resume_failed", key=key, error=str(e)[:300])
+
+    def _restore_changes(self):
+        """Change orders a restart interrupted: tickets keep waiting for them (pending_change lives in memory),
+        the build starts again from its savepoint, and a report to Sim Hours still owed is sent again."""
+        orders = sorted((o for _, o in self.store.items("order")
+                         if o.get("kind") == "change" and o.get("state") not in ("live", "failed")),
+                        key=lambda o: o.get("received_at") or 0)
+        for o in orders:
+            oid, pid = o["order_id"], o.get("product_id")
+            try:
+                if pid in self.synthetic:
+                    continue
+                saved = self.store.get("change_savepoint", oid)
+                if saved and self.live.get(pid) != saved.get("live"):
+                    # it had already switched when the process stopped
+                    self._set(oid, state="live", stage="live", note=f"version {self.live.get(pid)} live")
+                    self.store.delete("change_savepoint", oid)
+                    self.log("change_restored_live", order_id=oid, product_id=pid, version=self.live.get(pid))
+                    continue
+                if saved:
+                    self._rollback_change(o, saved)
+                self._set(oid, state="queued", stage="queued", note="accepted (restarted after a harness restart)")
+                with self.lock:
+                    self.pending_change.setdefault(pid, []).append(
+                        {"order_id": oid, "since": _now(), "virtual_now": o.get("virtual_now")})
+                    for q in self._order_queues_for(o):
+                        q.take_place(oid)
+                self.log("change_resumed", order_id=oid, product_id=pid)
+                threading.Thread(target=self._run_order, args=(oid,), daemon=True).start()
+            except Exception as e:  # noqa: BLE001 - one bad order must not stop the others
+                self.log("change_resume_failed", order_id=oid, error=repr(e))
+        for oid, rec in list(self.store.items("report_pending")):
+            o = self.store.get("order", oid)
+            if o and isinstance(rec, dict) and rec.get("release"):
+                self.log("report_resumed", order_id=oid)
+                self._report_change_async(o, rec["release"])
+            else:
+                self.store.delete("report_pending", oid)
 
     def _restore_live(self):
         for pid, live in self.store.items("live"):
@@ -1996,6 +2091,25 @@ class Factory:
                 if not w:
                     continue
                 ctx = self._world({**w, "product_id": pid})
+                # older versions first (loaded, not live): a ticket from before a change, or one already decided
+                # by an older version, is still served by it after a restart (2026-12-19 blind test: a pre-change
+                # ticket went to v2 because v1 was not loaded)
+                olds = {str(sw.get("from_version")) for sw in self.store.get("switches", pid) or []}
+                olds |= {str(v) for k, v in self.store.items("subject_version") if str(k).startswith(f"{pid}|")}
+                olds.discard(str(live["version"]))
+                for v in sorted(olds, key=lambda x: float(x) if x.replace(".", "", 1).isdigit() else 0):
+                    rs = self.store.get("release_snap", f"{pid}|{v}")
+                    if not rs:
+                        self.log("restore_old_missing", product_id=pid, version=v)
+                        continue
+                    try:
+                        if rs.get("track") == "agent":
+                            self.deploy_app(pid, v, rs["snapshot"], ctx, make_live=False)
+                        else:
+                            self.deploy_version(pid, v, rs["snapshot"], rs["policy"], ctx, make_live=False)
+                        self.log("restored_old", product_id=pid, version=v)
+                    except Exception as e:  # noqa: BLE001
+                        self.log("restore_old_failed", product_id=pid, version=v, error=str(e)[:300])
                 if live.get("track") == "agent":
                     self.deploy_app(pid, live["version"], live["snapshot"], ctx)
                 else:

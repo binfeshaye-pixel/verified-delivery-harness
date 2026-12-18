@@ -213,7 +213,9 @@ def run_gate(snap_dir, checks_doc, n_mutants=12, dropped_by_arbiter=()):
     judged = {r for res in results for c in checks if c["id"] == res["id"] for r in c.get("requirements") or []}
     cited = {r for c in checks_doc.get("checks", []) for r in c.get("requirements") or []}
     return {"passed": not failures, "failures": failures, "results": results, "invalid_checks": invalid,
-            "requirements_unjudged": sorted(cited - judged),
+            # a requirement the examiner wrote no check for is untested too (2026-12-19 blind test: a gate
+            # passed with the changed rule listed as uncovered and reported nothing unjudged)
+            "requirements_unjudged": sorted((cited - judged) | set(checks_doc.get("uncovered") or [])),
             "passed_count": sum(r["passed"] for r in results), "total": len(results),
             "mutants": mutants, "mutants_caught": caught, "mutants_total": len(mutants), "mutants_keyed": True,
             "seconds": round(time.time() - t0, 2)}
