@@ -597,12 +597,9 @@ class Factory:
         # analyse: discovery
         self._set(oid, state="discovering", stage="analyse", note="asking the client's people")
         t0 = _now()
-        try:
-            fw.initialize()
-            with open(os.path.join(self.root, "runs", str(run), "world_tools.json"), "w", encoding="utf-8") as f:
-                json.dump(fw.list_tools(), f, indent=1)
-        except Exception as e:
-            self.log("world_tools_failed", error=str(e))
+        tools = self._world_tools(fw, oid)
+        with open(os.path.join(self.root, "runs", str(run), "world_tools.json"), "w", encoding="utf-8") as f:
+            json.dump(tools, f, indent=1)
         conv = os.path.join(self.root, "conversations", pid, f"{oid}.jsonl")
         view, people, qa = run_discovery(fw, o, conv, self.log)
         mold = build_mold(o, pid, qa, people, BRIEF_POLICY)
@@ -1170,18 +1167,34 @@ class Factory:
         self._record_release(pid, version, commit, run, oid)
         return release
 
+    def _world_tools(self, fw, oid):
+        """The world's service list, read before discovery: everything after it (questions, probe of real records,
+        the examiner's checks, the build) is planned from this list, so an empty one means building blind. One 502
+        from Sim Hours at this moment (Larkspur attempt 1, 2026-12-18) left the list empty for the whole order:
+        the list is asked again after a pause, for about ten minutes, before the order goes on without it."""
+        last = None
+        for round_ in range(12):
+            if round_:
+                self.log("world_tools_retry", order_id=oid, round=round_, error=str(last)[:300])
+                time.sleep(min(10 * round_, 60))
+            try:
+                fw.initialize()
+                tools = fw.list_tools()
+                if tools:
+                    return tools
+                last = "empty tool list"
+            except Exception as e:
+                last = e
+        self.log("world_tools_failed", order_id=oid, error=str(last)[:300])
+        return []
+
     def _run_new_agent(self, o):
         oid, pid, run = o["order_id"], o["product_id"], o.get("run_id")
         ctx = self._world(o)
         fw = ctx["factory"]
         self._set(oid, state="discovering", stage="analyse", note="asking the client's people")
         t0 = _now()
-        try:
-            fw.initialize()
-            tools = fw.list_tools()
-        except Exception as e:
-            self.log("world_tools_failed", error=str(e))
-            tools = []
+        tools = self._world_tools(fw, oid)
         with open(os.path.join(self.root, "runs", str(run), "world_tools.json"), "w", encoding="utf-8") as f:
             json.dump(tools, f, indent=1)
         conv = os.path.join(self.root, "conversations", pid, f"{oid}.jsonl")
