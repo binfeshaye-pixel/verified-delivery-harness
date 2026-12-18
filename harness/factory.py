@@ -1531,11 +1531,12 @@ class Factory:
                   "temporarily", "unavailable", "urlopen", "oserror", "winerror")
         # The app is already live here: an outage must not fail the order (Sim Hours would wait for a build that
         # never reports; contract-check run 4, 2026-12-16, PermissionError 13 opening the connection). The whole
-        # sequence is tried again after a pause, for about two minutes, before the order fails.
-        for round_ in range(4):
+        # sequence is tried again after a pause, for about ten minutes, before the order fails (Sim Hours'
+        # /api/mcp answered 502 and timed out for a while on 2026-12-18; the first round alone took ~80 s).
+        for round_ in range(8):
             if round_:
                 self.log("mark_complete_retry", order_id=oid, round=round_, error=str(last)[:300])
-                time.sleep(10 * round_)
+                time.sleep(min(10 * round_, 30))
             for i, r in enumerate(tries):
                 if i and r == tries[i - 1]:
                     continue
