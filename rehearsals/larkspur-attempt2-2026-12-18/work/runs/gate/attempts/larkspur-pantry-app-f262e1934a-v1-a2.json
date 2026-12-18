@@ -1,0 +1,34 @@
+{
+ "product": "larkspur-pantry-app-f262e1934a",
+ "version": "1",
+ "attempt": 2,
+ "commit": "f51374ffcea830b3d231866523b370e3215e350b",
+ "passed": false,
+ "passed_count": 37,
+ "total": 40,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.18,
+ "failed_checks": {
+  "C04": [
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "C18": [
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "C33": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}
