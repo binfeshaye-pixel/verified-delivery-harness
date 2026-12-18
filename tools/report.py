@@ -309,7 +309,10 @@ def claims(root, led, gates):
                 "repairs the builder therefore learns which situations the checks probe (`harness/agent_gate.py`, "
                 "`failure_report`).")
     gaps.append("The coded track's model stages have only been run through Claude Code's own login and an API "
-                "key (the Pine Valley ledger shows `claude-cli`), never through a Sim Hours `model_gateway`. They "
+                "key (the Pine Valley ledger shows `claude-cli`), never through a Sim Hours `model_gateway`. Since "
+                "2026-12-18 an order's `model_gateway` is ignored unless HARNESS_ORDER_GATEWAY=on (`harness/agents.py`, "
+                "`order_gateway_on`): its budget (about $3) is below one coded build's recorded cost, so model calls "
+                "use the harness's own Claude Code login and Sim Hours does not measure their cost itself. They "
                 "ask for fixed model ids (`harness/agents.py`, `ALIASES`, `model_for`). Over HTTP, a model id the "
                 "service refuses (an error naming the model) is replaced by the next of HARNESS_MODEL_FALLBACKS, then "
                 "Sonnet, Haiku, Opus (or the GPT pair), and `model_fallback` is logged; that was tested only against a "

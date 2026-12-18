@@ -35,8 +35,10 @@ class LLM:
         self._tl = threading.local()        # this thread's last call: (input tokens, output tokens)
         disabled = os.environ.get("HARNESS_NO_LLM") == "1"
 
-        # 1. gateway from submit_order (key names are guessed defensively)
-        if cfg and not disabled:
+        # 1. gateway from submit_order (key names are guessed defensively); off unless HARNESS_ORDER_GATEWAY=on
+        #    (harness/agents.py, order_gateway_on)
+        use_gw = os.environ.get("HARNESS_ORDER_GATEWAY", "off").strip().lower() in ("1", "on", "true", "yes")
+        if cfg and not disabled and use_gw:
             flat = {k.lower(): v for k, v in cfg.items() if isinstance(v, str)}
             for k, v in flat.items():
                 if "anthropic" in k and ("url" in k or "base" in k):

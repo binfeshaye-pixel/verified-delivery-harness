@@ -97,7 +97,7 @@ class Spend:
     @classmethod
     def set_run_cap(cls, run, gateway):
         """A model_gateway that states a budget (e.g. {"budget_usd": 0.10}) caps its run's spend."""
-        if not run or not isinstance(gateway, dict):
+        if not run or not isinstance(gateway, dict) or not order_gateway_on():
             return
         for k, v in gateway.items():
             if "budget" in str(k).lower():
@@ -582,9 +582,16 @@ def load_routing():
         return json.load(f)
 
 
+def order_gateway_on():
+    """Whether the harness uses a `model_gateway` an order offers. Off by default: Sim Hours makes it optional, and its
+    small budget (about $3) is below one coded build's cost, so model calls go through the harness's own Claude Code
+    login instead. HARNESS_ORDER_GATEWAY=on turns it back on (then its stated budget also caps the run)."""
+    return os.environ.get("HARNESS_ORDER_GATEWAY", "off").strip().lower() in ("1", "on", "true", "yes")
+
+
 def _order_gateway(g):
-    """(provider, base_url, key) from the model_gateway an order offers, or None."""
-    if isinstance(g, dict):
+    """(provider, base_url, key) from the model_gateway an order offers, or None (also when order_gateway_on() is off)."""
+    if isinstance(g, dict) and order_gateway_on():
         flat = {str(k).lower(): v for k, v in g.items() if isinstance(v, str)}
         gk = flat.get("api_key") or flat.get("key") or flat.get("token")
         for k, v in flat.items():
