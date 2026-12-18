@@ -47,7 +47,7 @@ def _harvest(obj, values):
                 values.setdefault(str(k).lower(), []).append(v)
 
 
-def probe(fw, tools, view, log, max_calls=12):
+def probe(fw, tools, view, log, max_calls=20):
     """Sample records from read-only tools on the practice copy, so builder and examiner see real shapes.
     Tools that need no arguments (lists) go first; the ids they return then fill the arguments of the get tools,
     so a `view` that names no ids still yields samples."""
@@ -74,7 +74,9 @@ def probe(fw, tools, view, log, max_calls=12):
         if req and len(args) < len(req):
             continue
         try:
-            res = fw.call(t["name"], args, retry=False)
+            # retried like any call: a 502 from Sim Hours here (seen at Larkspur attempt 1's start, 2026-12-18)
+            # must not leave the builder and examiner without the real shapes and the policy pages
+            res = fw.call(t["name"], args)
             samples[t["name"]] = {"args": args, "result": res}
             _harvest(res if isinstance(res, (dict, list)) else parse_json_text(res), values)
         except Exception as e:  # noqa: BLE001
