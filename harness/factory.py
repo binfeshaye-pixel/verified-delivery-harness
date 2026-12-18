@@ -1462,7 +1462,7 @@ class Factory:
         """Push the release commit. The remote is a base URL (one repository per product under it) unless it ends
         in .git; if pushing under the base fails, the remote itself is tried as the repository. Each is tried on
         `main`, then (a remote that already has unrelated commits rejects that) on a branch named after the
-        product. Where it landed is kept for _repo_url. A failure does not stop the release (traffic matters
+        product, then on one named after this instance (product id with its run tag). Where it landed is kept for _repo_url. A failure does not stop the release (traffic matters
         more) but is logged as git_push_failed and disclosed in CLAIMS.md."""
         remote = os.environ.get("PRODUCT_GIT_REMOTE_BASE") or os.environ.get("SIMHOURS_GIT_REMOTE")
         if not remote:
@@ -1478,7 +1478,10 @@ class Factory:
             self._ensure_github_repo(urls[0])     # again each round: creating it can fail on a network blip too
             self._ensure_local_repo(remote, urls[0])
             for url in urls:
-                for branch in ("main", base):
+                # main, then the product's branch, then this instance's own branch: a repository name is reused by
+                # every run of the same client (contract check 12-18: main and the product branch already held an
+                # earlier run's commits, so the push failed); the instance id is new each run
+                for branch in ("main", base) + ((pid,) if pid != base else ()):
                     for _ in range(2):                # one retry for a transient network error
                         try:
                             self._git(repo, "push", "-q", url, f"HEAD:refs/heads/{branch}")
