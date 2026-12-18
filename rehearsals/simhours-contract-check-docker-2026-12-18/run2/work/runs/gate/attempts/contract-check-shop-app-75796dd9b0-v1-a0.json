@@ -1,0 +1,75 @@
+{
+ "product": "contract-check-shop-app-75796dd9b0",
+ "version": "1",
+ "attempt": 0,
+ "commit": "79de76e5926aa5d5c1a3c82e40f0a0f75789bb1c",
+ "passed": false,
+ "passed_count": 19,
+ "total": 32,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.13,
+ "failed_checks": {
+  "C05": [
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C07": [
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C11": [
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C12": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C13": [
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C14": [
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C20": [
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C21": [
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C22": [
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C23": [
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C25": [
+   "the teamchat_post call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_reply was called although the requirement does not allow it here",
+   "the app changed state although the requirement says it should not act here"
+  ],
+  "C26": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C27": [
+   "the teamchat_post call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "payments_refund was called although the requirement does not allow it here"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

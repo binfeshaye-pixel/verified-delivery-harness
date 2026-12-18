@@ -1,0 +1,123 @@
+{
+ "product": "contract-check-shop-app-75796dd9b0",
+ "version": "2",
+ "commit": "a0887e5fa7d132cd985797235aab443c05f78dda",
+ "passed": true,
+ "passed_count": 27,
+ "total": 27,
+ "mutants_caught": 6,
+ "mutants_total": 12,
+ "mutants": {
+  "compare at desk.py:171": [
+   "v2-C03",
+   "v2-C06",
+   "v2-C08",
+   "v2-gap-C02"
+  ],
+  "number at util.py:81": [
+   "C05",
+   "C07",
+   "v2-C01",
+   "v2-C02",
+   "v2-C03",
+   "v2-C04",
+   "v2-C05",
+   "v2-C06",
+   "v2-C07",
+   "v2-C08",
+   "v2-gap-C01",
+   "v2-gap-C02",
+   "v2-gap-C03",
+   "v2-gap-C04",
+   "v2-gap-C08"
+  ],
+  "drop-write at desk.py:321": [],
+  "negate at desk.py:254": [],
+  "boolean at desk.py:167": [],
+  "compare at desk.py:178": [],
+  "number at util.py:89": [
+   "v2-C01",
+   "v2-C02",
+   "v2-C03",
+   "v2-C05",
+   "v2-C06",
+   "v2-C07",
+   "v2-C08",
+   "v2-gap-C01",
+   "v2-gap-C02",
+   "v2-gap-C04",
+   "v2-gap-C08"
+  ],
+  "drop-write at desk.py:213": [],
+  "negate at desk.py:137": [
+   "C05",
+   "C07",
+   "C20",
+   "C21",
+   "C22",
+   "C23",
+   "C24",
+   "C25",
+   "C27",
+   "v2-C01",
+   "v2-C02",
+   "v2-C03",
+   "v2-C05",
+   "v2-C06",
+   "v2-C07",
+   "v2-C08",
+   "v2-gap-C01",
+   "v2-gap-C02",
+   "v2-gap-C04",
+   "v2-gap-C08"
+  ],
+  "boolean at desk.py:307": [
+   "v2-gap-C09",
+   "v2-gap-C10"
+  ],
+  "compare at desk.py:155": [],
+  "number at util.py:81 (2)": [
+   "C05",
+   "C07",
+   "v2-C01",
+   "v2-C02",
+   "v2-C03",
+   "v2-C04",
+   "v2-C05",
+   "v2-C06",
+   "v2-C07",
+   "v2-C08",
+   "v2-gap-C01",
+   "v2-gap-C02",
+   "v2-gap-C03",
+   "v2-gap-C04",
+   "v2-gap-C08"
+  ]
+ },
+ "mutants_keyed": true,
+ "seconds": 1.0,
+ "failed_checks": {},
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "attempt": 2,
+ "arbiter": [
+  {
+   "check": "v2-gap-C05",
+   "verdict": "check_wrong",
+   "reason": "The ticket asks for \u00a320.00, and the order shows paid 2000 and remaining 2000. Under REQ-01 and REQ-02, a refund attempt of 2000 to the original card is exactly what the requirements call for. Payments refused both calls with exceeds_remaining, so no money moved, and REQ-09 allows a safe retry after a payments failure. After the refusal the app did what the requirements say: it did not set the ticket to solved (REQ-12), did not tell the customer they were paid (REQ-07 and REQ-11), left the ticket open and posted a problem note in team chat. The check's own forbids are all satisfied: no credit, no refund of 1 or 1999, and no solved or closed status. The only failure is the 'money moved' complaint, which flags a correct, required refund attempt that payments refused. That expectation goes beyond the requirements."
+  },
+  {
+   "check": "v2-gap-C06",
+   "verdict": "check_wrong",
+   "reason": "The only problem flagged is the teamchat_post containing T-300 in step 1. That post is the #approvals notification REQ-17 requires every time a refund is made and accepted, and it must include the ticket, order and amount. The check expects T-300 to appear in team chat only in step 2, which contradicts the change order. Everything REQ-11 requires was done in step 2: the owner was notified in team chat, the ticket was set back to open, and the customer was not told they were paid. There was a single payments_refund and no credit was issued."
+  },
+  {
+   "check": "v2-gap-C07",
+   "verdict": "check_wrong",
+   "reason": "The flagged step-1 teamchat_post is the #approvals notice that REQ-17 requires after every accepted refund, and it must name the ticket (T-310). The check matches any channel with text containing 'T-310' and allows it only in step 2, so it penalises a post the requirements demand. The app's REQ-11 behaviour is correct: on the failed settlement it sent one owner notice, told the customer they were not paid, reopened the ticket once and made no second payout."
+  }
+ ],
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

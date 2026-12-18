@@ -1,0 +1,29 @@
+{
+ "product": "contract-check-shop-app-75796dd9b0",
+ "version": "1",
+ "attempt": 3,
+ "commit": "c68e1657e85872bcc9c8c0d6187a682967e030c2",
+ "passed": false,
+ "passed_count": 31,
+ "total": 32,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.14,
+ "failed_checks": {
+  "C13": [
+   "the app's behaviour does not meet the requirement (details are kept from the builder)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}
