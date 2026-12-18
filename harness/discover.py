@@ -192,7 +192,10 @@ approves, what happens on errors or repeats, scheduled jobs, reply style), and t
 person most likely to know. Do not repeat a question already asked: if a person already answered without the
 detail, ask someone else or leave it as a default. When a person pointed to topics without giving the rule ("ask me
 about a specific one", a list of the things they know), ask them about each of those topics, one question each,
-in their own words. At most {min(budget, 8)} questions; an empty list if nothing important is left.
+in their own words. If nobody has said where a request handed to a person goes (which team chat channel, or which
+person), ask the lead once; never assume a channel name. A person who keeps giving the same short answer has
+told you that topic: ask them about a different one of their topics, or ask someone else.
+At most {min(budget, 8)} questions; an empty list if nothing important is left.
 Return {{"gaps": ["..."], "questions": [{{"persona_id": "...", "question": "...", "why": "..."}}]}}""",
                                     max_tokens=3000)
         usages += us

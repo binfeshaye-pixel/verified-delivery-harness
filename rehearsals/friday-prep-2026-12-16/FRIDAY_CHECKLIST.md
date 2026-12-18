@@ -60,6 +60,13 @@ $s = (Select-String -Path C:\Users\Bibi\simhours_endpoint_secret.txt -Pattern 'w
 - [ ] Watch the harness console and the tunnel window. In the rehearsals the first build took 8 to 15 minutes, and the change order 4 to 11 minutes (vet clinic: 267 s in Docker, 683 s with three repairs). Deliveries answered "deferred" during a build are normal.
 - [ ] Don't touch the code, the network or the harness during the run.
 
+### Lessons from Larkspur attempts 1 and 2 (2026-12-18)
+- Start the container from PowerShell (step 2). From Git Bash, set `MSYS_NO_PATHCONV=1` first, or
+  `SIMHOURS_WORKDIR=/tmp/work` is rewritten to a Windows path inside the container.
+- While a graded run is open: **no harness restart and no hand-made connections to the run's world**. A restart
+  reloads live apps but cuts deliveries finishing in the background; a fix waits for the next attempt.
+- Before starting, check that `docker logs friday-harness` shows `"isolation": {"on": true`.
+
 ## 7. After the run
 - [ ] Read the debrief: each measure, the misses with their delivery ids, the no-app baseline.
 - [ ] Mark the run you submit (My agents → Endpoints → Runs → Submit as final). Only once.

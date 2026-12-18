@@ -62,8 +62,16 @@ def setup(root, products="products"):
             for n in dirnames + filenames:
                 q = os.path.join(dirpath, n)
                 if not os.path.islink(q):
-                    _shared(q, group)
-    except (OSError, LookupError) as e:
+                    try:
+                        _shared(q, group)
+                    except OSError:
+                        # after a restart, files the builder user created are not ours to chown; they were made
+                        # under the setgid directory and are already in the group (2026-12-18: one such file
+                        # turned isolation off for the rest of a graded run)
+                        import grp  # Unix only, like the rest of isolation
+                        if os.lstat(q).st_gid != grp.getgrnam(group).gr_gid:
+                            raise
+    except (OSError, LookupError, KeyError) as e:
         _STATE.update(on=False, user=user, reason=f"could not share {prod} with group {group}: {e}")
         return state()
     _STATE.update(on=True, user=user, group=group, reason="agent runs as a separate OS user")
