@@ -1,0 +1,28 @@
+{"ts": 1797588736.273119, "event": "listening", "port": 8080, "secret_set": true, "isolation": {"on": true, "user": "builder", "reason": "agent runs as a separate OS user", "group": "shared"}}
+172.17.0.1 "GET /health HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797588747.9975836, "event": "auth_refused", "reason": "bad bearer token", "path": "/mcp"}
+172.17.0.1 "POST /mcp HTTP/1.1" 401 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 202 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "GET /health HTTP/1.1" 200 -
+172.17.0.1 "GET /health HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 202 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797603590.0457206, "event": "auth_refused", "reason": "bad bearer token", "path": "/mcp"}
+172.17.0.1 "POST /mcp HTTP/1.1" 401 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 202 -
+{"ts": 1797603674.394498, "event": "order_received", "order_id": "larkspur-order-1", "kind": "new_product", "product_id": "larkspur-pantry-app-2626a26770", "run_id": "01a28987-3e58-771d-a171-3985212626a2"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797603806.5991979, "event": "world_tools_failed", "error": "HTTP Error 502: Bad Gateway"}
+{"ts": 1797603825.3312259, "event": "probe", "tools": []}
+{"ts": 1797605168.691872, "event": "prompt_clipped", "part": "repair failure report", "chars": 97013, "limit": 30000}
+{"ts": 1797605400.592327, "event": "prompt_clipped", "part": "repair failure report", "chars": 112338, "limit": 30000}
+{"ts": 1797605500.988104, "event": "prompt_clipped", "part": "repair failure report", "chars": 61021, "limit": 30000}
+{"ts": 1797605632.2134507, "event": "order_failed", "order_id": "larkspur-order-1", "error": "RuntimeError(\"gate refused version 1 after 3 repairs: failing checks ['v1-gap-C19', 'v1-gap-C22', 'v1-gap-C23', 'v1-gap-C24', 'v1-gap-C26', 'v1-gap-C30', 'v1-gap-C31', 'v1-gap-C32']\")", "tb": "Traceback (most recent call last):\n  File \"/app/harness/factory.py\", line 487, in _run_order\n    self._run_new_agent(o) if agent else self._run_new(o)\n    ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/harness/factory.py\", line 1198, in _run_new_agent\n    release = self._agent_build_gate_deploy(o, ctx, mold, checks, version, \"new\",\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/harness/factory.py\", line 1139, in _agent_build_gate_deploy\n    raise RuntimeError(f\"gate refused version {version} after {repairs} repairs: failing checks \"\nRuntimeError: gate refused version 1 after 3 repairs: failing checks ['v1-gap-C19', 'v1-gap-C22', 'v1-gap-C23', 'v1-gap-C24', 'v1-gap-C26', 'v1-gap-C30', 'v1-gap-C31', 'v1-gap-C32']\n"}

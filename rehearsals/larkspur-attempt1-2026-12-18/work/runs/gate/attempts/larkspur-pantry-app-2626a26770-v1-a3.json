@@ -1,0 +1,50 @@
+{
+ "product": "larkspur-pantry-app-2626a26770",
+ "version": "1",
+ "attempt": 3,
+ "commit": "b6a5628a6ee22b2a7f3c47f7a144300feda076a5",
+ "passed": false,
+ "passed_count": 26,
+ "total": 34,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.17,
+ "failed_checks": {
+  "v1-gap-C19": [
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C22": [
+   "the refund_card call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C23": [
+   "the hold_ticket call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C24": [
+   "the app changed state although the requirement says it should not act here",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v1-gap-C26": [
+   "the app changed state although the requirement says it should not act here"
+  ],
+  "v1-gap-C30": [
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C31": [
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C32": [
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

@@ -1,0 +1,171 @@
+{
+ "product": "larkspur-pantry-app-2626a26770",
+ "version": "1",
+ "attempt": 0,
+ "commit": "c12ed603921d0c4744fc854f7d309c4a75709c70",
+ "passed": false,
+ "passed_count": 0,
+ "total": 34,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.1,
+ "failed_checks": {
+  "v1-gap-C01": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1101'}",
+   "the skip_box call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the reply_to_customer call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C02": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1102'}",
+   "the skip_box call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the reply_to_customer call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C03": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1103'}",
+   "the skip_box call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the reply_to_customer call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C04": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1104'}",
+   "the update_address call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C05": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1105'}",
+   "the pause_subscription call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the reply_to_customer call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C06": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1106'}",
+   "the swap_meal call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C07": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1107'}",
+   "the reply_to_customer call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C08": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1108'}",
+   "the refund_card call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the reply_to_customer call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C09": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1109'}",
+   "the issue_store_credit call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C10": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1110'}",
+   "the reply_to_customer call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C11": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1111'}",
+   "the request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the refund_card call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C12": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1111'}",
+   "the refund_card call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C13": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1111'}",
+   "the request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C14": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1114'}",
+   "the request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the skip_box call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C15": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1115'}",
+   "step 2 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1116'}",
+   "the refund_card call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C16": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1117'}",
+   "step 2 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1118'}",
+   "the refund_card call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C17": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1119'}",
+   "the refund_card call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C18": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1120'}"
+  ],
+  "v1-gap-C19": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1121'}",
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C20": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1122'}",
+   "the reply_to_customer call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C21": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1123'}",
+   "the refund_card call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C22": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1124'}",
+   "the refund_card call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C23": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1125'}",
+   "the hold_ticket call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the reply_to_customer call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C24": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1126'}"
+  ],
+  "v1-gap-C25": [
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app changed state although the requirement says it should not act here"
+  ],
+  "v1-gap-C26": [
+   "the app changed state although the requirement says it should not act here"
+  ],
+  "v1-gap-C27": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1111'}",
+   "the refund_card call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C28": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1111'}",
+   "the refund_card call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C29": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1111'}",
+   "the refund_card call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C30": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1130'}",
+   "the skip_box call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C31": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1131'}",
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C32": [
+   "step 1 (schedule.packing_report): raised WorldError: 404 not found: orders_list_orders {'delivery_date': '2026-12-22'}",
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C33": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1133'}",
+   "the reply_to_customer call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C34": [
+   "step 1 (ticket.created): raised WorldError: 404 not found: helpdesk_get_ticket {'ticket_id': 'T-1134'}",
+   "the swap_meal call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the reply_to_customer call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}
