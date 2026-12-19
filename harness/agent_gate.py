@@ -55,16 +55,22 @@ def _call(app, delivery, timeout=20):
     return box.get("res"), box.get("err")
 
 
+# how many times the gate sends a delivery that raised a temporary error (the harness re-sends the same request
+# live until it is answered). 8, not 4, since 2026-12-20: a 6-call payment outage (the pack's outage copies) must
+# get past an app's own retries and still leave room for the re-send that finishes the job.
+GATE_RESENDS = 8
+
+
 def _deliver(app, delivery, problems, label):
     """Send one delivery; on a temporary error, send it again (the harness retries the same request)."""
-    for attempt in range(4):
+    for attempt in range(GATE_RESENDS):
         res, err = _call(app, delivery)
         if err is None:
             if not isinstance(res, dict):
                 problems.append(f"{label}: handle() returned {type(res).__name__}, not a dict")
                 return None
             return res
-        if any(s in str(err).lower() for s in TRANSIENT) and attempt < 3:
+        if any(s in str(err).lower() for s in TRANSIENT) and attempt < GATE_RESENDS - 1:
             continue
         problems.append(f"{label}: raised {type(err).__name__}: {str(err)[:200]}")
         return None

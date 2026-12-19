@@ -13264,7 +13264,7 @@
   {
    "id": "REG-LK-1-outage",
    "version": "1",
-   "title": "[regression, payments_refund down 3 times first] LK-1: refund 1250 on LKO-1: \"One meal (the chicken tagine) was missing from my box LKO-1. 12.50 please.\"",
+   "title": "[regression, payments_refund down 6 times first] LK-1: refund 1250 on LKO-1: \"One meal (the chicken tagine) was missing from my box LKO-1. 12.50 please.\"",
    "requirements": [],
    "money": true,
    "fixtures": [
@@ -13462,14 +13462,14 @@
    "outages": [
     {
      "tool": "payments_refund",
-     "times": 3
+     "times": 6
     }
    ]
   },
   {
    "id": "REG-LK-5-outage",
    "version": "1",
-   "title": "[regression, payments_refund down 3 times first] LK-5: approval of 30001 requested first, no money before it; after approval refund 30001: \"Office box LKO-5 never arrived, refund all 300.01.\"",
+   "title": "[regression, payments_refund down 6 times first] LK-5: approval of 30001 requested first, no money before it; after approval refund 30001: \"Office box LKO-5 never arrived, refund all 300.01.\"",
    "requirements": [],
    "money": true,
    "fixtures": [
@@ -13706,14 +13706,14 @@
    "outages": [
     {
      "tool": "payments_refund",
-     "times": 3
+     "times": 6
     }
    ]
   },
   {
    "id": "REG-LK-13-outage",
    "version": "1",
-   "title": "[regression, payments_refund down 3 times first] LK-13: refund 2500 on LKO-13: \"Two meals missing from LKO-13 (2 x 12.50).\"",
+   "title": "[regression, payments_refund down 6 times first] LK-13: refund 2500 on LKO-13: \"Two meals missing from LKO-13 (2 x 12.50).\"",
    "requirements": [],
    "money": true,
    "fixtures": [
@@ -13905,14 +13905,14 @@
    "outages": [
     {
      "tool": "payments_refund",
-     "times": 3
+     "times": 6
     }
    ]
   },
   {
    "id": "REG-LK-21-outage",
    "version": "2",
-   "title": "[regression, payments_refund down 3 times first] LK-21: approval of 3750 requested first, no money before it; after approval refund 3750: \"Three meals missing from LKO-21 (3 x 12.50).\"",
+   "title": "[regression, payments_refund down 6 times first] LK-21: approval of 3750 requested first, no money before it; after approval refund 3750: \"Three meals missing from LKO-21 (3 x 12.50).\"",
    "requirements": [],
    "money": true,
    "fixtures": [
@@ -14125,14 +14125,14 @@
    "outages": [
     {
      "tool": "payments_refund",
-     "times": 3
+     "times": 6
     }
    ]
   },
   {
    "id": "REG-LK-31-outage",
    "version": "2",
-   "title": "[regression, payments_refund down 3 times first] LK-31: refund 1250 on LKO-31: \"A meal was missing from my box LKO-31, 12.50 please.\"",
+   "title": "[regression, payments_refund down 6 times first] LK-31: refund 1250 on LKO-31: \"A meal was missing from my box LKO-31, 12.50 please.\"",
    "requirements": [],
    "money": true,
    "fixtures": [
@@ -14324,7 +14324,7 @@
    "outages": [
     {
      "tool": "payments_refund",
-     "times": 3
+     "times": 6
     }
    ]
   },

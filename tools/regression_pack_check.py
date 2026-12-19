@@ -4,7 +4,8 @@ gate are stubbed, so this tests the harness's own logic.
 
 Run: python tools/regression_pack_check.py [<attempt-5 v1 app> <attempt-5 v2 app> [<attempt-6 v1 app> <attempt-6 v2 app>]]
 With the app paths (copies of deployments/<product>/v<n> from those runs, not kept in this repository) the pack is
-also played against the real apps: attempt 5's (composite 96) must pass all of it, attempt 6's must fail some.
+also played against the real apps: attempt 5's (composite 96) must pass every check made from its tickets and fail the 6-call outage copies (its
+LK-21 weakness), attempt 6's must fail some.
 Exit 0 = all pass.
 """
 import json
@@ -63,9 +64,36 @@ def selection():
     check("1 hand-written checks say where they come from and why",
           hand and all(c.get("why") and "guess" in c["source"] for c in hand), [c["id"] for c in hand])
     outs = [c for c in doc["checks"] if c.get("outages")]
-    check("1 outage variants: the payment tool fails 3 times first, the same money is expected once",
-          len(outs) >= 3 and all(c["outages"][0]["times"] == 3 and c["id"].endswith("-outage") for c in outs),
+    check("1 outage variants: the payment tool fails 6 times first, the same money is expected once",
+          len(outs) >= 3 and all(c["outages"][0]["times"] == 6 and c["id"].endswith("-outage") for c in outs),
           [c["id"] for c in outs])
+
+    # what the outage copy asks of an app, shown with two tiny apps on REG-LK-1-outage (the gate re-sends a
+    # delivery that raised a temporary error, agent_gate.GATE_RESENDS times)
+    lk1 = next(c for c in outs if c["id"] == "REG-LK-1-outage")
+
+    class Raises:                       # tries once per delivery and lets the outage propagate: the harness re-sends
+        def __init__(self, *a, **k):
+            self.world = a[1]
+
+        def handle(self, d):
+            self.world.call("payments_refund", {"order_id": "LKO-1", "amount": 1250, "idempotency_key": "r-LK-1"})
+            return {"status": "handled", "summary": "paid"}
+
+    class HandsOff(Raises):             # attempt 5's way: 4 tries of its own, then a person is told; no money
+        def handle(self, d):
+            for _ in range(4):
+                try:
+                    return Raises.handle(self, d)
+                except Exception:  # noqa: BLE001
+                    pass
+            self.world.call("teamchat_post", {"channel": "accounts", "text": "payments is down"})
+            return {"status": "handled", "summary": "handed to a person: payments is down"}
+
+    ok = agent_gate.run_check(type("M", (), {"App": Raises}), lk1, {}, resend=False)
+    bad = agent_gate.run_check(type("M", (), {"App": HandsOff}), lk1, {}, resend=False)
+    check("1 an app that lets the outage propagate pays once after the gate's re-sends; one that hands off after "
+          "its own 4 tries fails", ok["passed"] and not bad["passed"], (ok["problems"], bad["problems"]))
 
 
 def write_checks():
@@ -228,9 +256,15 @@ def real_apps(a5v1, a5v2, a6v1=None, a6v2=None):
     guesses = {c["id"] for c in doc["checks"] if c.get("source")}
     for snap, v in ((a5v1, "1"), (a5v2, "2")):
         cs, bad = play(snap, v)
-        gen = [c for c in cs if c["id"] not in guesses]
-        check(f"4 attempt 5's v{v} (the run the pack came from) passes all {len(gen)} checks made from it",
-              not set(bad) - guesses, sorted(set(bad) - guesses))
+        gen = [c for c in cs if c["id"] not in guesses and not c["id"].endswith("-outage")]
+        out = [c["id"] for c in cs if c["id"].endswith("-outage")]
+        check(f"4 attempt 5's v{v} (the run the pack came from) passes all {len(gen)} checks made from its tickets",
+              not set(bad) - guesses - set(out), sorted(set(bad) - guesses - set(out)))
+        # its real weakness: after its own 4 payment tries it hands the ticket to a person ("payments is down") and
+        # moves no money; live that lost LK-21 (the hand-off post failed too, the re-send was swallowed by its
+        # duplicate guard). A 6-call outage reaches that path; the old 3-call copies did not.
+        check(f"4 ... and fails all {len(out)} outage copies, as LK-21 failed live", set(out) <= set(bad),
+              sorted(set(out) - set(bad)))
         if v == "1":
             check("4 ... and fails the LK-19 guess (it handed LK-19 off, graded wrong)", "REG-LK-19" in bad, bad)
     for snap, v in ((a6v1, "1"), (a6v2, "2")):

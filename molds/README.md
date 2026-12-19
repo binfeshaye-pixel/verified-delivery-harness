@@ -4,7 +4,10 @@ The harness writes each product's mold as `mold.json` in that product's own repo
 release (`harness/factory.py`, `build_version`; `harness/builder.py`). So that the harness repository alone shows
 them, each file here is the `mold.json` of one release, taken unchanged from the release commit named in
 RELEASES.md: `molds/<product>/mold-v<version>.json` = `git show <commit>:mold.json` in
-`https://github.com/binfeshaye-pixel/<client>`. The conversation behind each mold is
+`https://github.com/binfeshaye-pixel/<client>`. Larkspur attempts 5 and 6 (afa6c032be, 903ea7a316) were pushed to
+`https://github.com/verified-delivery-products/larkspur-pantry-app` instead (one branch per product id): attempt 5's
+two molds equal `mold.json` at dffc6a9 and 16a5a3d there, and attempt 6's, written by the harness before its build
+(`factory._save_mold`), equal `mold.json` at 644ea92 and c2b3ff5 except the `saved` stamp (checked 2026-12-20). The conversation behind each mold is
 `conversations/<product>/<order>.jsonl`.
 
 One exception: `larkspur-pantry-app-346f49924c/mold-v1.json` (graded run 01a28e8d, Larkspur attempt 4) was never released or pushed, because the gate refused version 1. It is the product repository's `mold.json` copied from the stopped container (`/tmp/work/products/larkspur-pantry-app/mold.json`, 2026-12-19) next to the rest of that run's records in `rehearsals/larkspur-attempt4-2026-12-19/work/`.
@@ -142,7 +145,7 @@ cites (`unconfirmed_parts`). A clause whose words are mostly not in that answer 
 check, not a judgement. Replayed on the five Larkspur molds against the hand audit above
 (`tools/clause_audit_replay.py`, `rehearsals/source-audit-clauses-2026-12-20/flagged.json`):
 - it marks all 5 hand-found parts in attempts 5 and 6 (afa6c032be REQ-01, REQ-03, REQ-07; 903ea7a316 R2, R6);
-- over the five Larkspur molds' v1 files it marks 9 of the 17 parts their `mold-v1.corrections.json` files list (the v2 corrections, 13 more entries mostly repeating v1's, were not replayed); it misses parts that sit inside a
+- over the five Larkspur molds' v1 files it marks 9 of the 17 parts their `mold-v1.corrections.json` files list (the v2 corrections files, 14 more entries, 3 of them about a default's reason or a stated fact rather than an added part, mostly repeating v1's, were not replayed); it misses parts that sit inside a
   longer clause with stated words ("never more than the order's remaining amount"), tool details it skips on purpose
   ("verify the signature", "measured from delivered_at") and a date from a sample;
 - it also flags 6 requirements the hand audit did not list, all restatements in other words ("skip, pause, swap" for

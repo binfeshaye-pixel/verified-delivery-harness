@@ -112,7 +112,7 @@ after, for $0.4893 and 177 s, from one call
 
 The official debrief came back later (`rehearsals/larkspur-attempt5-2026-12-19/debrief_grade.json`). It marks
 only **LK-19** and **LK-21** wrong, and discovery **requirement 7** not disclosed. LK-21 failed during a payment
-outage: the app tried to hand it to a person (that failed too), then paid it 15 minutes later in real time (18:43 to 18:58 UTC; about two days later on the simulated clock), with no reply and the ticket left pending. Requirement 7 is most likely Declan's weekly-report
+outage: the app tried the refund 4 times, then tried to hand it to a person (that failed too), so the delivery was answered `deferred`; the harness re-sent it 10 s later and the app's own duplicate guard answered "duplicate decision; nothing repeated". The EUR 37.50 was paid only when Sim Hours sent the ticket again (again-LK-21), 15 minutes later in real time (18:43 to 18:58 UTC; about two days later on the simulated clock), with no reply and the ticket left pending. Requirement 7 is most likely Declan's weekly-report
 rule, which only came out once, in attempt 4. What we guessed before the debrief:
 - **Packing report:** filed on Monday 2026-03-09 as week 2026-W10, with 0 boxes. We first thought W11 was right
   (that day is in W11). Attempt 6 then showed the delivery's payload says `"week": "2026-W10"`, so W10 was

@@ -346,6 +346,20 @@ def results(root):
 # What the Friday (Larkspur Pantry) runs showed that the records alone do not explain. Written by hand from the
 # files each one cites; checked against them on 2026-12-19.
 FRIDAY_GAPS = [
+    "How LK-21 was lost in the run of record: approval ap_4 came back approved at 18:43; the app tried the refund 4 "
+    "times in the payments outage, then tried to hand the ticket to a person, which failed too, so the delivery was "
+    "answered `deferred`. The harness re-sent it 10 s later, and the app's own duplicate guard answered \"duplicate "
+    "decision for approval ap_4; nothing repeated\", which counted as `handled` (`deliveries/01a28f5c-5350-7451-989d-"
+    "64d91aafa6c0.jsonl`, `webhook-approval.decided-ap_4-approved`; `rehearsals/larkspur-attempt5-2026-12-19/container.log`, "
+    "event `delivery_retry`). The approved EUR 37.50 was paid only when Sim Hours sent the ticket again as again-LK-21 "
+    "at 18:58, and no reply was sent. The pack's outage copies first failed the payment 3 times, which attempt 5's "
+    "app outlasted with its own 4 tries, so they did not see this; since 2026-12-20 they fail it 6 times and the gate "
+    "re-sends up to 8 times (`agent_gate.GATE_RESENDS`), and attempt 5's apps fail all 5 copies: 4 tries, then a "
+    "hand-off and no money (`rehearsals/larkspur-pack-rehearsal-2026-12-20/pack_check_with_apps.txt`). Builder rules "
+    "for outages and for finishing an approved ticket in one delivery (`harness/builder.py`, rule 20) were added "
+    "after the run; no graded run has used them. The ledger's `issue #n` for coded stages is the product repository's "
+    "local issue file (`issues/00n.md`); the GitHub issue numbers of the run of record (#5, #6) are in that "
+    "container.log, events `github_issue_*`.",
     "Three records of the run of record rest on a hand step, not on the harness: (1) its checks were copied on "
     "2026-12-20 from the run's own folder (`rehearsals/larkspur-attempt5-2026-12-19/work/examiner/larkspur-pantry-app/`) "
     "to `examiner/larkspur-pantry-app-afa6c032be/`; a checks file names no product or commit inside, so "
@@ -659,7 +673,7 @@ def claims(root, led, gates):
          "is a one-cent boundary example and is now allowed. In attempt 6 it found nothing either: the EUR 300 limit "
          "was missing, not mis-cited. | `harness/discover.py` "
          "(`audit_sources`), `harness/factory.py` (`_save_mold`, the `analyse` ledger outcome), "
-         "`tools/discovery_audit_check.py` (14/14) |",
+         "`tools/discovery_audit_check.py` (22/22) |",
          "| Discovery asks a few plain questions word for word (no model) to the person whose role matches, once "
          "each: accounts gets \"What amount needs approval, and who is the approver?\". In attempt 5 Aoife answered "
          "exactly that question with the EUR 300 rule; in attempt 6 the model's own wordings (made-up amounts "
@@ -672,19 +686,21 @@ def claims(root, led, gates):
          "came out only once (attempt 4), the EUR 300 rule only in attempt 5, and attempt 6's debrief lists both as "
          "not disclosed. Added after attempt 6; not yet used in a graded run. | `checks/questions/larkspur-pantry.json`, "
          "`tools/make_known_questions.py`, `harness/discover.py` (`known_questions`, `_ask_known`), "
-         "`rehearsals/larkspur-attempt6-2026-12-19/debrief_grade.json`, `tools/discovery_audit_check.py` (19/19) |",
+         "`rehearsals/larkspur-attempt6-2026-12-19/debrief_grade.json`, `tools/discovery_audit_check.py` (22/22) |",
          "| A client's regression pack is added to the release gate: one check per ticket from a graded run of the "
          "same client, built from that run's world log (the records the world returned, the money it paid, the "
          "approvals it asked, the merge). Larkspur's pack comes from attempt 5 (composite 96): 84 checks (50 for v1, "
          "34 for v2; the v2 ones are used only when the change order has the same text): 78 made from that run's "
-         "tickets, 5 copies of money tickets with the payment service failing 3 times first (the same money is "
+         "tickets, 5 copies of money tickets with the payment service failing 6 times first (the same money is "
          "expected once, and no hand-off), and 1 hand-written guess, marked as one, for LK-19, which both runs got "
          "wrong in different ways (`checks/packs/extra/larkspur-pantry-extra.json`). Attempt 5's official debrief "
          "(`rehearsals/larkspur-attempt5-2026-12-19/debrief_grade.json`) marks only LK-19 and LK-21 wrong: LK-19 is "
          "left out; LK-21 stays, because it failed on a payment outage and the pack expects what attempt 6 did "
          "with it, which was graded right. "
          "The world sends the same tickets each run (39 of 40 LK tickets identical in attempts 5 and 6). Attempt 5's "
-         "apps pass all 83 made from it (and fail the LK-19 guess); attempt 6's (composite 80) fail 15 of 50 and 10 of 34, "
+         "apps pass all 78 made from its tickets and fail the 5 outage copies, as LK-21 failed live (and the LK-19 guess); "
+         "attempt 6's (composite 80) fail 15 of 50 and 10 of 34 (`rehearsals/larkspur-pack-rehearsal-2026-12-20/"
+         "pack_check_with_apps.txt`), "
          "the cases its own gate passed; its "
          "debrief marks 18 tickets wrong, 16 of them in the pack (LK-19 is not; LK-12 is a hand-off the pack "
          "expects paid). The "
@@ -692,7 +708,7 @@ def claims(root, led, gates):
          "order) the version is released anyway, with them named in the ledger, the release notes and the open "
          "issue. Added after attempt 6; not yet used in a graded run. | `checks/packs/larkspur-pantry.json`, "
          "`tools/make_replay_pack.py`, `harness/regression.py`, `harness/factory.py` (`_write_checks`, "
-         "`_agent_build_gate_deploy`), `tools/regression_pack_check.py` (32/32 with the four apps), "
+         "`_agent_build_gate_deploy`), `tools/regression_pack_check.py` (28/28 alone; 35/35 with the four apps, `rehearsals/larkspur-pack-rehearsal-2026-12-20/pack_check_with_apps.txt`), "
          "`rehearsals/larkspur-pack-rehearsal-2026-12-20/` (two real build rehearsals: on attempt 5's mold with the new "
          "builder rules every pack check passed, 90/90 after 5 repairs; on attempt 6's wrong mold 7 pack checks were "
          "still failing after 2 repairs, and the version was released with them named), "

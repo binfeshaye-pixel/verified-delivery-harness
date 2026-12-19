@@ -31,6 +31,8 @@ WRITES_OK = {"payments_refund": {"ok": True, "refund_id": "rf_pack", "status": "
              "teamchat_request_approval": {"ok": True, "approval_id": "ap_pack", "status": "pending"}}
 
 
+OUTAGE_TIMES = 6
+
 def _resp(r):
     res = r.get("result") or {}
     data = res.get("data") if isinstance(res, dict) else None
@@ -175,17 +177,20 @@ def main(world_path, deliveries_path, client, out_path, *opts):
                        "title": f"[regression] {title}: \"{(t.get('text') or '')[:90]}\"",
                        "requirements": [], "money": bool(paid), "fixtures": fx, "steps": steps,
                        "expect": {"calls": calls, "forbid": forbid}})
-    # outage variants: the same ticket with the payment service failing 3 times first (503). The gate re-sends a
-    # delivery that raised up to 4 times, so an app that re-raises (or retries itself) still pays exactly once; an
-    # app that hands the ticket to a person because a service was down fails (Larkspur attempt 5, LK-21)
+    # outage variants: the same ticket with the payment service failing OUTAGE_TIMES times first (503). The gate
+    # re-sends a delivery that raised (agent_gate.GATE_RESENDS times), so an app that re-raises, or retries itself,
+    # still pays exactly once; an app that hands the ticket to a person because a service was down fails (Larkspur
+    # attempt 5, LK-21). 6, not 3: attempt 5's app retried the payment 4 times itself, so a 3-call outage never
+    # reached its failure path; live, the 4 tries all failed, the delivery was re-sent, and the app's duplicate guard
+    # answered "duplicate decision; nothing repeated" without paying.
     for c in list(checks):
         tid = c["id"][4:]
         money_tools = [e["tool"] for e in c["expect"]["calls"] if e["tool"] in MONEY]
         if tid in outage_for and money_tools:
             v = json.loads(json.dumps(c))
             v["id"] = c["id"] + "-outage"
-            v["title"] = c["title"].replace("[regression]", f"[regression, {money_tools[0]} down 3 times first]", 1)
-            v["outages"] = [{"tool": money_tools[0], "times": 3}]
+            v["title"] = c["title"].replace("[regression]", f"[regression, {money_tools[0]} down {OUTAGE_TIMES} times first]", 1)
+            v["outages"] = [{"tool": money_tools[0], "times": OUTAGE_TIMES}]
             checks.append(v)
     if extra_path:
         with open(extra_path, encoding="utf-8") as f:

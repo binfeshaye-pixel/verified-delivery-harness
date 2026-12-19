@@ -1,0 +1,39 @@
+# python tools/regression_pack_check.py <attempt-5 v1> <attempt-5 v2> <attempt-6 v1> <attempt-6 v2>, run 2026-12-20
+# the four apps are the deployed copies from those runs (commits dffc6a9, 16a5a3d, 644ea92, c2b3ff5, on the
+# product repository's branches larkspur-pantry-app-afa6c032be and -903ea7a316); they are not kept in this repository
+PASS 1 the client's pack is found without case
+PASS 1 every pack check is marked as one
+PASS 1 another client gets nothing
+PASS 1 an empty client name gets nothing
+PASS 1 the same change order (any case or spacing) gets the version-2 checks
+PASS 1 a different change order gets none, and says why
+PASS 1 HARNESS_REGRESSION_PACKS=0 turns packs off
+PASS 1 a broken pack file is skipped, the next one used
+PASS 1 pack ids are unique and cannot collide with the examiner's (REG- prefix)
+PASS 1 the ticket graded wrong in the source run is not generated from it (LK-19); LK-8, graded right, is in
+PASS 1 hand-written checks say where they come from and why
+PASS 1 outage variants: the payment tool fails 6 times first, the same money is expected once
+PASS 1 an app that lets the outage propagate pays once after the gate's re-sends; one that hands off after its own 4 tries fails
+PASS 2 version 1: examiner checks + the pack's version-1 checks
+PASS 2 the ledger row names the pack
+PASS 2 a change order keeps no version-1 pack check
+PASS 2 the same change order gets every version-2 pack check
+PASS 2 the examiner's unchanged check is kept
+PASS 2 another change order gets no pack check at all
+PASS 3 new build, only pack checks failing: released after 4 repairs, not 5
+PASS 3 the arbiter never rules on a pack check
+PASS 3 the release re-gate leaves out exactly the failing pack checks
+PASS 3 the ledger records the regression-pack failures
+PASS 3 the release notes name them
+PASS 3 change order, only pack checks failing: released after 2 repairs
+PASS 3 a repair that fixes the pack checks is released normally, nothing left out
+PASS 3 an examiner check still failing (money) refuses the release as before, pack or not
+PASS 3 ... and the arbiter ruled on the examiner's check only
+PASS 4 attempt 5's v1 (the run the pack came from) passes all 46 checks made from its tickets
+PASS 4 ... and fails all 3 outage copies, as LK-21 failed live
+PASS 4 ... and fails the LK-19 guess (it handed LK-19 off, graded wrong)
+PASS 4 attempt 5's v2 (the run the pack came from) passes all 32 checks made from its tickets
+PASS 4 ... and fails all 2 outage copies, as LK-21 failed live
+PASS 4 attempt 6's v1 fails some (15/50): the pack sees what its gate did not
+PASS 4 attempt 6's v2 fails some (10/34): the pack sees what its gate did not
+35/35 passed
