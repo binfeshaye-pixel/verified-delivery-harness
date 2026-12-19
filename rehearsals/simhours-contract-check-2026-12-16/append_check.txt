@@ -1,0 +1,1 @@
+threads 8 x 100 writes = 800; lines written 800; valid JSON lines 800

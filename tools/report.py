@@ -94,28 +94,42 @@ def results(root):
     if dels:
         # one row per request id: a held/deferred request is recorded again when it is finally served, so the
         # status and version come from its last record and the latency from its first (the time to answer)
-        by_run, first, replays = {}, {}, 0
+        by_run, first, replays, replay_only = {}, {}, 0, {}
         for d in dels:
+            k = (d.get("run_id"), d.get("request_id"))
             if d.get("replay"):             # the same request id again, answered with its first result
                 replays += 1
+                replay_only.setdefault(k, d)
                 continue
-            k = (d.get("run_id"), d.get("request_id"))
             first.setdefault(k, d)
             by_run.setdefault(k[0], {})[k[1]] = d
-        L += ["| run | deliveries (unique request ids) | handled | deferred | rejected | median s | p95 s | max s | "
-              "build cost per delivery |", "|---|---|---|---|---|---|---|---|---|"]
+        # a request id whose only surviving record is a replay (its first record was lost) still counts as a
+        # delivery; its status is the replayed first answer and it has no latency
+        lost_first = [k for k in replay_only if k not in first]
+        for k in lost_first:
+            by_run.setdefault(k[0], {})[k[1]] = replay_only[k]
+        L += ["| run | deliveries (unique request ids) | handled | deferred | rejected | no serving version | "
+              "median s | p95 s | max s | build cost per delivery |", "|---|---|---|---|---|---|---|---|---|---|"]
         for run, last in by_run.items():
             rows = list(last.values())
-            secs = sorted(first[(run, rid)].get("seconds") or 0 for rid in last)
+            secs = sorted(first[(run, rid)].get("seconds") or 0 for rid in last if (run, rid) in first) or [0]
             p95 = secs[min(len(secs) - 1, int(0.95 * len(secs)))]
             build = _sum([r for r in led if r.get("run_id") == run], "cost_usd")
             n = len(rows)
             L.append(f"| {run} | {n} | {sum(d['status'] == 'handled' for d in rows)} | "
                      f"{sum(d['status'] == 'deferred' for d in rows)} | {sum(d['status'] == 'rejected' for d in rows)}"
+                     f" | {sum(not d.get('served_by_version') for d in rows)}"
                      f" | {statistics.median(secs):.3f} | {p95:.3f} | {secs[-1]:.3f} | {_money(build / n if n else 0)} |")
+        L += ["", "Status and version are each request id's last record (a held or deferred request is recorded again "
+                  "when it is finally served); latency is its first record's. `deferred` here means the run closed "
+                  "before a final answer was recorded; `no serving version` counts requests whose last record names "
+                  "no version (held for a change order, or answered without a world)."]
+        if lost_first:
+            L += ["", "Request ids whose only record is a replay (counted above, without a latency): "
+                      + ", ".join(f"{r[:8]} {i}" for r, i in lost_first) + "."]
         if replays:
             L += ["", f"{replays} replays (the same request id again) were answered with their first result and "
-                      "are not counted above."]
+                      "are not counted again above."]
         L += ["", "Deliveries are decided by the deployed app's code; a model is called at delivery time only when "
               "`HARNESS_TICKET_LLM=on` (Halden); those calls are not written to the ledger, so the cost column leaves them out."]
     else:
@@ -159,6 +173,40 @@ def results(root):
 # What the Friday (Larkspur Pantry) runs showed that the records alone do not explain. Written by hand from the
 # files each one cites; checked against them on 2026-12-19.
 FRIDAY_GAPS = [
+    "In the coded molds (Larkspur, contract-check shop app) a requirement with `default: true` keeps a `source` "
+    "naming the question that was asked about it, whose answer did not settle it (e.g. `molds/"
+    "larkspur-pantry-app-de8d1e9868/mold-v1.json` REQ-16 cites Roisin's question 1, answered with small talk); "
+    "what it rests on is its `reason` (every default has one, e.g. REQ-11's EUR 30 limit: \"Nobody stated the "
+    "limit; the boundary probe 29.99/30.00/30.01 was unanswered\"). A stated requirement can also carry more than "
+    "its person said: `molds/contract-check-shop-app-2bf9543833/mold-v1.json` REQ-02 is marked stated (Sam, "
+    "question 1: \"Refund what the customer asks for, up to what they paid\") but adds the hand-off to the owner "
+    "for a larger request, which Sam did not say.",
+    "Run 01a28a24 (Larkspur, 2026-12-18) ended with 277 of its 307 request ids still `deferred` "
+    "(`deliveries/01a28a24-1ca2-762c-846c-3b950df262e1.jsonl`, last record per id): 206 answered \"still "
+    "working; will finish in the background\" were never finished, because the app held one lock for the whole "
+    "product around every world call while Sim Hours answered slowly and then stalled from 17:57 UTC, and 71 were "
+    "held for the change order (counted above). 30 were handled. Fixed after the run (per-record locks, a gate "
+    "check against the product-wide lock; `rehearsals/larkspur-attempt2-2026-12-18/README.md`); run 01a28de5 "
+    "ended with no request id still deferred.",
+    "During run 01a28de5's coded change-over (change received 11:33:26 UTC, v2 live 11:42:40), 45 new request ids "
+    "arrived: 1 was served by v1 at once and 44, dated after the change, were held (`deferred`, no version) and "
+    "all 44 were then decided by v2 (35 handled, 9 rejected) (`deliveries/01a28de5-9eaa-7024-89a7-f24c3bde8d1e."
+    "jsonl`). The switch itself keeps serving (old version kept loaded, pointer swapped), but traffic under the "
+    "new rules waits for the build: about 9 minutes here.",
+    "The Docker contract check of 2026-12-18 (`rehearsals/simhours-contract-check-docker-2026-12-18/run2/work/runs/"
+    "gate/contract-check-shop-app-75796dd9b0-v1.json`) released v1 at 31/31 with REQ-15 in "
+    "`requirements_unjudged`: the arbiter set its only check aside, so that rule was not tested before release. "
+    "That run's records are not merged into the root, so the auto-generated gap for unjudged requirements above "
+    "does not list it.",
+    "The GitHub account `binfeshaye-pixel` is a separate account made for this project (no personal account is "
+    "used): the harness creates each product repository with that account's token (`harness/factory.py`, "
+    "`_ensure_github_repo`, `user/repos`) and commits as `delivery-harness[bot]`; the same account also hosts this "
+    "harness repository, whose commits (author `binfeshaye-pixel`) were made by the student with a coding "
+    "assistant, not by the harness.",
+    "Of the three graded Larkspur runs, 01a28de5 (2026-12-19) scored best and had no hand-made intervention, and "
+    "all 7 of its coding sessions ran as the `builder` user (ledger `isolation: os-user`); Sim Hours scored it 67 "
+    "against 58 for 01a28a24 (`rehearsals/larkspur-attempt3-2026-12-19/README.md`), so it is the Friday run to "
+    "judge the harness by.",
     "Two record files are not from graded runs: `deliveries/run.jsonl` and `ledger/"
     "check-client-name-refund-desk-krunidc5a5.jsonl` come from Sim Hours' synthetic Check contract button (run id "
     "`run`, no world), acknowledged with no version serving them. `deliveries/01a27dd8-0e22-77fa-9dd2-341fbc56b54c."
@@ -257,8 +305,10 @@ def claims(root, led, gates):
          f"| Planted bugs are caught: {caught}/{planted} across all gate runs. | `runs/gate/*.json` (`mutants`) |",
          "| Every stage run is in the ledger with harness, model, tokens, cost and time. | `ledger/*.jsonl`, "
          "RESULTS.md |",
-         "| Every product commit names its issue and its run. | `products/*/` git log (`closes #n`, `run:`; "
-         "coded builds also `ledger:` with the stage id, template builds `order:`) |",
+         "| Every release commit names its issue and its run, and matches a ledger `deploy` row. | RELEASES.md and "
+         "`ledger/*.jsonl` (`commit`); the commits themselves are in each product's repository "
+         "(`https://github.com/binfeshaye-pixel/<client>`, not in this one: `closes #n`, `run:`; coded builds also "
+         "`ledger:` with the stage id, template builds `order:`), and each release's mold is in `molds/` |",
          f"| Coded builds were made by a registered coding harness ({len(coded)} ledger rows). | `ledger/*.jsonl` "
          "stages implement/change/repair |",
          "", "## Gaps", ""]
@@ -310,17 +360,31 @@ def claims(root, led, gates):
     for r in led:
         if r.get("order_id"):
             chg.setdefault((r.get("product"), r.get("run_id"), r["order_id"]), []).append(r)
-    spans = [max(r.get("ts") or 0 for r in rows) - min((r.get("ts") or 0) - (r.get("seconds") or 0) for r in rows)
+    # change order received (its first stage's start) to the switch (its deploy row), not to a later report
+    spans = [max(r.get("ts") or 0 for r in rows if r.get("stage") == "deploy")
+             - min((r.get("ts") or 0) - (r.get("seconds") or 0) for r in rows)
              for rows in chg.values()
              if any(x.get("stage") == "change" for x in rows) and any(x.get("stage") == "deploy" for x in rows)]
     held = (f"{', '.join(f'{x:.0f} s' for x in spans)} in this record, from the ledger; the examiner's checks, "
-            "written alongside the build, and any repairs are most of it") if spans else "no coded change in this record"
+            "written alongside the build, and any repairs are most of it; each measured from the change order to its switch") if spans else "no coded change in this record"
     unlive = [k for k, rows in chg.items() if any(x.get("stage") == "change" for x in rows)
               and not any(x.get("stage") == "deploy" for x in rows)]
     if unlive:
         held += (f"; {len(unlive)} coded change order(s) here never went live before their run closed "
                  f"(runs {', '.join(sorted({str(k[1])[:8] for k in unlive}))}), so the deliveries held for them "
                  "were never decided")
+    # requests whose last record is still the change-order hold (no serving version), per run, from deliveries/
+    last_rec = {}
+    for d in _jsonl(os.path.join(root, "deliveries", "*.jsonl")):
+        if not d.get("replay"):
+            last_rec[(d.get("run_id"), d.get("request_id"))] = d
+    never = {}
+    for (run, _), d in last_rec.items():
+        if d.get("status") == "deferred" and not d.get("served_by_version") and "change order" in str(d.get("summary")):
+            never[run] = never.get(run, 0) + 1
+    if never:
+        held += ("; held requests never decided because the run closed first: " +
+                 ", ".join(f"{n} in run {r[:8]}" for r, n in sorted(never.items())) + " (`deliveries/`)")
     gaps.append("During a coded change order, new deliveries are answered `deferred` (with no serving version) "
                 f"until the new version passes its gate and goes live ({held}), then "
                 "decided on the new version; if the run closes first they are never decided (`harness/factory.py`, "
@@ -435,13 +499,16 @@ def claims(root, led, gates):
                 "outside the product repo, so only the canary tripwire protects the checks there (in the image it "
                 "runs as `builder` like Claude Code), and only the run budgets (SIMHOURS_BUDGET_USD, "
                 "HARNESS_RUN_BUDGET_USD) limit its spend (`harness/agents.py`, `CodexHarness`).")
-    gaps.append("Halden discovery's value patterns missed three wordings in the graded run "
-                "(`conversations/halden-trail-refund-desk-ee78c100b3/halden-order-1.jsonl` lines 3, 17, 33): the "
-                "15% incomplete-return deduction (Ivy), the 90-day lookback (Rosa) and the day-60 end of the late "
-                "window (Ivy) were stated, but that run's mold marks them as defaults taken from the brief. The "
-                "values are the same, so no decision changed; the provenance is wrong in that mold "
-                "(`products/halden-trail-refund-desk/mold.json`). The patterns were widened afterwards "
-                "(`harness/discovery.py`, `PROBES`); rebuilt from the same conversation, every value cites its person.")
+    gaps.append("Halden discovery's value patterns missed wordings in every graded Halden run, so values a person "
+                "stated are marked `default: true` (taken from the brief) in these molds: `molds/"
+                "halden-trail-refund-desk-360ca5c899/mold-v1.json` the one-year defect cover (Ivy, conversation line "
+                "9); `...-1220942ab0/` the one-year defect cover (Ivy, lines 9, 25) and the 15% incomplete-return "
+                "deduction (Ivy, line 27); `...-77bfcfe8c2/` the defect cover (lines 9, 25), the 15% (line 27) and "
+                "the 90-day lookback (Rosa, lines 3, 15); `...-ee78c100b3/` the 15% (Ivy, line 33), the 90-day "
+                "lookback (Rosa, line 3) and the day-60 end of the late window (Ivy, line 17). Line numbers are in "
+                "`conversations/<product>/halden-order-1.jsonl`. The values are the brief's own, so no decision "
+                "changed; the provenance is wrong. The patterns were widened afterwards (`harness/discovery.py`, "
+                "`PROBES`); rebuilt from the same conversation, every value cites its person.")
     gaps.append("A coded change order that is still unclear after one round of asking (a number nobody stated, or a "
                 "question the people did not settle) is built anyway, gated on the new checks, and released; what "
                 "stayed unconfirmed is written to the ledger (`applied with unconfirmed`), the mold's `changes` and "
@@ -486,16 +553,30 @@ def claims(root, led, gates):
     if survived:
         gaps.append(f"Planted bugs no check caught ({len(survived)}, by gate record): " + "; ".join(survived) +
                     ". Each is a behaviour the checks do not pin down.")
+    rel_runs = set()
+    if os.path.exists(os.path.join(root, "RELEASES.md")):
+        for line in open(os.path.join(root, "RELEASES.md"), encoding="utf-8"):
+            cells = [c.strip() for c in line.split("|")]
+            if len(cells) > 6 and len(cells[3]) == 40:
+                rel_runs.add(cells[5])
+    no_file = sorted(r for r in rel_runs if not os.path.exists(os.path.join(root, "deliveries", f"{r}.jsonl")))
+    if no_file:
+        gaps.append("Runs with a release in RELEASES.md but no `deliveries/` file (no delivery was recorded for "
+                    "them): " + ", ".join(no_file) + ". Run 01a27dce (2026-12-16 contract check) went live, then "
+                    "`mark_build_complete` failed with a Windows PermissionError and the run was ended by hand before "
+                    "any delivery (`rehearsals/simhours-contract-check-2026-12-16/README.md`, run 4).")
     gaps += FRIDAY_GAPS
     gaps.append("Versions run as modules inside one process (blue-green by a live pointer, old version kept loaded), "
                 "not as separate processes: a crash of the process stops every version (`harness/factory.py`, "
                 "`deploy_version`, `_version_for`).")
-    gaps.append("After a restart only the live version is reloaded. A build or change-over in progress, the "
-                "previous version and background outage retries are kept in memory only, so a restart during a "
-                "change-over loses them; answered requests, approval plans and money keys are in SQLite and "
-                "survive (`harness/factory.py`, `_restore`; README step 5). The budget kill switch restarts from "
-                "the spend in the ledger; Halden ticket-reading model calls are not in the ledger, so they are not "
-                "counted again after a restart.")
+    gaps.append("After a restart (`harness/factory.py`, `_restore`, `_restore_live`, `_restore_changes`) the live "
+                "version and the older versions it switched from are loaded again, deliveries still being worked on "
+                "(`unfinished` in SQLite) are retried, a change order that was building is rolled back to its "
+                "savepoint and built again (tickets keep waiting for it), and a change-live report still owed is sent "
+                "again. A first build interrupted by a restart is not resumed; answered requests, approval plans and "
+                "money keys are in SQLite and survive. The budget kill switch restarts from the spend in the ledger; "
+                "Halden ticket-reading model calls are not in the ledger, so they are not counted again after a "
+                "restart.")
     gaps.append("Hidden instructions in a Halden ticket are found by patterns (`product_template/refund_desk/"
                 "extract.py`, `INJECTION`, `sanitize`). A phrasing the patterns miss is read as the customer's "
                 "words: a false 'wrong item' or 'defect' claim in it can waive the $8 label fee or send a "
@@ -512,10 +593,12 @@ def claims(root, led, gates):
           "",
           "1. **For a coded build, the checks were not written by the builder.** They live outside the product "
           "repository (`examiner/`), and each builder transcript was scanned for their canaries (`runs/*/builder/`, "
-          "ledger stage `tripwire`). " + iso_txt + " The Halden template is different: it was written by hand "
+          "ledger column `saw_checks`). " + iso_txt + " The Halden template is different: it was written by hand "
           "against `checks/` (see Gaps).",
-          "2. **Every release passed its gate.** `runs/gate/*.json` shows each check, money checks run twice, "
-          "re-sends, and which planted bugs were caught. The planted bugs no check caught are listed under Gaps: "
+          "2. **Every release passed its gate.** `runs/gate/*.json` shows, per release, how many checks passed out "
+          "of how many, which failed (by id) on each refused attempt (`runs/gate/attempts/`), and which planted bugs "
+          "were caught; that money checks run twice and every check is re-sent is in the code "
+          "(`harness/agent_gate.py`, `run_check`), not recorded per check. The planted bugs no check caught are listed under Gaps: "
           "those behaviours are not pinned down.",
           "3. **The figures add up.** RESULTS.md is generated from `ledger/` and `deliveries/`; re-run "
           "`python tools/report.py` and compare.",

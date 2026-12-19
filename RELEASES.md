@@ -39,3 +39,9 @@ Friday's client: `larkspur-pantry-app`. Larkspur run 01a28a24 (2026-12-18) is on
 overwriting `main` (`harness/factory.py`, `_push`). The Larkspur rows were copied from each run's own
 RELEASES.md (`rehearsals/larkspur-attempt2-2026-12-18/work/`, `rehearsals/larkspur-attempt3-2026-12-19/work/`),
 written by the harness in the container.
+
+Not a release: commit `4c342bbf8e944c82815663ddba8fdb0643a41246` on `main` of `larkspur-pantry-app` (2026-12-18
+17:53:55 UTC, run 01a28a24) is a hot fix written by hand during the run, not by a coding harness and not gated. The
+running v1 was patched to it and the harness restarted at 17:54, so v1's deliveries after that ran this commit
+rather than 23f5631, and v2 (448344d) was built on top of it. It has a ledger row marked `stage: manual-hotfix`,
+`harness: person`, added by hand on 2026-12-19 (`ledger/larkspur-pantry-app-f262e1934a.jsonl`).

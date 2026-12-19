@@ -13,10 +13,10 @@ before the Halden Trail run. Endpoint `factory-door-7a2431` through a cloudflare
 | Check contract 3 | passed 11 of 11 | after `describe` stopped sending the local `file://` path (it showed the laptop's user folder) | `describe` sends `repo_url` only from `HARNESS_REPO_URL` |
 | Run 4 `01a27dce…` | composite 0 (ended by hand) | The app went live, then opening the connection for `mark_build_complete` failed with `PermissionError(13)` inside `urlopen` (Windows; the calls before it worked). `initialize` had no retry and `_mark_complete` did not treat it as an outage, so the order failed and Sim Hours waited | `MCPClient.initialize` retries network/socket errors like a tool call (up to 45 s); `_mark_complete` waits out an outage and tries again for about two minutes before failing |
 | Run 5 `01a27dd6…` | composite 100, tier high | clean | |
-| Run 6 `01a27dd8…` | composite 100, tier high | `deliveries/<run>.jsonl`: a delivery and its replay record, written by two threads at once, overwrote each other (one broken line) | one lock around the appends to `deliveries/`, `runs/harness.log.jsonl` and `RELEASES.md` (800 concurrent writes: 800 valid lines) |
+| Run 6 `01a27dd8…` | composite 100, tier high | `deliveries/<run>.jsonl`: a delivery and its replay record, written by two threads at once, overwrote each other (one broken line) | one lock around the appends to `deliveries/`, `runs/harness.log.jsonl` and `RELEASES.md` (repeated on 2026-12-19 with `append_check.py`: 8 threads x 100 writes, 800 valid lines, `append_check.txt`) |
 | Run 7 `01a27ddc…` | composite 100, tier high | clean; every delivery line valid, replay recorded | |
 | Run 8 `01a27de2…` | composite 100, tier high | after uninstalling Avast and a restart (new tunnel `encourages-baker-companies-something`, endpoint URL updated, contract check 11/11): clean; tickets answered in 4-6 s instead of 18-39 s | |
-| Runs 9, 10 `01a27de4…`, `01a27de6…` | composite 100 each | tickets 20-37 s again. Traces: single world calls of 15-16 s and one `WinError 10060` (21 s) before a retry that took 0.5 s. curl to simhours.10academy.org never stalled; Python raw sockets did: TCP connect 15.2 s on 5 of 20, TLS and answer 0.3 s each | `mcp_client`: a TCP connect not done in 2.5 s (`HARNESS_CONNECT_TRY_S`) is abandoned and tried on a new socket, the last try with the caller's full timeout; reads keep their timeout |
+| Runs 9, 10 `01a27de4…`, `01a27de6…` | composite 100 each | tickets 20-37 s again. One `WinError 10060` (a TCP connect that timed out) is in `evidence/harness_console2.log`; the call traces and the socket timings measured that day were in a scratch folder and were not kept, so no figure from them is claimed here | `mcp_client`: a TCP connect not done in 2.5 s (`HARNESS_CONNECT_TRY_S`) is abandoned and tried on a new socket, the last try with the caller's full timeout; reads keep their timeout |
 | Run 11 `01a27ded…` | composite 100, tier high | tickets 5-7 s; no world call over 3 s | |
 | Check contract 5 (after review round 20) | first try failed (every rule `endpoint_http_error`, signature ok); then passed 11 of 11 | the harness had been restarted with the whole secret file as `-Secret` (bad signature on every call), and a short Wi-Fi drop took the tunnel down; restarted with only the `whsec_` value, tunnel reconnected on the same URL | operator error, no code change |
 | Check contract 6 (after review round 21) | passed 11 of 11 | harness stopped by its own PIDs and restarted on the round-21 code | |
@@ -38,9 +38,7 @@ Evidence in `evidence/`:
 - `mock_halden_after_fixes.log` and `gate_v*_after_fixes.txt`: the mock run and gates on the current code. The
   older `../live-contract-2026-12-15/mock_*.log` predate these fixes (their `describe` still sends `repo_url`).
 
-Not backed by a stored file: the 800-write append test and the TCP connect timings (15.2 s on 5 of 20) were
-one-off measurements in a scratch folder. Both can be repeated: the append test writes from 8 threads through
-`factory.log()`, and the timing opens 20 raw sockets to simhours.10academy.org:443.
+The 800-write append test was first run in a scratch folder that was not kept; it was repeated on 2026-12-19 on the same code path (`append_check.py`, output `append_check.txt`: 800 of 800 lines valid). The TCP connect timings of that day were not kept and are not claimed.
 
 What template mode cannot do (Friday's coding track is for this): read another shop's order ids (`CKO-1`), or apply a
 change that is not a Halden policy number (posting refunds to a channel).
