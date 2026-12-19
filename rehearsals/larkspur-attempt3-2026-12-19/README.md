@@ -1,7 +1,7 @@
 # Larkspur Pantry, graded attempt 3 (2026-12-19)
 
 - Run `01a28de5-9eaa-7024-89a7-f24c3bde8d1e`, started 10:42:45 UTC, closed 12:02:08 UTC, harness code e4b2f5b
-  (image 729c080670df, container `friday-harness`). Score: not yet published when this was saved.
+  (image 729c080670df, container `friday-harness`). Score: **67 (average)**, up from 58 on attempt 2; best so far. Not marked final. `run_debrief` fails with "internal" (known issue).
 - v1 gate 17/39 -> 32 -> 38 -> 39/39, live 11:08 UTC, `mark_build_complete` OK.
 - Change `larkspur-change-1` arrived 11:33:26 UTC (virtual 2026-03-10T13:00Z); v2 gate 28/42 -> 41 -> 42/42,
   live ~11:42:40 UTC, `report_change_live` OK. `CHANGE_DATE` used the world's date (the e4b2f5b fix worked).
