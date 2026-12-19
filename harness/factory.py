@@ -34,6 +34,9 @@ from .discovery import _answer_text
 from .shapes import walk
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# how much of a repair's failure report the builder gets (it is clipped beyond this): 30,000 sent only part of a
+# Larkspur rehearsal's 98,065-character report once the regression pack's tickets failed
+REPORT_CHARS = int(os.environ.get("HARNESS_REPAIR_REPORT_CHARS", "60000"))
 TEMPLATE = os.path.join(ROOT, "product_template", "refund_desk")
 HARNESS_VERSION = "0.1.0"
 
@@ -1107,7 +1110,7 @@ class Factory:
                     "They are kept from the builder. For each failure: the requirement concerned, the deliveries "
                     "sent, the records the world held, what the app did, and the symptom. Fix the behaviour "
                     "without breaking anything else.\n\n```json\n"
-                    + agents.clip(json.dumps(report, indent=1, default=str), 30000, "strengthen repair report")
+                    + agents.clip(json.dumps(report, indent=1, default=str), REPORT_CHARS, "strengthen repair report")
                     + "\n```\n")
             self._set(oid, state="building", stage="repair",
                       note=f"{coder.name} repairing version {version} for checks written after the gate "
@@ -1300,12 +1303,13 @@ class Factory:
                      and tried[-1]["failing"] == tried[-2]["failing"]
                      and not tried[-1]["failing"] <= {x["check"] for x in rulings})
             # only regression-pack checks failing: a few repairs, not all of them. The pack's rules may not be in
-            # this run's mold, and each repair holds the release (a change order's tickets wait for it)
+            # this run's mold, and each repair holds the release (a change order's tickets wait for it). 4 for a
+            # first build: the rehearsal on attempt 6's mold went 61 -> 73 -> 81 of 88 in two repairs, still rising
             ids = {c["id"]: c for c in checks_doc["checks"]}
             only_pack = bool(tried[-1]["failing"]) and not tried[-1]["fatal"] and \
                 all(regression.is_pack(ids.get(i)) for i in tried[-1]["failing"])
             pack_done = only_pack and attempt >= int(os.environ.get(
-                "HARNESS_PACK_REPAIRS" if kind == "new" else "HARNESS_PACK_REPAIRS_CHANGE", "2" if kind == "new" else "1"))
+                "HARNESS_PACK_REPAIRS" if kind == "new" else "HARNESS_PACK_REPAIRS_CHANGE", "4" if kind == "new" else "2"))
             if attempt == repairs or stuck or pack_done:
                 # the arbiter rules on each failing check (wrong check vs wrong app); last chance, or early if stuck
                 if stuck:
@@ -1385,7 +1389,7 @@ class Factory:
                     body = ("The release gate's acceptance checks are kept from the builder. For each failure: the "
                             "requirement concerned, the deliveries sent, the records the world held, what the app "
                             "did, and the symptom.\n\n```json\n" + agents.clip(json.dumps(report, indent=1, default=str),
-                            30000, "repair failure report") + "\n```\n")
+                            REPORT_CHARS, "repair failure report") + "\n```\n")
                     continue
                 # last resort: every remaining failure is a non-money action the app never attempted (no money check, no
                 # forbidden call). Release with those checks recorded as known omissions rather than leave the
@@ -1429,7 +1433,7 @@ class Factory:
             title_r = f"Release gate failed for version {version} ({len(report)} problems)"
             body = ("The release gate's acceptance checks are kept from the builder. For each failure: the "
                     "requirement concerned, the deliveries sent, the records the world held, what the app did, and "
-                    "the symptom.\n\n```json\n" + agents.clip(json.dumps(report, indent=1, default=str), 30000, "repair failure report") + "\n```\n")
+                    "the symptom.\n\n```json\n" + agents.clip(json.dumps(report, indent=1, default=str), REPORT_CHARS, "repair failure report") + "\n```\n")
             title = title_r
         shutil.rmtree(keep_dir, ignore_errors=True)
         # neither step may stop a version that passed its gate: any error releases the gated commit as before

@@ -2,7 +2,8 @@
 records the world returned for it and the money and actions the run took.
 
     python tools/make_replay_pack.py <world_app.jsonl> <deliveries.jsonl> <client name> <out.json>
-        [--skip LK-8,...] [--change "<the change order's text>"]
+        [--skip LK-8,...] [--change "<the change order's text>"] [--outage LK-1,LK-21,...]
+        [--extra checks/packs/extra/<client>-extra.json]
 
 The world log (`runs/<run>/world_app.jsonl`) holds every call the app made with the world's answer, so each
 ticket's text, order and payments come back word for word. What the run did becomes the expectation:
@@ -37,10 +38,15 @@ def _resp(r):
 
 
 def main(world_path, deliveries_path, client, out_path, *opts):
-    skip, change_text = set(), None
+    skip, change_text, outage_for, extra_path = set(), None, set(), None
     for i, o in enumerate(opts):
         if o == "--skip" and i + 1 < len(opts):
             skip |= {x.strip() for x in opts[i + 1].split(",") if x.strip()}
+        if o == "--extra" and i + 1 < len(opts):
+            # hand-written checks (each with "source" and "why"), e.g. a guess for a ticket graded wrong every time
+            extra_path = opts[i + 1]
+        if o == "--outage" and i + 1 < len(opts):
+            outage_for |= {x.strip() for x in opts[i + 1].split(",") if x.strip()}
         if o == "--change" and i + 1 < len(opts):
             # the change order's text in that run: version-2 checks are used only for the same change
             change_text = opts[i + 1]
@@ -169,7 +175,22 @@ def main(world_path, deliveries_path, client, out_path, *opts):
                        "title": f"[regression] {title}: \"{(t.get('text') or '')[:90]}\"",
                        "requirements": [], "money": bool(paid), "fixtures": fx, "steps": steps,
                        "expect": {"calls": calls, "forbid": forbid}})
-    doc = {"client": client, "change_text": change_text,
+    # outage variants: the same ticket with the payment service failing 3 times first (503). The gate re-sends a
+    # delivery that raised up to 4 times, so an app that re-raises (or retries itself) still pays exactly once; an
+    # app that hands the ticket to a person because a service was down fails (Larkspur attempt 5, LK-21)
+    for c in list(checks):
+        tid = c["id"][4:]
+        money_tools = [e["tool"] for e in c["expect"]["calls"] if e["tool"] in MONEY]
+        if tid in outage_for and money_tools:
+            v = json.loads(json.dumps(c))
+            v["id"] = c["id"] + "-outage"
+            v["title"] = c["title"].replace("[regression]", f"[regression, {money_tools[0]} down 3 times first]", 1)
+            v["outages"] = [{"tool": money_tools[0], "times": 3}]
+            checks.append(v)
+    if extra_path:
+        with open(extra_path, encoding="utf-8") as f:
+            checks += json.load(f)["checks"]
+    doc = {"client": client, "change_text": change_text, "extra": extra_path,
            "source": {"world_log": world_path.replace("\\", "/").split("scratchpad/")[-1],
                       "deliveries": deliveries_path},
            "skipped": sorted(skip), "checks": checks}

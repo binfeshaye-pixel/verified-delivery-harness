@@ -53,8 +53,12 @@ the answer: read each field from the record and, when it is missing or empty the
 descriptions in SPEC.md name each record's fields (e.g. an order's `delivered_at` and `tz`): read those names
 first, and when a rule needs a date or amount that the record has under its described name, never hand the
 ticket off as "unknown".
-- A temporary outage raises an error whose message contains "503", "temporarily" or "timeout". Let it
-  propagate (re-raise): the harness re-sends the same delivery later. Because of that, **every write call must
+- A temporary outage raises an error whose message contains "503", "temporarily" or "timeout", or any other
+  failure that is not the service's answer: HTTP 5xx, "gave up after", connection or SSL errors
+  (`URLError`, `RemoteDisconnected`, `UNEXPECTED_EOF`). Let it propagate (re-raise): the harness re-sends the
+  same delivery later. Never hand a ticket to a person because a service is down (Larkspur attempt 5, LK-21:
+  payments answered HTTP 500 during a Sim Hours outage, the app posted "payments is down" to a person, paid on
+  the re-send hours later, and the ticket was graded wrong). Because of that, **every write call must
   carry an idempotency key built from business identifiers** (ticket/order/record ids + action), never from
   request_id or time, so a re-run repeats nothing.
 - "Not found" and business refusals (e.g. out of stock) are answers, not outages: handle them. Only an answer
@@ -143,6 +147,13 @@ Rules every app must follow:
    nuts though I declared nut allergy. Refund it please") was graded wrong both when handed to a person (attempt
    5) and when a photo was asked before store credit (attempt 6). Hand the whole ticket to a person only when
    SPEC.md says so or no rule covers the item.
+19. What is left to refund: read the payments record (`remaining`, or paid minus refunded and credited) before
+   paying. A claim larger than what remains is paid up to what remains, and the reply says the amount was limited
+   to what was left on the order; never hand it off for that (Larkspur LK-12: 6.00 asked, 4.00 left. Attempt 5
+   paid 4.00 and was graded right; attempt 6 handed it off and was graded wrong).
+20. When an approval decision arrives approved, finish the ticket in that same delivery: pay, reply to the
+   customer, set the ticket solved (or what SPEC.md says), each step once. Never leave an approved ticket
+   pending (Larkspur LK-21 in attempt 5 was paid only at the end of the run, with no reply: graded wrong).
 """
 
 BUILD_PROMPT = """You are building a production app for a client, inside this repository.

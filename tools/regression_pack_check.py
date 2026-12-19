@@ -56,8 +56,16 @@ def selection():
           len(ids) == len(set(ids)) and all(i.startswith("REG-") for i in ids))
     # attempt 5's debrief marks LK-19 and LK-21 wrong; LK-21 failed on a payment outage, and its check expects
     # what attempt 6 did with it (graded right)
-    check("1 the ticket graded wrong in the source run is left out (LK-19); LK-8, graded right, is in",
-          "REG-LK-19" not in ids and "REG-LK-8" in ids, doc.get("skipped"))
+    gen = [c for c in doc["checks"] if not c.get("source")]
+    check("1 the ticket graded wrong in the source run is not generated from it (LK-19); LK-8, graded right, is in",
+          "REG-LK-19" not in [c["id"] for c in gen] and "REG-LK-8" in ids, doc.get("skipped"))
+    hand = [c for c in doc["checks"] if c.get("source")]
+    check("1 hand-written checks say where they come from and why",
+          hand and all(c.get("why") and "guess" in c["source"] for c in hand), [c["id"] for c in hand])
+    outs = [c for c in doc["checks"] if c.get("outages")]
+    check("1 outage variants: the payment tool fails 3 times first, the same money is expected once",
+          len(outs) >= 3 and all(c["outages"][0]["times"] == 3 and c["id"].endswith("-outage") for c in outs),
+          [c["id"] for c in outs])
 
 
 def write_checks():
@@ -189,8 +197,8 @@ def gate_loop(seq, kind="new", repairs=5):
 def gate():
     pack_only = ["REG-LK-10", "REG-LK-15"]
     rel, err, builds, calls, arb, ledger = gate_loop([pack_only])
-    check("3 new build, only pack checks failing: released after 2 repairs, not 5",
-          rel is not None and len(builds) == 3, f"builds={len(builds)} err={err}")
+    check("3 new build, only pack checks failing: released after 4 repairs, not 5",
+          rel is not None and len(builds) == 5, f"builds={len(builds)} err={err}")
     check("3 the arbiter never rules on a pack check", not arb, arb)
     check("3 the release re-gate leaves out exactly the failing pack checks", calls[-1] == pack_only, calls)
     out = [x.get("outcome", "") for x in ledger if x.get("stage") == "evaluate"]
@@ -198,14 +206,14 @@ def gate():
           out[-1:])
     check("3 the release notes name them", "regression-pack checks still failing" in (rel or {}).get("notes", ""))
     rel, err, builds, calls, arb, ledger = gate_loop([pack_only], kind="change")
-    check("3 change order, only pack checks failing: released after 1 repair", rel is not None and len(builds) == 2,
+    check("3 change order, only pack checks failing: released after 2 repairs", rel is not None and len(builds) == 3,
           f"builds={len(builds)} err={err}")
     rel, err, builds, calls, arb, ledger = gate_loop([pack_only, []])
     check("3 a repair that fixes the pack checks is released normally, nothing left out",
           rel is not None and len(builds) == 2 and calls[-1] == [], calls)
-    rel, err, builds, calls, arb, ledger = gate_loop([["C01"] + pack_only], repairs=2)
+    rel, err, builds, calls, arb, ledger = gate_loop([["C01"] + pack_only], repairs=3)
     check("3 an examiner check still failing (money) refuses the release as before, pack or not",
-          rel is None and err and "gate refused" in err and len(builds) == 3, err)
+          rel is None and err and "gate refused" in err and len(builds) == 4, err)
     check("3 ... and the arbiter ruled on the examiner's check only", arb and set(arb) == {"C01"}, arb)
 
 
@@ -217,9 +225,14 @@ def real_apps(a5v1, a5v2, a6v1=None, a6v2=None):
         mod = agent_gate.load_app(snap, f"pack_{abs(hash(snap))}")
         cs = [c for c in doc["checks"] if str(c.get("version")) == v]
         return cs, [c["id"] for c in cs if not agent_gate.run_check(mod, c, mod_kinds)["passed"]]
+    guesses = {c["id"] for c in doc["checks"] if c.get("source")}
     for snap, v in ((a5v1, "1"), (a5v2, "2")):
         cs, bad = play(snap, v)
-        check(f"4 attempt 5's v{v} (the run the pack came from) passes all {len(cs)}", not bad, bad)
+        gen = [c for c in cs if c["id"] not in guesses]
+        check(f"4 attempt 5's v{v} (the run the pack came from) passes all {len(gen)} checks made from it",
+              not set(bad) - guesses, sorted(set(bad) - guesses))
+        if v == "1":
+            check("4 ... and fails the LK-19 guess (it handed LK-19 off, graded wrong)", "REG-LK-19" in bad, bad)
     for snap, v in ((a6v1, "1"), (a6v2, "2")):
         if snap:
             cs, bad = play(snap, v)

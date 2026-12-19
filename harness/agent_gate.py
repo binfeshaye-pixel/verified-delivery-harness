@@ -20,7 +20,7 @@ import threading
 import time
 
 from .mutate import make_mutant, plan_mutants
-from .scripted_world import ScriptedWorld, is_money_tool
+from .scripted_world import ScriptedWorld, guess_kind, is_money_tool
 from .store import MemoryStore
 
 PKG = "app"
@@ -321,17 +321,26 @@ def failure_report(checks_doc, verdict, mold):
     """What the builder may see: requirement, deliveries sent, what the app did. Never the expectation."""
     reqs = {r["id"]: r.get("text") for r in mold.get("requirements", []) if r.get("id")}
     by_id = {c["id"]: c for c in checks_doc.get("checks", [])}
+    kinds = checks_doc.get("tool_kinds") or {}
     out = []
+
+    def shown(f):
+        # a write tool's default answer for any arguments ({"ok": true}) says nothing about the case and made the
+        # report too long to send whole (Larkspur rehearsal 2026-12-20: 98,065 characters, 30,000 sent)
+        return f.get("tool") and (f.get("match") or (kinds.get(f["tool"]) or guess_kind(f["tool"])) == "read"
+                                  or f.get("error"))
     for r in verdict.get("results", []):
         if r["passed"]:
             continue
         c = by_id.get(r["id"], {})
         out.append({
-            "requirements": {q: reqs.get(q) for q in c.get("requirements") or []},
+            "requirements": {q: reqs.get(q) for q in c.get("requirements") or []} or (
+                {"regression": "this exact ticket, with these records, from a graded run of the same client; "
+                               "follow SPEC.md and the records"} if c.get("pack") else {}),
             "deliveries_sent": [{"kind": s.get("kind"), "payload": s.get("payload")} for s in c.get("steps", [])],
             "records_the_world_had": [{"tool": f.get("tool"), "for": f.get("match"),
                                        "returned": f.get("result", f.get("error"))}
-                                      for f in c.get("fixtures") or [] if f.get("tool")],
+                                      for f in c.get("fixtures") or [] if shown(f)],
             "outages": c.get("outages") or [],
             "what_the_app_did": r.get("observed"),
             "symptom": [_symptom(p) for p in r["problems"]][:3],

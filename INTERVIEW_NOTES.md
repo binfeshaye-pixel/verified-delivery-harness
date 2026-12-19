@@ -127,20 +127,22 @@ answered "What amount needs approval, and who is the approver?" with "Refunds of
 #accounts" (`conversations/larkspur-pantry-app-afa6c032be/larkspur-order-1.jsonl`).
 
 **Fix 2, the gate:** `checks/packs/larkspur-pantry.json`, 78 checks made from attempt 5's world log by
-`tools/make_replay_pack.py`. One worked check: **REG-LK-10.**
+`tools/make_replay_pack.py`, now 84 with outage copies and the LK-19 guess. One worked check: **REG-LK-10.**
 - The world records are attempt 5's own answers for LK-10: the ticket "Refund the whole box LKO-10, 59.00, a meal
   was missing." and order LKO-10 with meals at 12.50.
 - The step is `ticket.created` with `{"ticket_id": "LK-10", "order_id": "LKO-10"}`, the real payload shape.
 - It expects one `payments_refund` of 1250 on LKO-10. It forbids a credit and an approval request.
 - Attempt 6's v1 fails it, because it asks approval for 5000. Attempt 5's passes.
 - **What it misses:** it knows only what attempt 5 did, so a ticket attempt 5 got wrong is copied as right. That is
-  why LK-19 is left out: the official debrief marks it wrong in attempt 5. It also covers only this scenario's
-  tickets.
+  why LK-19 is not generated from it: the official debrief marks it wrong in attempt 5. It also covers only this
+  scenario's tickets.
+- **The one guess:** REG-LK-19 is written by hand and marked as a guess. Handing it off (attempt 5) and asking for
+  a photo (attempt 6) were both graded wrong, so it expects a refund of the nut meal, 12.50, with no photo.
 
 **Why it can't leak to the builder:** the pack is in `checks/`, which the builder may not read. The repair report
 gives symptoms only ("the payments_refund call(s) the requirement calls for were missing or wrong"), never 1250.
 
-**What if the app can't pass it:** the arbiter does not rule on pack checks. After 2 repairs (1 for a change order)
+**What if the app can't pass it:** the arbiter does not rule on pack checks. After 4 repairs (2 for a change order)
 with only pack checks failing, the version is released and the failures are written in the ledger, the release
 notes and the open issue. Without the pack it would have shipped anyway. Test: `tools/regression_pack_check.py`.
 
