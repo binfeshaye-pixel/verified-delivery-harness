@@ -279,7 +279,15 @@ FRIDAY_GAPS = [
     "records it (`harness/factory.py`, `seconds=round(_now() - t_start, 1)`). A successful report wrote no ledger "
     "row at all: run 01a28de5's `report_change_live` succeeded in 738 ms (the world call's own time, "
     "`rehearsals/larkspur-attempt3-2026-12-19/work/runs/01a28de5-9eaa-7024-89a7-f24c3bde8d1e/world_factory.jsonl` "
-    "line 66) and is not in the ledger. Fixed afterwards: a success is written as a `report` row with its time.",
+    "line 66) and is not in the ledger. The `release` stage (`mark_build_complete`, which tells Sim Hours a build "
+    "is live) has never had a ledger row: run 01a28de5's took 3,085 ms (same file, line 65), and RESULTS.md's "
+    "stage table leaves this time out. Fixed afterwards: a successful change report and every release call are "
+    "written as `report` and `release` rows with their time.",
+    "The checks that gated contract-check run 01a27eea's release (e2ebf1e390 v1, commit 4aa5546: 38 checks, 31 "
+    "money, ledger `examine` row) are not kept: the next run (01a27efd) wrote its own 30 checks over "
+    "`examiner/contract-check-shop-app/checks-v1.json`; only 01a27eea's last gate verdict survives "
+    "(`examiner/contract-check-shop-app/gate-v1-a2.json`: 38/38 by check id, no requirement ids). The "
+    "coverage figures for that file are 2bf9543833's.",
     "Check C24 (`examiner/larkspur-pantry-app/checks-v2.json`, REQ-09) is titled \"outside the window: hand to a "
     "human, no money\" but asserts only that the ticket is left `open` or `pending` and that no refund is made; "
     "it does not check that anyone is told, so an app that silently leaves a late claim open passes it.",
@@ -408,7 +416,7 @@ def claims(root, led, gates):
          "| The builder is never given the checks, and if a builder session ever showed one, those checks are "
          "thrown away. Whether it could have read them depends on the OS-user isolation (below and in Gaps). The "
          "examiner writes them outside every product repo; the coding harness runs with deny rules for `examiner/`, `data/`, "
-         "`runs/`, `ledger/`, `deployments/`, `checks/`, `testkit/`, `tools/`, `rehearsals/` and no network tools; every line of a checks file or gate record carries that file's canary and "
+         "`runs/`, `ledger/`, `deployments/`, `checks/`, `testkit/`, `tools/`, `rehearsals/` and no network tools; every line of a checks file and of each full gate verdict in `examiner/` carries that file's canary (the summaries in `runs/gate/` hold no expected values and no canary) and "
          "each builder session's full transcript is scanned for it - a hit burns those checks and the examiner "
          "writes new ones before the gate. On a gate failure the builder gets only the requirement, the deliveries, "
          "the records and what the app did. "
@@ -428,8 +436,9 @@ def claims(root, led, gates):
          "`rehearsals/larkspur-attempt3-2026-12-19/work/regate/*.json`. Gate records written before Larkspur attempt 4 "
          "(run 01a28e8d, 2026-12-19 afternoon) do not carry the per-check lines; `runs/gate/larkspur-pantry-app-346f49924c-v1.json` and its attempts do |",
          f"| Planted bugs are caught: {caught}/{planted} across all gate runs. | `runs/gate/*.json` (`mutants`) |",
-         "| Every stage run is in the ledger with harness, model, tokens, cost and time, except one successful "
-         "change report (run 01a28de5; see Gaps). | `ledger/*.jsonl`, RESULTS.md |",
+         "| Every stage run is in the ledger with harness, model, tokens, cost and time, except the world calls that "
+         "report a release (`mark_build_complete`, no row in any run so far) and one successful change report "
+         "(run 01a28de5); see Gaps. | `ledger/*.jsonl`, RESULTS.md |",
          "| Every release commit names its issue and its run, and matches a ledger `deploy` row. | RELEASES.md and "
          "`ledger/*.jsonl` (`commit`); the commits themselves are in each product's repository "
          "(`https://github.com/binfeshaye-pixel/<client>`, not in this one: `closes #n`, `run:`; coded builds also "
@@ -774,7 +783,7 @@ def claims(root, led, gates):
     L += ["", "## Note to a client", "",
           "**Bottom line.** The best graded Friday run (01a28de5) scored 67 in Sim Hours: 263 tickets, 122 handed to a "
           "person because no subscription id could be found, 27 rejected after world errors, and new tickets held "
-          "up to 22 minutes while a change was built (Gaps). Two money risks the records show: the built rules send "
+          "up to 22 minutes during a change: about 9 while v2 was built, the rest in the queue v2 then worked through (Gaps). Two money risks the records show: the built rules send "
           "spoiled-item refunds above €30 for approval although the change order says the old limit was €300, and change details that "
           "nobody confirmed were built anyway (both in Gaps). Go live only on traffic where a person can take those "
           "hand-offs, and confirm the open rules with your team first.",

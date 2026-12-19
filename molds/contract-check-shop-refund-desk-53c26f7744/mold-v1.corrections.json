@@ -1,0 +1,19 @@
+{
+ "mold": "molds/contract-check-shop-refund-desk-53c26f7744/mold-v1.json",
+ "audited": "2026-12-19",
+ "note": "The mold file is left as released. The parts below are defaults (a value nobody in this conversation said) or carry a wrong reason; read each as default: true with the reason given. See molds/README.md, 'Known errors in the Halden-template molds of the contract checks'.",
+ "corrections": [
+  {
+   "field": "success",
+   "part": "\"at least 70% of routine tickets closed without a person; zero policy breaches\" (source \"request / persona:rosa\")",
+   "default": true,
+   "reason": "hard-coded from the Halden brief, where Rosa said it; the contract-check request does not state it and Rosa is not in this conversation"
+  },
+  {
+   "field": "rules.signature",
+   "part": "\"Halden Trail Support\" (reason \"using the client's name\")",
+   "default": true,
+   "reason": "hard-coded from the Halden brief; the client is \"Contract check shop\", and nobody gave a sign-off"
+  }
+ ]
+}

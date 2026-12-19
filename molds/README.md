@@ -100,6 +100,9 @@ conversation (`conversations/contract-check-shop-refund-desk-8adac8b692/check-or
 got no answer, so every value under `rules` is `default: true` ("taken from ... the worked example"), and `policy`,
 `what_it_does` and the sign-off are the template's, not the client's.
 
+Each of the 13 has a `mold-v1.corrections.json` marking these as defaults with the true reason (for 8adac8b692 also
+`people`, `policy` and `what_it_does`).
+
 Fixed on 2026-12-19 (`harness/discovery.py`, `_success` and the signature default): a success target is credited to
 the request or a person only when one of them states it, otherwise it is marked `default: true` with a reason; the
 default sign-off uses the client's own name. Molds above are release snapshots and keep the old values.

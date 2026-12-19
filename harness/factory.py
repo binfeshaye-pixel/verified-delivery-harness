@@ -627,7 +627,9 @@ class Factory:
         self._practice_run(o, ctx, version)
 
         self._set(oid, state="deploying", stage="release", note="calling mark_build_complete", release=release)
+        t_rel = _now()
         release = self._mark_complete(fw, oid, release)
+        self._ledger_release(o, release, t_rel)
         self._set(oid, state="live", stage="live", note=f"version {version} live", release=release)
         self.log("live", product_id=pid, version=version)
 
@@ -1241,7 +1243,9 @@ class Factory:
         release = self._agent_build_gate_deploy(o, ctx, mold, checks, version, "new",
                                                 f"Build the {mold.get('client')} {mold.get('app_kind')}", body)
         self._set(oid, state="deploying", stage="release", note="calling mark_build_complete", release=release)
+        t_rel = _now()
         release = self._mark_complete(fw, oid, release)
+        self._ledger_release(o, release, t_rel)
         self._set(oid, state="live", stage="live", note=f"version {version} live", release=release)
         self.log("live", product_id=pid, version=version, track="agent")
 
@@ -1622,6 +1626,14 @@ class Factory:
         # the live contract: a real world door is https. Plain http only for local rehearsals that opt in.
         ok = ("https://", "http://") if os.environ.get("HARNESS_ALLOW_HTTP_WORLD") == "1" else ("https://",)
         return bool(url) and not url.startswith(ok)
+
+    def _ledger_release(self, o, release, t0):
+        """The `release` stage (mark_build_complete, retries included) in the ledger with its time; rows before
+        2026-12-19 have none, the world log holds the call's own time."""
+        self.ledger(o.get("product_id"), order_id=o["order_id"], run_id=o.get("run_id"), stage="release",
+                    harness="factory", model="none", tokens_in=0, tokens_out=0, cost_usd=0,
+                    seconds=round(_now() - t0, 1), version=(release or {}).get("version"),
+                    commit=(release or {}).get("commit_sha"), outcome="mark_build_complete ok")
 
     def _mark_complete(self, fw, oid, release):
         """mark_build_complete with the full release; if the world refuses that shape (an extra or mistyped field),

@@ -494,6 +494,7 @@ def analyse_change(mold, text, backend, ask, conv, oid, virtual_now=None):
 Return {"changed": [{"id": "existing or new id", "text": "...", "params": {...}}],
         "removed": ["id"], "unclear": [{"persona_id": "who would know", "question": "..."}]}""", max_tokens=6000)
     usages += us
+    first_unclear = [q for q in (obj.get("unclear") or []) if isinstance(q, dict) and q.get("question")]
     for q in (obj.get("unclear") or [])[:3]:
         if isinstance(q, dict) and q.get("question"):
             ans = ask(q.get("persona_id"), q["question"])
@@ -548,6 +549,8 @@ Apply the clarifications. Return the same JSON shape (changed, removed; unclear:
     unresolved += [f"unanswered: {c.get('question')}" for c in clar
                    if c.get("question") and not str(c.get("answer") or "").strip()
                    and f"still unclear: {c.get('question')}" not in unresolved]
+    # only three are asked; the rest were never put to anyone and stay open too
+    unresolved += [f"not asked: {q['question']}" for q in first_unclear[3:]]
     guessed = unsupported_numbers(mold, text, clar, list(reqs.values()), changed)
     if guessed and changed:
         # a number the change order does not state outright: read back what will change and let the owner confirm
