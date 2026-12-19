@@ -347,10 +347,15 @@ to a person, ask the customer, do nothing). Return
         r["default"] = bool(r.get("default")) or not r.get("source")
         if r["default"] and not r.get("reason"):
             r["reason"] = "nobody stated this; chosen by the analyst as the safe behaviour"
+    audit = audit_sources(reqs, qa, samples, view, order.get("request_text"))
+    log("source_audit", requirements=len(reqs), made_default=audit)
     kinds = contract_kinds(obj.get("delivery_kinds") or [], view, order)
-    return _mold(order, pid, people, tools, samples, view, reqs, obj.get("decisions") or [],
+    mold = _mold(order, pid, people, tools, samples, view, reqs, obj.get("decisions") or [],
                  re.sub(r"[^a-z0-9-]", "-", str(obj.get("app_kind") or "app").lower())[:30] or "app",
-                 kinds, qa, obj.get("open_questions") or []), usages, qa
+                 kinds, qa, obj.get("open_questions") or [])
+    mold["source_audit"] = {"when": "before the build", "made_default": audit,
+                            "defaults": [r["id"] for r in reqs if r.get("default")]}
+    return mold, usages, qa
 
 
 # Factory contract v1 ("Deliveries"): "Common kinds: ticket.created (a customer message), approval.decided (a person
@@ -469,6 +474,46 @@ _YEAR = re.compile(r"(?<![$\d.])\b(?:19|20)\d{2}\b(?!\s*%|\.\d)")
 def _policy_numbers(s):
     """The numbers in a requirement that are policy values: dates, clock times and years left out."""
     return _NUM.findall(_YEAR.sub(" ", _DATE_TIME.sub(" ", s)))
+
+
+def audit_sources(reqs, qa, samples=None, view=None, request_text=""):
+    """Check every requirement the analyst marked stated against what it cites, before anything is built: a cited
+    answer that does not exist or was empty, or a policy number that no answer, page, sample record or the order
+    states, turns it into a default with that reason (Final 3 review: defaults were only found after release).
+    No model call. Returns the notes, one per requirement it changed; each changed requirement keeps them in
+    `audit`."""
+    by_n = {str(a.get("n")): a for a in qa}
+    known = _numbers([a.get("answer") for a in qa], samples or {}, view or {}, request_text or "")
+    # a boundary example one cent from a stated amount ("EUR 300.00 or more ... e.g. 299.99 needs none") is derived
+    known |= {round(v + d, 4) for v in list(known) for d in (0.01, -0.01)}
+    notes = []
+    for r in reqs:
+        if r.get("default"):
+            continue
+        src = r.get("source") if isinstance(r.get("source"), dict) else {}
+        why = []
+        if "question" in src:
+            a = by_n.get(str(src.get("question")))
+            if not a:
+                why.append(f"cites question {src.get('question')}, which was never asked")
+            elif not str(a.get("answer") or "").strip():
+                why.append(f"cites question {src.get('question')}, which got no answer")
+            elif src.get("persona_id") and a.get("persona_id") != src.get("persona_id"):
+                why.append(f"cites {src.get('persona_id')}'s question {src.get('question')}, but "
+                           f"{a.get('persona_id')} was asked it")
+        unstated = sorted({n for n in _policy_numbers(f"{r.get('text', '')} "
+                                                      f"{json.dumps(r.get('params') or {}, default=str)}")
+                           if round(float(n), 4) not in known}, key=float)
+        if unstated:
+            why.append(f"{', '.join(unstated)} {'is' if len(unstated) == 1 else 'are'} stated by no answer, "
+                       f"policy page, sample record or the order")
+            r["unstated_numbers"] = unstated
+        if why:
+            r["default"] = True
+            r["audit"] = "; ".join(why)
+            r["reason"] = f"source audit before the build: {r['audit']}; the analyst chose the rest"
+            notes.append(f"{r.get('id')}: {r['audit']}")
+    return notes
 
 
 def unsupported_numbers(mold, text, clar, reqs, changed):

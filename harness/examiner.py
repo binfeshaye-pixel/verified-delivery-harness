@@ -82,8 +82,9 @@ def _mold_brief(mold):
     }
 
 
-def write_checks(mold, backend, max_checks=40, focus=None, old_checks=None, recover=False):
-    """Ask the examiner model for checks. `focus`: requirement ids that changed (change orders)."""
+def write_checks(mold, backend, max_checks=40, focus=None, old_checks=None, recover=False, survivors=None):
+    """Ask the examiner model for checks. `focus`: requirement ids that changed (change orders). `survivors`:
+    planted bugs no check caught (agent_gate.survivors), for the strengthening pass."""
     brief = _mold_brief(mold)
     task = (f"Write up to {max_checks} checks so that EVERY requirement has at least one check, and every "
             "number in a requirement (limit, fee, window, percentage, count) is tested on both sides of its "
@@ -130,6 +131,18 @@ def write_checks(mold, backend, max_checks=40, focus=None, old_checks=None, reco
             (f"The client changed these requirements: {focus}. Write checks for the changed behaviour "
                 f"(both sides of every changed number), up to {max_checks} checks. Existing checks for other "
                 "requirements stay; do not repeat them.")
+    if survivors:
+        task = ("The release gate planted small bugs in the app (a comparison flipped, a number changed, a condition "
+                "negated, a write removed) and these survived every check: the checks cannot tell the buggy app from "
+                "the correct one. Each is shown with the app's code around it (the line marked '>').\n\n"
+                + json.dumps(survivors, indent=1) +
+                f"\n\nFor each one whose changed behaviour matters to a requirement, write ONE check, from the "
+                "requirements and with realistic fixtures, that the correct app passes and that the bugged line would "
+                "fail (e.g. the exact boundary value for a flipped comparison; the effect that a removed write "
+                "should have). The checks test the requirements, never the code's internals. Skip a bug whose "
+                "change no requirement can observe. Up to "
+                f"{max_checks} checks; existing checks stay; do not repeat them. Also return \"unobservable\": "
+                "[{\"planted_bug\": ..., \"why\": ...}] for the ones you skipped.")
     user = (f"{task}\n\nThe mold (what the client's people said, with sources):\n"
             f"{clip(json.dumps(brief, indent=1, default=str), 60000, 'examiner brief')}\n\n{CHECK_FORMAT}")
     obj, usages = complete_json(backend, SYSTEM, user, max_tokens=32000)
@@ -137,7 +150,10 @@ def write_checks(mold, backend, max_checks=40, focus=None, old_checks=None, reco
     checks, dropped = validate(doc.get("checks") or [], mold)
     kinds = dict((old_checks or {}).get("tool_kinds") or {})
     kinds.update({k: v for k, v in (doc.get("tool_kinds") or {}).items() if v in ("read", "write")})
-    return {"tool_kinds": kinds, "checks": checks, "dropped": dropped}, usages
+    out = {"tool_kinds": kinds, "checks": checks, "dropped": dropped}
+    if survivors:
+        out["unobservable"] = [u for u in (doc.get("unobservable") or []) if isinstance(u, dict)]
+    return out, usages
 
 
 def validate(checks, mold):

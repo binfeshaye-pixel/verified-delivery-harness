@@ -1,0 +1,82 @@
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C16",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "C25",
+   "C36",
+   "C37",
+   "v1-mut-C42"
+  ],
+  "boolean at desk.py:321": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C06",
+   "C13",
+   "C16",
+   "C18",
+   "C19",
+   "C20",
+   "C25",
+   "C36",
+   "C37"
+  ],
+  "compare at desk.py:839": [
+   "v1-mut-C41"
+  ],
+  "number at parse.py:5": [],
+  "drop-write at desk.py:132": [
+   "C06",
+   "C07",
+   "C10",
+   "C11",
+   "C15",
+   "C21",
+   "C22",
+   "C23",
+   "C24",
+   "C26",
+   "C27",
+   "C28",
+   "C29",
+   "C30",
+   "C31",
+   "C32",
+   "C33",
+   "C34",
+   "C35",
+   "C38"
+  ],
+  "negate at desk.py:745": [
+   "C09",
+   "C12",
+   "C13",
+   "C14",
+   "C15"
+  ],
+  "boolean at worldio.py:34": [],
+  "compare at timeutil.py:125": [
+   "v1-mut-C43"
+  ],
+  "number at parse.py:226": [
+   "v1-mut-C44"
+  ]
+ }
+}
+
+[exited with code 0]

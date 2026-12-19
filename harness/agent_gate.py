@@ -13,6 +13,7 @@ isolation in harness/osuser.py; see CLAIMS.)
 """
 import importlib.util
 import os
+import re
 import sys
 import tempfile
 import threading
@@ -223,6 +224,33 @@ def run_gate(snap_dir, checks_doc, n_mutants=12, dropped_by_arbiter=()):
             "seconds": round(time.time() - t0, 2)}
 
 
+def survivors(verdict, snap_dir, context=3):
+    """The planted bugs no check caught, each with the app code around it (for the examiner's strengthening pass:
+    the examiner, never the builder, sees these lines). Description format: "<kind> at <file>:<line>"."""
+    out = []
+    for desc, failed in (verdict.get("mutants") or {}).items():
+        if failed:
+            continue
+        m = re.match(r"(\S+) at (.+):(\d+)", desc)
+        code = ""
+        if m:
+            try:
+                with open(os.path.join(snap_dir, PKG, m.group(2)), encoding="utf-8") as f:
+                    lines = f.read().splitlines()
+                n = int(m.group(3))
+                code = "\n".join(f"{i + 1:5d}{'>' if i + 1 == n else ' '} {lines[i]}"
+                                  for i in range(max(0, n - 1 - context), min(len(lines), n + context)))
+            except (OSError, ValueError):
+                pass
+        out.append({"planted_bug": desc, "code": code})
+    return out
+
+
+def mutant_score(verdict):
+    t = verdict.get("mutants_total") or 0
+    return (verdict.get("mutants_caught") or 0) / t if t else None
+
+
 def omissions_only(verdict, max_share=0.1):
     """The failing checks, if every one of them fails only because the app never attempted a required action:
     each problem is "expected ... x <tool> ..., got 0" for a tool the app did not call at all in that check, or
@@ -331,6 +359,12 @@ def public_summary(verdict):
                     "passed": r["passed"], "requirements": r.get("requirements")} for r in verdict.get("results", [])],
         "released_with_omissions": verdict.get("released_with_omissions") or [],
         "omission_symptoms": verdict.get("omission_symptoms") or {},
+        # the strengthening pass (factory._strengthen): planted bugs caught before/after, checks added; the failing
+        # new checks are listed by id and title only (their expectations stay under examiner/)
+        "strengthened": ({**verdict["strengthened"], "failing_new_checks": [
+            {"id": f.get("id"), "title": f.get("title")} for f in verdict["strengthened"].get("failing_new_checks") or []]}
+            if verdict.get("strengthened") else None),
+        "weak_checks": verdict.get("weak_checks"),
         **{k: verdict[k] for k in ("attempt", "arbiter", "uncovered", "dropped_malformed", "checks_burned",
                                    "invalid_checks", "requirements_unjudged")
            if k in verdict},

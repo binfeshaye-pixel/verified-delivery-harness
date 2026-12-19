@@ -126,6 +126,36 @@ def results(root):
                   "means no final answer was recorded before the run closed: still working, held for a change order, or "
                   "(Halden) waiting on a person's approval; `no serving version` counts requests whose last record names "
                   "no version (held for a change order, or answered without a world)."]
+        # how each request ended: a request held during a change-over is recorded twice (the hold answer with no
+        # version, then the real answer); count those, and list what was still open when the run closed and why
+        ended = []
+        for run, last in by_run.items():
+            recs = [d for d in dels if d.get("run_id") == run and not d.get("replay")]
+            held = {d["request_id"] for d in recs if not d.get("served_by_version")}
+            if not held and all(d["status"] == "handled" for d in last.values()):
+                continue
+            later = {}
+            for rid in held:
+                v = last[rid].get("served_by_version") if rid in last else None
+                later[v or "none"] = later.get(v or "none", 0) + 1
+            open_ = sorted((rid, d.get("summary") or "") for rid, d in last.items() if d["status"] != "handled")
+            reasons = {}
+            for rid, why in open_:
+                reasons.setdefault(why[:80].replace("|", "/"), []).append(rid)
+            ended.append(f"| {run} | {len(held)} | "
+                         + (", ".join(f"{n} by v{v}" if v != "none" else f"{n} never served" for v, n in sorted(later.items()))
+                            or "-")
+                         + f" | {len(open_)} | "
+                         + ("; ".join(f"{why or '(no reason)'}: {', '.join(ids[:6])}{' …' if len(ids) > 6 else ''}"
+                                      for why, ids in sorted(reasons.items())) or "-") + " |")
+        if ended:
+            L += ["", "### How each request ended", "",
+                  "| run | held during a change-over | then answered | not handled at run close | reason (request ids) |",
+                  "|---|---|---|---|---|"] + ended
+            L += ["", "`held during a change-over` counts request ids that got the hold answer (\"a change order is being "
+                      "applied\", no serving version) while a change was building; `then answered` says which version "
+                      "answered them afterwards (from their last record). `not handled at run close` lists each request "
+                      "id whose last record is deferred or rejected, with the app's own reason."]
         if lost_first:
             L += ["", "Request ids whose only record is a replay (counted above, without a latency): "
                       + ", ".join(f"{r[:8]} {i}" for r, i in lost_first) + "."]
@@ -199,7 +229,7 @@ def results(root):
 # What the Friday (Larkspur Pantry) runs showed that the records alone do not explain. Written by hand from the
 # files each one cites; checked against them on 2026-12-19.
 FRIDAY_GAPS = [
-    "Larkspur run 01a28f5c (attempt 5, 2026-12-19 17:32-18:58 UTC, image built from c3343d0) scored composite 96, tier high (`rehearsals/larkspur-attempt5-2026-12-19/endpoint_runs_entry.json`, Sim Hours' answer). Its per-axis breakdown is not in the repository: `run_debrief` answered `internal` after the run. v1 passed the gate 40/40 after four repairs (14, 24, 33, 39 of 40) but caught only 4 of 12 planted bugs; v2 passed 44/44 after one repair, 4/12 planted bugs (`ledger/larkspur-pantry-app-afa6c032be.jsonl`). Sim Hours was degraded 17:59-18:12 UTC by the tutors' notice, while v1 went live (18:03); report_change_live got Sim Hours `internal` errors for 773 s before it was accepted at 18:55:42 (ledger stage `report`). 411 deliveries: 341 handled, 70 deferred; the skip/pause/swap tickets that name no subscription were still handed to a person (`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`). The 300.01 refund was paid only after approval ap_2 came back approved; that webhook arrived twice and was answered once. Not marked final in Sim Hours.",
+    "Larkspur run 01a28f5c (attempt 5, 2026-12-19 17:32-18:58 UTC, image built from c3343d0) scored composite 96, tier high (`rehearsals/larkspur-attempt5-2026-12-19/endpoint_runs_entry.json`, Sim Hours' answer). Its per-axis breakdown is not in the repository: `run_debrief` answered `internal` after the run. v1 passed the gate 40/40 after four repairs (14, 24, 33, 39 of 40) but caught only 4 of 12 planted bugs; v2 passed 44/44 after one repair, 4/12 planted bugs (`ledger/larkspur-pantry-app-afa6c032be.jsonl`). Sim Hours was degraded 17:59-18:12 UTC by the tutors' notice, while v1 went live (18:03); report_change_live got Sim Hours `internal` errors for 773 s before it was accepted at 18:55:42 (ledger stage `report`). 411 delivery records for 343 request ids: 339 handled. 49 got the change-over hold answer, and v2 answered all of them later. 4 were still waiting on approval at close (RESULTS.md, \"How each request ended\"); the skip/pause/swap tickets that name no subscription were still handed to a person (`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`). The 300.01 refund was paid only after approval ap_2 came back approved; that webhook arrived twice and was answered once. Not marked final in Sim Hours.",
     "After the Final 3 submission (2026-12-19, ~17:20 UTC) and before Larkspur attempt 5 we made three changes: a limit of 4 world calls in flight per token and `#` taken off chat channel names (`harness/mcp_client.py`; `tools/guide_fixes_check.py` 10/10 against a local slow server), and more discovery topics in the follow-up prompt (`harness/discover.py`). None had been used in a graded run before attempt 5 (run 01a28f5c), which used all three. Our 122 subscription hand-offs in run 01a28de5 remain unexplained: those tickets name no subscription (e.g. LR-3 \"Please pause my subscription for two weeks.\", `rehearsals/larkspur-attempt3-2026-12-19/work/runs/01a28de5-9eaa-7024-89a7-f24c3bde8d1e/world_app.jsonl`), and the expected handling is still unknown.",
     "In the coded molds (Larkspur, contract-check shop app) a requirement with `default: true` keeps a `source` "
     "naming the question that was asked about it, whose answer did not settle it (e.g. `molds/"
@@ -456,6 +486,26 @@ def claims(root, led, gates):
          "`rehearsals/larkspur-attempt3-2026-12-19/work/regate/*.json`. Gate records written before Larkspur attempt 4 "
          "(run 01a28e8d, 2026-12-19 afternoon) do not carry the per-check lines; `runs/gate/larkspur-pantry-app-346f49924c-v1.json` and its attempts do |",
          f"| Planted bugs are caught: {caught}/{planted} across all gate runs. | `runs/gate/*.json` (`mutants`) |",
+         "| A gate that passes while its checks catch fewer than 75% of the planted bugs gets more checks before the "
+         "push: the examiner (Opus, routing stage `strengthen`) sees each surviving bug and the code around it and "
+         "writes checks from the requirements; only checks the released app passes are added, and a release still "
+         "below the bar is marked `weak_checks` with its issue left open. Not yet used in a graded run: replayed "
+         "once on Larkspur attempt 5's released v1, it raised the planted bugs caught from 4/12 to 7/12 "
+         "($0.4893, 177 s) and named 3 survivors it judged unobservable, with reasons. | `harness/factory.py` "
+         "(`_strengthen`), `harness/agent_gate.py` (`survivors`), `harness/examiner.py` (`write_checks(survivors=)`), "
+         "`tools/strengthen_check.py` (20/20, stubbed examiner), `rehearsals/larkspur-attempt5-2026-12-19/strengthen/` "
+         "(ledger row, gate records, the 44 checks) |",
+         "| Before anything is built, every requirement marked stated is checked against what it cites, and the "
+         "mold is saved to `molds/` at that moment. A missing or empty cited answer, an answer from another "
+         "person, or a policy number no answer, page or sample states makes it a default, with the reason. Added "
+         "after attempt 5. Run on that run's v1 mold, it finds nothing new: the one number it raised, 299.99, "
+         "is a one-cent boundary example and is now allowed. | `harness/discover.py` "
+         "(`audit_sources`), `harness/factory.py` (`_save_mold`, the `analyse` ledger outcome), "
+         "`tools/discovery_audit_check.py` (11/11) |",
+         "| How each request ended is in RESULTS.md (\"How each request ended\"), from `deliveries/`: in attempt 5 "
+         "(run 01a28f5c), 343 request ids, 339 handled. 49 got the change-over hold answer, and v2 answered all 49 "
+         "later. 4 were still waiting on a person's approval (Aoife or Tomás) when the run closed. | "
+         "`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`, `tools/report.py` |",
          "| Every stage run is in the ledger with harness, model, tokens, cost and time, except the world calls that "
          "report a release (`mark_build_complete`, no row in any run so far) and one successful change report "
          "(run 01a28de5); see Gaps. | `ledger/*.jsonl`, RESULTS.md |",
@@ -473,7 +523,11 @@ def claims(root, led, gates):
          "| Every release commit names its issue and its run, and matches a ledger `deploy` row. | RELEASES.md and "
          "`ledger/*.jsonl` (`commit`); the commits themselves are in each product's repository "
          "(`https://github.com/binfeshaye-pixel/<client>`, not in this one: `closes #n`, `run:`; coded builds also "
-         "`ledger:` with the stage id, template builds `order:`), and each release's mold is in `molds/` |",
+         "`ledger:` with the stage id, template builds `order:`), and each release's mold is in `molds/`. The "
+         "Friday product of record is attempt 5's (run 01a28f5c): the GitHub App created "
+         "`verified-delivery-products/larkspur-pantry-app` (branch `larkspur-pantry-app-afa6c032be`), and its "
+         "commits dffc6a9 (v1, issue #5) and 16a5a3d (v2, issue #6) match the `deploy` rows of "
+         "`ledger/larkspur-pantry-app-afa6c032be.jsonl` |",
          f"| Coded builds were made by a registered coding harness ({len(coded)} ledger rows). | `ledger/*.jsonl` "
          "stages implement/change/repair |",
          "", "## Gaps", ""]

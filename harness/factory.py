@@ -945,6 +945,78 @@ class Factory:
                             version=version, checks_file=os.path.relpath(path, self.root))
         return doc
 
+    def _save_mold(self, pid, version, mold):
+        """The mold as it was when the build started, in the harness's own records (molds/<product>/mold-v<n>.json),
+        so what was stated and what was a default is on file before anything is released."""
+        d = os.path.join(self.root, "molds", pid)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, f"mold-v{version}.json"), "w", encoding="utf-8") as f:
+            json.dump({**mold, "saved": {"at": _now(), "before": "build", "version": version}}, f, indent=1,
+                      default=str)
+
+    def _strengthen(self, o, pid, version, mold, checks_doc, snap, verdict, commit, kind):
+        """A gate that passes while most planted bugs survive says little (Larkspur attempt 5: 40/40 with 4/12 caught).
+        Below HARNESS_MUTANT_MIN (default 0.75) the examiner, shown the surviving bugs and the code around them,
+        writes extra checks from the requirements; a new check is kept only if the released app passes it (one that
+        fails is recorded, not used: the app was already gated, and the check may be wrong). The planted bugs are
+        then run again with the larger set. Still below the bar: the release goes ahead, marked `weak_checks`, and
+        the order's issue stays open. Change orders are strengthened too unless HARNESS_STRENGTHEN_CHANGES=0 (it
+        delays the switch by one examiner call)."""
+        bar = float(os.environ.get("HARNESS_MUTANT_MIN", "0.75"))
+        score = agent_gate.mutant_score(verdict)
+        if score is None or score >= bar or os.environ.get("HARNESS_STRENGTHEN", "1") == "0" or \
+                (kind == "change" and os.environ.get("HARNESS_STRENGTHEN_CHANGES", "1") == "0"):
+            return verdict
+        oid, run = o["order_id"], o.get("run_id")
+        self._set(oid, state="testing", stage="strengthen",
+                  note=f"checks caught {verdict['mutants_caught']}/{verdict['mutants_total']} planted bugs; "
+                       f"examiner writing checks for the rest")
+        t0 = _now()
+        surv = agent_gate.survivors(verdict, snap)
+        backend = agents.model_for("strengthen", o.get("model_gateway"))
+        added, failing, unobservable, usages, err = [], [], [], [], None
+        try:
+            more, usages = examiner.write_checks(mold, backend, max_checks=len(surv) + 2, old_checks=checks_doc,
+                                                 survivors=surv)
+            unobservable = more.get("unobservable") or []
+            kinds = {**(checks_doc.get("tool_kinds") or {}), **(more.get("tool_kinds") or {})}
+            mod = agent_gate.load_app(snap, f"strengthen_{_slug(pid).replace('-', '_')}_{version.replace('.', '_')}")
+            for c in more["checks"]:
+                c["id"] = f"v{version}-mut-{c['id']}"
+                r = agent_gate.run_check(mod, c, kinds)
+                if r.get("passed"):
+                    added.append(c)
+                else:
+                    failing.append({"id": c["id"], "title": c.get("title"),
+                                    "problems": (r.get("problems") or [r.get("invalid")])[:3]})
+        except Exception as e:  # noqa: BLE001 - strengthening never blocks a release that passed its gate
+            err = f"{type(e).__name__}: {e}"[:300]
+        before = (verdict["mutants_caught"], verdict["mutants_total"])
+        if added:
+            checks_doc["checks"] = checks_doc["checks"] + added
+            checks_doc["tool_kinds"] = kinds
+            path = examiner.save(self.root, self._base(pid), version, checks_doc)
+            self.store.put("checks_path", pid, path)
+            v = agent_gate.run_gate(snap, checks_doc, n_mutants=int(os.environ.get("HARNESS_MUTANTS", "12")))
+            if v["passed"]:
+                keep = {k: verdict[k] for k in ("attempt", "arbiter", "set_aside", "released_with_omissions",
+                                                "omission_symptoms") if k in verdict}
+                verdict = {**v, **keep}
+        verdict["strengthened"] = {"before": list(before), "after": [verdict["mutants_caught"],
+                                   verdict["mutants_total"]], "added": [c["id"] for c in added],
+                                   "failing_new_checks": failing, "unobservable": unobservable, "error": err}
+        if (agent_gate.mutant_score(verdict) or 0) < bar:
+            verdict["weak_checks"] = {"bar": bar}
+        self._agent_gate_record(pid, version, "strengthen", commit, verdict, checks_doc)
+        self._ledger_usages(pid, oid, run, "strengthen", usages, t0,
+                            f"planted bugs {before[0]}/{before[1]} -> {verdict['mutants_caught']}/"
+                            f"{verdict['mutants_total']}; {len(added)} checks added, {len(failing)} new checks "
+                            f"failed on the released app (not used), {len(unobservable)} bugs judged unobservable"
+                            + (f"; error {err}" if err else "") + ("; below the bar, released as weak_checks"
+                                                                   if verdict.get("weak_checks") else ""),
+                            commit=commit, version=version)
+        return verdict
+
     def _ruled_wrong(self, pid):
         """Ids of checks the arbiter ruled `check_wrong` in any released version of this product."""
         out = set()
@@ -1181,6 +1253,7 @@ class Factory:
                     "the symptom.\n\n```json\n" + agents.clip(json.dumps(report, indent=1, default=str), 30000, "repair failure report") + "\n```\n")
             title = title_r
         shutil.rmtree(keep_dir, ignore_errors=True)
+        verdict = self._strengthen(o, pid, version, mold, checks_doc, snap, verdict, commit, kind)
         pushed = self._push(pid, repo, tag=f"{pid}-v{version}")   # only a commit that passed its gate reaches the remote
         # deploy
         self._set(oid, state="deploying", stage="deploy", note=f"starting version {version}")
@@ -1214,7 +1287,9 @@ class Factory:
             f"Released with known omissions {verdict['released_with_omissions']}." if
             verdict.get("released_with_omissions") else "",
             f"Requirements not tested by the gate: {verdict['requirements_unjudged']}." if
-            verdict.get("requirements_unjudged") else "") if x)
+            verdict.get("requirements_unjudged") else "",
+            f"The checks catch only {verdict['mutants_caught']}/{verdict['mutants_total']} planted bugs, below the "
+            f"release bar of {verdict['weak_checks']['bar']:.0%}." if verdict.get("weak_checks") else "") if x)
         self._gh_release_issue(pid, oid, version, commit, run, fallback=fallback or None)
         return release
 
@@ -1252,9 +1327,12 @@ class Factory:
         backend = agents.model_for("analyse", o.get("model_gateway"))
         mold, usages, qa = discover.run(fw, o, pid, conv, self.log, backend, tools)
         self.store.put("mold", pid, mold)
+        self._save_mold(pid, "1", mold)
         self._ledger_usages(pid, oid, run, "analyse", usages, t0,
                             f"{len(qa)} questions, {len(mold['requirements'])} requirements "
-                            f"({sum(1 for r in mold['requirements'] if r.get('default'))} defaults)")
+                            f"({sum(1 for r in mold['requirements'] if r.get('default'))} defaults, "
+                            f"{len((mold.get('source_audit') or {}).get('made_default') or [])} of them by the source "
+                            f"audit before the build)")
         version = "1"
         checks = self._write_checks(o, mold, version)
         body = (f"Build the first version of the {mold.get('app_kind')} described in SPEC.md.\n\n"
@@ -1312,6 +1390,7 @@ class Factory:
         cur = self.live[pid]
         version = str(int(float(cur.split(".")[0])) + 1)
         self.store.put("mold", pid, mold)
+        self._save_mold(pid, version, mold)
         self._ledger_usages(pid, oid, run, "analyse", usages, t0, f"changed requirements {changed}; "
                             f"{len(clar)} clarifications"
                             + (f"; applied with unconfirmed: {unconfirmed}" if unconfirmed else ""),

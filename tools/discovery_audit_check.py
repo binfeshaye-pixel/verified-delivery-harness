@@ -1,0 +1,91 @@
+"""Offline checks for the source audit run before the build (discover.audit_sources) and the mold saved then
+(factory._save_mold). No model, no world.
+
+Run: python tools/discovery_audit_check.py   (exit 0 = all pass)
+"""
+import copy
+import glob
+import json
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "tools"))
+from harness import discover  # noqa: E402
+from strengthen_replay import Replay  # noqa: E402
+
+QA = [{"n": 1, "persona_id": "aoife", "answer": "Refunds of EUR 300.00 or more need my approval in #accounts."},
+      {"n": 2, "persona_id": "declan", "answer": "Boxes close Sunday 18:00."},
+      {"n": 3, "persona_id": "roisin", "answer": ""}]
+
+
+def req(i, text, src, params=None, default=False):
+    return {"id": i, "text": text, "params": params or {}, "source": src, "default": default}
+
+
+def main():
+    results = []
+
+    def check(name, ok, detail=""):
+        ok = bool(ok)
+        results.append(ok)
+        print(("PASS " if ok else "FAIL ") + name + (f"  ({detail})" if detail and not ok else ""))
+
+    reqs = [req("R1", "Refunds of 300.00 or more need Aoife (e.g. 299.99 needs none).", {"persona_id": "aoife",
+                                                                                          "question": 1},
+                {"threshold_minor": 30000}),
+            req("R2", "Refunds above 15.00 need Tomas.", {"persona_id": "aoife", "question": 1}),
+            req("R3", "Cutoff Sunday 18:00.", {"persona_id": "declan", "question": 2}),
+            req("R4", "Sign replies.", {"persona_id": "roisin", "question": 3}),
+            req("R5", "Hand off.", {"persona_id": "tomas", "question": 9}),
+            req("R6", "Refund window 7 days.", {"page": "changes"}),
+            req("R7", "Hold at 40.", {"persona_id": "aoife", "question": 1}, default=True),
+            req("R8", "Cutoff by Declan.", {"persona_id": "aoife", "question": 2})]
+    notes = discover.audit_sources(reqs, QA, samples={"policy_get": {"result": "contact us within 7 days"}},
+                                   request_text="")
+    by = {r["id"]: r for r in reqs}
+    check("a stated number (300.00, 30000 minor) and its one-cent boundary example stay stated",
+          not by["R1"]["default"], by["R1"].get("audit"))
+    check("a number nobody stated (15.00) makes it a default, with the number named",
+          by["R2"]["default"] and by["R2"]["unstated_numbers"] == ["15.00"] and "15.00" in by["R2"]["reason"],
+          str(by["R2"]))
+    check("clock times are not policy numbers", not by["R3"]["default"], by["R3"].get("audit"))
+    check("a cited answer that was empty makes it a default", by["R4"]["default"] and "no answer" in by["R4"]["audit"])
+    check("a cited question never asked makes it a default", by["R5"]["default"] and "never asked" in by["R5"]["audit"])
+    check("a policy-page number found in the sample records stays stated", not by["R6"]["default"])
+    check("an existing default is left as it is", by["R7"].get("audit") is None)
+    check("a citation naming the wrong person makes it a default",
+          by["R8"]["default"] and "declan was asked it" in by["R8"]["audit"], by["R8"].get("audit"))
+    check("one note per changed requirement", len(notes) == 4, str(notes))
+
+    # the real attempt-5 mold: what the audit would have said before its build
+    pid = "larkspur-pantry-app-afa6c032be"
+    p = os.path.join(HERE, "molds", pid, "mold-v1.json")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            m = json.load(f)
+        qa = []
+        for fn in glob.glob(os.path.join(HERE, "conversations", pid, "*.jsonl")):
+            with open(fn, encoding="utf-8") as f:
+                qa += [d for d in map(json.loads, f) if "n" in d]
+        rs = copy.deepcopy(m["requirements"])
+        n = discover.audit_sources(rs, qa, m.get("samples"), m.get("view_excerpt"), m.get("request"))
+        check("attempt 5's v1 mold: every stated requirement matches its source (no new defaults)", n == [], str(n))
+
+    # the mold is on file before the build
+    root = tempfile.mkdtemp()
+    f = Replay(root)
+    f._save_mold("shop-abc", "1", {"requirements": [{"id": "R1", "default": True}]})
+    with open(os.path.join(root, "molds", "shop-abc", "mold-v1.json"), encoding="utf-8") as fh:
+        saved = json.load(fh)
+    check("_save_mold writes molds/<product>/mold-v<n>.json stamped 'before build'",
+          saved["saved"]["before"] == "build" and saved["requirements"][0]["default"] is True)
+
+    print(f"\n{sum(results)}/{len(results)} passed")
+    return 0 if all(results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
