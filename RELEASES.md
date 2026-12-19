@@ -26,3 +26,16 @@ Written by the harness at each release.
 | halden-trail-refund-desk-ee78c100b3 | 2 | 71f2a23d4a95596e61e4ddee53190d3cbdf47b57 | 2026-12-16 11:58:12 | 01a27eac-cb7f-77ae-9e1c-4c1f95ee78c1 | halden-change-1 |
 | contract-check-shop-app-e2ebf1e390 | 1 | 4aa5546a7c795767251f12680b184c3837d5f57f | 2026-12-16 13:07:23 | 01a27eea-49fc-769f-b706-9f11c0e2ebf1 | check-order-1 |
 | contract-check-shop-app-2bf9543833 | 1 | 0965f5da3cc0d48ae20fbd7fc029e2b3f172e244 | 2026-12-16 13:26:29 | 01a27efd-9747-707b-a38a-1585e72bf954 | check-order-1 |
+| larkspur-pantry-app-f262e1934a | 1 | 23f563131684f89b718c27aef135bb13d8279fad | 2026-12-18 17:41:02 | 01a28a24-1ca2-762c-846c-3b950df262e1 | larkspur-order-1 |
+| larkspur-pantry-app-f262e1934a | 2 | 448344ddc78af74bb338b4aad93321504fe72ae3 | 2026-12-18 18:20:09 | 01a28a24-1ca2-762c-846c-3b950df262e1 | larkspur-change-1 |
+| larkspur-pantry-app-de8d1e9868 | 1 | 3c9c874604cc7e1c3699eeec0aa85f1f827dde06 | 2026-12-19 11:08:16 | 01a28de5-9eaa-7024-89a7-f24c3bde8d1e | larkspur-order-1 |
+| larkspur-pantry-app-de8d1e9868 | 2 | b07fd1514e9bdc2ca8ad30f33635eee027cc4202 | 2026-12-19 11:42:40 | 01a28de5-9eaa-7024-89a7-f24c3bde8d1e | larkspur-change-1 |
+
+Where the commits are: each product's repository is `https://github.com/binfeshaye-pixel/<client>` (the product
+id without its run suffix), pushed by the harness as `delivery-harness[bot]`. Halden Trail:
+`halden-trail-refund-desk`; the contract checks: `contract-check-shop-refund-desk`, `contract-check-shop-app`;
+Friday's client: `larkspur-pantry-app`. Larkspur run 01a28a24 (2026-12-18) is on `main`; run 01a28de5
+(2026-12-19) started a new history, so the harness pushed it to the branch `larkspur-pantry-app` instead of
+overwriting `main` (`harness/factory.py`, `_push`). The Larkspur rows were copied from each run's own
+RELEASES.md (`rehearsals/larkspur-attempt2-2026-12-18/work/`, `rehearsals/larkspur-attempt3-2026-12-19/work/`),
+written by the harness in the container.

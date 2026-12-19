@@ -156,6 +156,59 @@ def results(root):
     return "\n".join(L) + "\n", led, gates
 
 
+# What the Friday (Larkspur Pantry) runs showed that the records alone do not explain. Written by hand from the
+# files each one cites; checked against them on 2026-12-19.
+FRIDAY_GAPS = [
+    "Two record files are not from graded runs: `deliveries/run.jsonl` and `ledger/"
+    "check-client-name-refund-desk-krunidc5a5.jsonl` come from Sim Hours' synthetic Check contract button (run id "
+    "`run`, no world), acknowledged with no version serving them. `deliveries/01a27dd8-0e22-77fa-9dd2-341fbc56b54c."
+    "jsonl` line 2 is the tail of a line two threads overwrote at once (the contract check of 2026-12-16; fixed "
+    "the same day with one lock around record appends, `rehearsals/simhours-contract-check-2026-12-16/README.md`); "
+    "the report skips it; that run's 3 request ids are all on its other lines.",
+    "Issues are files, not GitHub issues: each build, change order and gate failure is written by the harness as "
+    "`issues/NNN.md` in the product repository and committed with the code (`harness/factory.py`, "
+    "`build_version`; `harness/builder.py`, `new_issue`); every commit names it (`closes #n`, `run:`). Nothing is "
+    "opened in the GitHub issue tracker, so on GitHub `#n` links to nothing; read `issues/` in the repository.",
+    "Larkspur run 01a28a24 (2026-12-18) had hand-made interventions; run 01a28de5 (2026-12-19) had none. "
+    "(1) Commit `4c342bb` on `main` of `larkspur-pantry-app` (17:53 UTC, \"v1 hotfix: read the customer text from "
+    "the helpdesk response...\") was written by hand during the run, not by a coding harness, and committed with "
+    "the harness's git identity; it matches no ledger entry and is not in RELEASES.md. The running v1 was patched "
+    "to it and the harness restarted, so the deliveries `deliveries/01a28a24-1ca2-762c-846c-3b950df262e1.jsonl` "
+    "attributes to version 1 after 17:54 UTC ran 4c342bb, not the released 23f5631, and the change order (v2, "
+    "448344d) was built on top of it (`rehearsals/larkspur-attempt2-2026-12-18/README.md`). (2) After that restart "
+    "the harness could not hand the product folder to the `builder` group and started with isolation off "
+    "(`rehearsals/larkspur-attempt2-2026-12-18/container.log`, line 43), so the change and its repair (2 of the 6 "
+    "coded sessions, ledger `isolation: off`) ran as the harness's own user and could have read the checks; the "
+    "canary scan of their transcripts found none. Fixed in 3be02a4 (`harness/osuser.py`); every coded session of "
+    "run 01a28de5 ran as `builder`. (3) Between 18:28 and 18:42 UTC `report_change_live` was called 13 times by "
+    "hand while the harness's own report failed in the Sim Hours outage (`rehearsals/larkspur-attempt2-2026-12-18/"
+    "logs_2026-12-18_1750-1845_UTC.txt`); the harness now retries that report for up to 2 hours.",
+    "Larkspur run 01a28de5 (2026-12-19), during Sim Hours' slow stretch: the world answered 26 ticket reads with "
+    "a JSON-RPC error `{\"code\": 0, \"message\": \"\"}` and the world client raised it without retrying, so "
+    "the app answered `rejected` (\"ticket not found\") for 26 tickets, plus 1 after a connection error, and "
+    "handed 8 refunds to a person after `payments_refund` gave up (`deliveries/"
+    "01a28de5-9eaa-7024-89a7-f24c3bde8d1e.jsonl`). After the run (2f3f5ab) the client retries server-level "
+    "errors and a give-up reads as an outage, so the delivery is re-sent later; no graded run has used it yet.",
+    "Larkspur run 01a28de5: 122 of 263 deliveries were skip, pause, cancel or swap tickets handed to a person "
+    "because neither the ticket nor its order carries a `subscription_id` and no world tool finds a subscription "
+    "by customer (`work/runs/01a28de5-9eaa-7024-89a7-f24c3bde8d1e/world_tools.json` in "
+    "`rehearsals/larkspur-attempt3-2026-12-19/`). The app neither guesses an id nor asks the customer for it. "
+    "Whether the client wanted another route is not known (Ask Swan could not answer on 2026-12-19).",
+    "Larkspur run 01a28de5: during the Sim Hours slow stretch several of Roisin's and Tomas's answers were "
+    "unrelated small talk (\"At 09:00: Sunday evenings bring the most tickets...\"; `conversations/"
+    "larkspur-pantry-app-de8d1e9868/larkspur-order-1.jsonl`), so the rules they own came from the policy pages and "
+    "the other people; the mold marks those values as defaults where no person stated them.",
+    "Each Larkspur run used a fresh product id but the same client repository and `examiner/larkspur-pantry-app/`: "
+    "that folder holds the last run's checks (01a28de5); the earlier runs' checks are kept with their runs in "
+    "`rehearsals/larkspur-attempt1-2026-12-18/work/examiner/` and `rehearsals/larkspur-attempt2-2026-12-18/work/"
+    "examiner/`, and every gate record is under `runs/gate/` (one file per product id). Run 01a28987 (2026-12-18 "
+    "14:21 UTC) never released: Sim Hours answered its `tools/list` with a 502, the order was planned with no "
+    "service list, and the gate refused version 1 after three repairs (26/34 checks); it has a ledger, a "
+    "conversation and gate records but no row in RELEASES.md and no deliveries file "
+    "(`rehearsals/larkspur-attempt1-2026-12-18/README.md`).",
+]
+
+
 def claims(root, led, gates):
     ex = sorted(glob.glob(os.path.join(root, "examiner", "*", "checks-v*.json")))
     cov_lines, uncovered = [], []
@@ -429,10 +482,11 @@ def claims(root, led, gates):
                         f"harness releases such a version rather than leave the client with no app; it never "
                         f"releases one that gets money wrong (a wrong amount or a missed refund, charge or credit), calls a forbidden tool or answers with a wrong "
                         f"status (`harness/agent_gate.py`, `omissions_only`).")
-    survived = sorted({m for _, g in gates for m, hit in (g.get("mutants") or {}).items() if not hit})
+    survived = sorted({f"{n} {m}" for n, g in gates for m, hit in (g.get("mutants") or {}).items() if not hit})
     if survived:
-        gaps.append(f"Planted bugs no check caught ({len(survived)}): " + "; ".join(survived[:12]) +
+        gaps.append(f"Planted bugs no check caught ({len(survived)}, by gate record): " + "; ".join(survived) +
                     ". Each is a behaviour the checks do not pin down.")
+    gaps += FRIDAY_GAPS
     gaps.append("Versions run as modules inside one process (blue-green by a live pointer, old version kept loaded), "
                 "not as separate processes: a crash of the process stops every version (`harness/factory.py`, "
                 "`deploy_version`, `_version_for`).")

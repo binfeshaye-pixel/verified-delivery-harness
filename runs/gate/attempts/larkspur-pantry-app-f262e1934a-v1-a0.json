@@ -1,0 +1,102 @@
+{
+ "product": "larkspur-pantry-app-f262e1934a",
+ "version": "1",
+ "attempt": 0,
+ "commit": "e651b71ac5121033b252caad3cc376cc57715f62",
+ "passed": false,
+ "passed_count": 22,
+ "total": 40,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.16,
+ "failed_checks": {
+  "C01": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C02": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C03": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "payments_refund matching {'order_id': 'LP-1003', 'amount': 1900} happened in step(s) [1], before the approval decision in step 2"
+  ],
+  "C04": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C05": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C06": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C07": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the payments_issue_credit call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C09": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C10": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C11": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C17": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the orders_update_address call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C18": [
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "C19": [
+   "the orders_update_address call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C26": [
+   "the orders_update_address call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C27": [
+   "the orders_update_address call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "orders_update_address was called although the requirement does not allow it here"
+  ],
+  "C33": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C39": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C40": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "payments_issue_credit matching {'order_id': 'LP-1040', 'amount': 1850} happened in step(s) [1], before the approval decision in step 2"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

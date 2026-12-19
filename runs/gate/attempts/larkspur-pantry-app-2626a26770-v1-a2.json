@@ -1,0 +1,78 @@
+{
+ "product": "larkspur-pantry-app-2626a26770",
+ "version": "1",
+ "attempt": 2,
+ "commit": "5b022322efd8aa915dc686df277dc97f4cf521af",
+ "passed": false,
+ "passed_count": 18,
+ "total": 34,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.21,
+ "failed_checks": {
+  "v1-gap-C07": [
+   "the reply_to_customer call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C11": [
+   "the request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C12": [
+   "the refund_card call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C13": [
+   "the request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C14": [
+   "the request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C18": [
+   "the app changed state although the requirement says it should not act here"
+  ],
+  "v1-gap-C19": [
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app changed state although the requirement says it should not act here"
+  ],
+  "v1-gap-C22": [
+   "the refund_card call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C23": [
+   "the hold_ticket call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C24": [
+   "the app changed state although the requirement says it should not act here",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v1-gap-C25": [
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app changed state although the requirement says it should not act here"
+  ],
+  "v1-gap-C26": [
+   "the app changed state although the requirement says it should not act here"
+  ],
+  "v1-gap-C27": [
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C30": [
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v1-gap-C31": [
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app changed state although the requirement says it should not act here"
+  ],
+  "v1-gap-C32": [
+   "the post_message call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the app changed state although the requirement says it should not act here"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

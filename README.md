@@ -2,7 +2,7 @@
 
 A delivery harness that implements **Factory contract v1**. Sim Hours places an order at the front door. The harness asks the client's people questions, writes a mold, builds a product repository, gates each version on holdout checks and deploys it. It then serves live traffic, ships a change order while traffic keeps flowing, and reports the change live.
 
-Wednesday's product is the **Halden Trail refund desk**, which applies policy R1–R12 and the holiday change order.
+Wednesday's product is the **Halden Trail refund desk**, which applies policy R1–R12 and the holiday change order. Friday's client, **Larkspur Pantry** (a meal-box help desk), was unknown beforehand: the coding-harness track discovered it, built it with Claude Code and shipped its change order (see "Run it for Friday" below).
 
 Pure Python standard library (3.10+), with no dependencies.
 
@@ -28,6 +28,30 @@ Pushing releases to GitHub: `.\start.ps1 -Builder auto -Secret <whsec> -GitRemot
 
 - `HARNESS_TICKET_LLM=on` also lets a model read tickets. It uses the order's `model_gateway`, or `ANTHROPIC_API_KEY`/`OPENAI_API_KEY`. Even then the model only fills what the rules left unknown, and it can only add a hand-off or the safety flags. Two readings can pay more. It can turn a change of mind into a defect, which is replacement-first, but if the replacement is declined or out of stock refunds the shipping fee and waives the label fee (R3/R5). It can also read a defect message as declining the replacement (`declines_replacement`), which skips the replacement and pays that same refund at once.
 - A model, when available, also helps parse the change order (it only fills fields the rules missed).
+
+## Run it for Friday (Docker, the way the Larkspur runs were served)
+
+The Friday runs used the Linux image, so every coding session runs as the separate `builder` user (isolation on).
+Model calls use a Claude Code login token (the order's `model_gateway` is ignored, see `HARNESS_ORDER_GATEWAY`);
+releases are pushed to one GitHub repository per client under the harness's bot account.
+
+```bash
+docker build --platform linux/amd64 -t verified-delivery-harness .
+# secrets come from the shell environment (never on the command line): the whsec_ endpoint secret,
+# `claude setup-token`'s token and the bot account's GitHub token
+export SIMHOURS_SECRET=... CLAUDE_CODE_OAUTH_TOKEN=... HARNESS_GITHUB_TOKEN=...
+docker run -d --name friday-harness -p 48731:8080 -e SIMHOURS_SECRET -e CLAUDE_CODE_OAUTH_TOKEN \
+  -e HARNESS_GITHUB_TOKEN -e PRODUCT_GIT_REMOTE_BASE=https://github.com/<bot-account> \
+  -e SIMHOURS_WORKDIR=/tmp/work verified-delivery-harness
+cloudflared tunnel --url http://127.0.0.1:48731      # then set the endpoint URL in Sim Hours to <tunnel>/mcp
+```
+
+Check before a graded run: the startup log line `listening` shows `"isolation": {"on": true}`; a signed `describe`
+answers 200 and an unsigned one 401. After the run, copy the records out (`docker cp friday-harness:/tmp/work
+<dir>`), drop `work/data` (world tokens, webhook secrets) and `work/products`, and merge `ledger/`,
+`conversations/`, `deliveries/`, `runs/gate/` and `runs/<run>/builder/` into the repository root, append the run's
+RELEASES.md rows, then `python tools/report.py`. Each graded Larkspur run is kept whole under
+`rehearsals/larkspur-attempt*/` (README, container log, records).
 
 ## Rehearse locally (no Sim Hours needed)
 
@@ -137,8 +161,8 @@ Useful settings:
 | `testkit/fake_world2.py`, `tools/mock_client2.py` | Second rehearsal client (Pine Valley Bike Rentals) |
 | `tools/report.py` | Writes RESULTS.md and CLAIMS.md from the records |
 | `products/<id>/` | Product repo made by the harness: mold, policy, code, issues, one commit per release (`closes #n`, run id) |
-| `ledger/`, `conversations/`, `deliveries/`, `RELEASES.md` | Records the Friday code submission asks for, written automatically at the repository root (or `HARNESS_ROOT`) by a real run; `python tools/report.py` then writes RESULTS.md and CLAIMS.md beside them. The Sim Hours runs so far are free Factory contract checks (see `rehearsals/simhours-contract-check-2026-12-16/`); the graded Halden run's records will land here, and until then the copies are the rehearsals' under `rehearsals/` |
+| `ledger/`, `conversations/`, `deliveries/`, `RELEASES.md` | Records the Final 3 submission asks for, written by the harness at its root (or `SIMHOURS_WORKDIR` in the image). They hold the Sim Hours contract checks and the graded Halden Trail runs (2026-12-16, written here directly) and the graded Larkspur Pantry runs (2026-12-18/19, copied from the container as above); `python tools/report.py` writes RESULTS.md and CLAIMS.md from them |
 
 ## Credits
 
-All code here was written for this assignment (with an AI coding assistant). No third-party code is used. The MCP wire format follows the public MCP specification, and HMAC uses Python's `hmac` (RFC 2104).
+All code here was written for this assignment (with an AI coding assistant); every file under `harness/`, `product_template/`, `checks/`, `testkit/` and `tools/` is our own. No third-party code is copied in. The image installs two third-party coding harnesses as tools, not as code in this repository: Claude Code (`@anthropic-ai/claude-code`) and Codex (`@openai/codex`); the apps in the product repositories are written by them inside the harness. The MCP wire format follows the public MCP specification, and HMAC uses Python's `hmac` (RFC 2104).
