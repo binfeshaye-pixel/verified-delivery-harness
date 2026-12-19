@@ -10,8 +10,8 @@
 - GitHub App: repository `verified-delivery-products/larkspur-pantry-app` (branch `larkspur-pantry-app-afa6c032be`,
   tags `-v1`, `-v2`), issues #5 (order) and #6 (change) opened when planned and closed with the commit
   (`container.log`, events `github_issue_opened`, `github_issue_closed`, `git_tag_pushed`).
-- Sim Hours was degraded 17:59-18:12 UTC (tutors' notice) and again briefly ~18:43-18:47; the harness waited and
+- Sim Hours had world errors at 18:06 and 18:08 and again 18:33-18:47 (113 world calls with an error in `work/runs/01a28f5c-5350-7451-989d-64d91aafa6c0/world_app.jsonl`; the tutors' notice of a degraded window 17:59-18:12 was not saved); the harness waited and
   re-sent deliveries (`world_outage_wait`, `delivery_retry`).
-- 411 deliveries: 341 handled, 70 deferred (`work/deliveries/`).
+- 411 delivery records: 341 `handled`, 70 `deferred` (`work/deliveries/`). Counted by request id (each id's last record), that is 343 request ids, 339 handled (RESULTS.md, CLAIMS.md).
 
 `work/data` (SQLite with world tokens and webhook secrets), `work/products` and `work/deployments` were not copied.
