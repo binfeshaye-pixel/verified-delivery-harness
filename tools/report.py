@@ -151,7 +151,12 @@ def results(root):
     for path, g in gates:
         n = len(g.get("arbiter") or [])
         key = (g.get("product"), str(g.get("version")))
-        if late.get(key, 0) <= n:
+        full_file = os.path.join(root, "runs", "gate", "attempts", f"{g.get('product')}-v{g.get('version')}-rulings.json")
+        if os.path.exists(full_file):         # every ruling in full (written since 2026-12-19)
+            with open(full_file, encoding="utf-8") as f:
+                n = max(n, int(json.load(f).get("count") or 0))
+            arb = f"{n} rulings (in full: `runs/gate/attempts/{os.path.basename(full_file)}`)"
+        elif late.get(key, 0) <= n:
             arb = f"{n} rulings"
         else:
             # the arbiter rules once on each check failing in this last verdict (harness/factory.py, `for r in
@@ -159,7 +164,7 @@ def results(root):
             # characters of their text, so only some rulings can be read
             full = int(g.get("total") or 0) - int(g.get("passed_count") or 0)
             arb = (f"{full} rulings, one per failing check, made after this record was written; the ledger's "
-                   f"`arbiter` row kept the text of only the first {late[key]} (800 characters), the rest is lost")
+                   f"`arbiter` row (800 characters) kept the first ruling in full and the start of the second, the rest is lost")
         L.append(f"| `{path}` | {g.get('passed')} | {g.get('passed_count')}/{g.get('total')} | "
                  f"{g.get('mutants_caught', 0)}/{g.get('mutants_total', 0)} | {arb} |")
     attempts = sorted(p for p in glob.glob(os.path.join(root, "runs", "gate", "attempts", "*.json"))
@@ -216,7 +221,7 @@ FRIDAY_GAPS = [
     "order states (\"no approval was needed below €300 before\"): de8d1e9868 v2 REQ-11 keeps v1's €30 approval "
     "limit for spoiled-item and other refunds with v1's reason, and f262e1934a v2 REQ-12 calls the threshold "
     "unknown although Aoife's clarification quoted the €300; so refunds between €30 and €300 other than missing "
-    "items went to approval against the client's stated old rule (`molds/README.md`, both `mold-v2.corrections.json`).",
+    "items would go to approval against the client's stated old rule (`molds/README.md`, both `mold-v2.corrections.json`).",
     "A change order's clarification that nobody answered was not recorded as unconfirmed: in both Larkspur v2 "
     "molds every clarification has `answer: null` but `changes[].unconfirmed` is `[]` (the second reading was told "
     "to return `unclear: []`), so Declan's and Aoife's open questions were decided silently (rows above). Fixed "
@@ -233,7 +238,10 @@ FRIDAY_GAPS = [
     "Support\" as \"the client's name\": both were hard-coded from the Halden brief, and neither was said in "
     "those conversations (the client is \"Contract check shop\", whose only person is Sam). "
     "`molds/contract-check-shop-refund-desk-8adac8b692/mold-v1.json` also lists Halden's people, the template's "
-    "fallback when the world view named nobody. Fixed for new molds in `harness/discovery.py` (`_success`, the "
+    "fallback when the world view named nobody; its conversation (`conversations/contract-check-shop-refund-desk-"
+    "8adac8b692/check-order-1.jsonl`) asked 12 questions and got no answer, so every rule value in it is a "
+    "`default: true` taken from the template's worked example, and its `policy` and `what_it_does` are the "
+    "template's, not anything the client said. Fixed for new molds in `harness/discovery.py` (`_success`, the "
     "signature default); the saved molds keep the old values (`molds/README.md`).",
     "In run 01a28a24 the change hold outlasted the switch: v2 went live at 18:20:09 (ledger `deploy`), but the code "
     "then released held tickets only when the change order finished, after `report_change_live` had failed "
@@ -257,9 +265,10 @@ FRIDAY_GAPS = [
     "world log in `rehearsals/larkspur-attempt4-2026-12-19/work/runs/`.",
     "The arbiter's rulings on the two refused Larkspur builds are mostly lost: it ruled once on each failing check "
     "of the last verdict, 8 for 2626a26770 (26/34) and 5 for 346f49924c (35/40) (ledger `arbiter` rows: `calls` 8 "
-    "and 5), but the ledger keeps only the first 800 characters of the rulings, which hold the first 2 of each, and "
+    "and 5), but the ledger keeps only the first 800 characters of the rulings, which hold the first ruling in full "
+    "and the start of the second, and "
     "no ruling file was written when no earlier attempt could be re-gated; their stated verdicts and reasons for "
-    "the other 9 checks cannot be read. RESULTS.md's gate table gives the counts. Fixed afterwards: every ruling is "
+    "the other 9 checks, and the end of the second reason, cannot be read. RESULTS.md's gate table gives the counts. Fixed afterwards: every ruling is "
     "saved in full to `runs/gate/attempts/<product>-v<n>-rulings.json` (`harness/factory.py`).",
     "Larkspur run 01a28987's four version-1 commits (`ledger/larkspur-pantry-app-2626a26770.jsonl`: c12ed60392, "
     "bf3fefc043, 5b022322ef, b6a5628a6e) cannot be checked: the gate refused each, the harness pushes only a "
@@ -267,7 +276,13 @@ FRIDAY_GAPS = [
     "(`rehearsals/larkspur-attempt1-2026-12-18/README.md`).",
     "The one `report` ledger row (`ledger/larkspur-pantry-app-f262e1934a.jsonl`, run 01a28a24, 18:24:47) has "
     "`seconds: 0`, so the time spent trying to report the change is not in RESULTS.md's stage table; the row now "
-    "records it (`harness/factory.py`, `seconds=round(_now() - t_start, 1)`).",
+    "records it (`harness/factory.py`, `seconds=round(_now() - t_start, 1)`). A successful report wrote no ledger "
+    "row at all: run 01a28de5's `report_change_live` succeeded in 738 ms (the world call's own time, "
+    "`rehearsals/larkspur-attempt3-2026-12-19/work/runs/01a28de5-9eaa-7024-89a7-f24c3bde8d1e/world_factory.jsonl` "
+    "line 66) and is not in the ledger. Fixed afterwards: a success is written as a `report` row with its time.",
+    "Check C24 (`examiner/larkspur-pantry-app/checks-v2.json`, REQ-09) is titled \"outside the window: hand to a "
+    "human, no money\" but asserts only that the ticket is left `open` or `pending` and that no refund is made; "
+    "it does not check that anyone is told, so an app that silently leaves a late claim open passes it.",
     "Run 01a28a24 (Larkspur, 2026-12-18) ended with 277 of its 307 request ids still `deferred` "
     "(`deliveries/01a28a24-1ca2-762c-846c-3b950df262e1.jsonl`, last record per id): 206 answered \"still "
     "working; will finish in the background\" were never finished, because the app held one lock for the whole "
@@ -383,7 +398,10 @@ def claims(root, led, gates):
     else:
         iso_txt = (f"OS-user isolation was off for {len(iso_off)} of {len(coded)} coded sessions in this record "
                    "(ledger column `isolation` off or missing): those sessions ran as the harness's own user and "
-                   "could have read the checks; the deny rules and the canary scan are what stood between them.")
+                   "could have read the checks; the deny rules and the canary scan are what stood between them. "
+                   "Their transcripts (`runs/*/builder/`) show no tool call naming `examiner/`, `runs/` or `ledger/` "
+                   "and no canary line (checked 2026-12-19); a coded build without the separate user is now refused "
+                   "(`harness/factory.py`, `_agent_build_gate_deploy`).")
     L = ["# Claims", "", "Each claim names the file that shows it. Generated by `tools/report.py`; gaps are listed "
          "at the end, not hidden.", "",
          "| claim | evidence |", "|---|---|",
@@ -410,8 +428,8 @@ def claims(root, led, gates):
          "`rehearsals/larkspur-attempt3-2026-12-19/work/regate/*.json`. Gate records written before Larkspur attempt 4 "
          "(run 01a28e8d, 2026-12-19 afternoon) do not carry the per-check lines; `runs/gate/larkspur-pantry-app-346f49924c-v1.json` and its attempts do |",
          f"| Planted bugs are caught: {caught}/{planted} across all gate runs. | `runs/gate/*.json` (`mutants`) |",
-         "| Every stage run is in the ledger with harness, model, tokens, cost and time. | `ledger/*.jsonl`, "
-         "RESULTS.md |",
+         "| Every stage run is in the ledger with harness, model, tokens, cost and time, except one successful "
+         "change report (run 01a28de5; see Gaps). | `ledger/*.jsonl`, RESULTS.md |",
          "| Every release commit names its issue and its run, and matches a ledger `deploy` row. | RELEASES.md and "
          "`ledger/*.jsonl` (`commit`); the commits themselves are in each product's repository "
          "(`https://github.com/binfeshaye-pixel/<client>`, not in this one: `closes #n`, `run:`; coded builds also "
@@ -624,7 +642,8 @@ def claims(root, led, gates):
     gaps.append("A coded change order that is still unclear after one round of asking (a number nobody stated, or a "
                 "question the people did not settle) is built anyway, gated on the new checks, and released; what "
                 "stayed unconfirmed is written to the ledger (`applied with unconfirmed`), the mold's `changes` and "
-                "`runs/harness.log.jsonl` (`change_unconfirmed`). Refusing it kept the old rules for every later "
+                "`runs/harness.log.jsonl` (`change_unconfirmed`), and since 2026-12-19 the release notes too (before that "
+                "the release notes left them out, a ledger row showed at most the first 3, and the mold kept at most 6). Refusing it kept the old rules for every later "
                 "delivery (`rehearsals/unseen-client-2026-12-17/`), so a guessed detail is the smaller risk, but it "
                 "can still be wrong money. Dates and clock times in a requirement are not checked as numbers "
                 "(`harness/discover.py`, `_policy_numbers`).")
@@ -753,6 +772,13 @@ def claims(root, led, gates):
                 "for the facts read and never skipping an approval.")
     L += [f"- {g}" for g in gaps]
     L += ["", "## Note to a client", "",
+          "**Bottom line.** The best graded Friday run (01a28de5) scored 67 in Sim Hours: 263 tickets, 122 handed to a "
+          "person because no subscription id could be found, 27 rejected after world errors, and new tickets held "
+          "up to 22 minutes while a change was built (Gaps). Two money risks the records show: the built rules send "
+          "spoiled-item refunds above €30 for approval although the change order says the old limit was €300, and change details that "
+          "nobody confirmed were built anyway (both in Gaps). Go live only on traffic where a person can take those "
+          "hand-offs, and confirm the open rules with your team first.",
+          "",
           "Before you rely on this harness, check five things yourself; none of them needs our word for it.",
           "",
           "1. **For a coded build, the checks were not written by the builder.** They live outside the product "

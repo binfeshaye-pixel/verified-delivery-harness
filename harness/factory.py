@@ -1189,6 +1189,9 @@ class Factory:
                                f"{verdict['requirements_unjudged']}" if verdict.get("requirements_unjudged") else "")
                             + (f"; released with known omissions {verdict['released_with_omissions']} (actions the "
                                f"app never attempts; none moves money)" if verdict.get("released_with_omissions")
+                               else "")
+                            + (f"; built with unconfirmed details: {unc}" if (unc := (
+                                (mold.get("changes") or [{}])[-1].get("unconfirmed") if kind == "change" else None))
                                else "") + _push_note(pushed)}
         release.update(self._release_links(pid))
         self._record_release(pid, version, commit, run, oid)
@@ -1288,7 +1291,7 @@ class Factory:
         self.store.put("mold", pid, mold)
         self._ledger_usages(pid, oid, run, "analyse", usages, t0, f"changed requirements {changed}; "
                             f"{len(clar)} clarifications"
-                            + (f"; applied with unconfirmed: {unconfirmed[:3]}" if unconfirmed else ""),
+                            + (f"; applied with unconfirmed: {unconfirmed}" if unconfirmed else ""),
                             version=version)
         old_path = self.store.get("checks_path", pid)
         old_doc = examiner.load(old_path) if old_path and os.path.exists(old_path) else None
@@ -1374,6 +1377,11 @@ class Factory:
             time.sleep(wait)
             try:
                 _check_ok(ctx["factory"].call("report_change_live", args), "report_change_live")
+                # a success is a stage too (run 01a28de5's success left no ledger row; only failures were written)
+                self.ledger(o.get("product_id"), order_id=o["order_id"], run_id=o.get("run_id"), stage="report",
+                            harness="factory", model="none", tokens_in=0, tokens_out=0, cost_usd=0,
+                            seconds=round(_now() - t_start, 1), version=release["version"],
+                            commit=release["commit_sha"], outcome="report_change_live ok")
                 return ""
             except Exception as e:  # noqa: BLE001 - any refusal is recorded below
                 err = e

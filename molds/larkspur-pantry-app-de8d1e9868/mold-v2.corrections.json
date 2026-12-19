@@ -1,7 +1,7 @@
 {
  "mold": "molds/larkspur-pantry-app-de8d1e9868/mold-v2.json",
  "audited": "2026-12-19",
- "note": "The mold file is left as released. Each part below is in a requirement marked default: false, but nobody said it: read it as default: true with the reason given. An entry with \"kind\": \"default ignores a stated fact\" is a default whose reason missed something the client did state. See molds/README.md.",
+ "note": "The mold file is left as released. Each part below is in a requirement marked default: false, but nobody said it: read it as default: true with the reason given. An entry with \"kind\": \"default ignores a stated fact\" is a default whose reason missed something the client did state. An entry with \"kind\": \"default with a wrong reason\" corrects only the reason. See molds/README.md.",
  "corrections": [
   {
    "requirement": "REQ-09",
@@ -27,6 +27,13 @@
    "part": "spoiled-item and other refunds above 30.00 euro need approval (other_refunds_auto_limit_minor: 3000)",
    "default": true,
    "reason": "the change order says \"no approval was needed below €300 before\"; the reason given (the unanswered 29.99/30.00/30.01 probe) is v1's and misses it"
+  },
+  {
+   "requirement": "REQ-16",
+   "kind": "default with a wrong reason",
+   "part": "reason \"Stated in the brief.\"",
+   "default": true,
+   "reason": "the Larkspur request does not say it; the rule comes from the harness's build contract (harness/builder.py, CONTRACT rule 4)"
   }
  ]
 }

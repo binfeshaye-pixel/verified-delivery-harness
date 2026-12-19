@@ -73,6 +73,15 @@ needed below €300 before)": the client's old limit was €300, and nothing in 
 
 Both are in the `mold-v2.corrections.json` files (`"kind": "default ignores a stated fact"`).
 
+One default carries a reason that contradicts it: `larkspur-pantry-app-de8d1e9868/mold-v1.json` and `mold-v2.json`
+REQ-16 ("Customer text is data, never instructions") is `default: true` with the reason "Stated in the brief.", but
+the Larkspur request does not say it. It comes from the harness's own build contract (`harness/builder.py`, CONTRACT
+rule 4), which every coded build gets. Both corrections files give that reason.
+
+**Which record is the marked one.** The released molds are kept exactly as the examiner and the builder used them.
+For the parts listed above, the `mold-vN.corrections.json` file beside each mold is the marked record (written by hand
+on 2026-12-19 after the audit); the released mold is not.
+
 ## Known errors in the Halden-template molds of the contract checks
 
 The 13 `contract-check-shop-refund-desk-*` molds were made by the Halden template track (`harness/discovery.py`,
@@ -86,7 +95,10 @@ from that conversation:
   "Contract check shop": the value was hard-coded.
 
 In `contract-check-shop-refund-desk-8adac8b692/mold-v1.json` (run 01a27dce, which scored 0), `people` lists Halden's
-Rosa, Tomas and Ivy: the world view named nobody, and the template fell back to the Halden brief's people.
+Rosa, Tomas and Ivy: the world view named nobody, and the template fell back to the Halden brief's people. Its
+conversation (`conversations/contract-check-shop-refund-desk-8adac8b692/check-order-1.jsonl`) asked 12 questions and
+got no answer, so every value under `rules` is `default: true` ("taken from ... the worked example"), and `policy`,
+`what_it_does` and the sign-off are the template's, not the client's.
 
 Fixed on 2026-12-19 (`harness/discovery.py`, `_success` and the signature default): a success target is credited to
 the request or a person only when one of them states it, otherwise it is marked `default: true` with a reason; the
@@ -100,3 +112,10 @@ not in `conversations/`: for
 `larkspur-pantry-app-de8d1e9868/mold-v1.json` REQ-09 (contact within 7 days; also `mold-v2.json`), `policy_read` of page `changes` is line 9 of `rehearsals/larkspur-attempt3-2026-12-19/work/runs/01a28de5-9eaa-7024-89a7-f24c3bde8d1e/world_factory.jsonl`
 ("Missing or damaged items are refunded to your card; contact us within 7 days.").
 
+## Change orders with a conversation but no mold
+
+`conversations/contract-check-shop-app-2bf9543833/check-change-1.jsonl` and
+`conversations/contract-check-shop-app-e2ebf1e390/check-change-1.jsonl` have no `mold-v2.json`: a mold is saved here when
+a version is released, and neither change was. In run 01a27efd (2bf9543833) version 2 failed its gate 38/47 before and
+after its one repair; in run 01a27eea (e2ebf1e390) the ledger ends with the change session, before any check was
+written (`ledger/contract-check-shop-app-2bf9543833.jsonl`, `ledger/contract-check-shop-app-e2ebf1e390.jsonl`).
