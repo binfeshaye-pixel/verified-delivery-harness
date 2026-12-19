@@ -26,7 +26,7 @@ from .change import (clarifying_question, conservative_limit, merge_clarificatio
                      unexplained_numbers)
 from .discovery import build_mold, run_discovery
 from .llm import LLM
-from .mcp_client import MCPClient
+from .mcp_client import MCPClient, run_ended_text
 from .store import Store
 from . import gate
 from . import agent_gate, agents, builder, discover, examiner, osuser
@@ -1363,6 +1363,8 @@ class Factory:
                 err = e
                 if "unknown" in str(e).lower() and "order" in str(e).lower():
                     break           # the world does not know this order: asking again changes nothing
+                if run_ended_text(e):
+                    break           # the run is over: no more calls with its token
         self.log("report_change_live_failed", order_id=o["order_id"], product_id=o.get("product_id"),
                  version=release["version"], error=repr(err), seconds=round(_now() - t_start))
         self.ledger(o.get("product_id"), order_id=o["order_id"], run_id=o.get("run_id"), stage="report",

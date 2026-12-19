@@ -200,8 +200,18 @@ def _jsonable(o):
     raise TypeError(repr(o))
 
 
+_ENDED = re.compile(r"run_ended|run has ended|run is over|run is closed|token_expired|token has expired", re.I)
+
+
+def run_ended_text(text):
+    """Does this error say the run itself is over (not a passing outage)? Sim Hours answers e.g.
+    {"error": {"code": "run_ended", "message": "the run has ended"}} once a run closes."""
+    return bool(_ENDED.search(str(text or "")))
+
+
 class MCPClient:
     def __init__(self, url, token=None, trace_path=None, timeout=30, max_retry_seconds=75):
+        self.ended = False      # set when the world says the run is over: no call with this token is sent after it
         self.url = url
         self.token = token
         self.timeout = timeout
@@ -224,6 +234,9 @@ class MCPClient:
             return self._id
 
     def _post(self, msg):
+        if self.ended:
+            # Sim Hours (all-clear notice 2026-12-19): stop all calls with a run's token as soon as the run ends
+            raise ToolError(msg.get("method", "transport"), "run_ended: the run is over; no call sent")
         data = json.dumps(msg, default=_jsonable).encode()
         headers = {
             "Content-Type": "application/json",
@@ -262,7 +275,10 @@ class MCPClient:
     def reachable(self, timeout=20):
         """Does the world answer this client's token at all? A JSON-RPC ping with a short timeout: any answer below
         500 (even "method not found") means it is up; a hang, a refused connection or a 5xx means it is down.
-        Sim Hours 2026-12-18 from 17:57 UTC: app-token calls hung for an hour while the factory token answered."""
+        Sim Hours 2026-12-18 from 17:57 UTC: app-token calls hung for an hour while the factory token answered.
+        A run that has ended counts as up (its calls fail at once with run_ended), so nobody waits for it."""
+        if self.ended:
+            return True
         msg = {"jsonrpc": "2.0", "id": self._next_id(), "method": "ping"}
         headers = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream",
                    "MCP-Protocol-Version": PROTOCOL_VERSION}
@@ -436,7 +452,7 @@ class MCPClient:
             raise RuntimeError(f"503 tool list unavailable, money units unknown; {tool} not called, try again")
         args = self.adapt_args(tool, dict(args or {}))
         deadline = time.time() + (self.max_retry_seconds if retry else 0)
-        attempt, delay = 0, 0.5
+        attempt, delay = 0, 2.0             # waits of 2, 4, 8, 8 ... s (Sim Hours asks for growing waits, not a tight loop)
         while True:
             attempt += 1
             t0 = time.time()
@@ -456,6 +472,8 @@ class MCPClient:
                         err = text
                         raise _Retry()
                     self._trace(tool, args, None, text, attempt, t0)
+                    if run_ended_text(text):
+                        self.ended = True
                     raise ToolError(tool, text, parsed)
                 self._trace(tool, args, parsed, None, attempt, t0)
                 return res if raw else parsed
@@ -483,9 +501,16 @@ class MCPClient:
                     self.initialize()
                 elif not (e.code in (408, 409, 425, 429) or e.code >= 500):
                     self._trace(tool, args, None, err, attempt, t0)
+                    if run_ended_text(err):
+                        self.ended = True
                     raise ToolError(tool, err)
             except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
                 err = f"{type(e).__name__}: {e}"
+            if run_ended_text(err):
+                self.ended = True
+            if self.ended:
+                self._trace(tool, args, None, err, attempt, t0)
+                raise ToolError(tool, f"run_ended: {err}")
             if not retry or time.time() + delay >= deadline:
                 self._trace(tool, args, None, err, attempt, t0)
                 # "503 temporarily unavailable" so every desk reads it as an outage and the harness re-sends later
