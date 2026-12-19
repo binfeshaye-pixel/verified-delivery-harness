@@ -491,10 +491,13 @@ def claims(root, led, gates):
          "writes checks from the requirements; only checks the released app passes are added, and a release still "
          "below the bar is marked `weak_checks` with its issue left open. Not yet used in a graded run: replayed "
          "once on Larkspur attempt 5's released v1, it raised the planted bugs caught from 4/12 to 7/12 "
-         "($0.4893, 177 s) and named 3 survivors it judged unobservable, with reasons. | `harness/factory.py` "
+         "($0.4893, 177 s) and named 3 survivors it judged unobservable, with reasons; a second round ($0.2590) "
+         "added 2 checks but no more catches (still 7/12, below the bar). In both rounds one new check failed on "
+         "the released app because the app was wrong: a skip for a named week skipped the next box. Such checks "
+         "are now saved whole and named in the issue. | `harness/factory.py` "
          "(`_strengthen`), `harness/agent_gate.py` (`survivors`), `harness/examiner.py` (`write_checks(survivors=)`), "
-         "`tools/strengthen_check.py` (20/20, stubbed examiner), `rehearsals/larkspur-attempt5-2026-12-19/strengthen/` "
-         "(ledger row, gate records, the 44 checks) |",
+         "`tools/strengthen_check.py` (26/26, stubbed examiner), `rehearsals/larkspur-attempt5-2026-12-19/strengthen/` "
+         "(ledger rows, gate records, the 44 and 46 checks, the failing check in `round2/examiner/`) |",
          "| Before anything is built, every requirement marked stated is checked against what it cites, and the "
          "mold is saved to `molds/` at that moment. A missing or empty cited answer, an answer from another "
          "person, or a policy number no answer, page or sample states makes it a default, with the reason. Added "

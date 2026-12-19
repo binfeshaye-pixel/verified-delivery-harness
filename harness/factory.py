@@ -957,61 +957,89 @@ class Factory:
     def _strengthen(self, o, pid, version, mold, checks_doc, snap, verdict, commit, kind):
         """A gate that passes while most planted bugs survive says little (Larkspur attempt 5: 40/40 with 4/12 caught).
         Below HARNESS_MUTANT_MIN (default 0.75) the examiner, shown the surviving bugs and the code around them,
-        writes extra checks from the requirements; a new check is kept only if the released app passes it (one that
-        fails is recorded, not used: the app was already gated, and the check may be wrong). The planted bugs are
-        then run again with the larger set. Still below the bar: the release goes ahead, marked `weak_checks`, and
-        the order's issue stays open. Change orders are strengthened too unless HARNESS_STRENGTHEN_CHANGES=0 (it
-        delays the switch by one examiner call)."""
+        writes extra checks from the requirements, for up to HARNESS_STRENGTHEN_ROUNDS rounds (default 2; a bug it
+        judged unobservable is not shown again). A new check is kept only if the released app passes it. One that
+        fails is not used, since the app was already gated and the check may be wrong, but it is saved whole to
+        examiner/<product>/failing-new-checks-v<n>.json and named in the order's issue, which then stays open: on
+        Larkspur attempt 5 such a check found a real bug (a skip for a named week skipped the next box). The planted
+        bugs are run again after each round. Still below the bar: the release goes ahead, marked `weak_checks`, and
+        the issue stays open. Change orders are strengthened too unless HARNESS_STRENGTHEN_CHANGES=0 (it delays
+        the switch by the examiner calls)."""
         bar = float(os.environ.get("HARNESS_MUTANT_MIN", "0.75"))
         score = agent_gate.mutant_score(verdict)
         if score is None or score >= bar or os.environ.get("HARNESS_STRENGTHEN", "1") == "0" or \
                 (kind == "change" and os.environ.get("HARNESS_STRENGTHEN_CHANGES", "1") == "0"):
             return verdict
         oid, run = o["order_id"], o.get("run_id")
-        self._set(oid, state="testing", stage="strengthen",
-                  note=f"checks caught {verdict['mutants_caught']}/{verdict['mutants_total']} planted bugs; "
-                       f"examiner writing checks for the rest")
         t0 = _now()
-        surv = agent_gate.survivors(verdict, snap)
         backend = agents.model_for("strengthen", o.get("model_gateway"))
-        added, failing, unobservable, usages, err = [], [], [], [], None
-        try:
-            more, usages = examiner.write_checks(mold, backend, max_checks=len(surv) + 2, old_checks=checks_doc,
-                                                 survivors=surv)
-            unobservable = more.get("unobservable") or []
-            kinds = {**(checks_doc.get("tool_kinds") or {}), **(more.get("tool_kinds") or {})}
-            mod = agent_gate.load_app(snap, f"strengthen_{_slug(pid).replace('-', '_')}_{version.replace('.', '_')}")
-            for c in more["checks"]:
-                c["id"] = f"v{version}-mut-{c['id']}"
-                r = agent_gate.run_check(mod, c, kinds)
-                if r.get("passed"):
-                    added.append(c)
-                else:
-                    failing.append({"id": c["id"], "title": c.get("title"),
-                                    "problems": (r.get("problems") or [r.get("invalid")])[:3]})
-        except Exception as e:  # noqa: BLE001 - strengthening never blocks a release that passed its gate
-            err = f"{type(e).__name__}: {e}"[:300]
         before = (verdict["mutants_caught"], verdict["mutants_total"])
-        if added:
-            checks_doc["checks"] = checks_doc["checks"] + added
+        added, failing, unobservable, usages, errs, rounds = [], [], [], [], [], 0
+        n_mut = int(os.environ.get("HARNESS_MUTANTS", "12"))
+        for rnd in range(max(1, int(os.environ.get("HARNESS_STRENGTHEN_ROUNDS", "2")))):
+            if (agent_gate.mutant_score(verdict) or 0) >= bar:
+                break
+            judged = {u.get("planted_bug") for u in unobservable}
+            surv = [x for x in agent_gate.survivors(verdict, snap) if x["planted_bug"] not in judged]
+            if not surv:
+                break
+            rounds += 1
+            self._set(oid, state="testing", stage="strengthen",
+                      note=f"round {rnd + 1}: checks caught {verdict['mutants_caught']}/{verdict['mutants_total']} "
+                           f"planted bugs; examiner writing checks for the rest")
+            kept = []
+            try:
+                more, us = examiner.write_checks(mold, backend, max_checks=len(surv) + 2, old_checks=checks_doc,
+                                                 survivors=surv)
+                usages += us
+                unobservable += more.get("unobservable") or []
+                kinds = {**(checks_doc.get("tool_kinds") or {}), **(more.get("tool_kinds") or {})}
+                mod = agent_gate.load_app(snap, f"strengthen_{_slug(pid).replace('-', '_')}_"
+                                                f"{version.replace('.', '_')}_{rnd}")
+                for c in more["checks"]:
+                    c["id"] = f"v{version}-mut{rnd + 1 if rnd else ''}-{c['id']}"
+                    r = agent_gate.run_check(mod, c, kinds)
+                    if r.get("passed"):
+                        kept.append(c)
+                    else:
+                        failing.append({"id": c["id"], "title": c.get("title"),
+                                        "problems": (r.get("problems") or [r.get("invalid")])[:3], "check": c})
+            except Exception as e:  # noqa: BLE001 - strengthening never blocks a release that passed its gate
+                errs.append(f"round {rnd + 1}: {type(e).__name__}: {e}"[:300])
+                break
+            if not kept:
+                continue
+            added += kept
+            checks_doc["checks"] = checks_doc["checks"] + kept
             checks_doc["tool_kinds"] = kinds
             path = examiner.save(self.root, self._base(pid), version, checks_doc)
             self.store.put("checks_path", pid, path)
-            v = agent_gate.run_gate(snap, checks_doc, n_mutants=int(os.environ.get("HARNESS_MUTANTS", "12")))
+            v = agent_gate.run_gate(snap, checks_doc, n_mutants=n_mut)
             if v["passed"]:
                 keep = {k: verdict[k] for k in ("attempt", "arbiter", "set_aside", "released_with_omissions",
                                                 "omission_symptoms") if k in verdict}
                 verdict = {**v, **keep}
+        if failing:
+            # the whole failing check, so whoever reads the issue can see what the app got wrong (or the check did)
+            d = os.path.join(self.root, "examiner", self._base(pid))
+            os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, f"failing-new-checks-v{version}.json"), "w", encoding="utf-8") as f:
+                json.dump({"product": pid, "version": version, "commit": commit, "checks": failing}, f, indent=1,
+                          default=str)
+        err = "; ".join(errs) or None
         verdict["strengthened"] = {"before": list(before), "after": [verdict["mutants_caught"],
-                                   verdict["mutants_total"]], "added": [c["id"] for c in added],
-                                   "failing_new_checks": failing, "unobservable": unobservable, "error": err}
+                                   verdict["mutants_total"]], "rounds": rounds, "added": [c["id"] for c in added],
+                                   "failing_new_checks": [{k: x[k] for k in ("id", "title", "problems")}
+                                                          for x in failing],
+                                   "unobservable": unobservable, "error": err}
         if (agent_gate.mutant_score(verdict) or 0) < bar:
             verdict["weak_checks"] = {"bar": bar}
         self._agent_gate_record(pid, version, "strengthen", commit, verdict, checks_doc)
         self._ledger_usages(pid, oid, run, "strengthen", usages, t0,
                             f"planted bugs {before[0]}/{before[1]} -> {verdict['mutants_caught']}/"
-                            f"{verdict['mutants_total']}; {len(added)} checks added, {len(failing)} new checks "
-                            f"failed on the released app (not used), {len(unobservable)} bugs judged unobservable"
+                            f"{verdict['mutants_total']} in {rounds} round(s); {len(added)} checks added, "
+                            f"{len(failing)} new checks failed on the released app (saved, not used), "
+                            f"{len(unobservable)} bugs judged unobservable"
                             + (f"; error {err}" if err else "") + ("; below the bar, released as weak_checks"
                                                                    if verdict.get("weak_checks") else ""),
                             commit=commit, version=version)
@@ -1289,7 +1317,10 @@ class Factory:
             f"Requirements not tested by the gate: {verdict['requirements_unjudged']}." if
             verdict.get("requirements_unjudged") else "",
             f"The checks catch only {verdict['mutants_caught']}/{verdict['mutants_total']} planted bugs, below the "
-            f"release bar of {verdict['weak_checks']['bar']:.0%}." if verdict.get("weak_checks") else "") if x)
+            f"release bar of {verdict['weak_checks']['bar']:.0%}." if verdict.get("weak_checks") else "",
+            "Checks written after the gate fail on this release (not yet judged whether the app or the check is "
+            "wrong): " + "; ".join(str(x.get("title")) for x in verdict["strengthened"]["failing_new_checks"]) + "."
+            if (verdict.get("strengthened") or {}).get("failing_new_checks") else "") if x)
         self._gh_release_issue(pid, oid, version, commit, run, fallback=fallback or None)
         return release
 

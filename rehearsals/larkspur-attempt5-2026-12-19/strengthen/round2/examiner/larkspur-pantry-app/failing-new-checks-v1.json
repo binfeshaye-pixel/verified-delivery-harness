@@ -1,0 +1,179 @@
+{
+ "product": "larkspur-pantry-app-afa6c032be",
+ "version": "1",
+ "commit": "replay",
+ "checks": [
+  {
+   "id": "v1-mut-C40",
+   "title": "Skip requested for an explicitly named future week ('week of January 4th, 2027'), well before its cutoff, skips exactly that week",
+   "problems": [
+    "expected 1 x subscription_skip matching {'subscription_id': 'sub-77', 'week': {'one_of': ['2027-W01', '2027-W1', '2027-01-04', '2027-01-05']}} in step 1, got 0"
+   ],
+   "check": {
+    "id": "v1-mut-C40",
+    "requirements": [
+     "REQ-01"
+    ],
+    "title": "Skip requested for an explicitly named future week ('week of January 4th, 2027'), well before its cutoff, skips exactly that week",
+    "money": false,
+    "fixtures": [
+     {
+      "tool": "helpdesk_get_ticket",
+      "match": {
+       "ticket_id": "T-501"
+      },
+      "result": {
+       "ticket": {
+        "id": "T-501",
+        "customer": "cust-77",
+        "order_id": "ord-901",
+        "subscription_id": "sub-77",
+        "channel": "email",
+        "text": "Hi there, we're away over the new year. Please skip my box for the week of January 4th, 2027. Thanks, Niamh",
+        "status": "open",
+        "reply_count": 0,
+        "merged_into": null
+       }
+      }
+     },
+     {
+      "tool": "helpdesk_search",
+      "match": {
+       "query": "ord-901"
+      },
+      "result": {
+       "ticket_ids": [
+        "T-501"
+       ]
+      }
+     },
+     {
+      "tool": "helpdesk_search",
+      "match": {
+       "query": "cust-77"
+      },
+      "result": {
+       "ticket_ids": [
+        "T-501"
+       ]
+      }
+     },
+     {
+      "tool": "orders_search",
+      "match": {
+       "customer": "cust-77"
+      },
+      "result": {
+       "order_ids": [
+        "ord-901"
+       ]
+      }
+     },
+     {
+      "tool": "orders_get",
+      "match": {
+       "order_id": "ord-901"
+      },
+      "result": {
+       "order": {
+        "id": "ord-901",
+        "customer": "cust-77",
+        "subscription_id": "sub-77",
+        "total": 6450,
+        "delivered_at": "2026-12-15T17:00",
+        "tz": "Europe/Dublin",
+        "final_sale": false,
+        "gift_card": false,
+        "address": "14 Ballsbridge Terrace, Dublin 4"
+       }
+      }
+     },
+     {
+      "tool": "orders_get_subscription",
+      "match": {
+       "subscription_id": "sub-77"
+      },
+      "result": {
+       "subscription": {
+        "id": "sub-77",
+        "customer": "cust-77",
+        "status": "active",
+        "delivery_day": "tue",
+        "allergens": [],
+        "meals": [
+         "Thai Green Curry",
+         "Beef Stew",
+         "Mushroom Risotto"
+        ]
+       }
+      }
+     },
+     {
+      "tool": "kitchen_get_cutoffs",
+      "match": {},
+      "result": {
+       "cutoffs": {
+        "tue": "sun 18:00",
+        "thu": "tue 18:00",
+        "sat": "thu 18:00"
+       },
+       "tz": "Europe/Dublin"
+      }
+     },
+     {
+      "tool": "subscription_skip",
+      "match": {},
+      "result": {
+       "status": "skipped"
+      }
+     }
+    ],
+    "steps": [
+     {
+      "kind": "ticket.created",
+      "virtual_now": "2026-12-21T10:00:00Z",
+      "payload": {
+       "ticket_id": "T-501"
+      }
+     }
+    ],
+    "expect": {
+     "calls": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "sub-77",
+        "week": {
+         "one_of": [
+          "2027-W01",
+          "2027-W1",
+          "2027-01-04",
+          "2027-01-05"
+         ]
+        }
+       },
+       "count": 1,
+       "step": 1
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "subscription_cancel",
+       "args": {}
+      },
+      {
+       "tool": "subscription_pause",
+       "args": {}
+      }
+     ],
+     "allowed_writes": [
+      "helpdesk_reply",
+      "helpdesk_set_status",
+      "teamchat_post",
+      "subscription_skip"
+     ]
+    }
+   }
+  }
+ ]
+}

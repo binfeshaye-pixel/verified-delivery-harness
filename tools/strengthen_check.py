@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(HERE, "tools"))
 from harness import agent_gate, agents, examiner  # noqa: E402
 from strengthen_replay import Replay  # noqa: E402
 
-CALLS = {"examiner": 0}
+CALLS = {"examiner": 0, "survivors": []}
 
 
 def verdict(caught, total=12):
@@ -29,6 +29,7 @@ def verdict(caught, total=12):
 def stub(write_raises=False, regate_passes=True, regate_caught=9):
     def write_checks(mold, backend, max_checks=0, old_checks=None, survivors=None):
         CALLS["examiner"] += 1
+        CALLS["survivors"].append([x["planted_bug"] for x in survivors or []])
         if write_raises:
             raise RuntimeError("examiner down")
         return ({"checks": [{"id": "C41", "title": "good"}, {"id": "C42", "title": "bad"}],
@@ -140,6 +141,36 @@ def main():
           sv[0]["code"])
     check("7 mutant_score", agent_gate.mutant_score({"mutants_caught": 3, "mutants_total": 12}) == 0.25
           and agent_gate.mutant_score({"mutants_total": 0}) is None)
+
+    # 8. a second round when the first is not enough; a bug judged unobservable is not shown again; the failing
+    # check is saved whole and named in the issue text
+    os.environ["HARNESS_MUTANT_MIN"] = "0.9"
+    stub()
+    CALLS["examiner"], CALLS["survivors"] = 0, []
+    v, doc = run(f, verdict(4))
+    s = v["strengthened"]
+    check("8 still below the bar after round 1: a second round runs (default 2 rounds)",
+          CALLS["examiner"] == 2 and s["rounds"] == 2, str(s.get("rounds")))
+    check("8 round 2 does not show the bug judged unobservable in round 1",
+          "compare at desk.py:12" in CALLS["survivors"][0] and "compare at desk.py:12" not in CALLS["survivors"][1],
+          str(CALLS["survivors"]))
+    check("8 round 2's checks get their own ids", [c["id"] for c in doc["checks"]][-2:] == ["v1-mut-C41",
+                                                                                          "v1-mut2-C41"],
+          str([c["id"] for c in doc["checks"]]))
+    os.environ["HARNESS_STRENGTHEN_ROUNDS"] = "1"
+    CALLS["examiner"] = 0
+    run(f, verdict(4))
+    check("8 HARNESS_STRENGTHEN_ROUNDS=1: one round only", CALLS["examiner"] == 1)
+    os.environ.pop("HARNESS_STRENGTHEN_ROUNDS")
+    os.environ.pop("HARNESS_MUTANT_MIN")
+    fp = os.path.join(root, "examiner", "shop", "failing-new-checks-v1.json")
+    saved = json.load(open(fp, encoding="utf-8")) if os.path.exists(fp) else {}
+    check("8 a failing new check is saved whole (with its expectations) under examiner/",
+          saved.get("checks") and saved["checks"][0]["check"]["title"] == "bad"
+          and saved["checks"][0]["problems"] == ["expected handled"], str(saved)[:200])
+    src = open(os.path.join(HERE, "harness", "factory.py"), encoding="utf-8").read()
+    check("8 the issue text names failing new checks (so the issue stays open)",
+          "Checks written after the gate fail on this release" in src)
 
     print(f"\n{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

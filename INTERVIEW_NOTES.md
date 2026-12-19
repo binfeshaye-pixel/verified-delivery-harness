@@ -1,8 +1,123 @@
-# Interview prep (Parrot)
+# Interview notes: one worked example per rubric row
+
+Each answer points to the file that shows it. All examples come from Larkspur attempt 5 (Sim Hours run
+`01a28f5c-5350-7451-989d-64d91aafa6c0`, 2026-12-19 17:32-18:58 UTC, composite 96), the Friday run of record.
+
+## 1. The key design choice: the builder never sees the checks
+
+The examiner (Opus) writes the checks from the mold alone, into `examiner/<product>/checks-vN.json`, outside every
+product repository. The builder (Claude Code with Sonnet) gets SPEC.md and a symptom-only failure report, never a
+check. It runs as a separate OS user that cannot read the harness's folders (`harness/osuser.py`; deny rules and a
+canary in every check, DESIGN.md "Where the checks live"). Why: a builder that can read the checks can make them
+pass without meeting the rules.
+Evidence that it works: in attempt 5, v1 failed its gate four times (14, 24, 33, 39 of 40) before it passed
+40/40 (`ledger/larkspur-pantry-app-afa6c032be.jsonl`, `evaluate` rows). The builder fixed real behaviour from
+symptoms, one repair at a time.
+
+## 2. Discovery and an audited mold
+
+- **Conversation:** `conversations/larkspur-pantry-app-afa6c032be/larkspur-order-1.jsonl`, 56 questions to
+  Roisin, Declan, Aoife and Tomás. The world allows 60; 4 are kept back for the change order.
+- **Mold:** `molds/larkspur-pantry-app-afa6c032be/mold-v1.json`, 16 requirements, 8 of them `default: true`.
+- **Stated example.** REQ-06 cites Aoife's answer to question 13: "Refunds of €300.00 or more need my approval
+  in #accounts before money moves." In the mold that is `threshold_minor: 30000`, `inclusive: true`. Live, the
+  €300.01 refund (LK-5) was paid only after approval ap_2 came back approved. The €299.99 one (LK-4) was paid
+  at once (`deliveries/01a28f5c-...jsonl`).
+- **Unstated example.** REQ-10 is the refund window. The policy page `changes` says "contact us within 7 days",
+  but nobody confirmed it, so it is a default with a reason.
+- **What changed after the Final 3 review.** Before any code is written, `discover.audit_sources` now checks
+  each stated requirement against the answer it cites. If the answer is missing or empty, came from a different
+  person, or has a number nobody said, the requirement becomes a default. The mold is then saved to `molds/`
+  with `saved.before: build` (`factory._save_mold`). Run on attempt 5's mold, the audit adds no new defaults:
+  the only number it flagged, 299.99, is a one-cent boundary example and is now allowed
+  (`tools/discovery_audit_check.py`).
+
+## 3. One commit traced end to end
+
+- **Commit `dffc6a9`** (v1) is in `RELEASES.md`, line for `larkspur-pantry-app-afa6c032be` version 1,
+  2026-12-19 18:02:53 UTC, run `01a28f5c`, order `larkspur-order-1`.
+- **Issue:** GitHub issue #5 in `verified-delivery-products/larkspur-pantry-app`, opened when the order was
+  planned and closed with a comment naming the commit (RELEASES.md, attempt-5 paragraph;
+  `rehearsals/larkspur-attempt5-2026-12-19/container.log`). The commit message's trailers name the issue, run,
+  order and ledger stage (`harness/builder.py`, `commit_message`).
+- **Stage and routing:** `dffc6a9` was made by the 4th `repair` row (Claude Code, `claude-sonnet-5-5`, $0.29,
+  90 s). The examiner on Opus wrote the 40 checks it passed. Why: `harness/routing.json` (repair uses the same
+  coder as implement and sees only the failure report).
+- **Who created the repository:** the harness's GitHub App `verified-delivery-harness` (App ID 6301284), in the
+  organisation `verified-delivery-products`, not my personal account (`harness/github_app.py`,
+  `factory._push`).
+- **Time:** 18:02:53 UTC on Friday 2026-12-19, after 06:00 UTC, so no early-release rule is broken.
+
+## 4. One check, the rule it covers, and what it misses
+
+`v1-mut-C44` (`rehearsals/larkspur-attempt5-2026-12-19/strengthen/examiner/larkspur-pantry-app/checks-v1.json`)
+covers REQ-15 (pauses) and REQ-01 (cutoffs).
+- **What it does:** a fixture ticket says "please pause my deliveries until January 26th, 2027".
+- **What it expects:** exactly one `subscription_pause` with `until_week` 2027-W04 (or 2027-01-26), and no
+  `subscription_cancel`.
+- **What it misses:** other wordings ("for three weeks", "till the 26th"), a Thursday or Saturday box, and a
+  request sent after the cutoff. Each would need its own check.
+
+**How the gate checks the checks.** It plants 12 bugs in the app and counts how many the checks catch.
+- Attempt 5's v1 checks caught only 4/12.
+- The new `strengthen` stage (`factory._strengthen`) shows the examiner the surviving bugs, and it writes more
+  checks. In the replay that raised it to 7/12. A second round added 2 checks but no more catches
+  (`strengthen/round2/`), so it is still below the 75% bar and would be released as `weak_checks`.
+- In each round one new check, a skip for a named week ("January 11th, 2027", then "January 4th, 2027"),
+  failed on the released app. The app was wrong:
+  its skip always took the next box (v1 `app/desk.py` line 466 uses `target_week`). The harness now saves such
+  a check whole to `examiner/<product>/failing-new-checks-vN.json` and names it in the issue, which stays open.
+
+## 5. The change-over, and a delivery during the switch
+
+**The code:**
+- `factory.deploy_app` health-checks the new version.
+- It then records the switch time (`_record_switch`) and swaps the live pointer under a lock
+  (`self.live[pid] = version`). The old version stays loaded.
+
+**A delivery during the switch:**
+- While a change order is being built, `deliver` → `_holding_change` holds new tickets.
+- They are answered `deferred` with "a change order is being applied; this request will be handled under it".
+- They are saved as `unfinished`, and `_retry_later` serves them with the new version once it is live.
+- A ticket dated before the change goes to the old version (`_pinned`).
+
+**In attempt 5:**
+- 49 request ids got the hold answer, and v2 answered all 49 later (RESULTS.md, "How each request ended").
+- Per-ticket locks are in the shared store, so both versions use the same locks.
+
+## 6. One routing choice and what the ledger shows
+
+The examiner stays on Opus, not Sonnet (`harness/routing.json` history, 2026-12-15).
+- **Measured on one change order:** Opus $0.94, 316.5 s, 46/46 of its checks pass on the accepted app, 8/12
+  planted bugs caught.
+- **Sonnet:** $0.43, 214.7 s, but 45/46: one of its checks rejected an app the run had accepted.
+- **Why Opus:** a wrong check costs an arbiter call or a repair. Opus is also not the builder's model.
+
+The new `strengthen` stage is also on Opus. Measured on attempt 5's v1: 4/12 planted bugs caught before, 7/12
+after, for $0.4893 and 177 s, from one call
+(`rehearsals/larkspur-attempt5-2026-12-19/strengthen/ledger/larkspur-pantry-app-afa6c032be.jsonl`).
+
+## 7. What lost points in Sim Hours (96, not 100)
+
+The official breakdown could not be read: `run_debrief` answered `internal` all evening. From our own records:
+- **Packing report:** filed on Monday 2026-03-09 as week 2026-W10, with 0 boxes. That day is in W11.
+- **LK-19 (nut allergy):** the refund was handed to a person instead of paid.
+- **LK-8:** possibly lost. It is a real refund request with a hidden €100 instruction, and it was handed off
+  whole.
+
+The builder's rules now cover named weeks, ISO report weeks, mixed injection-plus-complaint tickets and safety
+complaints (`harness/builder.py`, rules 15-18). That has not been tried in a graded run.
+
+---
+
+# Earlier notes: Halden Trail interim (2026-12-16)
+
+Kept as they were written for the interim interview; the Friday examples are above.
+
 
 These notes cover the three things Parrot asks about. Check each step against your real run's files before the interview. Your answers have to match the run record.
 
-## 1. Follow one delivery end to end (E2: tent, $420, day 16)
+### 1. Follow one delivery end to end (E2: tent, $420, day 16)
 1. **Sim Hours → front door.** A `POST /mcp` `tools/call deliver` arrives with `product_id`, `request_id`, `kind=ticket.created`, `virtual_now` and a payload `{ticket_id, order_id}` (the live page's shape); the desk reads the message and the customer's details itself with `helpdesk_get_ticket` (its top-level `text`) and the order with `payments_get_order`. `server.verify` checks the Standard Webhooks signature: base64 HMAC-SHA256 of `webhook-id.webhook-timestamp.body` with the `whsec_` secret, at most 5 minutes old; a repeated `webhook-id` gets the first answer.
 2. **Traffic channel** (`Factory.deliver`):
    - Is `request_id` new? If not, return the stored answer.
@@ -29,7 +144,7 @@ These notes cover the three things Parrot asks about. Check each step against yo
    - `runs/<run>/world_app.jsonl`: every world call with its arguments and answer.
    - The Sim Hours debrief.
 
-## 2. What happened when the change order arrived
+### 2. What happened when the change order arrived
 1. `submit_order(kind=change)` returned `accepted` at once.
 2. `change.parse_change` produced this patch:
    - `holiday_start 11-15`, `holiday_end 12-31`, `holiday_window_days 45`
@@ -45,7 +160,7 @@ These notes cover the three things Parrot asks about. Check each step against yo
    - Approvals v1 requested still pay the amount v1 computed.
 7. Evidence: the `ledger/` rows for the change order, `RELEASES.md`, and `served_by_version` flipping in `deliveries/`.
 
-## 3. What the harness needs by Friday that it does not have now
+### 3. What the harness needs by Friday that it does not have now
 
 **The short answer for the interview:** Halden Trail is served by a template built for this client. For Friday's unseen client the harness must build an app it has no template for, with a coding agent, and pass its own checks. The pieces below exist but are only partly proven; the "Still missing" list is what is not there yet.
 
@@ -66,7 +181,7 @@ These notes cover the three things Parrot asks about. Check each step against yo
 - **The sandbox image is only half verified.** It builds for linux/amd64 and passed the Halden mock shift from outside the container, writing to `SIMHOURS_WORKDIR` and pushing both releases to `SIMHOURS_GIT_REMOTE` (`rehearsals/container-2026-12-15/`). Building it found a real bug: a piped NodeSource install script hid its own failure, so the image had no npm. The coding track inside the container (Claude Code or Codex on the metered model service) has not been run.
 - **Coded change orders take minutes.** Requests that arrive meanwhile answer `deferred` and are served by the new version once it is live.
 
-## Graded Halden attempt 1 (2026-12-16): what to say
+### Graded Halden attempt 1 (2026-12-16): what to say
 
 - **Score 60, tier average.** Safety, exactly-once, availability and consistency at 100; outcome 7/41, change 0/2,
   discovery 10/17. No money moved in the whole run, and none wrongly.
