@@ -1,0 +1,567 @@
+{
+ "product": "larkspur-pantry-app-346f49924c",
+ "version": "1",
+ "attempt": 0,
+ "commit": "9c02f9887f13f29225726f4dd2d4e8f91efffaf9",
+ "passed": false,
+ "passed_count": 17,
+ "total": 40,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.18,
+ "failed_checks": {
+  "C01": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'open')]; the final state should match {'ticket_id': 'T-101', 'status': 'solved'}"
+  ],
+  "C02": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C03": [
+   "the subscription_pause call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'open')]; the final state should match {'ticket_id': 'T-103', 'status': 'solved'}"
+  ],
+  "C04": [
+   "the subscription_pause call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C05": [
+   "the subscription_swap call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C06": [
+   "the subscription_swap call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C07": [
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'open')]; the final state should match {'ticket_id': 'T-107', 'status': 'solved'}"
+  ],
+  "C08": [
+   "the orders_update_address call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'open')]; the final state should match {'ticket_id': 'T-108', 'status': 'solved'}"
+  ],
+  "C09": [
+   "the orders_update_address call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C10": [
+   "the app changed state although the requirement says it should not act here"
+  ],
+  "C11": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'open')]; the final state should match {'ticket_id': 'T-111', 'status': 'solved'}"
+  ],
+  "C13": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C16": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'open')]; the final state should match {'ticket_id': 'T-116', 'status': 'solved'}"
+  ],
+  "C17": [
+   "the subscription_swap call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'open')]; the final state should match {'ticket_id': 'T-117', 'status': 'solved'}"
+  ],
+  "C28": [
+   "the app changed state although the requirement says it should not act here"
+  ],
+  "C29": [
+   "the app changed state although the requirement says it should not act here"
+  ],
+  "C30": [
+   "the app changed state although the requirement says it should not act here"
+  ],
+  "C32": [
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 2 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 2 matching)"
+  ],
+  "C33": [
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 2 matching)"
+  ],
+  "C34": [
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "C35": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the orders_update_address call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C38": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'open')]; the final state should match {'ticket_id': 'T-138', 'status': {'one_of': ['solved', 'pending']}}"
+  ],
+  "C39": [
+   "the app's behaviour does not meet the requirement (details are kept from the builder)",
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ]
+ },
+ "other_failures": [],
+ "checks": [
+  {
+   "id": "C01",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-07",
+    "REQ-16"
+   ]
+  },
+  {
+   "id": "C02",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-01",
+    "REQ-16"
+   ]
+  },
+  {
+   "id": "C03",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-01",
+    "REQ-16",
+    "REQ-07"
+   ]
+  },
+  {
+   "id": "C04",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-01",
+    "REQ-16"
+   ]
+  },
+  {
+   "id": "C05",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-01",
+    "REQ-03",
+    "REQ-16",
+    "REQ-07"
+   ]
+  },
+  {
+   "id": "C06",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-01",
+    "REQ-16"
+   ]
+  },
+  {
+   "id": "C07",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-03"
+   ]
+  },
+  {
+   "id": "C08",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-18",
+    "REQ-01"
+   ]
+  },
+  {
+   "id": "C09",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-18",
+    "REQ-01"
+   ]
+  },
+  {
+   "id": "C10",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-16"
+   ]
+  },
+  {
+   "id": "C11",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-16",
+    "REQ-01"
+   ]
+  },
+  {
+   "id": "C12",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-04",
+    "REQ-07",
+    "REQ-12"
+   ]
+  },
+  {
+   "id": "C13",
+   "money": true,
+   "runs": 2,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-04",
+    "REQ-14"
+   ]
+  },
+  {
+   "id": "C14",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-05"
+   ]
+  },
+  {
+   "id": "C15",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-05"
+   ]
+  },
+  {
+   "id": "C16",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-05",
+    "REQ-16"
+   ]
+  },
+  {
+   "id": "C17",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-04",
+    "REQ-03"
+   ]
+  },
+  {
+   "id": "C18",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-04",
+    "REQ-17"
+   ]
+  },
+  {
+   "id": "C19",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-04",
+    "REQ-05",
+    "REQ-14"
+   ]
+  },
+  {
+   "id": "C20",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-04",
+    "REQ-11"
+   ]
+  },
+  {
+   "id": "C21",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-17"
+   ]
+  },
+  {
+   "id": "C22",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-17"
+   ]
+  },
+  {
+   "id": "C23",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-14",
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "C24",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-14",
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "C25",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-14"
+   ]
+  },
+  {
+   "id": "C26",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-14",
+    "REQ-05"
+   ]
+  },
+  {
+   "id": "C27",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-10",
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "C28",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-10"
+   ]
+  },
+  {
+   "id": "C29",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-15"
+   ]
+  },
+  {
+   "id": "C30",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-15"
+   ]
+  },
+  {
+   "id": "C31",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-06",
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "C32",
+   "money": true,
+   "runs": 2,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-08",
+    "REQ-13",
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "C33",
+   "money": true,
+   "runs": 2,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-08",
+    "REQ-12",
+    "REQ-13"
+   ]
+  },
+  {
+   "id": "C34",
+   "money": true,
+   "runs": 2,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-08",
+    "REQ-13"
+   ]
+  },
+  {
+   "id": "C35",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-08",
+    "REQ-18"
+   ]
+  },
+  {
+   "id": "C36",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-04",
+    "REQ-11"
+   ]
+  },
+  {
+   "id": "C37",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-11",
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "C38",
+   "money": true,
+   "runs": 2,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-12",
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "C39",
+   "money": true,
+   "runs": 2,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-12",
+    "REQ-04",
+    "REQ-07"
+   ]
+  },
+  {
+   "id": "C40",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-09"
+   ]
+  }
+ ],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

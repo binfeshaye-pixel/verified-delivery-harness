@@ -200,6 +200,13 @@ FRIDAY_GAPS = [
     "closed at 18:38:06 (no later record; the app served one ticket at a time under `store.lock()`, "
     "`rehearsals/larkspur-attempt2-2026-12-18/README.md`). Fixed in 589ed5e: the hold is released at the switch "
     "and held tickets are polled every 2 s; in run 01a28de5 all 44 held tickets were decided by v2.",
+    "Larkspur run 01a28e8d (attempt 4, 2026-12-19, code 0f3f631) released nothing: the gate refused version 1 "
+    "at 35/40 after 3 repairs (`runs/gate/attempts/larkspur-pantry-app-346f49924c-v1-a*.json`); the app posted in "
+    "team chat on every hand-off and the repair report said only \"the app changed state\". We ended the run "
+    "(composite 13, discovery 6 of 7). Its four commits (`ledger/larkspur-pantry-app-346f49924c.jsonl`: "
+    "9c02f9887f, d4b5782bf3, 11d8d1bb9f, 25df642f98) were never pushed, so they cannot be checked in the product "
+    "repository. Fixed in 892cd39: the report names the call the app made, and 5 repairs are allowed "
+    "(`rehearsals/larkspur-attempt4-2026-12-19/README.md`).",
     "Larkspur run 01a28987's four version-1 commits (`ledger/larkspur-pantry-app-2626a26770.jsonl`: c12ed60392, "
     "bf3fefc043, 5b022322ef, b6a5628a6e) cannot be checked: the gate refused each, the harness pushes only a "
     "commit that passed its gate, and the local repository was in the container and not kept "
