@@ -542,6 +542,9 @@ def claims(root, led, gates):
          "issue. Added after attempt 6; not yet used in a graded run. | `checks/packs/larkspur-pantry.json`, "
          "`tools/make_replay_pack.py`, `harness/regression.py`, `harness/factory.py` (`_write_checks`, "
          "`_agent_build_gate_deploy`), `tools/regression_pack_check.py` (32/32 with the four apps), "
+         "`rehearsals/larkspur-pack-rehearsal-2026-12-20/` (two real build rehearsals: on attempt 5's mold with the new "
+         "builder rules every pack check passed, 90/90 after 5 repairs; on attempt 6's wrong mold 7 pack checks were "
+         "still failing after 2 repairs, and the version was released with them named), "
          "`rehearsals/larkspur-attempt6-2026-12-19/README.md` |",
          "| How each request ended is in RESULTS.md (\"How each request ended\"), from `deliveries/`: in attempt 5 "
          "(run 01a28f5c), 343 request ids, 339 handled. 49 got the change-over hold answer, and v2 answered all 49 "
