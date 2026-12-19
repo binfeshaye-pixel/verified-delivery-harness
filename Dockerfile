@@ -23,6 +23,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends sudo && rm -rf 
     && printf 'Defaults:harness umask=0007\nharness ALL=(builder) NOPASSWD:SETENV: ALL\n' > /etc/sudoers.d/harness \
     && chmod 0440 /etc/sudoers.d/harness && visudo -c \
     && git config --system safe.directory '*'
+# A third user for the GitHub App's private key (harness/github_app.py). The apps the harness builds run inside the
+# harness's own process, so the harness must not be able to read the key: only `ghsigner` can (0400, in a 0700
+# folder), and sudo lets the harness run exactly one command as it, the openssl signature of a JWT. `builder`
+# cannot use that rule. The key is copied in after the container starts (README), never baked into the image.
+RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/* \
+    && useradd -M -r -u 10003 -s /usr/sbin/nologin ghsigner \
+    && install -d -o ghsigner -g ghsigner -m 0700 /opt/ghapp \
+    && printf 'harness ALL=(ghsigner) NOPASSWD: /usr/bin/openssl dgst -sha256 -sign /opt/ghapp/key.pem\n' \
+       > /etc/sudoers.d/ghsigner \
+    && chmod 0440 /etc/sudoers.d/ghsigner && visudo -c
 WORKDIR /app
 COPY harness ./harness
 COPY product_template ./product_template
@@ -37,6 +47,6 @@ USER harness
 # HARNESS_CC_SANDBOX=1 additionally turns on Claude Code's bubblewrap sandbox for shell commands (needs user
 # namespaces in the container; off by default - the canary tripwire in harness/builder.py works everywhere).
 ENV PORT=8080 PYTHONUNBUFFERED=1 IS_SANDBOX=1 DISABLE_AUTOUPDATER=1 CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
-    HARNESS_BUILDER_USER=builder
+    HARNESS_BUILDER_USER=builder HARNESS_GITHUB_APP_SIGNER=ghsigner HARNESS_GITHUB_APP_KEY=/opt/ghapp/key.pem
 # Working files go to SIMHOURS_WORKDIR when Sim Hours provides it
 CMD ["sh", "-c", "export HARNESS_ROOT=${SIMHOURS_WORKDIR:-/app/work}; mkdir -p $HARNESS_ROOT; exec python -m harness.server"]

@@ -282,10 +282,25 @@ def build(coder, repo, mold, kind, issue_title, issue_body, oid, run, deny_dirs,
                        "own_tests_tail": tests_tail, "summary": notes[-1], "saw_checks": sorted(seen)}
 
 
-def commit(repo, version, title, n, oid, run, stage_id):
+def commit_message(version, title, n, oid, run, stage_id=None, gh=None, app_on=False):
+    """Every commit names its issue and its run. Without the GitHub App the issue is the file issues/NNN.md
+    (`closes #n`, as before). With the App the issue is the GitHub issue opened when the order was planned, named
+    without a closing keyword: GitHub would otherwise close whatever issue has that number on push, and the
+    harness closes the issue itself when the release is live (a fallback leaves it open)."""
+    tail = f"run: {run}\norder: {oid}" + (f"\nledger: {stage_id}" if stage_id else "")
+    if gh:
+        ref = f"{gh['repo']}#{gh['number']}"
+        return (f"v{version}: {title[:72]} (issue {ref})\n\nissue: {ref}\nissue-file: issues/{n:03d}.md\n"
+                + tail)
+    if app_on:
+        return (f"v{version}: {title[:72]} (issue file issues/{n:03d}.md)\n\nissue: issues/{n:03d}.md (the GitHub "
+                f"issue could not be opened: GitHub unavailable)\n" + tail)
+    return f"v{version}: {title[:72]} (closes #{n})\n\nissue: #{n}\n" + tail
+
+
+def commit(repo, version, title, n, oid, run, stage_id, gh=None, app_on=False):
     _git(repo, "add", "-A")
-    msg = (f"v{version}: {title[:72]} (closes #{n})\n\nissue: #{n}\nrun: {run}\norder: {oid}\n"
-           f"ledger: {stage_id}")
+    msg = commit_message(version, title, n, oid, run, stage_id, gh=gh, app_on=app_on)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=repo).returncode == 0:
         _git(repo, "commit", "-q", "--allow-empty", "-m", msg)
     else:

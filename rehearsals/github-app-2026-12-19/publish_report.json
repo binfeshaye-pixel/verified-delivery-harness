@@ -1,0 +1,461 @@
+{
+ "org": "verified-delivery-products",
+ "date": "2026-12-19",
+ "products": [
+  {
+   "repo": "verified-delivery-products/contract-check-shop-app",
+   "releases": [
+    {
+     "product": "contract-check-shop-app-e2ebf1e390",
+     "version": "1",
+     "commit": "4aa5546a7c795767251f12680b184c3837d5f57f",
+     "tag": "contract-check-shop-app-e2ebf1e390-v1",
+     "on_github": true
+    },
+    {
+     "product": "contract-check-shop-app-2bf9543833",
+     "version": "1",
+     "commit": "0965f5da3cc0d48ae20fbd7fc029e2b3f172e244",
+     "tag": "contract-check-shop-app-2bf9543833-v1",
+     "on_github": true
+    }
+   ],
+   "issues": [
+    {
+     "key": "contract-check-shop-app-e2ebf1e390:check-order-1",
+     "number": 1,
+     "url": "https://github.com/verified-delivery-products/contract-check-shop-app/issues/1",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "contract-check-shop-app-2bf9543833:check-order-1",
+     "number": 2,
+     "url": "https://github.com/verified-delivery-products/contract-check-shop-app/issues/2",
+     "state": "closed",
+     "updated": true
+    }
+   ],
+   "pushed": [
+    "branch contract-check-shop-app -> b9ec38ca3399",
+    "branch contract-check-shop-app-94ae5ff3e3 -> ef3feed1f8d1",
+    "branch main -> a3745673335f",
+    "tag contract-check-shop-app-e2ebf1e390-v1",
+    "tag contract-check-shop-app-2bf9543833-v1"
+   ],
+   "notes": [],
+   "sources": [
+    "https://github.com/binfeshaye-pixel/contract-check-shop-app.git",
+    "products\\contract-check-shop-app"
+   ]
+  },
+  {
+   "repo": "verified-delivery-products/contract-check-shop-refund-desk",
+   "releases": [
+    {
+     "product": "contract-check-shop-refund-desk-710694920b",
+     "version": "1",
+     "commit": "5ffc45d7ff48df324865422b489f0409797d3c4b",
+     "tag": "contract-check-shop-refund-desk-710694920b-v1",
+     "on_github": true
+    },
+    {
+     "product": "contract-check-shop-refund-desk-540c3a28e2",
+     "version": "1",
+     "commit": "73ca237d801cf2df6ff141284e0e76d93ba1478f",
+     "tag": "contract-check-shop-refund-desk-540c3a28e2-v1",
+     "on_github": true
+    },
+    {
+     "product": "contract-check-shop-refund-desk-8adac8b692",
+     "version": "1",
+     "commit": "8e784bb562565b04c62e89feca7101a8a909d28e",
+     "tag": "contract-check-shop-refund-desk-8adac8b692-v1",
+     "on_github": true
+    },
+    {
+     "product": "contract-check-shop-refund-desk-acb6c08446",
+     "version": "1",
+     "commit": "876667fa51c35c3f45d2386d6759e2ded1687484",
+     "tag": "contract-check-shop-refund-desk-acb6c08446-v1",
+     "on_github": true
+    },
+    {
+     "product": "contract-check-shop-refund-desk-56b54ceb42",
+     "version": "1",
+     "commit": "483489553ce8e089c8473314a36e5073578eb086",
+     "tag": "contract-check-shop-refund-desk-56b54ceb42-v1",
+     "on_github": true
+    },
+    {
+     "product": "contract-check-shop-refund-desk-4bf529a806",
+     "version": "1",
+     "commit": "cbc7e393d4a7373439ce92606f7c8bff529e5eca",
+     "tag": "contract-check-shop-refund-desk-4bf529a806-v1",
+     "on_github": true
+    },
+    {
+     "product": "contract-check-shop-refund-desk-baee9e655a",
+     "version": "1",
+     "commit": "55d4c19c50d01e02e3578f24ba5758a88744c905",
+     "tag": "contract-check-shop-refund-desk-baee9e655a-v1",
+     "on_github": true
+    },
+    {
+     "product": "contract-check-shop-refund-desk-18162c0f03",
+     "version": "1",
+     "commit": "d5ba6d0b433fa94e9d05dc8a6b3b158879486d1a",
+     "tag": "contract-check-shop-refund-desk-18162c0f03-v1",
+     "on_github": true
+    },
+    {
+     "product": "contract-check-shop-refund-desk-1cd99c988c",
+     "version": "1",
+     "commit": "83b6acdce4cd8cf915312a2eb93e7b8e4db7184d",
+     "tag": "contract-check-shop-refund-desk-1cd99c988c-v1",
+     "on_github": true
+    },
+    {
+     "product": "contract-check-shop-refund-desk-6609b88366",
+     "version": "1",
+     "commit": "b9317110c2af53544014834c77132c7138160ce5",
+     "tag": "contract-check-shop-refund-desk-6609b88366-v1",
+     "on_github": true
+    },
+    {
+     "product": "contract-check-shop-refund-desk-53c26f7744",
+     "version": "1",
+     "commit": "ddb1ac03a552dfe76d50b4402a35210ba84ea1eb",
+     "tag": "contract-check-shop-refund-desk-53c26f7744-v1",
+     "on_github": true
+    },
+    {
+     "product": "contract-check-shop-refund-desk-1c928995de",
+     "version": "1",
+     "commit": "d8e3ea3c9cd80ceb9a620fd55d49fac7393dadab",
+     "tag": "contract-check-shop-refund-desk-1c928995de-v1",
+     "on_github": true
+    },
+    {
+     "product": "contract-check-shop-refund-desk-863d90cba5",
+     "version": "1",
+     "commit": "824751af675c9cc0ab35a4c5c6795a473c7962bf",
+     "tag": "contract-check-shop-refund-desk-863d90cba5-v1",
+     "on_github": true
+    }
+   ],
+   "issues": [
+    {
+     "key": "contract-check-shop-refund-desk-710694920b:check-order-1",
+     "number": 1,
+     "url": "https://github.com/verified-delivery-products/contract-check-shop-refund-desk/issues/1",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "contract-check-shop-refund-desk-540c3a28e2:check-order-1",
+     "number": 2,
+     "url": "https://github.com/verified-delivery-products/contract-check-shop-refund-desk/issues/2",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "contract-check-shop-refund-desk-8adac8b692:check-order-1",
+     "number": 3,
+     "url": "https://github.com/verified-delivery-products/contract-check-shop-refund-desk/issues/3",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "contract-check-shop-refund-desk-acb6c08446:check-order-1",
+     "number": 4,
+     "url": "https://github.com/verified-delivery-products/contract-check-shop-refund-desk/issues/4",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "contract-check-shop-refund-desk-56b54ceb42:check-order-1",
+     "number": 5,
+     "url": "https://github.com/verified-delivery-products/contract-check-shop-refund-desk/issues/5",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "contract-check-shop-refund-desk-4bf529a806:check-order-1",
+     "number": 6,
+     "url": "https://github.com/verified-delivery-products/contract-check-shop-refund-desk/issues/6",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "contract-check-shop-refund-desk-baee9e655a:check-order-1",
+     "number": 7,
+     "url": "https://github.com/verified-delivery-products/contract-check-shop-refund-desk/issues/7",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "contract-check-shop-refund-desk-18162c0f03:check-order-1",
+     "number": 8,
+     "url": "https://github.com/verified-delivery-products/contract-check-shop-refund-desk/issues/8",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "contract-check-shop-refund-desk-1cd99c988c:check-order-1",
+     "number": 9,
+     "url": "https://github.com/verified-delivery-products/contract-check-shop-refund-desk/issues/9",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "contract-check-shop-refund-desk-6609b88366:check-order-1",
+     "number": 10,
+     "url": "https://github.com/verified-delivery-products/contract-check-shop-refund-desk/issues/10",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "contract-check-shop-refund-desk-53c26f7744:check-order-1",
+     "number": 11,
+     "url": "https://github.com/verified-delivery-products/contract-check-shop-refund-desk/issues/11",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "contract-check-shop-refund-desk-1c928995de:check-order-1",
+     "number": 12,
+     "url": "https://github.com/verified-delivery-products/contract-check-shop-refund-desk/issues/12",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "contract-check-shop-refund-desk-863d90cba5:check-order-1",
+     "number": 13,
+     "url": "https://github.com/verified-delivery-products/contract-check-shop-refund-desk/issues/13",
+     "state": "closed",
+     "updated": true
+    }
+   ],
+   "pushed": [
+    "branch main -> 824751af675c",
+    "tag contract-check-shop-refund-desk-710694920b-v1",
+    "tag contract-check-shop-refund-desk-540c3a28e2-v1",
+    "tag contract-check-shop-refund-desk-8adac8b692-v1",
+    "tag contract-check-shop-refund-desk-acb6c08446-v1",
+    "tag contract-check-shop-refund-desk-56b54ceb42-v1",
+    "tag contract-check-shop-refund-desk-4bf529a806-v1",
+    "tag contract-check-shop-refund-desk-baee9e655a-v1",
+    "tag contract-check-shop-refund-desk-18162c0f03-v1",
+    "tag contract-check-shop-refund-desk-1cd99c988c-v1",
+    "tag contract-check-shop-refund-desk-6609b88366-v1",
+    "tag contract-check-shop-refund-desk-53c26f7744-v1",
+    "tag contract-check-shop-refund-desk-1c928995de-v1",
+    "tag contract-check-shop-refund-desk-863d90cba5-v1"
+   ],
+   "notes": [],
+   "sources": [
+    "https://github.com/binfeshaye-pixel/contract-check-shop-refund-desk.git",
+    "products\\contract-check-shop-refund-desk"
+   ]
+  },
+  {
+   "repo": "verified-delivery-products/halden-trail-refund-desk",
+   "releases": [
+    {
+     "product": "halden-trail-refund-desk-360ca5c899",
+     "version": "1",
+     "commit": "3e3213e0a1831c47781dcdd75a57dc19dcbbaa58",
+     "tag": "halden-trail-refund-desk-360ca5c899-v1",
+     "on_github": true
+    },
+    {
+     "product": "halden-trail-refund-desk-360ca5c899",
+     "version": "2",
+     "commit": "8d242a9bdd0e177232b2382523b79b80e64ec447",
+     "tag": "halden-trail-refund-desk-360ca5c899-v2",
+     "on_github": true
+    },
+    {
+     "product": "halden-trail-refund-desk-1220942ab0",
+     "version": "1",
+     "commit": "b48c6a25c38fe4bb4194ac1af241189b7518eead",
+     "tag": "halden-trail-refund-desk-1220942ab0-v1",
+     "on_github": true
+    },
+    {
+     "product": "halden-trail-refund-desk-1220942ab0",
+     "version": "2",
+     "commit": "be273b63448193ce88c1953d2e590b448e9f4173",
+     "tag": "halden-trail-refund-desk-1220942ab0-v2",
+     "on_github": true
+    },
+    {
+     "product": "halden-trail-refund-desk-77bfcfe8c2",
+     "version": "1",
+     "commit": "b03bab791fae54107e19d49b3995d179e97d68f8",
+     "tag": "halden-trail-refund-desk-77bfcfe8c2-v1",
+     "on_github": true
+    },
+    {
+     "product": "halden-trail-refund-desk-ee78c100b3",
+     "version": "1",
+     "commit": "fff66e949b65b256f763d5f82cde65b22f28fd3f",
+     "tag": "halden-trail-refund-desk-ee78c100b3-v1",
+     "on_github": true
+    },
+    {
+     "product": "halden-trail-refund-desk-ee78c100b3",
+     "version": "2",
+     "commit": "71f2a23d4a95596e61e4ddee53190d3cbdf47b57",
+     "tag": "halden-trail-refund-desk-ee78c100b3-v2",
+     "on_github": true
+    }
+   ],
+   "issues": [
+    {
+     "key": "halden-trail-refund-desk-360ca5c899:halden-order-1",
+     "number": 1,
+     "url": "https://github.com/verified-delivery-products/halden-trail-refund-desk/issues/1",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "halden-trail-refund-desk-360ca5c899:halden-change-1",
+     "number": 2,
+     "url": "https://github.com/verified-delivery-products/halden-trail-refund-desk/issues/2",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "halden-trail-refund-desk-1220942ab0:halden-order-1",
+     "number": 3,
+     "url": "https://github.com/verified-delivery-products/halden-trail-refund-desk/issues/3",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "halden-trail-refund-desk-1220942ab0:halden-change-1",
+     "number": 4,
+     "url": "https://github.com/verified-delivery-products/halden-trail-refund-desk/issues/4",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "halden-trail-refund-desk-77bfcfe8c2:halden-order-1",
+     "number": 5,
+     "url": "https://github.com/verified-delivery-products/halden-trail-refund-desk/issues/5",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "halden-trail-refund-desk-ee78c100b3:halden-order-1",
+     "number": 6,
+     "url": "https://github.com/verified-delivery-products/halden-trail-refund-desk/issues/6",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "halden-trail-refund-desk-ee78c100b3:halden-change-1",
+     "number": 7,
+     "url": "https://github.com/verified-delivery-products/halden-trail-refund-desk/issues/7",
+     "state": "closed",
+     "updated": true
+    }
+   ],
+   "pushed": [
+    "branch main -> 71f2a23d4a95",
+    "tag halden-trail-refund-desk-360ca5c899-v1",
+    "tag halden-trail-refund-desk-360ca5c899-v2",
+    "tag halden-trail-refund-desk-1220942ab0-v1",
+    "tag halden-trail-refund-desk-1220942ab0-v2",
+    "tag halden-trail-refund-desk-77bfcfe8c2-v1",
+    "tag halden-trail-refund-desk-ee78c100b3-v1",
+    "tag halden-trail-refund-desk-ee78c100b3-v2"
+   ],
+   "notes": [],
+   "sources": [
+    "https://github.com/binfeshaye-pixel/halden-trail-refund-desk.git",
+    "products\\halden-trail-refund-desk",
+    "rehearsals\\halden-mock-2026-12-15\\halden-trail-refund-desk.bundle"
+   ]
+  },
+  {
+   "repo": "verified-delivery-products/larkspur-pantry-app",
+   "releases": [
+    {
+     "product": "larkspur-pantry-app-f262e1934a",
+     "version": "1",
+     "commit": "23f563131684f89b718c27aef135bb13d8279fad",
+     "tag": "larkspur-pantry-app-f262e1934a-v1",
+     "on_github": true
+    },
+    {
+     "product": "larkspur-pantry-app-f262e1934a",
+     "version": "2",
+     "commit": "448344ddc78af74bb338b4aad93321504fe72ae3",
+     "tag": "larkspur-pantry-app-f262e1934a-v2",
+     "on_github": true
+    },
+    {
+     "product": "larkspur-pantry-app-de8d1e9868",
+     "version": "1",
+     "commit": "3c9c874604cc7e1c3699eeec0aa85f1f827dde06",
+     "tag": "larkspur-pantry-app-de8d1e9868-v1",
+     "on_github": true
+    },
+    {
+     "product": "larkspur-pantry-app-de8d1e9868",
+     "version": "2",
+     "commit": "b07fd1514e9bdc2ca8ad30f33635eee027cc4202",
+     "tag": "larkspur-pantry-app-de8d1e9868-v2",
+     "on_github": true
+    }
+   ],
+   "issues": [
+    {
+     "key": "larkspur-pantry-app-f262e1934a:larkspur-order-1",
+     "number": 1,
+     "url": "https://github.com/verified-delivery-products/larkspur-pantry-app/issues/1",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "larkspur-pantry-app-f262e1934a:larkspur-change-1",
+     "number": 2,
+     "url": "https://github.com/verified-delivery-products/larkspur-pantry-app/issues/2",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "larkspur-pantry-app-de8d1e9868:larkspur-order-1",
+     "number": 3,
+     "url": "https://github.com/verified-delivery-products/larkspur-pantry-app/issues/3",
+     "state": "closed",
+     "updated": true
+    },
+    {
+     "key": "larkspur-pantry-app-de8d1e9868:larkspur-change-1",
+     "number": 4,
+     "url": "https://github.com/verified-delivery-products/larkspur-pantry-app/issues/4",
+     "state": "closed",
+     "updated": true
+    }
+   ],
+   "pushed": [
+    "branch larkspur-pantry-app -> b07fd1514e9b",
+    "branch main -> 448344ddc78a",
+    "tag larkspur-pantry-app-f262e1934a-v1",
+    "tag larkspur-pantry-app-f262e1934a-v2",
+    "tag larkspur-pantry-app-de8d1e9868-v1",
+    "tag larkspur-pantry-app-de8d1e9868-v2"
+   ],
+   "notes": [],
+   "sources": [
+    "https://github.com/binfeshaye-pixel/larkspur-pantry-app.git",
+    "rehearsals\\larkspur-attempt3-2026-12-19\\work\\products\\larkspur-pantry-app.bundle"
+   ]
+  }
+ ],
+ "checks": null
+}

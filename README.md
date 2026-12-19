@@ -53,6 +53,40 @@ answers 200 and an unsigned one 401. After the run, copy the records out (`docke
 RELEASES.md rows, then `python tools/report.py`. Each graded Larkspur run is kept whole under
 `rehearsals/larkspur-attempt*/` (README, container log, records).
 
+### The harness's own GitHub identity (a GitHub App)
+
+With a GitHub App configured, the harness works on GitHub as that App, not as a person or a personal token
+(`harness/github_app.py`). The App is `verified-delivery-harness`, installed on the organisation
+`verified-delivery-products` with three repository permissions (Administration, Contents, Issues: read and write)
+and no webhook. For each product the App creates a public repository in the organisation, opens a GitHub issue
+when an order or change is planned, closes it with a comment naming the commit when that release is live (a
+fallback release leaves it open, with a comment), and pushes the commit and the release tag `<product id>-v<n>`.
+Commit messages name the GitHub issue (`issue: <org>/<repo>#<n>`, no closing keyword) and the run. GitHub being
+down or slow never stops a release: each API call has a 6 s limit, a failure makes the harness skip GitHub for two
+minutes, and the whole push has a 60 s deadline (then the commit names the issue file `issues/NNN.md` instead).
+
+The private key stays out of reach of the apps the harness builds, which run inside the harness's process: in the
+image only the user `ghsigner` can read it, and the harness may run one command as that user, the openssl
+signature of the App's JWT (Dockerfile). Copy the key in after the container starts, never into the image:
+
+```bash
+docker run -d --name friday-harness ... -e HARNESS_GITHUB_APP_ID=<app id> -e HARNESS_GITHUB_ORG=<org> \
+  -e PRODUCT_GIT_REMOTE_BASE=https://github.com/<org> ... verified-delivery-harness
+docker cp <path>/<app>.private-key.pem friday-harness:/opt/ghapp/key.pem
+docker exec -u root friday-harness sh -c 'chown ghsigner:ghsigner /opt/ghapp/key.pem && chmod 0400 /opt/ghapp/key.pem'
+```
+
+Publishing what earlier runs made, and the checks after the runs (both as the App; running them again creates
+nothing twice; commits are pushed unchanged, so RELEASES.md's ids stay valid):
+
+```bash
+python tools/publish_github.py --products [--public] --report rehearsals/github-app-2026-12-19/publish_report.json
+python tools/publish_github.py --checks --runs-ended          # examiner/ and runs/gate/ to <org>/delivery-checks
+```
+
+Tests: `python -B tools/github_app_check.py` (a fake GitHub API and local repositories; GitHub down, slow and
+hanging included).
+
 ## Rehearse locally (no Sim Hours needed)
 
 ```powershell
@@ -129,6 +163,11 @@ Useful settings:
 | `SIMHOURS_BUDGET_USD` | not set | Kill switch for the whole harness (keeps 15% for live traffic) |
 | `HARNESS_RUN_BUDGET_USD` | 25 | Kill switch per Sim Hours run: model calls and coding sessions for one run's orders stop at this spend (live deliveries are not counted against it); 0 turns it off |
 | `HARNESS_REPAIRS` | 5 | Repair sessions allowed after a failed gate |
+| `HARNESS_GITHUB_APP_ID`, `HARNESS_GITHUB_ORG`, `HARNESS_GITHUB_APP_KEY` | unset (key: `/opt/ghapp/key.pem` in the image) | The GitHub App the harness works as (all three set = on; see above) |
+| `HARNESS_GITHUB_APP_SIGNER` | `ghsigner` in the image | The OS user that alone reads the App key; empty signs as the harness user (local tests only) |
+| `HARNESS_GITHUB_TIMEOUT_S`, `HARNESS_GITHUB_DOWN_S` | 6, 120 | Time limit of one GitHub API call; how long GitHub is skipped after a failure |
+| `HARNESS_GIT_TIMEOUT_S`, `HARNESS_PUSH_DEADLINE_S` | 30, 60 | Time limit of one network git command; of the whole push of a release |
+| `HARNESS_GITHUB_VISIBILITY` | public with the App | `private` makes the App's product repositories private |
 | `HARNESS_ALLOW_NO_ISOLATION` | unset | `1` lets a coded build run without the separate builder OS user (local tests only; refused otherwise) |
 | `HARNESS_RELEASE_OMISSIONS` | 1 | `0` refuses a version whose only failing checks are required actions it never takes (see DESIGN_DETAILS.md, "Release with known omissions") |
 | `HARNESS_MUTANTS` | 12 | Planted bugs per gate run |
@@ -166,4 +205,4 @@ Useful settings:
 
 ## Credits
 
-All code here was written for this assignment (with an AI coding assistant); every file under `harness/`, `product_template/`, `checks/`, `testkit/` and `tools/` is our own. No third-party code is copied in. The image installs two third-party coding harnesses as tools, not as code in this repository: Claude Code (`@anthropic-ai/claude-code`) and Codex (`@openai/codex`); the apps in the product repositories are written by them inside the harness. The MCP wire format follows the public MCP specification, and HMAC uses Python's `hmac` (RFC 2104).
+All code here was written for this assignment (with an AI coding assistant); every file under `harness/`, `product_template/`, `checks/`, `testkit/` and `tools/` is our own. No third-party code is copied in. The image installs two third-party coding harnesses as tools, not as code in this repository: Claude Code (`@anthropic-ai/claude-code`) and Codex (`@openai/codex`); the apps in the product repositories are written by them inside the harness. The MCP wire format follows the public MCP specification, and HMAC uses Python's `hmac` (RFC 2104). The GitHub App steps follow GitHub's documentation, not copied code: "Generating a JSON Web Token (JWT) for a GitHub App" (RS256 JWT, `iat` 60 s in the past, at most 10 minutes) and "Authenticating as a GitHub App installation" (`GET /orgs/{org}/installation`, `POST /app/installations/{id}/access_tokens`); the token is given to git as an `http.extraheader` in `GIT_CONFIG_*` variables, the pattern GitHub's `actions/checkout` uses. The signature is made by the `openssl` command-line tool.

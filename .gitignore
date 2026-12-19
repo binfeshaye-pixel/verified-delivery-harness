@@ -17,3 +17,5 @@ runs/*/*
 *token*.txt
 .env
 .env.*
+*.pem
+*.private-key.pem

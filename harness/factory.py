@@ -29,7 +29,7 @@ from .llm import LLM
 from .mcp_client import MCPClient, run_ended_text
 from .store import Store
 from . import gate
-from . import agent_gate, agents, builder, discover, examiner, osuser
+from . import agent_gate, agents, builder, discover, examiner, github_app, osuser
 from .discovery import _answer_text
 from .shapes import walk
 
@@ -40,7 +40,10 @@ HARNESS_VERSION = "0.1.0"
 
 def _github_token():
     """The project's GitHub bot token (HARNESS_GITHUB_TOKEN, or the file named by HARNESS_GITHUB_TOKEN_FILE), or ''.
-    Used only for pushes to github.com; Sim Hours' own SIMHOURS_GIT_REMOTE needs none."""
+    Used only for pushes to github.com; Sim Hours' own SIMHOURS_GIT_REMOTE needs none. With the GitHub App
+    configured (harness/github_app.py) it is the App's short-lived installation token instead."""
+    if github_app.enabled():
+        return github_app.token()
     tok = os.environ.get("HARNESS_GITHUB_TOKEN", "").strip()
     path = os.environ.get("HARNESS_GITHUB_TOKEN_FILE", "")
     if not tok and path:
@@ -633,12 +636,14 @@ class Factory:
         self._set(oid, state="live", stage="live", note=f"version {version} live", release=release)
         self.log("live", product_id=pid, version=version)
 
-    def _build_gate_deploy(self, o, ctx, mold, version, profile, issue_title, change_text=None):
+    def _build_gate_deploy(self, o, ctx, mold, version, profile, issue_title, change_text=None, fallback=None):
         oid, pid, run = o["order_id"], o["product_id"], o.get("run_id")
+        gh = self._gh_plan_issue(o, pid, version, "change" if change_text is not None else "new", issue_title,
+                                 change_text or o.get("request_text"))
         # implement
         self._set(oid, state="building", stage="implement", note=f"building version {version}")
         t0 = _now()
-        commit, repo = self.build_version(pid, version, mold, run, oid, issue_title, change_text)
+        commit, repo = self.build_version(pid, version, mold, run, oid, issue_title, change_text, gh=gh)
         self.ledger(pid, order_id=oid, run_id=run, stage="implement", harness="template-builder", model="none",
                     tokens_in=0, tokens_out=0, cost_usd=0, seconds=round(_now() - t0, 2), outcome="committed",
                     commit=commit, version=version)
@@ -660,10 +665,11 @@ class Factory:
                                                   "worked example's policy.", "default": True,
                                       "reason": f"failures: {verdict['failures'][:5]}"})
             return self._build_gate_deploy(o, ctx, mold, version + ".1", profile, issue_title + " (repair)",
-                                           change_text)
+                                           change_text, fallback="The gate refused the policy read from the "
+                                           "client's answers, so the worked example's policy was released instead.")
         if not verdict["passed"]:
             raise RuntimeError(f"gate refused version {version}: {verdict['failures'][:5]}")
-        pushed = self._push(pid, repo)      # only a commit that passed its gate reaches the remote
+        pushed = self._push(pid, repo, tag=f"{pid}-v{version}")   # only a commit that passed its gate reaches the remote
         # deploy
         self._set(oid, state="deploying", stage="deploy", note=f"starting version {version}")
         t0 = _now()
@@ -679,6 +685,7 @@ class Factory:
                             f"{verdict.get('mutants_total', 0)} planted bugs caught" + _push_note(pushed)}
         release.update(self._release_links(pid))
         self._record_release(pid, version, commit, run, oid)
+        self._gh_release_issue(pid, oid, version, commit, run, fallback=fallback)
         return release
 
     def _practice_run(self, o, ctx, version):
@@ -848,7 +855,9 @@ class Factory:
         dirs = [os.path.join(self.root, d) for d in ("examiner", "data", "runs", "ledger", "deployments")]
         # the Halden holdout checks, the mock worlds, the mock clients (with their expected results) and the
         # rehearsal records ship with the harness
-        return dirs + [os.path.join(ROOT, d) for d in ("checks", "testkit", "tools", "rehearsals")]
+        key = github_app.config()["key"]
+        return dirs + [os.path.join(ROOT, d) for d in ("checks", "testkit", "tools", "rehearsals")] + \
+            ([os.path.dirname(os.path.abspath(key))] if key else [])
 
     def _agent_repo(self, pid):
         return os.path.join(self.root, "products", self._base(pid))
@@ -973,6 +982,7 @@ class Factory:
                                f"{getattr(self, 'isolation', {}).get('reason') or 'not set up'}); set "
                                "HARNESS_BUILDER_USER, or HARNESS_ALLOW_NO_ISOLATION=1 for a local test")
         repo = self._agent_repo(pid)
+        gh = self._gh_plan_issue(o, pid, version, kind, title, body)    # the GitHub issue (App on), before any code
         budget = float(os.environ.get("HARNESS_BUILD_BUDGET_USD", "6"))
         stage = "implement" if kind == "new" else "change"
         repairs = int(os.environ.get("HARNESS_REPAIRS", "5"))   # 3 left Larkspur attempt 4 at 35/40 (2026-12-19)
@@ -999,7 +1009,7 @@ class Factory:
             agents.Spend.set_share(1.0)
             sid = builder.stage_id(pid, version, stage if attempt == 0 else f"repair{attempt}")
             commit = builder.commit(repo, version, title if attempt == 0 else f"repair {attempt}: {title}", n, oid,
-                                    run, sid)
+                                    run, sid, gh=gh, app_on=github_app.enabled())
             self._ledger_usages(pid, oid, run, stage if attempt == 0 else "repair", usages, t0,
                                 f"issue #{n}; smoke {'ok' if notes['smoke'] else 'FAILED'}; own tests "
                                 f"{notes['own_tests']}", commit=commit, version=version, stage_id=sid,
@@ -1171,7 +1181,7 @@ class Factory:
                     "the symptom.\n\n```json\n" + agents.clip(json.dumps(report, indent=1, default=str), 30000, "repair failure report") + "\n```\n")
             title = title_r
         shutil.rmtree(keep_dir, ignore_errors=True)
-        pushed = self._push(pid, repo)      # only a commit that passed its gate reaches the remote (with its history)
+        pushed = self._push(pid, repo, tag=f"{pid}-v{version}")   # only a commit that passed its gate reaches the remote
         # deploy
         self._set(oid, state="deploying", stage="deploy", note=f"starting version {version}")
         t0 = _now()
@@ -1197,6 +1207,15 @@ class Factory:
                                else "") + _push_note(pushed)}
         release.update(self._release_links(pid))
         self._record_release(pid, version, commit, run, oid)
+        # a fallback: what is live is not everything this order asked for, so its issue stays open
+        fallback = " ".join(x for x in (
+            f"An earlier attempt was released after the arbiter set aside checks {dropped}." if
+            verdict.get("set_aside") else "",
+            f"Released with known omissions {verdict['released_with_omissions']}." if
+            verdict.get("released_with_omissions") else "",
+            f"Requirements not tested by the gate: {verdict['requirements_unjudged']}." if
+            verdict.get("requirements_unjudged") else "") if x)
+        self._gh_release_issue(pid, oid, version, commit, run, fallback=fallback or None)
         return release
 
     def _world_tools(self, fw, oid):
@@ -1456,8 +1475,13 @@ class Factory:
             env.update({"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "http.https://github.com/.extraheader",
                         "GIT_CONFIG_VALUE_0": "AUTHORIZATION: basic "
                         + base64.b64encode(f"x-access-token:{token}".encode()).decode()})
+        net = bool(args) and args[0] in ("push", "ls-remote", "fetch")
+        if net:
+            # GitHub down or slow must not hold a release: a network git command gets a short time limit
+            env.update({"GIT_HTTP_LOW_SPEED_LIMIT": "1000", "GIT_HTTP_LOW_SPEED_TIME": "10"})
         for attempt in range(3):
-            p = subprocess.run(["git", *args], cwd=repo, env=env, capture_output=True, text=True)
+            p = subprocess.run(["git", *args], cwd=repo, env=env, capture_output=True, text=True,
+                               timeout=float(os.environ.get("HARNESS_GIT_TIMEOUT_S", "30")) if net else None)
             # Windows reports a process that could not start (0xC0000142 when the session is short of desktop heap
             # or logging off) as a huge exit code: that is not git's answer, so try again after a pause
             if p.returncode >= 0xC0000000 and attempt < 2:
@@ -1492,8 +1516,16 @@ class Factory:
         """GitHub does not make a repository on push, and Friday's product name is only known at its order: with
         the bot token set, a missing https://github.com/<owner>/<name>.git is created under the token's account
         (private unless HARNESS_GITHUB_VISIBILITY=public). Any failure is left to the push to report."""
-        token = _github_token()
         m = re.match(r"^https://github\.com/([^/]+)/([^/]+?)\.git$", url)
+        if m and github_app.enabled() and m.group(1).lower() == github_app.org().lower():
+            # the harness's own GitHub App makes the repository in its organisation (public unless
+            # HARNESS_GITHUB_VISIBILITY=private)
+            t0 = _now()
+            r = github_app.ensure_repo(m.group(2), private=os.environ.get("HARNESS_GITHUB_VISIBILITY") == "private")
+            self.log("github_repo_ready" if r else "github_unavailable", url=url, seconds=round(_now() - t0, 2),
+                     **({} if r else {"error": github_app.last_error()}))
+            return
+        token = _github_token()
         if not token or not m:
             return
         import urllib.request, urllib.error
@@ -1527,7 +1559,7 @@ class Factory:
                 return o["product_base"]
         return re.sub(r"-[a-z0-9]{1,10}$", "", pid) if pid.count("-") >= 3 else pid
 
-    def build_version(self, pid, version, mold, run, oid, issue_title, change_text=None):
+    def build_version(self, pid, version, mold, run, oid, issue_title, change_text=None, gh=None):
         self.store.put("mold", pid, mold)
         repo = os.path.join(self.root, "products", self._base(pid))
         os.makedirs(repo, exist_ok=True)
@@ -1559,7 +1591,7 @@ class Factory:
                 f.write(f"# {pid}\n\nBuilt by the delivery harness from `mold.json`. The app code is in "
                         f"`refund_desk/`; the policy each version runs is `policy.json`. Issues are in `issues/`.\n")
         self._git(repo, "add", "-A")
-        msg = f"v{version}: {issue_title[:72]} (closes #{n})\n\nissue: #{n}\nrun: {run}\norder: {oid}"
+        msg = builder.commit_message(version, issue_title, n, oid, run, gh=gh, app_on=github_app.enabled())
         try:
             self._git(repo, "commit", "-q", "-m", msg)
         except subprocess.CalledProcessError:
@@ -1567,7 +1599,7 @@ class Factory:
         sha = self._git(repo, "rev-parse", "HEAD")
         return sha, repo
 
-    def _push(self, pid, repo):
+    def _push(self, pid, repo, tag=None):
         """Push the release commit. The remote is a base URL (one repository per product under it) unless it ends
         in .git; if pushing under the base fails, the remote itself is tried as the repository. Each is tried on
         `main`, then (a remote that already has unrelated commits rejects that) on a branch named after the
@@ -1581,8 +1613,12 @@ class Factory:
         errors = []
         head = self._git(repo, "rev-parse", "HEAD")
         self.__dict__.setdefault("pushed_to", {}).pop(pid, None)
+        # the whole push, retries included, fits in HARNESS_PUSH_DEADLINE_S: the release goes ahead without it
+        deadline = _now() + float(os.environ.get("HARNESS_PUSH_DEADLINE_S", "60"))
         for round_ in range(3):                   # the whole sequence again after a pause: a remote that was down
             if round_:
+                if _now() + 5 * round_ > deadline:
+                    break
                 time.sleep(5 * round_)
             self._ensure_github_repo(urls[0])     # again each round: creating it can fail on a network blip too
             self._ensure_local_repo(remote, urls[0])
@@ -1592,6 +1628,9 @@ class Factory:
                 # earlier run's commits, so the push failed); the instance id is new each run
                 for branch in ("main", base) + ((pid,) if pid != base else ()):
                     for _ in range(2):                # one retry for a transient network error
+                        if _now() > deadline:
+                            errors.append(f"{url} {branch}: push deadline passed")
+                            break
                         try:
                             self._git(repo, "push", "-q", url, f"HEAD:refs/heads/{branch}")
                             # trust the remote, not the exit code: the branch there must now be this commit
@@ -1602,6 +1641,8 @@ class Factory:
                             if (url, branch) != (urls[0], "main"):
                                 self.log("git_push_fallback", product_id=pid, url=url, branch=branch)
                             self.pushed_to[pid] = (url, branch)
+                            if tag:
+                                self._push_tag(pid, repo, url, tag)
                             return True
                         except subprocess.CalledProcessError as e:
                             err = ((e.stderr or "") + (e.stdout or ""))[-300:] or str(e)
@@ -1612,6 +1653,63 @@ class Factory:
                             break                     # retrying the same branch cannot help
         self.log("git_push_failed", product_id=pid, errors=errors[-6:])
         return False
+
+    def _push_tag(self, pid, repo, url, tag):
+        """The release tag (`<product id>-v<version>`, on the released commit) beside the commit. Not fatal."""
+        try:
+            self._git(repo, "tag", "-f", tag, "HEAD")
+            self._git(repo, "push", "-q", url, f"refs/tags/{tag}")
+            self.log("git_tag_pushed", product_id=pid, tag=tag)
+        except Exception as e:      # noqa: BLE001 - the commit is pushed; a missing tag is logged
+            self.log("git_tag_push_failed", product_id=pid, tag=tag,
+                     error=(getattr(e, "stderr", "") or str(e))[-200:])
+
+    # ------------------------------------------------------------------ GitHub issues (the App)
+    def _gh_plan_issue(self, o, pid, version, kind, title, body):
+        """With the GitHub App on: the order's (or change's) issue, opened when it is planned, before any code is
+        written. One per (product, order); a retry finds the same one. None when the App is off or GitHub cannot
+        be reached in time (the build goes on; its commits then name the issue file)."""
+        if not github_app.enabled():
+            return None
+        key = f"{pid}:{o['order_id']}"
+        it = self.store.get("gh_issue", key)
+        if it:
+            return it
+        t0 = _now()
+        name = self._base(pid)
+        if github_app.ensure_repo(name, private=os.environ.get("HARNESS_GITHUB_VISIBILITY") == "private"):
+            text = (f"Planned by the delivery harness.\n\n- product: `{pid}`\n- version: {version}\n"
+                    f"- kind: {'change order' if kind == 'change' else 'new build'}\n- order: `{o['order_id']}`\n"
+                    f"- run: `{o.get('run_id')}`\n\n{str(body or '')[:3000]}\n\nThe harness closes this issue "
+                    f"with a comment naming the commit when the release is live; a fallback release leaves it open.")
+            it = github_app.open_issue(name, key, f"{'Change' if kind == 'change' else 'Build'} v{version}: "
+                                       f"{title}", text)
+        if it:
+            self.store.put("gh_issue", key, it)
+            self.log("github_issue_opened", product_id=pid, order_id=o["order_id"], issue=it,
+                     seconds=round(_now() - t0, 2))
+        else:
+            self.log("github_issue_not_opened", product_id=pid, order_id=o["order_id"],
+                     error=github_app.last_error(), seconds=round(_now() - t0, 2))
+        return it
+
+    def _gh_release_issue(self, pid, oid, version, commit, run, fallback=None):
+        """Release live: comment naming the commit and close the issue; a fallback release only comments and
+        leaves it open. Never raises; a failure is logged."""
+        it = self.store.get("gh_issue", f"{pid}:{oid}")
+        if not it or not github_app.enabled():
+            return
+        t0 = _now()
+        if fallback:
+            text = (f"Only a fallback was released: version {version}, commit {commit} (run `{run}`). {fallback} "
+                    f"This issue stays open.")
+        else:
+            text = f"Released and live: version {version}, commit {commit} (run `{run}`)."
+        done = github_app.close_issue(self._base(pid), it["number"], text, close=not fallback)
+        self.log("github_issue_closed" if done and not fallback else
+                 "github_issue_left_open" if done else "github_issue_update_failed",
+                 product_id=pid, order_id=oid, issue=it.get("number"), commit=commit,
+                 seconds=round(_now() - t0, 2), **({} if done else {"error": github_app.last_error()}))
 
     def _synthetic_world(self, o):
         """True when the order's world door is not a real https MCP URL (Check contract's synthetic world).

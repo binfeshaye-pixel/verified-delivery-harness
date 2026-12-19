@@ -31,7 +31,7 @@ Written by the harness at each release.
 | larkspur-pantry-app-de8d1e9868 | 1 | 3c9c874604cc7e1c3699eeec0aa85f1f827dde06 | 2026-12-19 11:08:16 | 01a28de5-9eaa-7024-89a7-f24c3bde8d1e | larkspur-order-1 |
 | larkspur-pantry-app-de8d1e9868 | 2 | b07fd1514e9bdc2ca8ad30f33635eee027cc4202 | 2026-12-19 11:42:40 | 01a28de5-9eaa-7024-89a7-f24c3bde8d1e | larkspur-change-1 |
 
-Where the commits are: each product's repository is `https://github.com/binfeshaye-pixel/<client>` (the product
+Where the commits are: the same commits, unchanged, are also in the harness's GitHub App organisation, `https://github.com/verified-delivery-products/<client>`, each release under the tag `<product id>-v<version>` (published after the runs on 2026-12-19, `rehearsals/github-app-2026-12-19/`). During the runs each product's repository was `https://github.com/binfeshaye-pixel/<client>` (the product
 id without its run suffix), pushed by the harness as `delivery-harness[bot]`. Halden Trail:
 `halden-trail-refund-desk`; the contract checks: `contract-check-shop-refund-desk`, `contract-check-shop-app`;
 Friday's client: `larkspur-pantry-app`. Larkspur run 01a28a24 (2026-12-18) is on `main`; run 01a28de5
