@@ -179,9 +179,34 @@ FRIDAY_GAPS = [
     "larkspur-pantry-app-de8d1e9868/mold-v1.json` REQ-16 cites Roisin's question 1, answered with small talk); "
     "what it rests on is its `reason` (every default has one, e.g. REQ-11's EUR 30 limit: \"Nobody stated the "
     "limit; the boundary probe 29.99/30.00/30.01 was unanswered\"). A stated requirement can also carry more than "
-    "its person said: `molds/contract-check-shop-app-2bf9543833/mold-v1.json` REQ-02 is marked stated (Sam, "
-    "question 1: \"Refund what the customer asks for, up to what they paid\") but adds the hand-off to the owner "
-    "for a larger request, which Sam did not say.",
+    "its person said: every coded requirement marked stated was compared with its source, and five add a part "
+    "nobody said (table in `molds/README.md`, 'Known errors in the coded molds'): contract-check shop app "
+    "2bf9543833 REQ-01 (refund to the card) and REQ-02 (hand a larger request to the owner), e2ebf1e390 REQ-01 "
+    "(to the original card), Larkspur de8d1e9868 REQ-09 (hand to a human after 7 days) and f262e1934a REQ-03 "
+    "(never above the order's remaining amount).",
+    "The 13 contract-check refund-desk molds (Halden template track) credit the success target \"at least 70% of "
+    "routine tickets closed without a person\" to \"request / persona:rosa\" and give the sign-off \"Halden Trail "
+    "Support\" as \"the client's name\": both were hard-coded from the Halden brief, and neither was said in "
+    "those conversations (the client is \"Contract check shop\", whose only person is Sam). "
+    "`molds/contract-check-shop-refund-desk-8adac8b692/mold-v1.json` also lists Halden's people, the template's "
+    "fallback when the world view named nobody. Fixed for new molds in `harness/discovery.py` (`_success`, the "
+    "signature default); the saved molds keep the old values (`molds/README.md`).",
+    "In run 01a28a24 the change hold outlasted the switch: v2 went live at 18:20:09 (ledger `deploy`), but the code "
+    "then released held tickets only when the change order finished, after `report_change_live` had failed "
+    "(18:24:47), so 26 new request ids that arrived after the switch were still answered `deferred` with no "
+    "version, and v2 decided nothing until 18:25:46 (`deliveries/01a28a24-1ca2-762c-846c-3b950df262e1.jsonl`). "
+    "New tickets under the change were held from 18:12:34 to 18:24:45; the 468 s quoted for that run measures "
+    "the change order to the switch, not the hold. The 71 held there were never answered again before the run "
+    "closed at 18:38:06 (no later record; the app served one ticket at a time under `store.lock()`, "
+    "`rehearsals/larkspur-attempt2-2026-12-18/README.md`). Fixed in 589ed5e: the hold is released at the switch "
+    "and held tickets are polled every 2 s; in run 01a28de5 all 44 held tickets were decided by v2.",
+    "Larkspur run 01a28987's four version-1 commits (`ledger/larkspur-pantry-app-2626a26770.jsonl`: c12ed60392, "
+    "bf3fefc043, 5b022322ef, b6a5628a6e) cannot be checked: the gate refused each, the harness pushes only a "
+    "commit that passed its gate, and the local repository was in the container and not kept "
+    "(`rehearsals/larkspur-attempt1-2026-12-18/README.md`).",
+    "The one `report` ledger row (`ledger/larkspur-pantry-app-f262e1934a.jsonl`, run 01a28a24, 18:24:47) has "
+    "`seconds: 0`, so the time spent trying to report the change is not in RESULTS.md's stage table; the row now "
+    "records it (`harness/factory.py`, `seconds=round(_now() - t_start, 1)`).",
     "Run 01a28a24 (Larkspur, 2026-12-18) ended with 277 of its 307 request ids still `deferred` "
     "(`deliveries/01a28a24-1ca2-762c-846c-3b950df262e1.jsonl`, last record per id): 206 answered \"still "
     "working; will finish in the background\" were never finished, because the app held one lock for the whole "
@@ -255,7 +280,9 @@ FRIDAY_GAPS = [
     "Contract check run 01a28daf (2026-12-19, Sim Hours composite 88, not graded) lost its records: the container "
     "was recreated at 10:16 UTC before its working folder was copied out, so it has no ledger, deliveries, "
     "conversation or gate file and no RELEASES.md row; only its four harness commits survive, each naming its run "
-    "and a ledger row that no longer exists (`rehearsals/contract-check-2026-12-19/`). Its cost and gate results are "
+    "and a ledger row that no longer exists (`rehearsals/contract-check-2026-12-19/`). From those trailers a "
+    "ledger was rebuilt there (`ledger-reconstructed.jsonl`, each row marked `reconstructed`, cost and time null), "
+    "so each commit matches a ledger entry; it is not merged into the root `ledger/`. Its cost and gate results are "
     "unknown and not counted in RESULTS.md.",
     "The Halden runs' delivery cost of $0 assumes the optional ticket reader was off: HARNESS_TICKET_LLM defaults to "
     "off (`harness/factory.py`), `start.ps1` and the Docker run command do not set it, and no Halden run folder "
@@ -399,7 +426,7 @@ def claims(root, led, gates):
         if d.get("status") == "deferred" and not d.get("served_by_version") and "change order" in str(d.get("summary")):
             never[run] = never.get(run, 0) + 1
     if never:
-        held += ("; held requests never decided because the run closed first: " +
+        held += ("; held requests with no later decision before the run closed: " +
                  ", ".join(f"{n} in run {r[:8]}" for r, n in sorted(never.items())) + " (`deliveries/`)")
     gaps.append("During a coded change order, new deliveries are answered `deferred` (with no serving version) "
                 f"until the new version passes its gate and goes live ({held}), then "
@@ -675,13 +702,18 @@ def claims(root, led, gates):
           "those behaviours are not pinned down.",
           "3. **The figures add up.** RESULTS.md is generated from `ledger/` and `deliveries/`; re-run "
           "`python tools/report.py` and compare.",
-          "4. **Every delivery is accounted for.** `deliveries/` has each request id, the version that served it, "
-          "its status and time; RELEASES.md names each version's commit, which is in the product repository.",
+          "4. **Every delivery is recorded.** `deliveries/` has each request id, its status and time, and the version "
+          "that served it; RELEASES.md names each version's commit. Limits: a request still `deferred` when a run "
+          "closed was never decided (counted under Gaps); attribution is per version, and in run 01a28a24 version "
+          "1 after 17:54 UTC ran the hand-written commit 4c342bb, not its released commit; and run 01a28daf's "
+          "records were lost.",
           "5. **The gaps above are real limits.** Decide whether each matters for your traffic before going "
           "live; the riskiest for money are the planted-bug survivors and the Codex fallback's weaker isolation.",
           "",
-          "What the records establish about money, and no more: in the harness only released code moves money "
-          "(`harness/factory.py`, `deliver`); the gate runs each money check twice, the first time followed by a "
+          "What the records establish about money, and no more: in the harness only a deployed version moves money "
+          "(`harness/factory.py`, `deliver`), and every deployed version but one went through the gate (the "
+          "exception is the hand-written 4c342bb in run 01a28a24, gated by hand on a copy (40/40) and patched in "
+          "outside the release path, see Gaps); the gate runs each money check twice, the first time followed by a "
           "re-send that must move no money (`harness/agent_gate.py`, `run_gate`, `run_check`), and every release "
           "passed its gate (`runs/gate/*.json`; per check for run 01a28de5 in "
           "`rehearsals/larkspur-attempt3-2026-12-19/work/regate/`). That is evidence for the cases the checks "

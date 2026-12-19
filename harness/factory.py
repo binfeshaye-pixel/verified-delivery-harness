@@ -1366,7 +1366,8 @@ class Factory:
         self.log("report_change_live_failed", order_id=o["order_id"], product_id=o.get("product_id"),
                  version=release["version"], error=repr(err), seconds=round(_now() - t_start))
         self.ledger(o.get("product_id"), order_id=o["order_id"], run_id=o.get("run_id"), stage="report",
-                    harness="factory", model="none", tokens_in=0, tokens_out=0, cost_usd=0, seconds=0,
+                    harness="factory", model="none", tokens_in=0, tokens_out=0, cost_usd=0,
+                    seconds=round(_now() - t_start, 1),        # the time spent trying (0 in rows before 2026-12-19)
                     version=release["version"], commit=release["commit_sha"],
                     outcome=f"report_change_live refused after retrying ({type(err).__name__}: {str(err)[:200]}); "
                             "the version stays live")

@@ -1,7 +1,7 @@
 # Larkspur Pantry, graded attempt 2 (2026-12-18): composite 58 (average; reference agent 46)
 
 Run `01a28a24-1ca2-762c-846c-3b950df262e1`, started 17:12 UTC, v1 live 17:41 (gate 40/40 after three repairs),
-change order 18:12, v2 live 18:24, run closed 18:38.
+change order 18:12, v2 switched in 18:20:09 (ledger `deploy`), held tickets released 18:24:47 after the change-live report failed, run closed 18:38.
 
 | Axis | Score |
 |---|---|

@@ -275,6 +275,25 @@ def _plausible(key, v, text, m):
     return True
 
 
+def _success(order, qa):
+    """The success target as someone stated it (the request, or a person's answer), else the brief's target marked
+    as a default. Until 2026-12-19 the brief's target was always credited to the request and Rosa, also for clients
+    who never said it (molds/README.md lists those molds)."""
+    rx = r"at least\s+(\d{1,3})\s*%[^.]{0,80}?without"
+    m = re.search(rx, order.get("request_text") or "", re.I)
+    if m:
+        return {"value": f"at least {m.group(1)}% of routine tickets closed without a person; zero policy breaches",
+                "source": "request", "evidence": m.group(0)[:200]}
+    for rec in qa:
+        m = re.search(rx, rec.get("answer") or "", re.I)
+        if m:
+            return {"value": f"at least {m.group(1)}% of routine tickets closed without a person; zero policy "
+                             "breaches", "source": f"persona:{rec['persona_id']}", "evidence": m.group(0)[:200]}
+    return {"value": "at least 70% of routine tickets closed without a person; zero policy breaches",
+            "default": True, "reason": "nobody stated a target; taken from the worked example's brief. Ask the "
+                                       "client to confirm."}
+
+
 def build_mold(order, product_id, qa, people, defaults_policy):
     rules = {}
     rejected = []
@@ -310,7 +329,7 @@ def build_mold(order, product_id, qa, people, defaults_policy):
             sig = (m.group(1).strip(), rec["persona_id"])
             break
     rules["signature"] = ({"value": sig[0], "source": f"persona:{sig[1]}"} if sig else
-                          {"value": "Halden Trail Support", "default": True,
+                          {"value": f"{order.get('client_name') or 'Halden Trail'} Support", "default": True,
                            "reason": "no sign-off given; using the client's name"})
     rules["approval_channel"] = {"value": "refund-approvals", "default": True,
                                  "reason": "no channel named with approvals; taken from the brief. "
@@ -361,8 +380,7 @@ def build_mold(order, product_id, qa, people, defaults_policy):
             {"decision": "A rejected approval leaves the ticket with a person and moves no money.", "default": True,
              "reason": "nobody said what to do on rejection"},
         ],
-        "success": {"value": "at least 70% of routine tickets closed without a person; zero policy breaches",
-                    "source": "request / persona:rosa"},
+        "success": _success(order, qa),
         "services": ["helpdesk_*", "payments_*", "teamchat_*"],
         "questions_asked": len(qa),
     }

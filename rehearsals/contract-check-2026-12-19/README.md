@@ -16,3 +16,10 @@ the ledger row it was written for (`commits.txt`, copied with `git log` from a m
 `mold.json` is the mold of that run. The ledger rows they name no longer exist.
 
 The 88 is Sim Hours' own score, copied from its list of runs; the harness did not compute it.
+
+**Reconstructed ledger.** `ledger-reconstructed.jsonl` has one row per surviving commit, built only from that
+commit's own trailers (the `ledger:` key gives product, version, stage and the row's original timestamp; `run:`,
+`order:` and `issue:` the rest). Each row is marked `"reconstructed": true`; cost, model and time are `null` because
+they were in the lost rows. It is kept here, not in the root `ledger/`, so RESULTS.md's figures stay those of the
+original records. Which v1 commit was released is not recorded; v2 is `ef3feed`, the branch head.
+

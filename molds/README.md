@@ -30,17 +30,39 @@ value the app uses is in `policy`. In `halden-trail-refund-desk-ee78c100b3/mold-
 still 250 (Tomas, first order) while `policy.approval_limit` is "150" from `changes[0].patch`, quoting the change
 order ("the approval limit drops to $150").
 
-## Known error in a coded mold
+## Known errors in the coded molds
 
-`contract-check-shop-app-2bf9543833/mold-v1.json` REQ-02 is marked `default: false` with source Sam, question 1, but
-only part of it is Sam's. Per field:
+Every requirement marked `default: false` in the coded molds (contract-check shop app, Larkspur) was compared with the
+answer or page it cites on 2026-12-19. Most restate it; the ones below add something nobody said, so that part is
+really a default (the analyser's choice) although the requirement is marked stated. Restatements and tool hints
+("Confirm against kitchen_get_cutoffs", "check the subscription's allergens") are not listed.
 
-| field | value | where it comes from |
-|---|---|---|
-| `params.max_refund` | `paid_amount` | stated: Sam, question 1, "Refund what the customer asks for, up to what they paid." (`conversations/contract-check-shop-app-2bf9543833/check-order-1.jsonl`, line 2) |
-| `params.over_cap_action` | `hand_to_owner` | not stated by anyone, so it is a default: question 2 asked for the limit and got small talk ("At 09:00: The test shop gets a handful of orders a day.", line 3); handing an over-cap request to the shop owner was the analyser's choice |
+| mold | requirement | part nobody said | what was said (source) |
+|---|---|---|---|
+| `contract-check-shop-app-2bf9543833/mold-v1.json` | REQ-01 | `params.method: card_refund` (refund to the card the order was paid with) | "Refund what the customer asks for, up to what they paid." (Sam, question 1, `conversations/contract-check-shop-app-2bf9543833/check-order-1.jsonl` line 2) |
+| same | REQ-02 | `params.over_cap_action: hand_to_owner` (a request above the paid amount goes to the shop owner) | same answer; question 2, about the limit, got small talk ("At 09:00: The test shop gets a handful of orders a day.", line 3) |
+| `contract-check-shop-app-e2ebf1e390/mold-v1.json` | REQ-01 | `params.destination: original_card` | same answer from Sam, question 1 |
+| `larkspur-pantry-app-de8d1e9868/mold-v1.json`, `mold-v2.json` | REQ-09 | "beyond it, hand to a human" | page `changes`: "contact us within 7 days" (see below) |
+| `larkspur-pantry-app-f262e1934a/mold-v1.json`, `mold-v2.json` | REQ-03 | "never above the order's remaining amount" | "Missing items are refunded to the card at the meal's price." (Aoife, question 9) |
 
-The same is listed under Gaps in CLAIMS.md.
+## Known errors in the Halden-template molds of the contract checks
+
+The 13 `contract-check-shop-refund-desk-*` molds were made by the Halden template track (`harness/discovery.py`,
+`build_mold`) for a client whose only person is Sam. Two values in every one of them came from the template, not
+from that conversation:
+
+- `success` ("at least 70% of routine tickets closed without a person; zero policy breaches") cites
+  "request / persona:rosa", but the contract-check request does not state it and Rosa is not in that world: it was
+  hard-coded from the Halden brief, where Rosa did say it. It should have been a default.
+- `rules.signature` is "Halden Trail Support" with the reason "using the client's name", but the client is
+  "Contract check shop": the value was hard-coded.
+
+In `contract-check-shop-refund-desk-8adac8b692/mold-v1.json` (run 01a27dce, which scored 0), `people` lists Halden's
+Rosa, Tomas and Ivy: the world view named nobody, and the template fell back to the Halden brief's people.
+
+Fixed on 2026-12-19 (`harness/discovery.py`, `_success` and the signature default): a success target is credited to
+the request or a person only when one of them states it, otherwise it is marked `default: true` with a reason; the
+default sign-off uses the client's own name. Molds above are release snapshots and keep the old values.
 
 ## Requirements taken from a policy page
 
