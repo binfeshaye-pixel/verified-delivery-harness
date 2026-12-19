@@ -1,0 +1,31 @@
+{
+ "product": "larkspur-veterinary-clinic-app-e10644dbb1",
+ "version": "2",
+ "attempt": 0,
+ "commit": "fb51e478d76a08e66aa865febf4b93124501ace3",
+ "passed": false,
+ "passed_count": 41,
+ "total": 43,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.21,
+ "failed_checks": {
+  "v2-gap-C01": [
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "v2-gap-C02": [
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

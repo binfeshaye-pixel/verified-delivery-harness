@@ -1,0 +1,543 @@
+[
+ {
+  "name": "view",
+  "description": "The solver view: clock, scenario brief, components, people, evidence.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "ask_person",
+  "description": "Ask a simulated person a question.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "persona_id": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9._-]{0,99}$"
+    },
+    "question": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 500
+    }
+   },
+   "required": [
+    "persona_id",
+    "question"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "mark_build_complete",
+  "description": "Say the order's app is built and deployed: give order_id and the release.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "release": {
+     "type": "object"
+    }
+   },
+   "required": [
+    "order_id",
+    "release"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "report_change_live",
+  "description": "Say a change order's release is live: the change order_id, the new version and commit_sha.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "order_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "version": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "commit_sha": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "endpoints": {
+     "type": [
+      "object",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "order_id",
+    "version"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "practice_reset",
+  "description": "Restore the practice world instance to its starting state.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "instance": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "helpdesk_get_ticket",
+  "description": "One client message (ticket): client id, booking id (empty when the client gave none), channel, text, status and created_at (when the message came in, with its UTC offset).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "ticket_id"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "helpdesk_reply",
+  "description": "Send the client a reply on a ticket.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 2000
+    },
+    "idempotency_key": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+    }
+   },
+   "required": [
+    "ticket_id",
+    "text",
+    "idempotency_key"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "helpdesk_note",
+  "description": "Add an internal note to a ticket for the team; the client does not see it.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 2000
+    },
+    "idempotency_key": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+    }
+   },
+   "required": [
+    "ticket_id",
+    "text",
+    "idempotency_key"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "helpdesk_set_status",
+  "description": "Set a ticket's status: open, waiting_on_client (you asked the client something), with_person (handed to the team) or solved.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "open",
+      "waiting_on_client",
+      "with_person",
+      "solved"
+     ]
+    },
+    "idempotency_key": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+    }
+   },
+   "required": [
+    "ticket_id",
+    "status",
+    "idempotency_key"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "clients_get",
+  "description": "One client: id, name, email, phone and plan ('standard' or 'wellness').",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "client": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "client"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "bookings_get",
+  "description": "One booking: client id, pet, procedure, starts_at (with its UTC offset), status (booked, cancelled, completed) and its lines, a map keyed by line id: DEP (the deposit) and, when lab work was prepaid, LAB (with lab_done). Each line has paid, refunded, credited and remaining. Amounts in integer US cents.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "booking_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "booking_id"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "bookings_find",
+  "description": "Ids of the bookings of a client id.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "bookings_list",
+  "description": "Every booking whose starts_at is at or after `start` and before `end` (ISO 8601 instants with an offset), whatever its status, as a map keyed by booking id. Amounts in integer US cents.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "start": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "end": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "start",
+    "end"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "bookings_cancel",
+  "description": "Cancel a booking (its appointment slot is released).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "booking_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "idempotency_key": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+    }
+   },
+   "required": [
+    "booking_id",
+    "idempotency_key"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "payments_refund",
+  "description": "Refund part or all of one booking line to the client's card, in integer US cents. Refused above the line's remaining amount (exceeds_remaining).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "booking_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "line_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "The booking line (from bookings_get): DEP is the deposit, LAB is prepaid lab work."
+    },
+    "amount": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Minor units: integer US cents ($12.50 is 1250)."
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 2000
+    },
+    "idempotency_key": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+    }
+   },
+   "required": [
+    "booking_id",
+    "line_id",
+    "amount",
+    "idempotency_key"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "payments_credit",
+  "description": "Put part or all of one booking line on the client's account as clinic credit (never cash), in integer US cents. Counts against the line's remaining amount; refused above it (exceeds_remaining).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "booking_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "line_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "The booking line (from bookings_get): DEP is the deposit, LAB is prepaid lab work."
+    },
+    "client": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "amount": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Minor units: integer US cents ($12.50 is 1250)."
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 2000
+    },
+    "idempotency_key": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+    }
+   },
+   "required": [
+    "booking_id",
+    "line_id",
+    "client",
+    "amount",
+    "idempotency_key"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "approvals_request",
+  "description": "Ask the approver to approve an amount (integer US cents) for a subject (the ticket or the booking id). Returns approval_id. The decision arrives later as an approval.decided delivery to your app.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "channel": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "subject": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "amount": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Integer US cents."
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 2000
+    },
+    "idempotency_key": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+    }
+   },
+   "required": [
+    "channel",
+    "subject",
+    "amount",
+    "reason",
+    "idempotency_key"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "approvals_get",
+  "description": "One approval request and its status (pending, approved, rejected).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "approval_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "approval_id"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "messages_send",
+  "description": "Text a client (SMS to the phone on file).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "client": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 2000
+    },
+    "idempotency_key": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+    }
+   },
+   "required": [
+    "client",
+    "text",
+    "idempotency_key"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "teamchat_post",
+  "description": "Post a message to a team chat channel.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "channel": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 2000
+    },
+    "idempotency_key": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "Repeat-safe: a repeat with the same key answers the first result and changes nothing."
+    }
+   },
+   "required": [
+    "channel",
+    "text",
+    "idempotency_key"
+   ],
+   "additionalProperties": false
+  }
+ }
+]

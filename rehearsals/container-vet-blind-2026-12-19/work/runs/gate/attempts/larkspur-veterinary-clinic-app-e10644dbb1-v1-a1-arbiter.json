@@ -1,0 +1,138 @@
+{
+ "product": "larkspur-veterinary-clinic-app-e10644dbb1",
+ "version": "1",
+ "attempt": 1,
+ "commit": "1c08a413d34954b79810ad206c2079a902767495",
+ "passed": true,
+ "passed_count": 39,
+ "total": 39,
+ "mutants_caught": 9,
+ "mutants_total": 12,
+ "mutants": {
+  "compare at desk.py:347": [],
+  "number at util.py:74": [
+   "C02",
+   "C03",
+   "C05",
+   "C06",
+   "C11",
+   "C21",
+   "C25",
+   "C39"
+  ],
+  "negate at desk.py:373": [
+   "C37",
+   "C38"
+  ],
+  "boolean at desk.py:390": [
+   "C37"
+  ],
+  "compare at desk.py:219": [],
+  "number at config.py:7": [
+   "C10",
+   "C11",
+   "C13",
+   "C18",
+   "C19",
+   "C20",
+   "C21",
+   "C24"
+  ],
+  "negate at desk.py:181": [
+   "C32",
+   "C33"
+  ],
+  "boolean at desk.py:342": [
+   "C20",
+   "C24"
+  ],
+  "compare at desk.py:54": [
+   "C37",
+   "C38"
+  ],
+  "number at util.py:80": [
+   "C01",
+   "C02",
+   "C03",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "C21",
+   "C25",
+   "C27",
+   "C28",
+   "C32",
+   "C39"
+  ],
+  "negate at desk.py:53": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "C21",
+   "C23",
+   "C24",
+   "C25",
+   "C26",
+   "C27",
+   "C28",
+   "C29",
+   "C30",
+   "C31",
+   "C32",
+   "C33",
+   "C34",
+   "C35",
+   "C36",
+   "C37",
+   "C38",
+   "C39",
+   "C40"
+  ],
+  "boolean at desk.py:411": []
+ },
+ "mutants_keyed": true,
+ "seconds": 1.37,
+ "failed_checks": {},
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [
+  {
+   "check": "C22",
+   "verdict": "check_wrong",
+   "reason": "The only problem flagged is the helpdesk_note in step 1, and the requirements call for it. REQ-21 says that while an approval is pending the app must not move money or cancel, must set the ticket waiting, must tell the client briefly, and must add an internal note. In step 1 the app noted the pending approval A-222 for $200.01 ($200.01 is above the $200.00 threshold in REQ-08). By expecting helpdesk_note only in step 2, the check goes beyond the requirements. Everything else REQ-09 and REQ-08 require was done: an approval request in #vet-approvals for 20001, then on rejection an internal note and status with_person, with no refund, credit, cancel or teamchat_post."
+  }
+ ],
+ "invalid_checks": [],
+ "requirements_unjudged": [
+  "REQ-09"
+ ]
+}

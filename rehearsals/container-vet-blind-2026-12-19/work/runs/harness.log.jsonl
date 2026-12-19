@@ -1,0 +1,17 @@
+{"ts": 1797675403.649986, "event": "listening", "port": 8080, "secret_set": true, "isolation": {"on": true, "user": "builder", "reason": "agent runs as a separate OS user", "group": "shared"}}
+{"ts": 1797675406.2153308, "event": "order_received", "order_id": "ord-vet-e10644", "kind": "new_product", "product_id": "larkspur-veterinary-clinic-app-e10644dbb1", "run_id": "vet-e10644"}
+{"ts": 1797675406.3226411, "event": "probe", "tools": ["helpdesk_get_ticket", "bookings_get", "approvals_get"]}
+{"ts": 1797676387.881945, "event": "arbiter_early", "product_id": "larkspur-veterinary-clinic-app-e10644dbb1", "version": "1", "attempt": 2, "failing": ["C22"]}
+{"ts": 1797676393.8735201, "event": "released_earlier_attempt", "product_id": "larkspur-veterinary-clinic-app-e10644dbb1", "version": "1", "attempt": 1, "commit": "1c08a413d34954b79810ad206c2079a902767495", "set_aside": "e3299b91690ec149264eb16cc92622de6386abe1"}
+{"ts": 1797676393.9001846, "event": "local_remote_created", "url": "/tmp/remote/larkspur-veterinary-clinic-app.git"}
+{"ts": 1797676394.0011008, "event": "switched", "product_id": "larkspur-veterinary-clinic-app-e10644dbb1", "version": "1", "previous": null, "track": "agent"}
+{"ts": 1797676394.0170422, "event": "live", "product_id": "larkspur-veterinary-clinic-app-e10644dbb1", "version": "1", "track": "agent"}
+{"ts": 1797676404.989487, "event": "delivery_retry", "key": "larkspur-veterinary-clinic-app-e10644dbb1:rq-78237d78bf", "attempt": 1, "version": "1", "result": {"status": "handled", "summary": "already processed (done)"}}
+{"ts": 1797676405.019889, "event": "delivery_retry", "key": "larkspur-veterinary-clinic-app-e10644dbb1:rq-3d785d1847", "attempt": 1, "version": "1", "result": {"status": "handled", "summary": "cancelled and settled"}}
+{"ts": 1797676490.1456938, "event": "order_received", "order_id": "chg-vet-e10644", "kind": "change", "product_id": "larkspur-veterinary-clinic-app-e10644dbb1", "run_id": "vet-e10644"}
+{"ts": 1797676795.6416621, "event": "arbiter_early", "product_id": "larkspur-veterinary-clinic-app-e10644dbb1", "version": "2", "attempt": 1, "failing": ["v2-gap-C01", "v2-gap-C02"]}
+{"ts": 1797676805.81091, "event": "released_earlier_attempt", "product_id": "larkspur-veterinary-clinic-app-e10644dbb1", "version": "2", "attempt": 0, "commit": "fb51e478d76a08e66aa865febf4b93124501ace3", "set_aside": "e389bb0fac020ad9360a8b3e4db27ef71b7d9d42"}
+{"ts": 1797676805.8939562, "event": "switched", "product_id": "larkspur-veterinary-clinic-app-e10644dbb1", "version": "2", "previous": "1", "track": "agent"}
+{"ts": 1797676805.8973353, "event": "change_live", "product_id": "larkspur-veterinary-clinic-app-e10644dbb1", "version": "2", "changed": ["REQ-01", "REQ-04", "REQ-05"], "track": "agent"}
+{"ts": 1797676812.3265314, "event": "delivery_retry", "key": "larkspur-veterinary-clinic-app-e10644dbb1:rq-973058e0cc", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "cancelled and settled"}}
+{"ts": 1797676815.7699564, "event": "delivery_retry", "key": "larkspur-veterinary-clinic-app-e10644dbb1:rq-e89fe3e484", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "cancelled and settled"}}

@@ -1,0 +1,4 @@
+== /tmp/remote/larkspur-veterinary-clinic-app.git
+fb51e47 v2: Change order chg-vet-e10644: Two changes from today. The most we put bac (closes #3)
+1c08a41 v1: repair 1: Release gate failed for version 1 (6 problems) (closes #2)
+713abda v1: Build the Larkspur Veterinary Clinic vet-cancellation-desk (closes #1)
