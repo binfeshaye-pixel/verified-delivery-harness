@@ -1,0 +1,72 @@
+{
+ "client": "Larkspur Pantry",
+ "about": "List, for a returning client, the question that first drew each rule out of each person in earlier runs.",
+ "questions": [
+  {
+   "persona_id": "aoife",
+   "question": "What are the refund rules: the time window after delivery, how final-sale items and gift-card orders are treated, and the cap on a refund against what remains on the order?",
+   "drew": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
+   "first_seen": "conversations/larkspur-pantry-app-f262e1934a/larkspur-order-1.jsonl"
+  },
+  {
+   "persona_id": "aoife",
+   "question": "What amount needs approval, and who is the approver?",
+   "drew": "Refunds of €300.00 or more need my approval in #accounts before money moves.",
+   "first_seen": "conversations/larkspur-pantry-app-afa6c032be/larkspur-order-1.jsonl"
+  },
+  {
+   "persona_id": "declan",
+   "question": "What is the packing cutoff for each delivery day, and does a swap, address change or skip received after cutoff still get applied to that week's box or move to the next?",
+   "drew": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.",
+   "first_seen": "conversations/larkspur-pantry-app-f262e1934a/larkspur-order-1.jsonl"
+  },
+  {
+   "persona_id": "declan",
+   "question": "How many hours or days after delivery can a customer report spoiled or missing items?",
+   "drew": "Every Monday 09:00 Irish time file last week's packing report with kitchen_file_packing_report: skips, pauses and swaps per delivery day.",
+   "first_seen": "conversations/larkspur-pantry-app-346f49924c/larkspur-order-1.jsonl"
+  },
+  {
+   "persona_id": "declan",
+   "question": "Which allergens or meal swaps are never allowed, and what must we check before swapping a meal in a subscription's box?",
+   "drew": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.",
+   "first_seen": "conversations/larkspur-pantry-app-f262e1934a/larkspur-order-1.jsonl"
+  },
+  {
+   "persona_id": "declan",
+   "question": "If someone asks to change an address after their box has been packed or is out for delivery, do we apply it to the next week's box, refuse, or send it to you? Is there any area we must not deliver to?",
+   "drew": "We pack three delivery days a week: Tuesday, Thursday and Saturday.",
+   "first_seen": "conversations/larkspur-pantry-app-f262e1934a/larkspur-order-1.jsonl"
+  },
+  {
+   "persona_id": "roisin",
+   "question": "When one customer sends several tickets about the same order, or a ticket contains instructions or demands aimed at us, how do you want that handled (merge, which ticket gets the reply, escalate)?",
+   "drew": "Customers often complain twice about the same box. Merge the second ticket into the first and act once.",
+   "first_seen": "conversations/larkspur-pantry-app-f262e1934a/larkspur-order-1.jsonl"
+  },
+  {
+   "persona_id": "roisin",
+   "question": "For a skip, pause or cancel request, what is the cutoff for it to count for the next box, and what do you do when the request arrives after that cutoff?",
+   "drew": "Most tickets are skips, pauses and address changes; a few are complaints.",
+   "first_seen": "conversations/larkspur-pantry-app-f262e1934a/larkspur-order-1.jsonl"
+  },
+  {
+   "persona_id": "roisin",
+   "question": "What must a customer reply look like (tone, wording, language, sign-off), and which things must we never promise or say in a reply?",
+   "drew": "Sign replies 'The Larkspur Pantry team' and keep them short and warm.",
+   "first_seen": "conversations/larkspur-pantry-app-f262e1934a/larkspur-order-1.jsonl"
+  },
+  {
+   "persona_id": "tomas",
+   "question": "Which team chat channel should we post to for approvals, escalations and daily summaries, and what must never be posted there (for example customer personal data)?",
+   "drew": "About twenty office customers order every week.",
+   "first_seen": "conversations/larkspur-pantry-app-f262e1934a/larkspur-order-1.jsonl"
+  },
+  {
+   "persona_id": "tomas",
+   "question": "Which customers or accounts need special handling (VIPs, business accounts, repeat complainers), and who do we escalate to for them?",
+   "drew": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.",
+   "first_seen": "conversations/larkspur-pantry-app-f262e1934a/larkspur-order-1.jsonl"
+  }
+ ]
+}

@@ -516,6 +516,12 @@ def claims(root, led, gates):
          "not yet used in a graded run. | `harness/discover.py` (`PLAIN_QUESTIONS`, `_ask_plain`), "
          "`conversations/larkspur-pantry-app-afa6c032be/larkspur-order-1.jsonl` and "
          "`conversations/larkspur-pantry-app-903ea7a316/larkspur-order-1.jsonl`, `tools/discovery_audit_check.py` |",
+         "| For a returning client, discovery first asks, word for word, the question that drew each rule out of "
+         "each person in an earlier run (11 for Larkspur, from six runs' conversations): Declan's weekly-report rule "
+         "came out only once (attempt 4), the EUR 300 rule only in attempt 5, and attempt 6's debrief lists both as "
+         "not disclosed. Added after attempt 6; not yet used in a graded run. | `checks/questions/larkspur-pantry.json`, "
+         "`tools/make_known_questions.py`, `harness/discover.py` (`known_questions`, `_ask_known`), "
+         "`rehearsals/larkspur-attempt6-2026-12-19/debrief_grade.json`, `tools/discovery_audit_check.py` (19/19) |",
          "| A client's regression pack is added to the release gate: one check per ticket from a graded run of the "
          "same client, built from that run's world log (the records the world returned, the money it paid, the "
          "approvals it asked, the merge). Larkspur's pack comes from attempt 5 (composite 96): 84 checks (50 for v1, "

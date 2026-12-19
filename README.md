@@ -177,6 +177,7 @@ Useful settings:
 | `HARNESS_STRENGTHEN_ROUNDS` | 2 | Rounds of the strengthening pass while still below the bar (a bug judged unobservable is not shown again) |
 | `HARNESS_STRENGTHEN_REPAIR`, `HARNESS_STRENGTHEN_REPAIRS`, `HARNESS_STRENGTHEN_REPAIR_CHANGES` | 1, 2, 0 | A check written after the gate that the released app fails goes to the arbiter. If it rules `app_wrong`, the builder gets up to 2 symptom-only repairs, and the repaired app is released only if it passes every check. `0` turns this off; the third variable turns it on for change orders |
 | `HARNESS_REGRESSION_PACKS` | 1 | Add the client's regression pack (`checks/packs/*.json`, matched by client name; version-2 checks only for the same change order text) to the gate. `0` turns it off |
+| `HARNESS_KNOWN_QUESTIONS` | 1 | Ask a returning client's people the questions that drew each rule in earlier runs (`checks/questions/`), word for word. `0` turns it off |
 | `HARNESS_REPAIR_REPORT_CHARS` | 60000 | How much of a repair's failure report the builder gets |
 | `HARNESS_PACK_REPAIRS`, `HARNESS_PACK_REPAIRS_CHANGE` | 4, 2 | Repairs spent when only regression-pack checks fail, before the version is released with them named (new build, change order) |
 | `HARNESS_FOLLOWUPS` | 40 | Follow-up questions during discovery (discovery stops at 56 of the world's 60 questions) |

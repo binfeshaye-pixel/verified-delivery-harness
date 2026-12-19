@@ -126,6 +126,11 @@ because the examiner wrote its checks from the same wrong mold. Score: 80. Evide
 answered "What amount needs approval, and who is the approver?" with "Refunds of €300.00 or more need my approval in
 #accounts" (`conversations/larkspur-pantry-app-afa6c032be/larkspur-order-1.jsonl`).
 
+**Fix 1b, questions that worked before:** `checks/questions/larkspur-pantry.json` holds, for each rule a person
+ever gave, the first question that drew it (11 questions from six runs). Discovery asks them word for word. The
+report rule ("Every Monday 09:00 Irish time file last week's packing report...") came out only once, in attempt 4,
+to "How many hours or days after delivery can a customer report spoiled or missing items?" asked of Declan.
+
 **Fix 2, the gate:** `checks/packs/larkspur-pantry.json`, 78 checks made from attempt 5's world log by
 `tools/make_replay_pack.py`, now 84 with outage copies and the LK-19 guess. One worked check: **REG-LK-10.**
 - The world records are attempt 5's own answers for LK-10: the ticket "Refund the whole box LKO-10, 59.00, a meal

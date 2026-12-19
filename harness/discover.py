@@ -11,6 +11,7 @@
 Every question and answer is appended to conversations/<product>/<order>.jsonl as it happens.
 Without a model, the role question bank in discovery.py is used and each answer becomes a requirement.
 """
+import glob
 import json
 import os
 import re
@@ -243,6 +244,37 @@ def _ask_plain(fw, conv, oid, people, qa, log):
                     _ask(fw, conv, oid, p["persona_id"], q, 1, "plain question (asked word for word)", qa, log)
 
 
+KNOWN_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "checks", "questions")
+
+
+def known_questions(client, known_dir=None):
+    """For a returning client: the question that first drew each rule out of each person in earlier runs
+    (tools/make_known_questions.py, checks/questions/<client>.json). [] for a new client or a broken file."""
+    if os.environ.get("HARNESS_KNOWN_QUESTIONS", "1") == "0" or not str(client or "").strip():
+        return []
+    for path in sorted(glob.glob(os.path.join(known_dir or KNOWN_DIR, "*.json"))):
+        try:
+            with open(path, encoding="utf-8") as f:
+                doc = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if " ".join(str(doc.get("client") or "").lower().split()) == " ".join(str(client).lower().split()):
+            return [q for q in doc.get("questions") or [] if q.get("persona_id") and q.get("question")]
+    return []
+
+
+def _ask_known(fw, conv, oid, people, qa, log, client):
+    """Ask each known question word for word, to its person, once. A rule found in one earlier run is then not
+    lost in the next: Declan's weekly-report rule came out once in six Larkspur runs (attempt 4), the EUR 300
+    rule only in attempt 5, and attempt 6 missed both (debrief: requirements 4 and 7 not disclosed)."""
+    ids = {p["persona_id"] for p in people}
+    for k in known_questions(client):
+        if k["persona_id"] in ids and not any(r["persona_id"] == k["persona_id"] and
+                                              _norm_q(r["question"]) == _norm_q(k["question"]) for r in qa):
+            _ask(fw, conv, oid, k["persona_id"], k["question"], 1, "asked word for word: it drew a rule in an earlier "
+                 "run of this client", qa, log)
+
+
 def _ask_suggested(fw, conv, oid, people, qa, log):
     """Each person's own suggested questions from `view`, word for word, unless asked in those words already. Some people
     answer a topic only when asked this way: on Halden this recovered a requirement no other wording reached."""
@@ -295,6 +327,7 @@ words (no "and"-lists of topics: a bundled question gets a person's general answ
         if isinstance(q, dict) and q.get("persona_id") in known and q.get("question"):
             _ask(fw, conv, oid, q["persona_id"], q["question"], 1, q.get("why"), qa, log)
     _ask_suggested(fw, conv, oid, people, qa, log)
+    _ask_known(fw, conv, oid, people, qa, log, order.get("client_name"))
     _ask_plain(fw, conv, oid, people, qa, log)
 
     # rounds 2-3: follow-ups on what is still unknown

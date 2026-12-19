@@ -112,6 +112,29 @@ def main():
           not any(w in q.lower() for keys, qs in discover.PLAIN_QUESTIONS if "kitchen" in keys for q in qs
                   for w in ("packing", "cutoff", "box")))
 
+    # questions that drew a rule in an earlier run of the same client (discover._ask_known)
+    kq = discover.known_questions("larkspur pantry")
+    check("known questions: found for the returning client, none for a new one",
+          len(kq) >= 8 and discover.known_questions("Halden Trail") == [] and discover.known_questions("") == [])
+    check("known questions: Declan's report rule and Aoife's EUR 300 rule are among them",
+          any(k["persona_id"] == "declan" and "report" in k["drew"] for k in kq) and
+          any(k["persona_id"] == "aoife" and "300" in k["drew"] for k in kq))
+    asked = []
+    discover._ask = lambda fw, conv, oid, pid, q, rnd, why, qa, log: (asked.append((pid, q)), qa.append(
+        {"persona_id": pid, "question": q, "answer": "x"}))
+    try:
+        qa = [{"persona_id": kq[0]["persona_id"], "question": kq[0]["question"] + "  ", "answer": "x"}]
+        discover._ask_known(None, None, "o1", people + [{"persona_id": "tomas", "name": "tomas", "role": "x"}], qa,
+                            None, "Larkspur Pantry")
+        discover._ask_known(None, None, "o1", people, qa, None, "Larkspur Pantry")
+    finally:
+        discover._ask = real_ask
+    want = [(k["persona_id"], k["question"]) for k in kq[1:]]
+    check("known questions: each asked once, word for word, to its own person; one already asked is skipped",
+          asked == want, (len(asked), len(want)))
+    check("known questions: the file lives where the builder may not read (checks/)",
+          os.path.normpath(discover.KNOWN_DIR).endswith(os.path.join("checks", "questions")))
+
     print(f"\n{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
 
