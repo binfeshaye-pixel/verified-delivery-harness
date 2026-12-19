@@ -297,7 +297,11 @@ the person most likely to know, unless already answered: the amount above which 
 and who approves it (ask with amounts just under, at and just over the limit); the time window for a complaint or
 refund; where a request handed to a person goes; what to do when a payment or other service call fails or times
 out; what a scheduled report must contain (ask for a worked example); and cases bigger than the usual one (a whole
-order missing, several items in one complaint).
+order missing, several items in one complaint). Also ask, one topic each: what proof a claim needs and what
+happens without it; which customers are treated differently; what must never happen; how replies are signed. When
+the view, a policy page or a sample record shows an amount next to a round number (e.g. 299.99 and 300.01), ask
+what happens at that amount and who must approve above it. If a person answers every question on a topic with the
+same reply, ask again with different words (e.g. "sign-off", "never arrived", "large amount") or ask someone else.
 At most {min(budget, 10)} questions; an empty list if nothing important is left.
 Return {{"gaps": ["..."], "questions": [{{"persona_id": "...", "question": "...", "why": "..."}}]}}""",
                                     max_tokens=3000)
