@@ -1,5 +1,5 @@
 {
- "source": "Sim Hours `endpoint_runs` for endpoint agent dee86433-e38c-46c9-8009-41a090a32361, read 2026-12-19 about 13:55 UTC; fields kept: run_id, scenario_id, started_at, closed_at (to the second), composite, tier, is_final (assignment runs only). The scoring label for Larkspur was \"Best of 9 runs (pass@9)\", for Halden \"Best of 5 runs (pass@5)\".",
+ "source": "Sim Hours `endpoint_runs` for endpoint agent dee86433-e38c-46c9-8009-41a090a32361, read 2026-12-19 about 12:50 UTC; fields kept: run_id, scenario_id, started_at, closed_at (to the second), composite, tier, is_final (assignment runs only). The scoring label for Larkspur was \"Best of 9 runs (pass@9)\", for Halden \"Best of 5 runs (pass@5)\".",
  "runs": [
   {
    "run_id": "01a28de5-9eaa-7024-89a7-f24c3bde8d1e",

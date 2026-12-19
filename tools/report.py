@@ -262,7 +262,7 @@ FRIDAY_GAPS = [
     "records it; the setting itself was not saved per run, and its calls would not be in the ledger.",
     "The Sim Hours scores quoted here (Larkspur 67 for 01a28de5, 58 for 01a28a24, none for 01a28987; Halden 99 "
     "final, 98, 71, 60; the contract checks) are copied from Sim Hours' `endpoint_runs` list as read on "
-    "2026-12-19 about 13:55 UTC into `rehearsals/simhours_endpoint_runs_2026-12-19.json`; the harness does not "
+    "2026-12-19 about 12:50 UTC into `rehearsals/simhours_endpoint_runs_2026-12-19.json`; the harness does not "
     "compute them, and `run_debrief` for 01a28de5 returned an internal error, so no per-axis breakdown is saved "
     "for that run.",
 ]
