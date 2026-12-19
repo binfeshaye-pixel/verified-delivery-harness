@@ -270,7 +270,18 @@ def _symptom(p):
     if m:
         return f"{m.group(1)} was called although the requirement does not allow it here"
     if p.startswith("expected no"):
-        return "the app changed state although the requirement says it should not act here"
+        # name what the app itself called (its own action, not the expectation): Larkspur attempt 4 (2026-12-19)
+        # posted to team chat when handing tickets to a person, and three repairs told only "changed state" never
+        # found it; the gate refused version 1 at 35/40 and the run had no app
+        m = re.search(r"got (\[.*\])", p)
+        made = f" (it called {m.group(1)})" if m else ""
+        return ("the app changed state although the requirement says it should not act here" + made +
+                ": in this situation only the customer reply, the ticket status and any approval request the "
+                "requirements name are expected")
+    m = re.match(r"(\S+) matching .* happened in step\(s\) (\[[^\]]*\])", p, re.S)
+    if m:
+        return (f"a {m.group(1)} call came at a different delivery than the requirement implies (made at delivery "
+                f"{m.group(2)})")
     if p.startswith("delivery status"):
         return "the delivery's answer status is not what the requirement implies"
     if "expect" in p.lower() or "want" in p.lower():

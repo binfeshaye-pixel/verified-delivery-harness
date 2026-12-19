@@ -963,7 +963,7 @@ class Factory:
         repo = self._agent_repo(pid)
         budget = float(os.environ.get("HARNESS_BUILD_BUDGET_USD", "6"))
         stage = "implement" if kind == "new" else "change"
-        repairs = int(os.environ.get("HARNESS_REPAIRS", "3"))
+        repairs = int(os.environ.get("HARNESS_REPAIRS", "5"))   # 3 left Larkspur attempt 4 at 35/40 (2026-12-19)
         dropped, rulings = [], []
         tried = []      # each failed attempt: its commit, failing check ids, whether it failed outright, app copy
         keep_dir = os.path.join(self.root, "deployments", pid, f".v{version}-attempts")

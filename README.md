@@ -128,7 +128,7 @@ Useful settings:
 | `HARNESS_BUILD_BUDGET_USD` | 6 | Spending cap per coding session |
 | `SIMHOURS_BUDGET_USD` | not set | Kill switch for the whole harness (keeps 15% for live traffic) |
 | `HARNESS_RUN_BUDGET_USD` | 25 | Kill switch per Sim Hours run: model calls and coding sessions for one run's orders stop at this spend (live deliveries are not counted against it); 0 turns it off |
-| `HARNESS_REPAIRS` | 3 | Repair sessions allowed after a failed gate |
+| `HARNESS_REPAIRS` | 5 | Repair sessions allowed after a failed gate |
 | `HARNESS_RELEASE_OMISSIONS` | 1 | `0` refuses a version whose only failing checks are required actions it never takes (see DESIGN_DETAILS.md, "Release with known omissions") |
 | `HARNESS_MUTANTS` | 12 | Planted bugs per gate run |
 | `HARNESS_FOLLOWUPS` | 40 | Follow-up questions during discovery (discovery stops at 56 of the world's 60 questions) |
