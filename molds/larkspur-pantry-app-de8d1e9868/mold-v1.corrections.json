@@ -1,0 +1,13 @@
+{
+ "mold": "molds/larkspur-pantry-app-de8d1e9868/mold-v1.json",
+ "audited": "2026-12-19",
+ "note": "The mold file is left as released. Each part below is in a requirement marked default: false, but nobody said it: read it as default: true with the reason given. See molds/README.md.",
+ "corrections": [
+  {
+   "requirement": "REQ-09",
+   "part": "beyond it, hand to a human",
+   "default": true,
+   "reason": "page `changes` says only \"contact us within 7 days\""
+  }
+ ]
+}

@@ -7,6 +7,10 @@ RELEASES.md: `molds/<product>/mold-v<version>.json` = `git show <commit>:mold.js
 `https://github.com/binfeshaye-pixel/<client>`. The conversation behind each mold is
 `conversations/<product>/<order>.jsonl`.
 
+One exception: `larkspur-pantry-app-346f49924c/mold-v1.json` (graded run 01a28e8d, Larkspur attempt 4) was never released or pushed, because the gate refused version 1. It is the product repository's `mold.json` copied from the stopped container (`/tmp/work/products/larkspur-pantry-app/mold.json`, 2026-12-19) next to the rest of that run's records in `rehearsals/larkspur-attempt4-2026-12-19/work/`.
+
+Where a mold below has a known error, a `mold-vN.corrections.json` beside it marks each part nobody said as `default: true` with a reason. The mold file itself is left as released, so it still matches its commit.
+
 Halden molds (`rules`): each value has its `source` (the person and their words) or `default: true` with a reason.
 Coded molds (`requirements`): each requirement has `source`, `default` and, when it is a default, `reason`; a change
 order's requirements also have `based_on`. Every decision has a `reason`. For a default, `source` names the question
@@ -33,7 +37,7 @@ order ("the approval limit drops to $150").
 ## Known errors in the coded molds
 
 Every requirement marked `default: false` in the coded molds (contract-check shop app, Larkspur) was compared with the
-answer or page it cites on 2026-12-19. Most restate it; the ones below add something nobody said, so that part is
+answer or page it cites on 2026-12-19 (attempt 4's mold, 346f49924c, after that run the same afternoon). Most restate it; the ones below add something nobody said, so that part is
 really a default (the analyser's choice) although the requirement is marked stated. Restatements and tool hints
 ("Confirm against kitchen_get_cutoffs", "check the subscription's allergens") are not listed.
 
@@ -44,6 +48,13 @@ really a default (the analyser's choice) although the requirement is marked stat
 | `contract-check-shop-app-e2ebf1e390/mold-v1.json` | REQ-01 | `params.destination: original_card` | same answer from Sam, question 1 |
 | `larkspur-pantry-app-de8d1e9868/mold-v1.json`, `mold-v2.json` | REQ-09 | "beyond it, hand to a human" | page `changes`: "contact us within 7 days" (see below) |
 | `larkspur-pantry-app-f262e1934a/mold-v1.json`, `mold-v2.json` | REQ-03 | "never above the order's remaining amount" | "Missing items are refunded to the card at the meal's price." (Aoife, question 9) |
+| `larkspur-pantry-app-346f49924c/mold-v1.json` | REQ-01 | "and the customer is told so" | Declan, question 6 (line 7): cutoffs; "A change after the cutoff applies to the following week." |
+| same | REQ-02 | "updated 2025-09-14" | Declan, question 6, did not give it; the date is in the probe sample of `policy_list`, not his answer |
+| same | REQ-04 | "never more than the order's remaining amount" | "Missing items are refunded to the card at the meal's price." (Aoife, question 11, line 12) |
+| same | REQ-06 | "Reply only on the surviving ticket, never on the merged one" | "Merge the second ticket into the first and act once." (Roisin, question 3, line 4) |
+| same | REQ-08 | "arriving by webhook; verify the signature" | "any refund or change on an office order needs my approval in #office-orders first" (Tomas, question 18, line 19) |
+| same | REQ-10 | "measured from delivered_at in the order's timezone"; "Claims later than that go to a human" | page `changes`: "contact us within 7 days" |
+| same | REQ-18 | "tell the customer" | Declan, question 8 (line 9): the cutoff answer again |
 
 ## Known errors in the Halden-template molds of the contract checks
 

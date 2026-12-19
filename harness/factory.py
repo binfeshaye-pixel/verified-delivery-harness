@@ -427,7 +427,9 @@ class Factory:
             # restart) is a contract check too. Kept in the store so a restart remembers it.
             self.synthetic.add(pid)
             self.store.put("synthetic", pid, {"order_id": oid})
-        self.log("order_received", order_id=oid, kind=kind, product_id=pid, run_id=args.get("run_id"))
+        # field names only, never values (tokens and urls stay out of the log): shows e.g. whether an order carried a model_gateway
+        self.log("order_received", order_id=oid, kind=kind, product_id=pid, run_id=args.get("run_id"),
+                 fields=sorted(str(k) for k in args))
         dl = _deadline_seconds(args)
         if dl and pid:
             self.store.put("deadline", pid, dl)     # the scenario's per-delivery deadline (60 s unless stated)
@@ -960,6 +962,14 @@ class Factory:
     def _agent_build_gate_deploy(self, o, ctx, mold, checks_doc, version, kind, title, body, focus=None, old_doc=None):
         """coding harness -> commit -> snapshot -> gate (repair up to HARNESS_REPAIRS) -> deploy."""
         oid, pid, run = o["order_id"], o["product_id"], o.get("run_id")
+        if not getattr(self, "isolation", {}).get("on") and os.environ.get("HARNESS_ALLOW_NO_ISOLATION") != "1":
+            # 10 of the first 29 coded sessions ran as the harness's own OS user, where only the deny rules and the
+            # canary scan stood between the builder and the checks (CLAIMS.md). A coded build now needs the
+            # separate builder user; HARNESS_ALLOW_NO_ISOLATION=1 is for local tests, and its sessions are recorded
+            # with `isolation: off` in the ledger as before.
+            raise RuntimeError("coded build refused: OS-user isolation is off ("
+                               f"{getattr(self, 'isolation', {}).get('reason') or 'not set up'}); set "
+                               "HARNESS_BUILDER_USER, or HARNESS_ALLOW_NO_ISOLATION=1 for a local test")
         repo = self._agent_repo(pid)
         budget = float(os.environ.get("HARNESS_BUILD_BUDGET_USD", "6"))
         stage = "implement" if kind == "new" else "change"

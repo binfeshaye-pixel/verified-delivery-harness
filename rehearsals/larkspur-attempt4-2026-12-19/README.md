@@ -1,8 +1,8 @@
 # Larkspur Pantry, graded attempt 4 (2026-12-19)
 
 - Run `01a28e8d-b098-738e-ba4f-bf775a346f49`, started 13:46:20 UTC, harness code 0f3f631 (image friday-next).
-  Ended by us at about 14:25 UTC (`endpoint_run_end`, reason "abandoned"): composite **13 (non_existent)**.
-  Discovery 6 of 7 hidden requirements (attempt 2: 5 of 7); every other axis "phase acceptance not reached".
+  Ended by us; closed 14:20:33 UTC (`endpoint_runs_entry.json`) (`endpoint_run_end`, reason "abandoned"): composite **13 (non_existent)** (`run_end_grade.json`, the tool's answer verbatim).
+  Discovery 6 of 7 hidden requirements; every other axis "phase acceptance not reached".
 - Discovery: 56 questions, 18 requirements (7 defaults). The new probe searched the practice copy
   (`helpdesk_search` "pause", "cancel", "change"): it holds no tickets, so no real order was sampled.
 - Examiner: 40 checks (16 money). Gate v1: 17/40 -> 25 -> 31 -> 35/40, then refused after 3 repairs

@@ -179,11 +179,15 @@ FRIDAY_GAPS = [
     "larkspur-pantry-app-de8d1e9868/mold-v1.json` REQ-16 cites Roisin's question 1, answered with small talk); "
     "what it rests on is its `reason` (every default has one, e.g. REQ-11's EUR 30 limit: \"Nobody stated the "
     "limit; the boundary probe 29.99/30.00/30.01 was unanswered\"). A stated requirement can also carry more than "
-    "its person said: every coded requirement marked stated was compared with its source, and five add a part "
-    "nobody said (table in `molds/README.md`, 'Known errors in the coded molds'): contract-check shop app "
-    "2bf9543833 REQ-01 (refund to the card) and REQ-02 (hand a larger request to the owner), e2ebf1e390 REQ-01 "
-    "(to the original card), Larkspur de8d1e9868 REQ-09 (hand to a human after 7 days) and f262e1934a REQ-03 "
-    "(never above the order's remaining amount).",
+    "its person said: every coded requirement marked stated was compared with its source (attempt 4's mold "
+    "346f49924c after that run), and twelve add a part nobody said (table in `molds/README.md`, 'Known errors in "
+    "the coded molds'; each affected mold has a `mold-vN.corrections.json` beside it marking those parts "
+    "`default: true` with a reason, the mold itself left as released): contract-check shop app 2bf9543833 REQ-01 "
+    "(refund to the card) and REQ-02 (hand a larger request to the owner), e2ebf1e390 REQ-01 (to the original "
+    "card), Larkspur de8d1e9868 REQ-09 (hand to a human after 7 days), f262e1934a REQ-03 (never above the order's "
+    "remaining amount), and 346f49924c REQ-01 (tell the customer), REQ-02 (the page's date), REQ-04 (never more "
+    "than the remaining amount), REQ-06 (never reply on the merged ticket), REQ-08 (verify the webhook "
+    "signature), REQ-10 (hand to a human after 7 days, in the order's timezone) and REQ-18 (tell the customer).",
     "The 13 contract-check refund-desk molds (Halden template track) credit the success target \"at least 70% of "
     "routine tickets closed without a person\" to \"request / persona:rosa\" and give the sign-off \"Halden Trail "
     "Support\" as \"the client's name\": both were hard-coded from the Halden brief, and neither was said in "
@@ -194,7 +198,7 @@ FRIDAY_GAPS = [
     "In run 01a28a24 the change hold outlasted the switch: v2 went live at 18:20:09 (ledger `deploy`), but the code "
     "then released held tickets only when the change order finished, after `report_change_live` had failed "
     "(18:24:47), so 26 new request ids that arrived after the switch were still answered `deferred` with no "
-    "version, and v2 decided nothing until 18:25:46 (`deliveries/01a28a24-1ca2-762c-846c-3b950df262e1.jsonl`). "
+    "version, and v2's first recorded answer came at 18:25:46 (`deferred`, like all 88 of v2's answers in that run ; `deliveries/01a28a24-1ca2-762c-846c-3b950df262e1.jsonl`). "
     "New tickets under the change were held from 18:12:34 to 18:24:45; the 468 s quoted for that run measures "
     "the change order to the switch, not the hold. The 71 held there were never answered again before the run "
     "closed at 18:38:06 (no later record; the app served one ticket at a time under `store.lock()`, "
@@ -231,7 +235,7 @@ FRIDAY_GAPS = [
     "`_ensure_github_repo`, `user/repos`) and commits as `delivery-harness[bot]`; the same account also hosts this "
     "harness repository, whose commits (author `binfeshaye-pixel`) were made by the student with a coding "
     "assistant, not by the harness.",
-    "Of the three graded Larkspur runs, 01a28de5 (2026-12-19) scored best and had no hand-made intervention, and "
+    "Of the four graded Larkspur runs, 01a28de5 (2026-12-19) scored best and had no hand-made intervention, and "
     "all 7 of its coding sessions ran as the `builder` user (ledger `isolation: os-user`); Sim Hours scored it 67 "
     "against 58 for 01a28a24 (`rehearsals/simhours_endpoint_runs_2026-12-19.json`; `rehearsals/larkspur-attempt3-2026-12-19/README.md`), so it is the Friday run to "
     "judge the harness by.",
@@ -277,7 +281,8 @@ FRIDAY_GAPS = [
     "larkspur-pantry-app-de8d1e9868/larkspur-order-1.jsonl`), so the rules they own came from the policy pages and "
     "the other people; the mold marks those values as defaults where no person stated them.",
     "Each Larkspur run used a fresh product id but the same client repository and `examiner/larkspur-pantry-app/`: "
-    "that folder holds the last run's checks (01a28de5); the earlier runs' checks are kept with their runs in "
+    "that folder holds run 01a28de5's checks; the last run's (01a28e8d, 40 checks, nothing released) are in "
+    "`rehearsals/larkspur-attempt4-2026-12-19/work/examiner/`, and the earlier runs' checks are kept with their runs in "
     "`rehearsals/larkspur-attempt1-2026-12-18/work/examiner/` and `rehearsals/larkspur-attempt2-2026-12-18/work/"
     "examiner/`, and every gate record is under `runs/gate/` (one file per product id). Run 01a28987 (2026-12-18 "
     "14:21 UTC) never released: Sim Hours answered its `tools/list` with a 502, the order was planned with no "
@@ -345,13 +350,13 @@ def claims(root, led, gates):
          "(see Gaps for the OpenAI-only case). | `harness/routing.json` (examine: opus; implement: claude-code "
          "sonnet), ledger columns `model` for stage `examine` vs `implement` |",
          f"| Every requirement has a check, or the gap is recorded. | {'; '.join(cov_lines) or 'no coded build yet'} |",
-         "| Money checks run more than once (pass^2) and every check is re-sent under new request ids. | "
+         "| Money checks run more than once (pass^2), and every check that passes its first run is re-sent under new request ids (a check that already failed is not re-sent; it has failed). | "
          "`harness/agent_gate.py` (`run_gate`, `run_check`), `checks/halden_holdout.py` (repeats=2); per check, "
          "the re-gate of run 01a28de5's two releases on 2026-12-19 (`tools/regate_rehearsals.py --save`, same "
          "verdicts as at release: 39/39 and 42/42, 8/12 and 6/12 planted bugs) records `money`, `runs` (2 for each "
          "money check: 23 in v1, 26 in v2), `resent` and the requirements each check covers: "
-         "`rehearsals/larkspur-attempt3-2026-12-19/work/regate/*.json`. Gate records written before 2026-12-19 do "
-         "not carry the per-check lines |",
+         "`rehearsals/larkspur-attempt3-2026-12-19/work/regate/*.json`. Gate records written before Larkspur attempt 4 "
+         "(run 01a28e8d, 2026-12-19 afternoon) do not carry the per-check lines; `runs/gate/larkspur-pantry-app-346f49924c-v1.json` and its attempts do |",
          f"| Planted bugs are caught: {caught}/{planted} across all gate runs. | `runs/gate/*.json` (`mutants`) |",
          "| Every stage run is in the ledger with harness, model, tokens, cost and time. | `ledger/*.jsonl`, "
          "RESULTS.md |",
@@ -712,8 +717,9 @@ def claims(root, led, gates):
           "4. **Every delivery is recorded.** `deliveries/` has each request id, its status and time, and the version "
           "that served it; RELEASES.md names each version's commit. Limits: a request still `deferred` when a run "
           "closed was never decided (counted under Gaps); attribution is per version, and in run 01a28a24 version "
-          "1 after 17:54 UTC ran the hand-written commit 4c342bb, not its released commit; and run 01a28daf's "
-          "records were lost.",
+          "1 after 17:54 UTC ran the hand-written commit 4c342bb, not its released commit "
+          "(`deliveries/01a28a24-served-commit.json` lists those request ids); in contract-check run 01a27db4 the "
+          "first answer to CK-1 survives only as its replay; and run 01a28daf's records were lost.",
           "5. **The gaps above are real limits.** Decide whether each matters for your traffic before going "
           "live; the riskiest for money are the planted-bug survivors and the Codex fallback's weaker isolation.",
           "",

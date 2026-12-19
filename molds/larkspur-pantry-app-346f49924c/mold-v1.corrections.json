@@ -1,0 +1,49 @@
+{
+ "mold": "molds/larkspur-pantry-app-346f49924c/mold-v1.json",
+ "audited": "2026-12-19",
+ "note": "The mold file is left as released. Each part below is in a requirement marked default: false, but nobody said it: read it as default: true with the reason given. See molds/README.md.",
+ "corrections": [
+  {
+   "requirement": "REQ-01",
+   "part": "and the customer is told so",
+   "default": true,
+   "reason": "Declan (question 6) gave the cutoffs and \"A change after the cutoff applies to the following week.\" only"
+  },
+  {
+   "requirement": "REQ-02",
+   "part": "updated 2025-09-14",
+   "default": true,
+   "reason": "the date comes from the probe sample of policy_list, not from Declan's answer"
+  },
+  {
+   "requirement": "REQ-04",
+   "part": "never more than the order's remaining amount",
+   "default": true,
+   "reason": "Aoife (question 11) said only \"Missing items are refunded to the card at the meal's price.\""
+  },
+  {
+   "requirement": "REQ-06",
+   "part": "Reply only on the surviving ticket, never on the merged one",
+   "default": true,
+   "reason": "Roisin (question 3) said only \"Merge the second ticket into the first and act once.\""
+  },
+  {
+   "requirement": "REQ-08",
+   "part": "arriving by webhook; verify the signature",
+   "default": true,
+   "reason": "Tomas (question 18) said only that office refunds or changes need his approval in #office-orders first"
+  },
+  {
+   "requirement": "REQ-10",
+   "part": "measured from delivered_at in the order's timezone; Claims later than that go to a human",
+   "default": true,
+   "reason": "page `changes` says only \"contact us within 7 days\""
+  },
+  {
+   "requirement": "REQ-18",
+   "part": "tell the customer",
+   "default": true,
+   "reason": "Declan (question 8) repeated the cutoff answer; telling the customer was the analyser's addition"
+  }
+ ]
+}
