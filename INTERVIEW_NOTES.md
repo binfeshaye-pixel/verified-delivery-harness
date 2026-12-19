@@ -46,7 +46,7 @@ symptoms, one repair at a time.
 - **Who created the repository:** the harness's GitHub App `verified-delivery-harness` (App ID 6301284), in the
   organisation `verified-delivery-products`, not my personal account (`harness/github_app.py`,
   `factory._push`).
-- **Time:** 18:02:53 UTC on Friday 2026-12-19, after 06:00 UTC, so no early-release rule is broken.
+- **Time:** 18:02:53 UTC on Saturday 2026-12-19, after the scenario opened (Friday 2026-12-18, 06:00 UTC), so no early-release rule is broken.
 
 ## 4. One check, the rule it covers, and what it misses
 
