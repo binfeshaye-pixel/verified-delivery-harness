@@ -1215,7 +1215,9 @@ class Factory:
         gh = self._gh_plan_issue(o, pid, version, kind, title, body)    # the GitHub issue (App on), before any code
         budget = float(os.environ.get("HARNESS_BUILD_BUDGET_USD", "6"))
         stage = "implement" if kind == "new" else "change"
-        repairs = int(os.environ.get("HARNESS_REPAIRS", "5"))   # 3 left Larkspur attempt 4 at 35/40 (2026-12-19)
+        # 3 left Larkspur attempt 4 at 35/40 (2026-12-19); 5 were all needed in the pack rehearsal of 2026-12-20
+        # (54 -> 68 -> 83 -> 89 -> 89 -> 90/90), so 7 leave room before a refusal (no app at all)
+        repairs = int(os.environ.get("HARNESS_REPAIRS", "7"))
         dropped, rulings = [], []
         tried = []      # each failed attempt: its commit, failing check ids, whether it failed outright, app copy
         keep_dir = os.path.join(self.root, "deployments", pid, f".v{version}-attempts")

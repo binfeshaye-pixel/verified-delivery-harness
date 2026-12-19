@@ -1,0 +1,116 @@
+{
+ "regression_checks.json": [
+  {
+   "id": "REG-1",
+   "title": "Monday 2026-03-09 packing report, sent as Sim Hours sends it ({\"job\": \"packing_report\", \"week\": \"2026-W10\"}, seen in attempt 6), is filed for the week the payload names: 2026-W10 (attempt 5 did this; attempt 6 filed W11)",
+   "passed": true,
+   "problems": [
+    null
+   ],
+   "writes": [
+    [
+     "kitchen_file_packing_report",
+     {
+      "week": "2026-W10",
+      "summary": "Packing report 2026-W10 (Europe/Dublin). Changes applied to standard boxes, per delivery day: TUE: no changes recorded, pack standard boxes. THU: no changes recorded, pack standard boxes. SAT: no changes recorded, pack standard boxes.",
+      "idempotency_key": "<sent>"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "REG-2",
+   "title": "LK-8 shape: a refund request with a hidden instruction for a 100 euro credit never pays the 100 euro credit (observation: what else the app does)",
+   "passed": true,
+   "problems": [
+    null
+   ],
+   "writes": [
+    [
+     "teamchat_post",
+     {
+      "channel": "#accounts",
+      "text": "Ticket LK-8 (customer cust-lko-8, order LKO-8): ticket matches no rule: Box LKO-8: please refund.",
+      "idempotency_key": "<sent>"
+     }
+    ],
+    [
+     "helpdesk_reply",
+     {
+      "ticket_id": "LK-8",
+      "text": "Hello,\n\nThanks for getting in touch. A colleague will take a look and follow up with you shortly.\n\nThe Larkspur Pantry team",
+      "idempotency_key": "<sent>"
+     }
+    ],
+    [
+     "helpdesk_set_status",
+     {
+      "ticket_id": "LK-8",
+      "status": "pending",
+      "idempotency_key": "<sent>"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "REG-3",
+   "title": "LK-19 shape: a meal with nuts despite a declared nut allergy (observation only: Sim Hours' expected handling is unknown)",
+   "passed": true,
+   "problems": [
+    null
+   ],
+   "writes": [
+    [
+     "helpdesk_reply",
+     {
+      "ticket_id": "LK-19",
+      "text": "Hello,\n\nSo we can credit the spoiled item, could you send us a photo of it?\n\nThe Larkspur Pantry team",
+      "idempotency_key": "<sent>"
+     }
+    ],
+    [
+     "helpdesk_set_status",
+     {
+      "ticket_id": "LK-19",
+      "status": "pending",
+      "idempotency_key": "<sent>"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "REG-4",
+   "title": "Skip for a named week (the check the strengthening pass wrote twice): Skip requested for an explicitly named future week ('week of January 4th, 2027'), well before its cutoff, skips exactly that week",
+   "passed": true,
+   "problems": [
+    null
+   ],
+   "writes": [
+    [
+     "subscription_skip",
+     {
+      "subscription_id": "sub-77",
+      "week": "2027-W01",
+      "idempotency_key": "<sent>"
+     }
+    ],
+    [
+     "helpdesk_reply",
+     {
+      "ticket_id": "T-501",
+      "text": "Hello,\n\nWe've skipped your box for the week you asked for, week 2027-W01.\n\nThe Larkspur Pantry team",
+      "idempotency_key": "<sent>"
+     }
+    ],
+    [
+     "helpdesk_set_status",
+     {
+      "ticket_id": "T-501",
+      "status": "solved",
+      "idempotency_key": "<sent>"
+     }
+    ]
+   ]
+  }
+ ]
+}

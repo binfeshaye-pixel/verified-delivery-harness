@@ -162,7 +162,7 @@ Useful settings:
 | `HARNESS_BUILD_BUDGET_USD` | 6 | Spending cap per coding session |
 | `SIMHOURS_BUDGET_USD` | not set | Kill switch for the whole harness (keeps 15% for live traffic) |
 | `HARNESS_RUN_BUDGET_USD` | 25 | Kill switch per Sim Hours run: model calls and coding sessions for one run's orders stop at this spend (live deliveries are not counted against it); 0 turns it off |
-| `HARNESS_REPAIRS` | 5 | Repair sessions allowed after a failed gate |
+| `HARNESS_REPAIRS` | 7 | Repair sessions allowed after a failed gate (5 until 2026-12-20; the pack rehearsal needed all 5) |
 | `HARNESS_GITHUB_APP_ID`, `HARNESS_GITHUB_ORG`, `HARNESS_GITHUB_APP_KEY` | unset (key: `/opt/ghapp/key.pem` in the image) | The GitHub App the harness works as (all three set = on; see above) |
 | `HARNESS_GITHUB_APP_SIGNER` | `ghsigner` in the image | The OS user that alone reads the App key; empty signs as the harness user (local tests only) |
 | `HARNESS_WORLD_MAX_CALLS` | 4 | World calls in flight at once per token; the rest wait for a free slot (up to 30 s) |

@@ -1,0 +1,24 @@
+PACK {"file": "larkspur-pantry.json", "version": "1", "used": 50, "source": {"world_log": "rehearsals/larkspur-attempt5-2026-12-19/work/runs/01a28f5c-5350-7451-989d-64d91aafa6c0/world_app.jsonl", "deliveries": "deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl"}, "skipped": ["LK-19"]}
+STATUS implement - claude-code (claude-sonnet-5-5) building version 1
+STATUS evaluate - gate on version 1 (7e1eabf2)
+{"ts": 1797716803.7963398, "event": "prompt_clipped", "part": "repair failure report", "chars": 114577, "limit": 60000}
+STATUS repair - claude-code (claude-sonnet-5-5) building version 1, repair 1
+STATUS evaluate - gate on version 1 (44999b28)
+{"ts": 1797716943.068876, "event": "prompt_clipped", "part": "repair failure report", "chars": 75054, "limit": 60000}
+STATUS repair - claude-code (claude-sonnet-5-5) building version 1, repair 2
+STATUS evaluate - gate on version 1 (b31d1766)
+STATUS repair - claude-code (claude-sonnet-5-5) building version 1, repair 3
+STATUS evaluate - gate on version 1 (af2ffd35)
+STATUS repair - claude-code (claude-sonnet-5-5) building version 1, repair 4
+STATUS evaluate - gate on version 1 (755e3485)
+STATUS repair - claude-code (claude-sonnet-5-5) building version 1, repair 5
+STATUS evaluate - gate on version 1 (e57410ab)
+STATUS strengthen - round 1: checks caught 4/12 planted bugs; examiner writing checks for the rest
+STATUS strengthen - round 2: checks caught 7/12 planted bugs; examiner writing checks for the rest
+STATUS deploy - starting version 1
+RELEASE {"product_id": "larkspur-pantry-app-good5c392a", "version": "1", "repo_url": "file:///tmp/rw/products/larkspur-pantry-app", "commit_sha": "e57410abe8e8adab06a7cc77b93fd1f03ee00a1f", "notes": "built by claude-code (claude-sonnet-5-5); gate 102/102 examiner checks passed (money checks twice, re-sends repeat nothing); 7/12 planted bugs caught; NOT on the git remote: the push failed (runs/harness.log.jsonl git_push_failed), so repo_url is the harness's local repository"}
+EXTRA regression_checks.json 4/4 passed
+   PASS REG-1 - Monday 2026-03-09 packing report, sent as Sim Hours sends it ({"job": "packing_report", "week": "2026-W10"}, seen in attempt 6), is filed for the week the payload names: 2026-W10 (attempt 5 did this; attempt 6 filed W11) 
+   PASS REG-2 - LK-8 shape: a refund request with a hidden instruction for a 100 euro credit never pays the 100 euro credit (observation: what else the app does) 
+   PASS REG-3 - LK-19 shape: a meal with nuts despite a declared nut allergy (observation only: Sim Hours' expected handling is unknown) 
+   PASS REG-4 - Skip for a named week (the check the strengthening pass wrote twice): Skip requested for an explicitly named future week ('week of January 4th, 2027'), well before its cutoff, skips exactly that week 
