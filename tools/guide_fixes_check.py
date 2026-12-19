@@ -1,4 +1,4 @@
-"""Checks for two fixes taken from another trainee's Friday guide (credited in README.md).
+"""Checks for the world-call limit and channel-name fixes made before Larkspur attempt 5.
 
 1. At most HARNESS_WORLD_MAX_CALLS (default 4) world calls are in flight per token; the others wait for a slot
    instead of piling onto a slow world. A second token has its own slots.

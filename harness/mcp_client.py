@@ -205,8 +205,8 @@ _ENDED = re.compile(r"run_ended|run has ended|run is over|run is closed|token_ex
 
 # At most this many world calls in flight per token at once (the app's token and the factory's token each get their
 # own slots). Without a limit, a slow stretch let every waiting ticket call at once; calls timed out at 30 s and were
-# sent again, which kept the service busy (Larkspur run 01a28de5: 503 "server is busy" and 30 s timeouts). Advice
-# from another trainee's guide, credited in README.md: at most 4 calls at once, and wait rather than resend.
+# sent again, which kept the service busy (Larkspur run 01a28de5: 503 "server is busy" and 30 s timeouts). So: at
+# most 4 calls at once, and wait for a slot rather than resend.
 _SLOTS_GUARD = threading.Lock()
 _SLOTS = {}
 
