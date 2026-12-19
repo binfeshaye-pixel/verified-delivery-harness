@@ -1,0 +1,115 @@
+{
+  "product_id": "contract-check-shop-refund-desk-710694920b",
+  "client": "Contract check shop",
+  "request": "Build an app that refunds what each ticket asks for and tells the customer.",
+  "order_id": "check-order-1",
+  "run_id": "01a27db4-115d-7690-a73a-1cb42b710694",
+  "what_it_does": "Reads each return/refund ticket, looks up the order, applies the returns policy (R1-R12), refunds / credits / exchanges / replaces or asks the customer, hands odd cases to a person, and asks for approval above the limit in team chat.",
+  "people": [
+    {
+      "persona_id": "sam",
+      "name": "sam",
+      "role": "shop-owner      "
+    }
+  ],
+  "rules": {
+    "approval_limit": {
+      "value": 250,
+      "default": true,
+      "reason": "nobody stated it; taken from R10 in the worked example. Ask the client to confirm."
+    },
+    "label_fee": {
+      "value": 8,
+      "default": true,
+      "reason": "nobody stated it; taken from R5 in the worked example. Ask the client to confirm."
+    },
+    "window_days": {
+      "value": 30,
+      "default": true,
+      "reason": "nobody stated it; taken from R1 in the worked example. Ask the client to confirm."
+    },
+    "incomplete_pct": {
+      "value": 15,
+      "default": true,
+      "reason": "nobody stated it; taken from R7 in the worked example. Ask the client to confirm."
+    },
+    "max_returns_90d": {
+      "value": 3,
+      "default": true,
+      "reason": "nobody stated it; taken from R11 in the worked example. Ask the client to confirm."
+    },
+    "returns_lookback_days": {
+      "value": 90,
+      "default": true,
+      "reason": "nobody stated it; taken from R11 in the worked example. Ask the client to confirm."
+    },
+    "late_window_end": {
+      "value": 60,
+      "default": true,
+      "reason": "nobody stated it; taken from R2 in the worked example. Ask the client to confirm."
+    },
+    "defect_cover_days": {
+      "value": 365,
+      "default": true,
+      "reason": "nobody stated it; taken from R3 in the worked example. Ask the client to confirm."
+    },
+    "signature": {
+      "value": "Halden Trail Support",
+      "default": true,
+      "reason": "no sign-off given; using the client's name"
+    },
+    "approval_channel": {
+      "value": "refund-approvals",
+      "default": true,
+      "reason": "no channel named with approvals; taken from the brief. Ask the client to confirm."
+    }
+  },
+  "values_not_taken": [],
+  "policy": {
+    "version": "1",
+    "window_days": 30,
+    "late_window_end": 60,
+    "defect_cover_days": 365,
+    "label_fee": 8,
+    "incomplete_pct": 15,
+    "approval_limit": 250,
+    "max_returns_90d": 3,
+    "returns_lookback_days": 90,
+    "approval_channel": "refund-approvals",
+    "signature": "Halden Trail Support"
+  },
+  "decisions": [
+    {
+      "decision": "Money amounts and date rules are computed in code, never by a model.",
+      "reason": "same facts give the same decision; amounts can be checked before release"
+    },
+    {
+      "decision": "A model (if available) only labels the customer's message; safety hand-offs are OR-ed with keyword rules.",
+      "reason": "reading intent needs judgement; safety must not depend on it"
+    },
+    {
+      "decision": "Idempotency keys derive from ticket/order/line/action, not request ids.",
+      "reason": "re-sent requests under new ids and duplicate approval events must not move money twice"
+    },
+    {
+      "decision": "Unknown condition (used/unused not stated) is treated as unused.",
+      "default": true,
+      "reason": "most return requests do not state it; client should confirm"
+    },
+    {
+      "decision": "A rejected approval leaves the ticket with a person and moves no money.",
+      "default": true,
+      "reason": "nobody said what to do on rejection"
+    }
+  ],
+  "success": {
+    "value": "at least 70% of routine tickets closed without a person; zero policy breaches",
+    "source": "request / persona:rosa"
+  },
+  "services": [
+    "helpdesk_*",
+    "payments_*",
+    "teamchat_*"
+  ],
+  "questions_asked": 3
+}

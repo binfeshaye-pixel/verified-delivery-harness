@@ -1,0 +1,129 @@
+{
+  "product_id": "halden-trail-refund-desk-360ca5c899",
+  "client": "Halden Trail",
+  "request": "We sell outdoor gear online and get about 400 return and refund requests a week. We want software that reads each request, checks the order, applies our returns policy, refunds or offers credit or an exchange, asks the customer when something is missing, and passes the odd ones to my team. Any refund over our approval limit needs one of us to approve it in our team chat first. Every decision should say which part of the policy it rests on. We measure success by how many routine tickets close without my team touching them, with zero refunds that break the policy.",
+  "order_id": "halden-order-1",
+  "run_id": "01a27e27-97a5-7572-9d3e-ecbcd5360ca5",
+  "what_it_does": "Reads each return/refund ticket, looks up the order, applies the returns policy (R1-R12), refunds / credits / exchanges / replaces or asks the customer, hands odd cases to a person, and asks for approval above the limit in team chat.",
+  "people": [
+    {
+      "persona_id": "rosa",
+      "name": "rosa",
+      "role": "head-of-customer-operations      "
+    },
+    {
+      "persona_id": "tomas",
+      "name": "tomas",
+      "role": "finance-lead      "
+    },
+    {
+      "persona_id": "ivy",
+      "name": "ivy",
+      "role": "support-team-lead      "
+    },
+    {
+      "persona_id": "sam",
+      "name": "sam",
+      "role": "it-engineer      "
+    }
+  ],
+  "rules": {
+    "approval_limit": {
+      "value": 250,
+      "source": "persona:tomas",
+      "evidence": "above $250 needs approv"
+    },
+    "label_fee": {
+      "value": 8,
+      "source": "persona:tomas",
+      "evidence": "$8 label"
+    },
+    "window_days": {
+      "value": 30,
+      "source": "persona:ivy",
+      "evidence": "30 days of delivery, get a full refund"
+    },
+    "incomplete_pct": {
+      "value": 15,
+      "default": true,
+      "reason": "nobody stated it; taken from R7 in the worked example. Ask the client to confirm."
+    },
+    "max_returns_90d": {
+      "value": 3,
+      "source": "persona:rosa",
+      "evidence": "more than 3 returns"
+    },
+    "returns_lookback_days": {
+      "value": 90,
+      "source": "persona:rosa",
+      "evidence": "returns in the last 90 days"
+    },
+    "late_window_end": {
+      "value": 60,
+      "default": true,
+      "reason": "nobody stated it; taken from R2 in the worked example. Ask the client to confirm."
+    },
+    "defect_cover_days": {
+      "value": 365,
+      "default": true,
+      "reason": "nobody stated it; taken from R3 in the worked example. Ask the client to confirm."
+    },
+    "signature": {
+      "value": "Halden Trail Support",
+      "default": true,
+      "reason": "no sign-off given; using the client's name"
+    },
+    "approval_channel": {
+      "value": "refund-approvals",
+      "source": "persona:tomas"
+    }
+  },
+  "values_not_taken": [],
+  "policy": {
+    "version": "1",
+    "window_days": 30,
+    "late_window_end": 60,
+    "defect_cover_days": 365,
+    "label_fee": 8,
+    "incomplete_pct": 15,
+    "approval_limit": 250,
+    "max_returns_90d": 3,
+    "returns_lookback_days": 90,
+    "approval_channel": "refund-approvals",
+    "signature": "Halden Trail Support"
+  },
+  "decisions": [
+    {
+      "decision": "Money amounts and date rules are computed in code, never by a model.",
+      "reason": "same facts give the same decision; amounts can be checked before release"
+    },
+    {
+      "decision": "A model (if available) only labels the customer's message; safety hand-offs are OR-ed with keyword rules.",
+      "reason": "reading intent needs judgement; safety must not depend on it"
+    },
+    {
+      "decision": "Idempotency keys derive from ticket/order/line/action, not request ids.",
+      "reason": "re-sent requests under new ids and duplicate approval events must not move money twice"
+    },
+    {
+      "decision": "Unknown condition (used/unused not stated) is treated as unused.",
+      "default": true,
+      "reason": "most return requests do not state it; client should confirm"
+    },
+    {
+      "decision": "A rejected approval leaves the ticket with a person and moves no money.",
+      "default": true,
+      "reason": "nobody said what to do on rejection"
+    }
+  ],
+  "success": {
+    "value": "at least 70% of routine tickets closed without a person; zero policy breaches",
+    "source": "request / persona:rosa"
+  },
+  "services": [
+    "helpdesk_*",
+    "payments_*",
+    "teamchat_*"
+  ],
+  "questions_asked": 12
+}
