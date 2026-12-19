@@ -1,0 +1,142 @@
+{
+ "what": "Replay the source audit's clause check (discover.unconfirmed_parts, added 2026-12-20) on every saved Larkspur mold",
+ "molds": {
+  "larkspur-pantry-app-346f49924c": {
+   "stated": 11,
+   "made_default_by_numbers": [],
+   "flagged_parts": {
+    "REQ-01": [
+     "the customer is told so"
+    ],
+    "REQ-06": [
+     "Reply only on the surviving ticket, never on the merged one"
+    ]
+   },
+   "hand_audit_parts": {
+    "REQ-01: and the customer is told so": "caught",
+    "REQ-02: updated 2025-09-14": "missed",
+    "REQ-04: never more than the order's remaining amount": "missed",
+    "REQ-06: Reply only on the surviving ticket, never on the merged one": "caught",
+    "REQ-08: verify the signature": "missed",
+    "REQ-10: measured from delivered_at in the order's timezone; Claims later than that go to a human": "missed",
+    "REQ-18: tell the customer": "missed"
+   },
+   "flagged_not_in_hand_audit": {}
+  },
+  "larkspur-pantry-app-903ea7a316": {
+   "stated": 8,
+   "made_default_by_numbers": [],
+   "flagged_parts": {
+    "R1": [
+     "the person wins over the page"
+    ],
+    "R2": [
+     "A skip, pause, swap or address change request arriving after the packing cutoff for its delivery day is not applied to the current box",
+     "The reply tells the customer this",
+     "The cutoff comparison uses Irish local time, with the boundary at the exact cutoff minute"
+    ],
+    "R6": [
+     "reply only on the surviving (first) ticket",
+     "merged tickets reject replies"
+    ],
+    "R7": [
+     "Rejected means no action"
+    ]
+   },
+   "hand_audit_parts": {
+    "R2: The reply tells the customer this.": "caught",
+    "R6: reply only on the surviving (first) ticket, since merged tickets reject replies": "caught"
+   },
+   "flagged_not_in_hand_audit": {
+    "R1": [
+     "the person wins over the page"
+    ],
+    "R7": [
+     "Rejected means no action"
+    ]
+   }
+  },
+  "larkspur-pantry-app-afa6c032be": {
+   "stated": 8,
+   "made_default_by_numbers": [],
+   "flagged_parts": {
+    "REQ-01": [
+     "A skip, pause, cancel, swap or address change received after the cutoff applies to the following week's box",
+     "the customer is told so",
+     "the cutoff rule wins"
+    ],
+    "REQ-03": [
+     "Never reply on a merged ticket",
+     "reply only on the surviving ticket"
+    ],
+    "REQ-05": [
+     "only when the customer supplied a photo"
+    ],
+    "REQ-07": [
+     "Applies to all amounts",
+     "If it also meets the €300 threshold, both approvals are obtained before money moves"
+    ]
+   },
+   "hand_audit_parts": {
+    "REQ-01: and the customer is told so": "caught",
+    "REQ-03: Never reply on a merged ticket; reply only on the surviving ticket.": "caught",
+    "REQ-07: If it also meets the €300 threshold, both approvals are obtained before money moves.": "caught"
+   },
+   "flagged_not_in_hand_audit": {
+    "REQ-05": [
+     "only when the customer supplied a photo"
+    ]
+   }
+  },
+  "larkspur-pantry-app-de8d1e9868": {
+   "stated": 10,
+   "made_default_by_numbers": [],
+   "flagged_parts": {
+    "REQ-01": [
+     "Skip, pause, swap and address changes made after the cutoff apply to the following week's box, not the current one"
+    ],
+    "REQ-06": [
+     "Never reply on a merged ticket"
+    ]
+   },
+   "hand_audit_parts": {
+    "REQ-09: 7 days counted from delivered_at; beyond it, hand to a human": "missed",
+    "REQ-06: Never reply on a merged ticket.": "caught",
+    "REQ-10: for spoiled items Aoife's rule (store credit with photo) wins over the page": "missed"
+   },
+   "flagged_not_in_hand_audit": {
+    "REQ-01": [
+     "Skip, pause, swap and address changes made after the cutoff apply to the following week's box, not the current one"
+    ]
+   }
+  },
+  "larkspur-pantry-app-f262e1934a": {
+   "stated": 7,
+   "made_default_by_numbers": [],
+   "flagged_parts": {
+    "REQ-01": [
+     "A skip, pause, cancel, swap or address change received after the cutoff applies to the following week's box, not the current one"
+    ],
+    "REQ-04": [
+     "only if the customer supplied a photo"
+    ],
+    "REQ-06": [
+     "reply only on the surviving ticket, never on the merged one"
+    ]
+   },
+   "hand_audit_parts": {
+    "REQ-03: never above the order's remaining amount": "missed",
+    "REQ-06: reply only on the surviving ticket, never on the merged one": "caught"
+   },
+   "flagged_not_in_hand_audit": {
+    "REQ-01": [
+     "A skip, pause, cancel, swap or address change received after the cutoff applies to the following week's box, not the current one"
+    ],
+    "REQ-04": [
+     "only if the customer supplied a photo"
+    ]
+   }
+  }
+ },
+ "hand_audit_parts_caught": "9/17"
+}

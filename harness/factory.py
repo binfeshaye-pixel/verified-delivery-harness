@@ -947,7 +947,7 @@ class Factory:
         if pinfo:
             doc["checks"] = [c for c in doc["checks"] if not regression.is_pack(c)] + pc
             doc["regression_pack"] = pinfo
-        path = examiner.save(self.root, self._base(pid), version, doc)
+        path = examiner.save(self.root, self._checks_key(pid), version, doc)
         self.store.put("checks_path", pid, path)    # the path only: the checks never go into the shared DB
         self._ledger_usages(pid, oid, run, "examine", usages, t0,
                             f"{len(doc['checks'])} checks ({sum(1 for c in doc['checks'] if c.get('money'))} money), "
@@ -1024,7 +1024,7 @@ class Factory:
             added += kept
             checks_doc["checks"] = checks_doc["checks"] + kept
             checks_doc["tool_kinds"] = kinds
-            path = examiner.save(self.root, self._base(pid), version, checks_doc)
+            path = examiner.save(self.root, self._checks_key(pid), version, checks_doc)
             self.store.put("checks_path", pid, path)
             v = agent_gate.run_gate(snap, checks_doc, n_mutants=n_mut)
             if v["passed"]:
@@ -1033,7 +1033,7 @@ class Factory:
                 verdict = {**v, **keep}
         if failing:
             # the whole failing check, so whoever reads the issue can see what the app got wrong (or the check did)
-            d = os.path.join(self.root, "examiner", self._base(pid))
+            d = os.path.join(self.root, "examiner", self._checks_key(pid))
             os.makedirs(d, exist_ok=True)
             with open(os.path.join(d, f"failing-new-checks-v{version}.json"), "w", encoding="utf-8") as f:
                 json.dump({"product": pid, "version": version, "commit": commit, "checks": failing}, f, indent=1,
@@ -1067,7 +1067,7 @@ class Factory:
         Change orders skip this unless HARNESS_STRENGTHEN_REPAIR_CHANGES=1, because their held deliveries are
         waiting. Returns (verdict, commit)."""
         s = verdict.get("strengthened") or {}
-        path = os.path.join(self.root, "examiner", self._base(pid), f"failing-new-checks-v{version}.json")
+        path = os.path.join(self.root, "examiner", self._checks_key(pid), f"failing-new-checks-v{version}.json")
         if not s.get("failing_new_checks") or not os.path.exists(path) \
                 or os.environ.get("HARNESS_STRENGTHEN_REPAIR", "1") == "0" \
                 or (kind == "change" and os.environ.get("HARNESS_STRENGTHEN_REPAIR_CHANGES", "0") != "1"):
@@ -1152,7 +1152,7 @@ class Factory:
                 shutil.copytree(snap2, snap)
                 shutil.rmtree(snap2, ignore_errors=True)
                 checks_doc["checks"] = doc2["checks"]
-                p2 = examiner.save(self.root, self._base(pid), version, checks_doc)
+                p2 = examiner.save(self.root, self._checks_key(pid), version, checks_doc)
                 self.store.put("checks_path", pid, p2)
                 keep = {k: verdict[k] for k in ("attempt", "arbiter", "set_aside", "released_with_omissions",
                                                 "omission_symptoms") if k in verdict}
@@ -1190,7 +1190,8 @@ class Factory:
     def _canaries(self, pid):
         """Canaries of every checks/gate file kept for this product (first line of each file)."""
         out = []
-        for p in glob.glob(os.path.join(examiner.checks_dir(self.root, self._base(pid)), "*.json")):
+        for p in sorted({p for key in (self._checks_key(pid), self._base(pid))
+                         for p in glob.glob(os.path.join(examiner.checks_dir(self.root, key), "*.json"))}):
             try:
                 with open(p, encoding="utf-8") as f:
                     m = re.search(r"chk-canary-[0-9a-f]+", f.readline())
@@ -1715,7 +1716,7 @@ class Factory:
     def _agent_gate_record(self, pid, version, attempt, commit, verdict, checks_doc):
         """Full verdict (with the checks' expectations) under examiner/, canary on every line; a summary without
         expected values in runs/gate/."""
-        examiner.save(self.root, self._base(pid), version,
+        examiner.save(self.root, self._checks_key(pid), version,
                       {"product": pid, "version": version, "commit": commit, **verdict, "canary": checks_doc["canary"]},
                       name=f"gate-v{version}-a{attempt}.json")
         summary = agent_gate.public_summary(verdict)
@@ -1841,6 +1842,13 @@ class Factory:
             self.log("github_repo_created", url=url)
         except Exception as e:
             self.log("github_repo_create_failed", url=url, error=str(e)[-200:])
+
+    def _checks_key(self, pid):
+        """Folder under examiner/ for a product instance's checks and gate records: the full instance id, so a later
+        run of the same client never overwrites an earlier run's checks (Final 3 review, 2026-12-20: every Larkspur
+        run wrote to examiner/larkspur-pantry-app/, and the ledger's `checks_file` of the run of record pointed at
+        a later run's checks)."""
+        return pid
 
     def _base(self, pid):
         """Repository name for a product instance: the instance id without its run tag."""

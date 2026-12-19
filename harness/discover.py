@@ -423,8 +423,12 @@ to a person, ask the customer, do nothing). Return
     mold = _mold(order, pid, people, tools, samples, view, reqs, obj.get("decisions") or [],
                  re.sub(r"[^a-z0-9-]", "-", str(obj.get("app_kind") or "app").lower())[:30] or "app",
                  kinds, qa, obj.get("open_questions") or [])
+    unconf = {r["id"]: r["unconfirmed_parts"] for r in reqs if r.get("unconfirmed_parts")}
+    if unconf:
+        log("source_audit_parts", parts=unconf)
     mold["source_audit"] = {"when": "before the build", "made_default": audit,
-                            "defaults": [r["id"] for r in reqs if r.get("default")]}
+                            "defaults": [r["id"] for r in reqs if r.get("default")],
+                            "unconfirmed_parts": unconf}
     return mold, usages, qa
 
 
@@ -546,6 +550,46 @@ def _policy_numbers(s):
     return _NUM.findall(_YEAR.sub(" ", _DATE_TIME.sub(" ", s)))
 
 
+_STOP = set("""a an the and or of to in on at for from by with as is are be been was were it its this that these those
+not no never only any all each every if then than when while into onto out over under about after before more less most
+least so such their them they there here what which who whom whose will would should must can could may might do does
+did done has have had he she his her our we you your i me my per via also both either neither same other others own just
+once one two first second third ticket tickets order orders request requests""".split())
+# tool hints and contract mechanics, not client rules (molds/README.md: "Restatements and tool hints are not listed")
+_TOOLISH = re.compile(r"[a-z]+_[a-z_]+|webhook|idempot|dedupe|hard-?cod|\bapi\b|\btools?\b|signature", re.I)
+
+
+def _stems(s):
+    out = set()
+    for w in re.findall(r"[a-z\u00e0-\u00ff]+", str(s).lower()):
+        if len(w) <= 3 or w in _STOP:
+            continue
+        for suf in ("ing", "ed", "es", "s", "ly"):
+            if w.endswith(suf) and len(w) - len(suf) >= 4:
+                w = w[:-len(suf)]
+                break
+        out.add(w)
+    return out
+
+
+def unconfirmed_parts(text, said):
+    """The clauses of a stated requirement whose words are mostly not in the answer it cites: something the analyst
+    added (Final 3 review, 2026-12-20: "Never reply on a merged ticket" and "both approvals are obtained" were in
+    requirements marked stated, but nobody said them). A word check, not a judgement: it also flags a restatement in
+    other words ("skip, pause, swap" for "a change"), so a flagged part is marked for a person to read, and the
+    requirement stays stated. Tool hints are left out."""
+    said_w = _stems(said)
+    out = []
+    for c in re.split(r"(?<=[.;])\s+|,\s+(?:and|but|since|so)\s+|\s+since\s+", str(text or "")):
+        c = c.strip(" .;,")
+        if not c or _TOOLISH.search(c):
+            continue
+        w = _stems(c)
+        if len(w) >= 2 and len(w - said_w) / len(w) > 0.5:
+            out.append(c)
+    return out
+
+
 def audit_sources(reqs, qa, samples=None, view=None, request_text=""):
     """Check every requirement the analyst marked stated against what it cites, before anything is built: a cited
     answer that does not exist or was empty, or a policy number that no answer, page, sample record or the order
@@ -583,6 +627,10 @@ def audit_sources(reqs, qa, samples=None, view=None, request_text=""):
             r["audit"] = "; ".join(why)
             r["reason"] = f"source audit before the build: {r['audit']}; the analyst chose the rest"
             notes.append(f"{r.get('id')}: {r['audit']}")
+        elif "question" in src and by_n.get(str(src.get("question"))):
+            parts = unconfirmed_parts(r.get("text"), by_n[str(src.get("question"))].get("answer"))
+            if parts:
+                r["unconfirmed_parts"] = parts
     return notes
 
 

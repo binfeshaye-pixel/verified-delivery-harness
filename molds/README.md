@@ -38,7 +38,7 @@ order ("the approval limit drops to $150").
 ## Known errors in the coded molds
 
 Every requirement marked `default: false` in the coded molds (contract-check shop app, Larkspur) was compared with the
-answer or page it cites on 2026-12-19 (attempt 4's mold, 346f49924c, after that run the same afternoon). Most restate it; the ones below add something nobody said, so that part is
+answer or page it cites on 2026-12-19 (attempt 4's mold, 346f49924c, after that run the same afternoon; attempts 5 and 6, afa6c032be and 903ea7a316, on 2026-12-20, after an outside review found REQ-03 and REQ-07 of afa6c032be unlisted). Most restate it; the ones below add something nobody said, so that part is
 really a default (the analyser's choice) although the requirement is marked stated. Restatements and tool hints
 ("Confirm against kitchen_get_cutoffs", "check the subscription's allergens", "act only after the approval.decided webhook says approved": how the approval tool answers) are not listed.
 
@@ -55,6 +55,11 @@ really a default (the analyser's choice) although the requirement is marked stat
 | `larkspur-pantry-app-f262e1934a/mold-v1.json`, `mold-v2.json` | REQ-06 | "reply only on the surviving ticket, never on the merged one" | "Merge the second ticket into the first and act once." (Roisin, question 4, line 5) |
 | `larkspur-pantry-app-f262e1934a/mold-v2.json` | REQ-03 | "On rejected, do not pay and tell the customer." | the change order does not say it; Aoife's question was not answered (`.../larkspur-change-1.jsonl`, line 1) |
 | `larkspur-pantry-app-346f49924c/mold-v1.json` | REQ-01 | "and the customer is told so" | Declan, question 6 (line 7): cutoffs; "A change after the cutoff applies to the following week." |
+| `larkspur-pantry-app-afa6c032be/mold-v1.json`, `mold-v2.json` (attempt 5, the run of record) | REQ-01 | "and the customer is told so" | "A change after the cutoff applies to the following week." (Declan, question 6, `conversations/larkspur-pantry-app-afa6c032be/larkspur-order-1.jsonl`) |
+| same | REQ-03 | "Never reply on a merged ticket; reply only on the surviving ticket." | "Merge the second ticket into the first and act once." (Roisin, question 5) |
+| same | REQ-07 | "If it also meets the €300 threshold, both approvals are obtained before money moves." | Tomás, asked three times (questions 29, 37, 43) whether Aoife also approves, gave only his own rule: "any refund or change on an office order needs my approval in #office-orders first." |
+| `larkspur-pantry-app-903ea7a316/mold-v1.json`, `mold-v2.json` (attempt 6) | R2 | "The reply tells the customer this." | "A change after the cutoff applies to the following week." (Declan, question 7, `conversations/larkspur-pantry-app-903ea7a316/larkspur-order-1.jsonl`) |
+| same | R6 | "reply only on the surviving (first) ticket, since merged tickets reject replies" | "Merge the second ticket into the first and act once." (Roisin, question 5) |
 | same | REQ-02 | "updated 2025-09-14" | Declan, question 6, did not give it; the date is in the probe sample of `policy_list`, not his answer |
 | same | REQ-04 | "never more than the order's remaining amount" | "Missing items are refunded to the card at the meal's price." (Aoife, question 11, line 12) |
 | same | REQ-06 | "Reply only on the surviving ticket, never on the merged one" | "Merge the second ticket into the first and act once." (Roisin, question 3, line 4) |
@@ -80,7 +85,7 @@ rule 4), which every coded build gets. Both corrections files give that reason.
 
 **Which record is the marked one.** The released molds are kept exactly as the examiner and the builder used them.
 For the parts listed above, the `mold-vN.corrections.json` file beside each mold is the marked record (written by hand
-on 2026-12-19 after the audit); the released mold is not.
+on 2026-12-19 after the audit, and on 2026-12-20 for afa6c032be and 903ea7a316); the released mold is not.
 
 ## Known errors in the Halden-template molds of the contract checks
 
@@ -122,3 +127,24 @@ not in `conversations/`: for
 a version is released, and neither change was. In run 01a27efd (2bf9543833) version 2 failed its gate 38/47 before and
 after its one repair; in run 01a27eea (e2ebf1e390) the ledger ends with the change session, before any check was
 written (`ledger/contract-check-shop-app-2bf9543833.jsonl`, `ledger/contract-check-shop-app-e2ebf1e390.jsonl`).
+
+## Why the audit before the build did not catch these, and what it checks now
+
+Since 2026-12-19 discovery checks each stated requirement against the answer it cites before anything is built
+(`harness/discover.py`, `audit_sources`), and attempt 6's molds were saved before its build (`saved.before: build`
+in `larkspur-pantry-app-903ea7a316/mold-v1.json`). That check caught a missing or empty source, a source from a
+different person, and a number nobody said. It did not catch an added clause with no number in it ("the customer is
+told so", "never reply on a merged ticket"), so the R2/R6 additions in attempt 6's mold went through it.
+
+Since 2026-12-20 the same audit also compares each clause of a stated requirement with the words of the answer it
+cites (`unconfirmed_parts`). A clause whose words are mostly not in that answer is written into the mold as
+`unconfirmed_parts` and shown in SPEC.md as an assumption, before the build; the requirement stays stated. It is a word
+check, not a judgement. Replayed on the five Larkspur molds against the hand audit above
+(`tools/clause_audit_replay.py`, `rehearsals/source-audit-clauses-2026-12-20/flagged.json`):
+- it marks all 5 hand-found parts in attempts 5 and 6 (afa6c032be REQ-01, REQ-03, REQ-07; 903ea7a316 R2, R6);
+- over all five molds it marks 9 of the 17 parts the corrections files list; it misses parts that sit inside a
+  longer clause with stated words ("never more than the order's remaining amount"), tool details it skips on purpose
+  ("verify the signature", "measured from delivered_at") and a date from a sample;
+- it also flags 6 requirements the hand audit did not list, all restatements in other words ("skip, pause, swap" for
+  Declan's "a change", "the person wins over the page").
+It has not yet run in a graded run.

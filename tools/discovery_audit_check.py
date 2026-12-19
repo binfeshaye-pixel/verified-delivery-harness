@@ -73,6 +73,17 @@ def main():
         rs = copy.deepcopy(m["requirements"])
         n = discover.audit_sources(rs, qa, m.get("samples"), m.get("view_excerpt"), m.get("request"))
         check("attempt 5's v1 mold: every stated requirement matches its source (no new defaults)", n == [], str(n))
+        flagged = {r["id"]: r.get("unconfirmed_parts") or [] for r in rs}
+        check("attempt 5's v1 mold: the parts nobody said in REQ-03 (merged-ticket replies) and REQ-07 (both "
+              "approvals) are marked before the build",
+              any("merged" in x for x in flagged.get("REQ-03", []))
+              and any("both approvals" in x for x in flagged.get("REQ-07", [])), str(flagged))
+        check("attempt 5's v1 mold: plain restatements (REQ-02 allergens, REQ-04 missing items, REQ-06 EUR 300) "
+              "are not flagged", not any(flagged.get(k) for k in ("REQ-02", "REQ-04", "REQ-06")), str(flagged))
+        from harness import builder
+        spec = builder.render_spec({"requirements": rs})
+        check("SPEC.md shows a flagged part as an assumption", "Assumption: these parts are not in the cited "
+              "answer" in spec and "both approvals" in spec)
 
     # the mold is on file before the build
     root = tempfile.mkdtemp()

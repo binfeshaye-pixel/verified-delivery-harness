@@ -189,6 +189,9 @@ def render_spec(mold):
         cite = (f"(said by {src.get('persona_id')}, answer {src.get('question')})" if src.get("persona_id") else
                 f"(change order {src.get('change_order')})" if src.get("change_order") else "")
         dflt = f" *Default - {r.get('reason')}*" if r.get("default") else ""
+        if r.get("unconfirmed_parts") and not r.get("default"):
+            dflt += (" *Assumption: these parts are not in the cited answer: " +
+                     "; ".join(f'\"{x}\"' for x in r["unconfirmed_parts"]) + "*")
         params = f" `params: {json.dumps(r.get('params'))}`" if r.get("params") else ""
         L.append(f"- **{r.get('id')}** {r.get('text')} {cite}{dflt}{params}")
     if mold.get("decisions"):

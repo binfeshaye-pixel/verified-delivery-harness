@@ -1,0 +1,19 @@
+{
+ "mold": "molds/larkspur-pantry-app-903ea7a316/mold-v1.json",
+ "audited": "2026-12-20",
+ "note": "The mold file is left as released. Each part below is in a requirement marked default: false, but nobody said it: read it as default: true with the reason given. See molds/README.md.",
+ "corrections": [
+  {
+   "requirement": "R2",
+   "part": "The reply tells the customer this.",
+   "default": true,
+   "reason": "Declan (question 7) said only \"A change after the cutoff applies to the following week.\"; nobody said the customer is told"
+  },
+  {
+   "requirement": "R6",
+   "part": "reply only on the surviving (first) ticket, since merged tickets reject replies",
+   "default": true,
+   "reason": "Roisin (question 5) said only \"Merge the second ticket into the first and act once.\""
+  }
+ ]
+}

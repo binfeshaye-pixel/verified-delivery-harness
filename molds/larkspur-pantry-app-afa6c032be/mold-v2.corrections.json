@@ -1,0 +1,25 @@
+{
+ "mold": "molds/larkspur-pantry-app-afa6c032be/mold-v2.json",
+ "audited": "2026-12-20",
+ "note": "The mold file is left as released. Each part below is in a requirement marked default: false, but nobody said it: read it as default: true with the reason given. See molds/README.md.",
+ "corrections": [
+  {
+   "requirement": "REQ-01",
+   "part": "and the customer is told so",
+   "default": true,
+   "reason": "Declan (question 6) said only \"A change after the cutoff applies to the following week.\"; nobody said the customer is told"
+  },
+  {
+   "requirement": "REQ-03",
+   "part": "Never reply on a merged ticket; reply only on the surviving ticket.",
+   "default": true,
+   "reason": "Roisin (question 5) said only \"Merge the second ticket into the first and act once.\""
+  },
+  {
+   "requirement": "REQ-07",
+   "part": "If it also meets the €300 threshold, both approvals are obtained before money moves.",
+   "default": true,
+   "reason": "Tomás was asked three times whether Aoife also approves an office refund of €300 or more (questions 29, 37, 43) and each time gave only his own rule: \"any refund or change on an office order needs my approval in #office-orders first.\""
+  }
+ ]
+}

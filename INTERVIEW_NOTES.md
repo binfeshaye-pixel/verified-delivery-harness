@@ -44,8 +44,10 @@ symptoms, one repair at a time.
   90 s). The examiner on Opus wrote the 40 checks it passed. Why: `harness/routing.json` (repair uses the same
   coder as implement and sees only the failure report).
 - **Who created the repository:** the harness's GitHub App `verified-delivery-harness` (App ID 6301284), in the
-  organisation `verified-delivery-products`, not my personal account (`harness/github_app.py`,
-  `factory._push`).
+  organisation `verified-delivery-products`, not a person's account. The App made it earlier that day, when the
+  earlier products were published (`tools/publish_github.py`, issues #1 to #4); in the run the harness found it
+  ready (`github_repo_ready`) and the App opened and closed issues #5 and #6 and pushed the commits and tags
+  (`harness/github_app.py`, `factory._push`; `rehearsals/larkspur-attempt5-2026-12-19/container.log`).
 - **Time:** 18:02:53 UTC on Saturday 2026-12-19, after the scenario opened (Friday 2026-12-18, 06:00 UTC), so no early-release rule is broken.
 - **Ledger:** `ledger/larkspur-pantry-app-afa6c032be.jsonl` has a `deploy` row whose `commit` is the full id
   dffc6a9dd0836a535f0c787f82ab975a2f29cb7f, at the same second as the RELEASES.md row.
@@ -55,7 +57,7 @@ symptoms, one repair at a time.
 
 ## 4. One check, the rule it covers, and what it misses
 
-`v1-mut-C44` (`rehearsals/larkspur-attempt5-2026-12-19/strengthen/examiner/larkspur-pantry-app/checks-v1.json`)
+`v1-mut-C44` (`rehearsals/larkspur-attempt5-2026-12-19/strengthen/examiner/larkspur-pantry-app/checks-v1.json`; the run's own 40 checks are in `examiner/larkspur-pantry-app-afa6c032be/checks-v1.json`)
 covers REQ-15 (pauses) and REQ-01 (cutoffs).
 - **What it does:** a fixture ticket says "please pause my deliveries until January 26th, 2027".
 - **What it expects:** exactly one `subscription_pause` with `until_week` 2027-W04 (or 2027-01-26), and no

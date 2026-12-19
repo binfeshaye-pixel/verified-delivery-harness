@@ -163,7 +163,7 @@ def main():
     check("8 HARNESS_STRENGTHEN_ROUNDS=1: one round only", CALLS["examiner"] == 1)
     os.environ.pop("HARNESS_STRENGTHEN_ROUNDS")
     os.environ.pop("HARNESS_MUTANT_MIN")
-    fp = os.path.join(root, "examiner", "shop", "failing-new-checks-v1.json")
+    fp = os.path.join(root, "examiner", "shop-abc123", "failing-new-checks-v1.json")   # per product instance since 2026-12-20
     saved = json.load(open(fp, encoding="utf-8")) if os.path.exists(fp) else {}
     check("8 a failing new check is saved whole (with its expectations) under examiner/",
           saved.get("checks") and saved["checks"][0]["check"]["title"] == "bad"
@@ -187,7 +187,7 @@ def main():
         open(os.path.join(snap9, "app", "x.py"), "w").write("OLD = 1\n")
         repo9 = os.path.join(r9, "repo")
         os.makedirs(os.path.join(repo9, "app"))
-        d9 = os.path.join(r9, "examiner", "shop")
+        d9 = os.path.join(r9, "examiner", "shop-abc123")
         os.makedirs(d9)
         json.dump({"checks": [{"id": "v1-mut-C40", "title": "skip named week", "problems": ["got 0"],
                                "observed": [], "check": {"id": "v1-mut-C40", "title": "skip named week"}}]},

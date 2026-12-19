@@ -206,7 +206,7 @@ Useful settings:
 | `harness/examiner.py` | Examiner (writes checks from the mold, on a different model from the builder) and arbiter |
 | `harness/builder.py` | Product repo prep (SPEC.md, CONTRACT.md, issues), coding-harness session, smoke test, commit with issue and run |
 | `harness/agent_gate.py`, `harness/scripted_world.py`, `harness/mutate.py` | Gate for coded apps: checks in a scripted world, pass^2, re-sends, planted code bugs; failure reports without expectations |
-| `examiner/<product>/` | The examiner's checks per version. The coding harness is denied access |
+| `examiner/<product id>/` | The examiner's checks per version (one folder per product instance; `examiner/README.md` maps older runs). The coding harness is denied access |
 | `testkit/fake_world2.py`, `tools/mock_client2.py` | Second rehearsal client (Pine Valley Bike Rentals) |
 | `tools/report.py` | Writes RESULTS.md and CLAIMS.md from the records |
 | `products/<id>/` | Product repo made by the harness: mold, policy, code, issues, one commit per release (`closes #n`, run id) |
