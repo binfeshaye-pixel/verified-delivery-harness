@@ -175,6 +175,7 @@ Useful settings:
 | `HARNESS_MUTANT_MIN` | 0.75 | Share of planted bugs a passing gate's checks must catch; below it the examiner writes checks for the survivors (`strengthen` stage) and a release still below is marked `weak_checks` |
 | `HARNESS_STRENGTHEN`, `HARNESS_STRENGTHEN_CHANGES` | 1, 1 | `0` turns the strengthening pass off; off for change orders only |
 | `HARNESS_STRENGTHEN_ROUNDS` | 2 | Rounds of the strengthening pass while still below the bar (a bug judged unobservable is not shown again) |
+| `HARNESS_STRENGTHEN_REPAIR`, `HARNESS_STRENGTHEN_REPAIRS`, `HARNESS_STRENGTHEN_REPAIR_CHANGES` | 1, 2, 0 | A check written after the gate that the released app fails goes to the arbiter. If it rules `app_wrong`, the builder gets up to 2 symptom-only repairs, and the repaired app is released only if it passes every check. `0` turns this off; the third variable turns it on for change orders |
 | `HARNESS_FOLLOWUPS` | 40 | Follow-up questions during discovery (discovery stops at 56 of the world's 60 questions) |
 | `HARNESS_QUESTION_RESERVE` | 4 | Questions kept back from discovery for a change order's clarifications |
 | `HARNESS_OUTAGE_WAIT_S` | 14400 | How long a ticket keeps waiting (without using its retries) while the world does not answer the app's token |

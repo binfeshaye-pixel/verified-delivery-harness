@@ -14,7 +14,7 @@ import tempfile
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "tools"))
-from harness import agent_gate, agents, examiner  # noqa: E402
+from harness import agent_gate, agents, builder, examiner, github_app  # noqa: E402
 from strengthen_replay import Replay  # noqa: E402
 
 CALLS = {"examiner": 0, "survivors": []}
@@ -171,6 +171,98 @@ def main():
     src = open(os.path.join(HERE, "harness", "factory.py"), encoding="utf-8").read()
     check("8 the issue text names failing new checks (so the issue stays open)",
           "Checks written after the gate fail on this release" in src)
+
+    # 9. a failing new check the arbiter rules app_wrong goes to a repair; released only if everything passes
+    def setup_repair(ruling, repair_passes):
+        r9 = tempfile.mkdtemp()
+        f9 = Replay(r9)
+        f9._base = lambda pid: "shop"
+        f9._agent_gate_record = lambda *a, **k: None
+        f9._ledger_usages = lambda *a, **k: None
+        f9.ledger = lambda *a, **k: None
+        f9._deny_dirs = lambda: []
+        f9._canaries = lambda pid: []
+        snap9 = os.path.join(r9, "deployments", "shop-abc123", "v1")
+        os.makedirs(os.path.join(snap9, "app"))
+        open(os.path.join(snap9, "app", "x.py"), "w").write("OLD = 1\n")
+        repo9 = os.path.join(r9, "repo")
+        os.makedirs(os.path.join(repo9, "app"))
+        d9 = os.path.join(r9, "examiner", "shop")
+        os.makedirs(d9)
+        json.dump({"checks": [{"id": "v1-mut-C40", "title": "skip named week", "problems": ["got 0"],
+                               "observed": [], "check": {"id": "v1-mut-C40", "title": "skip named week"}}]},
+                  open(os.path.join(d9, "failing-new-checks-v1.json"), "w"))
+        log = {"arb": 0, "builds": 0, "rewind": None}
+
+        def arbitrate(mold, check, observed, problems, backend):
+            log["arb"] += 1
+            return {"verdict": ruling, "reason": "r"}, []
+        examiner.arbitrate = arbitrate
+        examiner.save = lambda root, base, version, doc: os.path.join(root, "checks.json")
+        agents.model_for = lambda stage, gw=None: "stub"
+        agents.harness_for = lambda stage, gw=None: type("C", (), {"name": "stub-coder", "model": "m"})()
+
+        def build(coder, repo, mold, kind, t, b, oid, run, deny, budget_usd=None, canaries=(), transcript_path=None):
+            log["builds"] += 1
+            log["body"] = b
+            open(os.path.join(repo, "app", "x.py"), "w").write("NEW = 1\n")
+            return 7, [], {"smoke": True, "own_tests": True, "summary": "", "saw_checks": []}
+        builder.build = build
+        builder.commit = lambda repo, version, title, n, oid, run, sid, gh=None, app_on=False: "c0ffee2"
+        builder.rewind = lambda repo, sha, branch: log.update(rewind=(sha, branch)) or sha
+        github_app.enabled = lambda: False
+        agent_gate.failure_report = lambda doc, v, mold: [{"symptom": "skipped the wrong week"}]
+        agent_gate.run_gate = lambda snap, doc, n_mutants=12, dropped_by_arbiter=(): {
+            **verdict(10 if repair_passes else 7), "passed": repair_passes or n_mutants == 0 and False,
+            "total": len(doc["checks"]), "passed_count": len(doc["checks"]), "results": []}
+        v9 = {**verdict(7), "strengthened": {"failing_new_checks": [{"id": "v1-mut-C40", "title": "skip named week"}]},
+              "weak_checks": {"bar": 0.75}}
+        doc9 = {"checks": [{"id": "C01"}], "tool_kinds": {}}
+        o9 = {"order_id": "o1", "run_id": "r1"}
+        out = f9._strengthen_repair(o9, "shop-abc123", "1", {"requirements": []}, doc9, snap9, v9, "c0ffee1",
+                                    "new", repo9, None, 1.0)
+        return out, doc9, snap9, log
+
+    (v9, c9), doc9, snap9, log = setup_repair("app_wrong", True)
+    check("9 app_wrong: the arbiter is asked, one repair runs, its commit is released",
+          log["arb"] == 1 and log["builds"] == 1 and c9 == "c0ffee2", f"{log} {c9}")
+    check("9 the repair report is symptom-only (no expectation in the body)",
+          "skipped the wrong week" in log["body"] and "v1-mut-C40" not in log["body"], log.get("body", "")[:200])
+    check("9 the repaired app replaces the snapshot, and the check joins the release's checks",
+          open(os.path.join(snap9, "app", "x.py")).read() == "NEW = 1\n" and doc9["checks"][-1]["id"] == "v1-mut-C40")
+    check("9 the verdict records the repair, clears the failing check, and drops weak_checks at 10/12",
+          v9["strengthened"]["repaired"]["commit"] == "c0ffee2" and not v9["strengthened"]["failing_new_checks"]
+          and "weak_checks" not in v9 and v9["mutants_caught"] == 10, json.dumps(v9, default=str)[:300])
+    (v9, c9), doc9, snap9, log = setup_repair("check_wrong", True)
+    check("9 check_wrong: no repair, the gated commit stays", log["builds"] == 0 and c9 == "c0ffee1"
+          and v9["strengthened"]["rulings"][0]["verdict"] == "check_wrong")
+    (v9, c9), doc9, snap9, log = setup_repair("app_wrong", False)
+    check("9 repairs that never pass: 2 sessions, then the gated commit is released and the repairs set aside",
+          log["builds"] == 2 and c9 == "c0ffee1" and log["rewind"] == ("c0ffee1", "set-aside/v1-strengthen")
+          and open(os.path.join(snap9, "app", "x.py")).read() == "OLD = 1\n", str(log))
+    check("9 ... and the failing check is still named (the issue stays open)",
+          v9["strengthened"]["failing_new_checks"] and v9["strengthened"]["repaired"] is None)
+    os.environ["HARNESS_STRENGTHEN_REPAIR"] = "0"
+    (v9, c9), doc9, snap9, log = setup_repair("app_wrong", True)
+    check("9 HARNESS_STRENGTHEN_REPAIR=0: nothing asked, nothing built", log["arb"] == 0 and log["builds"] == 0)
+    os.environ.pop("HARNESS_STRENGTHEN_REPAIR")
+
+    # 10. a delivery record keeps its payload, without anything that looks like a credential
+    r10 = tempfile.mkdtemp()
+    f10 = Replay(r10)
+    f10.worlds = {"p1": {"run_id": "run10"}}
+    os.makedirs(os.path.join(r10, "deliveries"), exist_ok=True)
+    f10._record_delivery("p1", {"kind": "schedule.packing_report", "virtual_now": "2026-03-09T09:03:00Z",
+                                "payload": {"week": "2026-W10", "api_token": "x", "webhook_secret": "y"}},
+                         {"request_id": "packing-report-w11", "status": "handled", "served_by_version": "1",
+                          "summary": "s"}, 0.1)
+    rec = json.loads(open(os.path.join(r10, "deliveries", "run10.jsonl"), encoding="utf-8").read().splitlines()[0])
+    check("10 the delivery record keeps the payload, credentials left out",
+          rec.get("payload") == {"week": "2026-W10"}, str(rec))
+
+    src = open(os.path.join(HERE, "harness", "factory.py"), encoding="utf-8").read()
+    check("11 an error in the strengthening steps releases the gated commit (try/except around both calls)",
+          "strengthen_failed" in src and 'verdict, commit = gated[0], gated[1]' in src)
 
     print(f"\n{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

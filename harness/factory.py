@@ -1003,7 +1003,8 @@ class Factory:
                         kept.append(c)
                     else:
                         failing.append({"id": c["id"], "title": c.get("title"),
-                                        "problems": (r.get("problems") or [r.get("invalid")])[:3], "check": c})
+                                        "problems": (r.get("problems") or [r.get("invalid")])[:3], "check": c,
+                                        "observed": r.get("observed")})
             except Exception as e:  # noqa: BLE001 - strengthening never blocks a release that passed its gate
                 errs.append(f"round {rnd + 1}: {type(e).__name__}: {e}"[:300])
                 break
@@ -1044,6 +1045,124 @@ class Factory:
                                                                    if verdict.get("weak_checks") else ""),
                             commit=commit, version=version)
         return verdict
+
+    def _strengthen_repair(self, o, pid, version, mold, checks_doc, snap, verdict, commit, kind, repo, gh, budget):
+        """A check the strengthening pass wrote that the released app fails may have found a real bug (Larkspur
+        attempt 5: two such checks showed that a skip for a named week skipped the next box). The arbiter rules on
+        each one from the requirements alone. For those it rules `app_wrong`, the builder gets a symptom-only
+        repair report, as in the gate's own repairs, for up to HARNESS_STRENGTHEN_REPAIRS sessions (default 2).
+        The repaired app is released only if it passes every check, old and new. Otherwise the gated commit is
+        released, the repairs stay on a set-aside branch, and the issue stays open naming the failing checks.
+        Change orders skip this unless HARNESS_STRENGTHEN_REPAIR_CHANGES=1, because their held deliveries are
+        waiting. Returns (verdict, commit)."""
+        s = verdict.get("strengthened") or {}
+        path = os.path.join(self.root, "examiner", self._base(pid), f"failing-new-checks-v{version}.json")
+        if not s.get("failing_new_checks") or not os.path.exists(path) \
+                or os.environ.get("HARNESS_STRENGTHEN_REPAIR", "1") == "0" \
+                or (kind == "change" and os.environ.get("HARNESS_STRENGTHEN_REPAIR_CHANGES", "0") != "1"):
+            return verdict, commit
+        with open(path, encoding="utf-8") as f:
+            failing = json.load(f).get("checks") or []
+        oid, run = o["order_id"], o.get("run_id")
+        arb = agents.model_for("arbiter", o.get("model_gateway"))
+        if arb is None:
+            return verdict, commit
+        t0 = _now()
+        usages, rulings, app_wrong = [], [], []
+        for x in failing:
+            try:
+                ruling, us = examiner.arbitrate(mold, x["check"], x.get("observed") or [], x.get("problems") or [], arb)
+            except Exception as e:  # noqa: BLE001 - a failed ruling leaves the release as it is
+                ruling, us = {"verdict": "unknown", "reason": f"{type(e).__name__}: {e}"[:200]}, []
+            usages += us
+            rulings.append({"check": x["id"], **ruling})
+            if ruling.get("verdict") == "app_wrong":
+                app_wrong.append(x["check"])
+        self._ledger_usages(pid, oid, run, "arbiter", usages, t0,
+                            "checks written after the gate: " + json.dumps(rulings, default=str)[:700],
+                            version=version)
+        s["rulings"] = rulings
+        if not app_wrong:
+            return verdict, commit
+        doc2 = {**checks_doc, "checks": checks_doc["checks"] + app_wrong}
+        n_mut = int(os.environ.get("HARNESS_MUTANTS", "12"))
+        cur_snap, cur_verdict, base_commit = snap, None, commit
+        for attempt in range(1, int(os.environ.get("HARNESS_STRENGTHEN_REPAIRS", "2")) + 1):
+            coder = agents.harness_for("repair", o.get("model_gateway"))
+            if coder is None:
+                break
+            if cur_verdict is None:
+                cur_verdict = agent_gate.run_gate(cur_snap, doc2, n_mutants=0)
+            report = agent_gate.failure_report(doc2, cur_verdict, mold)
+            title = f"Checks written after the gate fail on version {version} ({len(report)} problems)"
+            body = ("More acceptance checks were written after the gate passed, and the app fails some of them. "
+                    "They are kept from the builder. For each failure: the requirement concerned, the deliveries "
+                    "sent, the records the world held, what the app did, and the symptom. Fix the behaviour "
+                    "without breaking anything else.\n\n```json\n"
+                    + agents.clip(json.dumps(report, indent=1, default=str), 30000, "strengthen repair report")
+                    + "\n```\n")
+            self._set(oid, state="building", stage="repair",
+                      note=f"{coder.name} repairing version {version} for checks written after the gate "
+                           f"(attempt {attempt})")
+            t0 = _now()
+            n, us, notes = builder.build(
+                coder, repo, mold, "repair", title, body, oid, run, self._deny_dirs(), budget_usd=budget,
+                canaries=self._canaries(pid),
+                transcript_path=os.path.join(self.root, "runs", str(run), "builder",
+                                             f"v{version}-strengthen-repair{attempt}.jsonl"))
+            sid = builder.stage_id(pid, version, f"strengthen-repair{attempt}")
+            c2 = builder.commit(repo, version, f"strengthen repair {attempt}: {title}", n, oid, run, sid, gh=gh,
+                                app_on=github_app.enabled())
+            self._ledger_usages(pid, oid, run, "repair", us, t0,
+                                f"issue #{n}; after the gate, for checks {[c['id'] for c in app_wrong]}; smoke "
+                                f"{'ok' if notes['smoke'] else 'FAILED'}; own tests {notes['own_tests']}",
+                                commit=c2, version=version, stage_id=sid, builder_summary=notes["summary"][-600:],
+                                saw_checks=notes["saw_checks"],
+                                isolation="os-user" if getattr(self, "isolation", {}).get("on") else "off")
+            if notes["saw_checks"]:
+                # the checks reached the session: nothing it wrote can be trusted against them
+                self.log("checks_burned", product_id=pid, version=version, canaries=notes["saw_checks"])
+                break
+            snap2 = os.path.join(self.root, "deployments", pid, f".v{version}-strengthen{attempt}")
+            shutil.rmtree(snap2, ignore_errors=True)
+            shutil.copytree(os.path.join(repo, "app"), os.path.join(snap2, "app"),
+                            ignore=shutil.ignore_patterns("__pycache__"))
+            t0 = _now()
+            v2 = agent_gate.run_gate(snap2, doc2, n_mutants=n_mut)
+            self._agent_gate_record(pid, version, f"strengthen-repair{attempt}", c2, v2, doc2)
+            self.ledger(pid, order_id=oid, run_id=run, stage="evaluate", harness="agent-gate", model="none",
+                        tokens_in=0, tokens_out=0, cost_usd=0, seconds=round(_now() - t0, 2),
+                        outcome=("pass" if v2["passed"] else "fail") + f" {v2['passed_count']}/{v2['total']} "
+                                f"after the strengthen repair {attempt}, mutants {v2['mutants_caught']}/"
+                                f"{v2['mutants_total']}",
+                        commit=c2, version=version, failed_checks=agent_gate.public_summary(v2)["failed_checks"])
+            if v2["passed"]:
+                shutil.rmtree(snap, ignore_errors=True)
+                shutil.copytree(snap2, snap)
+                shutil.rmtree(snap2, ignore_errors=True)
+                checks_doc["checks"] = doc2["checks"]
+                p2 = examiner.save(self.root, self._base(pid), version, checks_doc)
+                self.store.put("checks_path", pid, p2)
+                keep = {k: verdict[k] for k in ("attempt", "arbiter", "set_aside", "released_with_omissions",
+                                                "omission_symptoms") if k in verdict}
+                fixed = {c["id"] for c in app_wrong}
+                s = {**s, "repaired": {"attempt": attempt, "commit": c2, "checks": sorted(fixed)},
+                     "failing_new_checks": [x for x in s["failing_new_checks"] if x["id"] not in fixed]}
+                verdict = {**v2, **keep, "strengthened": s}
+                verdict.pop("weak_checks", None)
+                if (agent_gate.mutant_score(verdict) or 0) < float(os.environ.get("HARNESS_MUTANT_MIN", "0.75")):
+                    verdict["weak_checks"] = {"bar": float(os.environ.get("HARNESS_MUTANT_MIN", "0.75"))}
+                self.log("strengthen_repaired", product_id=pid, version=version, commit=c2, checks=sorted(fixed))
+                return verdict, c2
+            cur_snap, cur_verdict = snap2, v2
+        # no repair passed everything: release the gated commit; the repairs stay on a branch
+        if builder.rewind(repo, base_commit, f"set-aside/v{version}-strengthen") != base_commit:
+            raise RuntimeError("could not return the product repository to the gated commit")
+        for a in range(1, int(os.environ.get("HARNESS_STRENGTHEN_REPAIRS", "2")) + 1):
+            shutil.rmtree(os.path.join(self.root, "deployments", pid, f".v{version}-strengthen{a}"), ignore_errors=True)
+        s["repaired"] = None
+        verdict["strengthened"] = s
+        return verdict, commit
 
     def _ruled_wrong(self, pid):
         """Ids of checks the arbiter ruled `check_wrong` in any released version of this product."""
@@ -1281,7 +1400,25 @@ class Factory:
                     "the symptom.\n\n```json\n" + agents.clip(json.dumps(report, indent=1, default=str), 30000, "repair failure report") + "\n```\n")
             title = title_r
         shutil.rmtree(keep_dir, ignore_errors=True)
-        verdict = self._strengthen(o, pid, version, mold, checks_doc, snap, verdict, commit, kind)
+        # neither step may stop a version that passed its gate: any error releases the gated commit as before
+        gated = (verdict, commit, json.loads(json.dumps(checks_doc, default=str)))
+        try:
+            verdict = self._strengthen(o, pid, version, mold, checks_doc, snap, verdict, commit, kind)
+            verdict, commit = self._strengthen_repair(o, pid, version, mold, checks_doc, snap, verdict, commit, kind,
+                                                      repo, gh, budget)
+        except Exception as e:  # noqa: BLE001
+            self.log("strengthen_failed", product_id=pid, version=version, error=f"{type(e).__name__}: {e}"[:300])
+            verdict, commit = gated[0], gated[1]
+            checks_doc.clear()
+            checks_doc.update(gated[2])
+            try:
+                if builder.rewind(repo, commit, f"set-aside/v{version}-strengthen-error") != commit:
+                    raise RuntimeError("rewind did not reach the gated commit")
+                shutil.rmtree(snap, ignore_errors=True)
+                shutil.copytree(os.path.join(repo, "app"), os.path.join(snap, "app"),
+                                ignore=shutil.ignore_patterns("__pycache__"))
+            except Exception as e2:  # noqa: BLE001
+                self.log("strengthen_rewind_failed", product_id=pid, version=version, error=str(e2)[:300])
         pushed = self._push(pid, repo, tag=f"{pid}-v{version}")   # only a commit that passed its gate reaches the remote
         # deploy
         self._set(oid, state="deploying", stage="deploy", note=f"starting version {version}")
@@ -2298,6 +2435,14 @@ class Factory:
         rec = {"ts": _now(), "run_id": run, "product_id": pid, "request_id": out["request_id"],
                "kind": args.get("kind"), "virtual_now": args.get("virtual_now"), "status": out["status"],
                "served_by_version": out["served_by_version"], "summary": out["summary"], "seconds": round(secs, 3)}
+        pl = args.get("payload")
+        if isinstance(pl, dict) and not replay:
+            # what the delivery asked for, so a decision can be checked afterwards (Larkspur attempt 5 filed the
+            # packing report for the week its payload named, and the payload was not on file); anything that looks
+            # like a credential is left out
+            safe = {k: v for k, v in pl.items() if not re.search(r"token|secret|key|password|auth", str(k), re.I)}
+            txt = json.dumps(safe, default=str)
+            rec["payload"] = safe if len(txt) <= 800 else {"clipped": txt[:800]}
         if replay:
             rec["replay"] = True        # the same request id again: answered with the first result
         elif out.get("served_by_version") is not None:
