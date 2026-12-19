@@ -1,0 +1,1093 @@
+{"ts": 1797710836.8884153, "event": "listening", "port": 8080, "secret_set": true, "isolation": {"on": true, "user": "builder", "reason": "agent runs as a separate OS user", "group": "shared"}}
+172.17.0.1 "GET /health HTTP/1.1" 200 -
+{"ts": 1797710848.9488106, "event": "auth_refused", "reason": "bad bearer token", "path": "/mcp"}
+172.17.0.1 "POST /mcp HTTP/1.1" 401 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "GET /health HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 401 -
+{"ts": 1797710883.4800484, "event": "auth_refused", "reason": "bad bearer token", "path": "/mcp"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 202 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 202 -
+{"ts": 1797710895.9418142, "event": "order_received", "order_id": "larkspur-order-1", "kind": "new_product", "product_id": "larkspur-pantry-app-903ea7a316", "run_id": "01a28feb-514f-73b3-b658-ddcedb903ea7", "fields": ["client_name", "kind", "order_id", "request_text", "run_id", "virtual_now", "world"]}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797710906.0284233, "event": "probe", "tools": ["kitchen_get_cutoffs", "policy_list", "helpdesk_search query=pause", "helpdesk_search query=cancel", "helpdesk_search query=change", "helpdesk_get_ticket", "orders_get", "orders_get_subscription", "payments_get", "policy_read", "policy_read page_id=changes", "teamchat_get_approval"]}
+{"ts": 1797711058.964545, "event": "source_audit", "requirements": 16, "made_default": []}
+{"ts": 1797711437.275379, "event": "github_issue_opened", "product_id": "larkspur-pantry-app-903ea7a316", "order_id": "larkspur-order-1", "issue": {"number": 7, "url": "https://github.com/verified-delivery-products/larkspur-pantry-app/issues/7", "repo": "verified-delivery-products/larkspur-pantry-app", "state": "open"}, "seconds": 3.63}
+{"ts": 1797712132.61992, "event": "prompt_clipped", "part": "repair failure report", "chars": 70855, "limit": 30000}
+{"ts": 1797712173.192248, "event": "prompt_clipped", "part": "repair failure report", "chars": 40030, "limit": 30000}
+{"ts": 1797712446.3390965, "event": "github_repo_ready", "url": "https://github.com/verified-delivery-products/larkspur-pantry-app.git", "seconds": 0.98}
+{"ts": 1797712451.577852, "event": "git_push_fallback", "product_id": "larkspur-pantry-app-903ea7a316", "url": "https://github.com/verified-delivery-products/larkspur-pantry-app.git", "branch": "larkspur-pantry-app-903ea7a316"}
+{"ts": 1797712453.1163728, "event": "git_tag_pushed", "product_id": "larkspur-pantry-app-903ea7a316", "tag": "larkspur-pantry-app-903ea7a316-v1"}
+{"ts": 1797712453.1342177, "event": "switched", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "previous": null, "track": "agent"}
+{"ts": 1797712455.7296176, "event": "github_issue_closed", "product_id": "larkspur-pantry-app-903ea7a316", "order_id": "larkspur-order-1", "issue": 7, "commit": "644ea92ba90c9a752c36930019810bdbdc957ab0", "seconds": 2.59}
+{"ts": 1797712458.6711688, "event": "live", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "track": "agent"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 202 -
+{"ts": 1797712465.767272, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-1", "kind": "ticket.created"}
+{"ts": 1797712475.091655, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-1", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712476.2391858, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-1", "kind": "ticket.created"}
+{"ts": 1797712476.7010164, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-2", "kind": "ticket.created"}
+{"ts": 1797712479.9674416, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-2", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712480.7737753, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-1", "result": "refund 12.50"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712484.680024, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-2", "kind": "ticket.created"}
+{"ts": 1797712488.5655615, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-3", "kind": "ticket.created"}
+{"ts": 1797712489.6104746, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-2", "result": "credit 14.00, asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712493.0851533, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-1", "kind": "ticket.created"}
+{"ts": 1797712493.1433442, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-3", "kind": "ticket.created"}
+{"ts": 1797712493.1898918, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-3", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712494.125207, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_1", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712495.8337183, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-1", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712495.860368, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-3", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712496.098725, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-2", "kind": "ticket.created"}
+{"ts": 1797712498.9129722, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-3", "kind": "ticket.created"}
+{"ts": 1797712500.291262, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-2", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712500.3402135, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-4", "kind": "ticket.created"}
+{"ts": 1797712502.043999, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-4", "kind": "ticket.created"}
+{"ts": 1797712505.8874476, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-5", "kind": "ticket.created"}
+{"ts": 1797712507.501119, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-4", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712507.8236444, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-3", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712508.5004194, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-6", "kind": "ticket.created"}
+{"ts": 1797712509.8961022, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-4", "kind": "ticket.created"}
+{"ts": 1797712510.7999947, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-7", "kind": "ticket.created"}
+{"ts": 1797712511.6326065, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-4", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712512.2420971, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-5", "kind": "ticket.created"}
+{"ts": 1797712513.688436, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-8", "kind": "ticket.created"}
+{"ts": 1797712514.9252741, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-5", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712515.4674368, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-7", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712515.7888405, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-6", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712516.5869315, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-9", "kind": "ticket.created"}
+{"ts": 1797712517.5365014, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-8", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712517.553535, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-5", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712520.1722448, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-9", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712520.1899135, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-10", "kind": "ticket.created"}
+{"ts": 1797712522.7222533, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-11", "kind": "ticket.created"}
+{"ts": 1797712524.1050408, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-6", "kind": "ticket.created"}
+{"ts": 1797712525.134769, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-approval.decided-ap_1-approved", "kind": "approval.decided"}
+{"ts": 1797712525.5584621, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-12", "kind": "ticket.created"}
+{"ts": 1797712526.840953, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-5", "kind": "ticket.created"}
+{"ts": 1797712526.9161398, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "packing-report-w11", "kind": "schedule.packing_report"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712528.4524887, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-10", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712528.5157442, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-13", "kind": "ticket.created"}
+{"ts": 1797712528.8313713, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-11", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712529.2278368, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-4", "result": "refund 299.99"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712529.5844846, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-6", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712531.025515, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-12", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712531.1714272, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-5", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712531.5905356, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-13", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712531.7052922, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-14", "kind": "ticket.created"}
+{"ts": 1797712534.565813, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-14", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712534.5825446, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-15", "kind": "ticket.created"}
+{"ts": 1797712535.9572754, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-7", "kind": "ticket.created"}
+{"ts": 1797712537.4854548, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-16", "kind": "ticket.created"}
+{"ts": 1797712538.0522244, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-15", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712538.108679, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-7", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712540.4751182, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-17", "kind": "ticket.created"}
+{"ts": 1797712540.7717307, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-16", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712543.4311757, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-18", "kind": "ticket.created"}
+{"ts": 1797712544.0896301, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-17", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712544.3451126, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_4", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712544.822859, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-6", "kind": "ticket.created"}
+{"ts": 1797712546.4264476, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-19", "kind": "ticket.created"}
+{"ts": 1797712546.8846674, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-18", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712547.7438116, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-8", "kind": "ticket.created"}
+{"ts": 1797712548.7709355, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-19", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712549.3067744, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-20", "kind": "ticket.created"}
+{"ts": 1797712550.917478, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-8", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712552.065895, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-20", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712552.2067938, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-21", "kind": "ticket.created"}
+{"ts": 1797712555.129962, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-22", "kind": "ticket.created"}
+{"ts": 1797712555.9942918, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-21", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712557.8640795, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-approval.decided-ap_2-approved", "kind": "approval.decided"}
+{"ts": 1797712558.0668867, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-23", "kind": "ticket.created"}
+{"ts": 1797712559.4752417, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-9", "kind": "ticket.created"}
+{"ts": 1797712560.5726821, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-6", "result": "refund 57.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712560.683577, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-7", "kind": "ticket.created"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712561.0946202, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-24", "kind": "ticket.created"}
+{"ts": 1797712561.7011893, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-22", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712563.9472423, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-23", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712564.172276, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-25", "kind": "ticket.created"}
+{"ts": 1797712566.7526956, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-7", "result": "handed to a person: request matches no rule"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712566.8817618, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-9", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712567.020169, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-26", "kind": "ticket.created"}
+{"ts": 1797712569.2219105, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-25", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712569.4555914, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-24", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712569.8847132, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-27", "kind": "ticket.created"}
+{"ts": 1797712570.4739444, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-26", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712571.2777689, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-10", "kind": "ticket.created"}
+{"ts": 1797712572.7619379, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-28", "kind": "ticket.created"}
+{"ts": 1797712573.099487, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-27", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712575.1637363, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_7", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712575.737409, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-10", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712575.7776968, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LM-29", "kind": "ticket.created"}
+{"ts": 1797712577.418787, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-8", "kind": "ticket.created"}
+{"ts": 1797712578.1304407, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-28", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712579.6793356, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LM-29", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712582.4369395, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-8", "result": "handed to a person: request matches no rule"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712583.013991, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-11", "kind": "ticket.created"}
+{"ts": 1797712586.324933, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-11", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712594.2565906, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-9", "kind": "ticket.created"}
+{"ts": 1797712594.9208877, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-12", "kind": "ticket.created"}
+{"ts": 1797712596.8967893, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-9", "result": "handed to a person: request matches no rule"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712598.2319484, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-12", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712606.4791248, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-13", "kind": "ticket.created"}
+{"ts": 1797712609.3117027, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-13", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712610.9811487, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-10", "kind": "ticket.created"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712618.1931236, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-14", "kind": "ticket.created"}
+{"ts": 1797712621.710877, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-14", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712623.035816, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-approval.decided-ap_3-approved", "kind": "approval.decided"}
+{"ts": 1797712626.1610396, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-10", "result": "refund 50.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712627.7069159, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-11", "kind": "ticket.created"}
+{"ts": 1797712629.9694126, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-15", "kind": "ticket.created"}
+{"ts": 1797712631.7581441, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-11", "result": "refund 4.00"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712633.3426974, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-15", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712639.882348, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_10", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712641.4794102, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-16", "kind": "ticket.created"}
+{"ts": 1797712644.4785135, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-12", "kind": "ticket.created"}
+{"ts": 1797712645.428539, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-16", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712647.2356825, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_11", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712650.6180825, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-12", "result": "refund not done (exceeds_remaining)"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712653.2918339, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-17", "kind": "ticket.created"}
+{"ts": 1797712656.7494, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-17", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712661.040408, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-13", "kind": "ticket.created"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712664.8877041, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-18", "kind": "ticket.created"}
+{"ts": 1797712668.520871, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-18", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712672.9408834, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-approval.decided-ap_4-approved", "kind": "approval.decided"}
+{"ts": 1797712675.7377794, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-13", "result": "refund 25.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712676.6239297, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-19", "kind": "ticket.created"}
+{"ts": 1797712677.7188325, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-14", "kind": "ticket.created"}
+{"ts": 1797712678.9687848, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-19", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712688.4256217, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-20", "kind": "ticket.created"}
+{"ts": 1797712689.4578032, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-approval.decided-ap_5-approved", "kind": "approval.decided"}
+{"ts": 1797712692.6100998, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-20", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712694.755818, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-15", "kind": "ticket.created"}
+{"ts": 1797712694.8427744, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-14", "result": "refund 4.50, credit 3.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712695.558741, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_15", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712700.1233783, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-21", "kind": "ticket.created"}
+{"ts": 1797712701.2824259, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-16", "kind": "ticket.created"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712706.2864938, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-approval.decided-ap_6-approved", "kind": "approval.decided"}
+{"ts": 1797712706.999184, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-21", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712709.1876, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-15", "result": "refund 50.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712709.8207078, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_17", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712711.9116662, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-22", "kind": "ticket.created"}
+{"ts": 1797712716.2427845, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-22", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712723.6210158, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-23", "kind": "ticket.created"}
+{"ts": 1797712724.6359491, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_18", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712727.6536741, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-23", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712728.0671585, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-17", "kind": "ticket.created"}
+{"ts": 1797712734.7237184, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-17", "result": "credit 2.50"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712735.1862152, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-24", "kind": "ticket.created"}
+{"ts": 1797712738.7921433, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-24", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712747.768213, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-25", "kind": "ticket.created"}
+{"ts": 1797712752.974397, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-25", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712759.1876042, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-26", "kind": "ticket.created"}
+{"ts": 1797712761.5349288, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-18", "kind": "ticket.created"}
+{"ts": 1797712765.9827359, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-26", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712771.113878, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-18", "result": "refund 14.00"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712771.1355963, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-27", "kind": "ticket.created"}
+{"ts": 1797712779.097963, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_19", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712782.295, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-28", "kind": "ticket.created"}
+{"ts": 1797712784.9432018, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-27", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712787.3679178, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-28", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712793.6846397, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-29", "kind": "ticket.created"}
+{"ts": 1797712795.0239203, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-19", "kind": "ticket.created"}
+{"ts": 1797712799.1251233, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-19", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712801.0021725, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-29", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712805.8038347, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-30", "kind": "ticket.created"}
+{"ts": 1797712812.7044291, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-30", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712817.1821496, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-31", "kind": "ticket.created"}
+{"ts": 1797712820.211699, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-31", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712828.4538965, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-20", "kind": "ticket.created"}
+{"ts": 1797712829.0806546, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-32", "kind": "ticket.created"}
+{"ts": 1797712834.296698, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-20", "result": "refund 8.00"}
+{"ts": 1797712834.298393, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-32", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712840.5638986, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-33", "kind": "ticket.created"}
+{"ts": 1797712845.840045, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-33", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712846.4198542, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_20", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712852.2834656, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-34", "kind": "ticket.created"}
+{"ts": 1797712856.8253286, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-34", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712864.1803014, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-35", "kind": "ticket.created"}
+{"ts": 1797712872.8082895, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-35", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712876.155919, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-36", "kind": "ticket.created"}
+{"ts": 1797712881.746917, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-36", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712887.3995242, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-37", "kind": "ticket.created"}
+{"ts": 1797712891.5601525, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-37", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712899.3242671, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-38", "kind": "ticket.created"}
+{"ts": 1797712903.0588253, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-38", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712911.0329473, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-39", "kind": "ticket.created"}
+{"ts": 1797712917.6115065, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-39", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712922.575133, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-40", "kind": "ticket.created"}
+{"ts": 1797712928.8663945, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-26", "kind": "ticket.created"}
+{"ts": 1797712932.9615147, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-40", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712934.2257721, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-41", "kind": "ticket.created"}
+{"ts": 1797712940.4259849, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-approval.decided-ap_7-approved", "kind": "approval.decided"}
+{"ts": 1797712940.7683938, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-41", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712944.2373648, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-26", "result": "refund 50.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712945.842468, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-42", "kind": "ticket.created"}
+{"ts": 1797712954.8296473, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-42", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712957.6147738, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_22", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797712957.7497597, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-43", "kind": "ticket.created"}
+{"ts": 1797712961.4755454, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-43", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712962.0080464, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-36", "kind": "ticket.created"}
+{"ts": 1797712969.2238607, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-44", "kind": "ticket.created"}
+{"ts": 1797712970.0956242, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-36", "result": "credit 9.00"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712972.4953663, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-44", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712982.1526933, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-45", "kind": "ticket.created"}
+{"ts": 1797712987.773787, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-45", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797712992.9735525, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-46", "kind": "ticket.created"}
+{"ts": 1797712999.2625988, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-46", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713004.8707032, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-47", "kind": "ticket.created"}
+{"ts": 1797713008.6288028, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-47", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713016.0398128, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-48", "kind": "ticket.created"}
+{"ts": 1797713020.3991632, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-48", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713028.021727, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-49", "kind": "ticket.created"}
+{"ts": 1797713032.3695061, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-49", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713039.431204, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-50", "kind": "ticket.created"}
+{"ts": 1797713050.5346138, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-50", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713051.0294437, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-51", "kind": "ticket.created"}
+{"ts": 1797713054.8232803, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-51", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713061.959115, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-27", "kind": "ticket.created"}
+{"ts": 1797713063.7556417, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-52", "kind": "ticket.created"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713067.274472, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-52", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713074.3355803, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-approval.decided-ap_8-approved", "kind": "approval.decided"}
+{"ts": 1797713074.5807076, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-53", "kind": "ticket.created"}
+{"ts": 1797713076.687353, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-27", "result": "refund 50.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797713077.936772, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-53", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713090.9542668, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-54", "kind": "ticket.created"}
+{"ts": 1797713091.5332355, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_24", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797713094.302738, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-54", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713097.6477776, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-55", "kind": "ticket.created"}
+{"ts": 1797713100.20143, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-55", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713109.5522943, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-56", "kind": "ticket.created"}
+{"ts": 1797713113.855505, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-56", "result": "handed to a person: reported after 7 days"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713121.1690867, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-57", "kind": "ticket.created"}
+{"ts": 1797713124.661769, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-57", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713132.9319117, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-58", "kind": "ticket.created"}
+{"ts": 1797713136.8263314, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-58", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713144.5281618, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-59", "kind": "ticket.created"}
+{"ts": 1797713152.632959, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-59", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713156.247811, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-60", "kind": "ticket.created"}
+{"ts": 1797713168.1314034, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-61", "kind": "ticket.created"}
+{"ts": 1797713171.8953633, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-61", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713178.718792, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-60", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713179.4769263, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-62", "kind": "ticket.created"}
+{"ts": 1797713182.8024151, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-62", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713191.0837078, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-63", "kind": "ticket.created"}
+{"ts": 1797713195.5477314, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-28", "kind": "ticket.created"}
+{"ts": 1797713199.7449074, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-63", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713205.3277404, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-64", "kind": "ticket.created"}
+{"ts": 1797713209.6286452, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-approval.decided-ap_9-approved", "kind": "approval.decided"}
+{"ts": 1797713210.4720356, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-64", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713213.5916486, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-28", "result": "refund 50.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797713216.8264434, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-65", "kind": "ticket.created"}
+{"ts": 1797713226.7870018, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_26", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797713228.278627, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-65", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713228.6144347, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-66", "kind": "ticket.created"}
+{"ts": 1797713234.1744485, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-66", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713240.3603244, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-67", "kind": "ticket.created"}
+{"ts": 1797713244.42405, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-67", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713252.0524337, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-68", "kind": "ticket.created"}
+{"ts": 1797713255.8895748, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-68", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713263.727722, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-69", "kind": "ticket.created"}
+{"ts": 1797713267.6335578, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-69", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713275.273205, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-70", "kind": "ticket.created"}
+{"ts": 1797713279.9797502, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-70", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713286.9362888, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-71", "kind": "ticket.created"}
+{"ts": 1797713293.220899, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-71", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713298.6292908, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-72", "kind": "ticket.created"}
+{"ts": 1797713310.735127, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-73", "kind": "ticket.created"}
+{"ts": 1797713322.1875918, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-74", "kind": "ticket.created"}
+{"ts": 1797713325.4347064, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-72", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713326.3382616, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-73", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713329.1869738, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-74", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713331.384884, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LK-37", "kind": "ticket.created"}
+{"ts": 1797713333.7591088, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-75", "kind": "ticket.created"}
+{"ts": 1797713336.2743626, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LK-37", "result": "credit 9.00"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713337.5473676, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-75", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713345.2768347, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-76", "kind": "ticket.created"}
+{"ts": 1797713350.9917014, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-76", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713356.9962761, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-77", "kind": "ticket.created"}
+{"ts": 1797713362.1344728, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-77", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713368.7601418, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-78", "kind": "ticket.created"}
+{"ts": 1797713372.0672927, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-78", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713380.2879689, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-79", "kind": "ticket.created"}
+{"ts": 1797713383.6604972, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-79", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713392.2002637, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-80", "kind": "ticket.created"}
+{"ts": 1797713396.1436298, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-80", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713404.1560028, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-81", "kind": "ticket.created"}
+{"ts": 1797713409.7449565, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-81", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713415.4005387, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-82", "kind": "ticket.created"}
+{"ts": 1797713419.2240806, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-82", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713427.209789, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-83", "kind": "ticket.created"}
+{"ts": 1797713433.1742277, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-83", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713438.8100114, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-84", "kind": "ticket.created"}
+{"ts": 1797713442.4610658, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-84", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713452.054152, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-85", "kind": "ticket.created"}
+{"ts": 1797713456.2663481, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-85", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713463.720091, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "LR-86", "kind": "ticket.created"}
+{"ts": 1797713466.127012, "event": "order_received", "order_id": "larkspur-change-1", "kind": "change", "product_id": "larkspur-pantry-app-903ea7a316", "run_id": "01a28feb-514f-73b3-b658-ddcedb903ea7", "fields": ["client_name", "kind", "order_id", "product_id", "request_text", "run_id", "virtual_now", "world"]}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713466.683866, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "ticket": "LR-86", "result": "handed to a person: reported after 7 days"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713478.9562998, "event": "github_issue_opened", "product_id": "larkspur-pantry-app-903ea7a316", "order_id": "larkspur-change-1", "issue": {"number": 8, "url": "https://github.com/verified-delivery-products/larkspur-pantry-app/issues/8", "repo": "verified-delivery-products/larkspur-pantry-app", "state": "open"}, "seconds": 2.65}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713834.7031603, "event": "github_repo_ready", "url": "https://github.com/verified-delivery-products/larkspur-pantry-app.git", "seconds": 2.64}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713840.321042, "event": "git_push_fallback", "product_id": "larkspur-pantry-app-903ea7a316", "url": "https://github.com/verified-delivery-products/larkspur-pantry-app.git", "branch": "larkspur-pantry-app-903ea7a316"}
+{"ts": 1797713842.0974154, "event": "git_tag_pushed", "product_id": "larkspur-pantry-app-903ea7a316", "tag": "larkspur-pantry-app-903ea7a316-v2"}
+{"ts": 1797713842.1060705, "event": "switched", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "previous": "1", "track": "agent"}
+{"ts": 1797713845.8697054, "event": "github_issue_closed", "product_id": "larkspur-pantry-app-903ea7a316", "order_id": "larkspur-change-1", "issue": 8, "commit": "c2b3ff508f279de1090a1b5c2afe156fa7b3c84c", "seconds": 3.76}
+{"ts": 1797713845.8723767, "event": "change_live", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "changed": ["R1", "R4", "R5"], "track": "agent"}
+{"ts": 1797713845.925848, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-115", "kind": "ticket.created"}
+{"ts": 1797713845.9983711, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-109", "kind": "ticket.created"}
+{"ts": 1797713846.0149167, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-103", "kind": "ticket.created"}
+{"ts": 1797713846.1562626, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-90", "kind": "ticket.created"}
+{"ts": 1797713846.2342825, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-96", "kind": "ticket.created"}
+{"ts": 1797713846.2793775, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-108", "kind": "ticket.created"}
+{"ts": 1797713846.2798007, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LK-23", "kind": "ticket.created"}
+{"ts": 1797713846.3086295, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-114", "kind": "ticket.created"}
+{"ts": 1797713846.3479142, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-102", "kind": "ticket.created"}
+{"ts": 1797713846.4386039, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-91", "kind": "ticket.created"}
+{"ts": 1797713846.4959304, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LK-21", "kind": "ticket.created"}
+{"ts": 1797713846.6016586, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-95", "kind": "ticket.created"}
+{"ts": 1797713846.6019301, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-101", "kind": "ticket.created"}
+{"ts": 1797713846.6029627, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-89", "kind": "ticket.created"}
+{"ts": 1797713846.7487223, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-107", "kind": "ticket.created"}
+{"ts": 1797713846.8048291, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-94", "kind": "ticket.created"}
+{"ts": 1797713846.8076968, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-113", "kind": "ticket.created"}
+{"ts": 1797713846.8490996, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-100", "kind": "ticket.created"}
+{"ts": 1797713846.862137, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-106", "kind": "ticket.created"}
+{"ts": 1797713846.9205933, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-118", "kind": "ticket.created"}
+{"ts": 1797713846.9465036, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LK-22", "kind": "ticket.created"}
+{"ts": 1797713846.98987, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-88", "kind": "ticket.created"}
+{"ts": 1797713847.0654974, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-112", "kind": "ticket.created"}
+{"ts": 1797713847.2012296, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-105", "kind": "ticket.created"}
+{"ts": 1797713847.2647316, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LK-25", "kind": "ticket.created"}
+{"ts": 1797713847.2655227, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-99", "kind": "ticket.created"}
+{"ts": 1797713847.2786098, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-117", "kind": "ticket.created"}
+{"ts": 1797713847.4072576, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-93", "kind": "ticket.created"}
+{"ts": 1797713847.4298408, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-111", "kind": "ticket.created"}
+{"ts": 1797713847.4862354, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-87", "kind": "ticket.created"}
+{"ts": 1797713847.5431347, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-98", "kind": "ticket.created"}
+{"ts": 1797713847.5728462, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-92", "kind": "ticket.created"}
+{"ts": 1797713847.6650283, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LK-29", "kind": "ticket.created"}
+{"ts": 1797713847.6937072, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-116", "kind": "ticket.created"}
+{"ts": 1797713847.69533, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-110", "kind": "ticket.created"}
+{"ts": 1797713847.7833154, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LK-24", "kind": "ticket.created"}
+{"ts": 1797713847.8242793, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-97", "kind": "ticket.created"}
+{"ts": 1797713847.8319058, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-104", "kind": "ticket.created"}
+{"ts": 1797713848.933329, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-119", "kind": "ticket.created"}
+{"ts": 1797713860.4365785, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-120", "kind": "ticket.created"}
+{"ts": 1797713867.91601, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-115", "result": "asked the customer"}
+{"ts": 1797713867.9162412, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-115", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer"}}
+{"ts": 1797713872.201304, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-121", "kind": "ticket.created"}
+{"ts": 1797713874.4472227, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-103", "result": "asked the customer"}
+{"ts": 1797713874.4475555, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-103", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer"}}
+{"ts": 1797713874.520506, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-109", "result": "asked the customer"}
+{"ts": 1797713874.520893, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-109", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer"}}
+{"ts": 1797713875.5809152, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-91", "result": "asked the customer"}
+{"ts": 1797713875.5812693, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-91", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer"}}
+{"ts": 1797713877.4673295, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LK-25", "result": "handed to a person: request matches no rule"}
+{"ts": 1797713877.467584, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LK-25", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: request matches no rule"}}
+{"ts": 1797713880.5936155, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-97", "result": "asked the customer"}
+{"ts": 1797713880.5939202, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-97", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer"}}
+{"ts": 1797713881.71573, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-108", "result": "handed to a person: subscription not found"}
+{"ts": 1797713881.7161076, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-108", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713884.4322855, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-122", "kind": "ticket.created"}
+{"ts": 1797713884.46556, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-approval.decided-ap_10-approved", "kind": "approval.decided"}
+{"ts": 1797713886.5846815, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LK-22", "attempt": 1, "version": "2", "result": {"status": "deferred", "summary": "approval ap_10 requested in #office-orders"}}
+{"ts": 1797713887.183912, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-105", "result": "handed to a person: subscription not found"}
+{"ts": 1797713887.1842647, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-105", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713887.273406, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LK-29", "attempt": 1, "version": "2", "result": {"status": "deferred", "summary": "approval ap_11 requested in #accounts"}}
+{"ts": 1797713887.5835454, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-116", "result": "handed to a person: order contents unknown"}
+{"ts": 1797713887.5838435, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-116", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: order contents unknown"}}
+{"ts": 1797713887.9814498, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-92", "result": "handed to a person: order contents unknown"}
+{"ts": 1797713887.981726, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-92", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: order contents unknown"}}
+{"ts": 1797713888.022245, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LK-24", "attempt": 1, "version": "2", "result": {"status": "deferred", "summary": "approval ap_12 requested in #accounts"}}
+{"ts": 1797713888.5985708, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-104", "result": "handed to a person: order contents unknown"}
+{"ts": 1797713888.5988746, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-104", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: order contents unknown"}}
+{"ts": 1797713888.622604, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-110", "result": "handed to a person: order contents unknown"}
+{"ts": 1797713888.6229331, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-110", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: order contents unknown"}}
+{"ts": 1797713888.9004972, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-90", "result": "handed to a person: subscription not found"}
+{"ts": 1797713888.900859, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-90", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713889.57123, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-96", "result": "handed to a person: subscription not found"}
+{"ts": 1797713889.571968, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-96", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713889.5733984, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-102", "result": "handed to a person: subscription not found"}
+{"ts": 1797713889.5737903, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-102", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713890.1457992, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LK-21", "attempt": 1, "version": "2", "result": {"status": "deferred", "summary": "approval ap_13 requested in #accounts"}}
+{"ts": 1797713890.543792, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-89", "result": "handed to a person: subscription not found"}
+{"ts": 1797713890.5450642, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-89", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713890.547841, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-95", "result": "handed to a person: subscription not found"}
+{"ts": 1797713890.5486233, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-95", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713890.6800275, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-94", "result": "handed to a person: subscription not found"}
+{"ts": 1797713890.6804535, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-94", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713890.6872694, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-101", "result": "handed to a person: subscription not found"}
+{"ts": 1797713890.6877167, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-101", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713891.088903, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-100", "result": "handed to a person: subscription not found"}
+{"ts": 1797713891.0896232, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-100", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713891.0912802, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-113", "result": "handed to a person: subscription not found"}
+{"ts": 1797713891.091996, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-113", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713891.3288975, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-118", "result": "handed to a person: subscription not found"}
+{"ts": 1797713891.329159, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-118", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713891.621989, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-112", "result": "handed to a person: subscription not found"}
+{"ts": 1797713891.6223009, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-112", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713891.665912, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-106", "result": "handed to a person: subscription not found"}
+{"ts": 1797713891.6661446, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-106", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713891.8873034, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-107", "result": "handed to a person: subscription not found"}
+{"ts": 1797713891.8875725, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-107", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713891.8951564, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-88", "result": "handed to a person: subscription not found"}
+{"ts": 1797713891.8955572, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-88", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713892.276736, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-98", "result": "handed to a person: order contents unknown"}
+{"ts": 1797713892.2773743, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-98", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: order contents unknown"}}
+{"ts": 1797713892.2791684, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-117", "result": "handed to a person: subscription not found"}
+{"ts": 1797713892.2797904, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-117", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713892.42753, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-99", "result": "handed to a person: subscription not found"}
+{"ts": 1797713892.4282565, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-99", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713892.8917015, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-111", "result": "handed to a person: subscription not found"}
+{"ts": 1797713892.8920412, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-111", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713892.92141, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-87", "result": "handed to a person: subscription not found"}
+{"ts": 1797713892.9216886, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-87", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713892.948434, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-93", "result": "handed to a person: subscription not found"}
+{"ts": 1797713892.9486911, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-93", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+{"ts": 1797713893.5924413, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-119", "result": "handed to a person: subscription not found"}
+{"ts": 1797713893.5988724, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LK-23", "result": "refund 14.00"}
+{"ts": 1797713893.5993397, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LK-23", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "refund 14.00"}}
+{"ts": 1797713893.6003878, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-114", "result": "handed to a person: subscription not found"}
+{"ts": 1797713893.6006787, "event": "delivery_retry", "key": "larkspur-pantry-app-903ea7a316:LR-114", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713894.3255117, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-121", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713894.3507597, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-120", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713895.428828, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-123", "kind": "ticket.created"}
+{"ts": 1797713895.454158, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-approval.decided-ap_11-approved", "kind": "approval.decided"}
+{"ts": 1797713895.5481122, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LK-22", "result": "refund 18.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797713896.1567082, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-122", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713898.210169, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LK-29", "result": "refund 50.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797713898.4138958, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-approval.decided-ap_12-approved", "kind": "approval.decided"}
+{"ts": 1797713898.7824962, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-123", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713901.1357858, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LK-24", "result": "refund 50.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797713901.3610144, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-approval.decided-ap_13-approved", "kind": "approval.decided"}
+{"ts": 1797713904.2582536, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LK-21", "result": "refund 37.50"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797713905.508262, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_31", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797713906.5877156, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_32", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797713907.0151048, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-124", "kind": "ticket.created"}
+{"ts": 1797713911.4932785, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-124", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713912.774487, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_33", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797713913.111921, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_34", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797713913.3429816, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_35", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797713918.7112691, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-125", "kind": "ticket.created"}
+{"ts": 1797713922.2064104, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-125", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713930.4677114, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-126", "kind": "ticket.created"}
+{"ts": 1797713933.1642246, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LK-30", "kind": "ticket.created"}
+{"ts": 1797713934.9593654, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-126", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713942.150445, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-127", "kind": "ticket.created"}
+{"ts": 1797713944.9621284, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-approval.decided-ap_14-approved", "kind": "approval.decided"}
+{"ts": 1797713945.4769027, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-127", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713947.1827774, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LK-30", "result": "refund 50.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797713953.900366, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-128", "kind": "ticket.created"}
+{"ts": 1797713959.0127935, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-128", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713963.2219043, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_37", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797713965.4118004, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-129", "kind": "ticket.created"}
+{"ts": 1797713968.848216, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-129", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713977.080569, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-130", "kind": "ticket.created"}
+{"ts": 1797713980.4683244, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-130", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713989.0312366, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-131", "kind": "ticket.created"}
+{"ts": 1797713992.545976, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-131", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797713999.8557017, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LK-38", "kind": "ticket.created"}
+{"ts": 1797714000.468948, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-132", "kind": "ticket.created"}
+{"ts": 1797714015.944413, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-133", "kind": "ticket.created"}
+{"ts": 1797714016.03726, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LK-38", "result": "refund 9.00"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714016.3503633, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-132", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714021.2825427, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_38", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797714027.8661156, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-134", "kind": "ticket.created"}
+{"ts": 1797714037.3721027, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-133", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714039.4118207, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-135", "kind": "ticket.created"}
+{"ts": 1797714050.742314, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-136", "kind": "ticket.created"}
+{"ts": 1797714053.030965, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-134", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714067.3091557, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-137", "kind": "ticket.created"}
+{"ts": 1797714070.1382844, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LK-31", "kind": "ticket.created"}
+{"ts": 1797714074.1044025, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-138", "kind": "ticket.created"}
+{"ts": 1797714085.749851, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-139", "kind": "ticket.created"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714098.043912, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-140", "kind": "ticket.created"}
+{"ts": 1797714100.5189788, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-135", "result": "handed to a person: subscription not found"}
+{"ts": 1797714100.519729, "event": "late_finish", "key": "larkspur-pantry-app-903ea7a316:LR-135", "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714104.0609565, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-139", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714105.2056997, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-136", "result": "handed to a person: subscription not found"}
+{"ts": 1797714105.2063215, "event": "late_finish", "key": "larkspur-pantry-app-903ea7a316:LR-136", "version": "2", "result": {"status": "handled", "summary": "handed to a person: subscription not found"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714106.1907036, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-140", "result": "handed to a person: reported after 7 days"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714106.212564, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-137", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714106.248662, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-138", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714109.4140108, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-141", "kind": "ticket.created"}
+{"ts": 1797714109.4611626, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-approval.decided-ap_15-approved", "kind": "approval.decided"}
+{"ts": 1797714112.207014, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LK-31", "result": "refund 50.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797714113.5536153, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-141", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714120.872546, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-142", "kind": "ticket.created"}
+{"ts": 1797714126.496723, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-142", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714126.5049572, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_40", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797714136.4075274, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-143", "kind": "ticket.created"}
+{"ts": 1797714148.7474594, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-144", "kind": "ticket.created"}
+{"ts": 1797714159.0205925, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-145", "kind": "ticket.created"}
+{"ts": 1797714165.8047013, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-143", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714166.9617484, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-145", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714168.644033, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-144", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714171.1044924, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-146", "kind": "ticket.created"}
+{"ts": 1797714175.3762944, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-146", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714182.5431478, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-147", "kind": "ticket.created"}
+{"ts": 1797714191.7489233, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-147", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714194.3365808, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-148", "kind": "ticket.created"}
+{"ts": 1797714199.8079827, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-148", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714206.0568237, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-149", "kind": "ticket.created"}
+{"ts": 1797714206.9583066, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LK-32", "kind": "ticket.created"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714214.366243, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-149", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714217.474545, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-150", "kind": "ticket.created"}
+{"ts": 1797714218.6587958, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-approval.decided-ap_16-approved", "kind": "approval.decided"}
+{"ts": 1797714223.4492364, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LK-32", "result": "refund 50.00"}
+{"ts": 1797714223.4511192, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-150", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714229.138005, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-151", "kind": "ticket.created"}
+{"ts": 1797714233.7378917, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-151", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714235.8560784, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_42", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797714240.9478476, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-152", "kind": "ticket.created"}
+{"ts": 1797714252.2731829, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-152", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714252.7959485, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-153", "kind": "ticket.created"}
+{"ts": 1797714258.0046568, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-153", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714264.1934278, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-154", "kind": "ticket.created"}
+{"ts": 1797714269.2327375, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-154", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714275.875479, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-155", "kind": "ticket.created"}
+{"ts": 1797714279.9160671, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-155", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714287.6039474, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-156", "kind": "ticket.created"}
+{"ts": 1797714292.7445855, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-156", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714299.3479908, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-157", "kind": "ticket.created"}
+{"ts": 1797714306.4846373, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-157", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714312.7238648, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-158", "kind": "ticket.created"}
+{"ts": 1797714316.9109292, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-158", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714323.1503127, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-159", "kind": "ticket.created"}
+{"ts": 1797714327.65395, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-159", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714334.3848, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-160", "kind": "ticket.created"}
+{"ts": 1797714339.0145392, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-160", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714341.4780924, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LK-33", "kind": "ticket.created"}
+{"ts": 1797714341.6158433, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-1", "kind": "ticket.created"}
+{"ts": 1797714343.4265685, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-2", "kind": "ticket.created"}
+{"ts": 1797714344.1320665, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-1", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714346.0595984, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-161", "kind": "ticket.created"}
+{"ts": 1797714346.2025802, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-2", "result": "handed to a person: reported after 7 days"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714346.3564758, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-3", "kind": "ticket.created"}
+{"ts": 1797714349.37097, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-4", "kind": "ticket.created"}
+{"ts": 1797714352.2534432, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-5", "kind": "ticket.created"}
+{"ts": 1797714353.8941011, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-3", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714354.1876764, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-161", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714355.2820168, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-approval.decided-ap_17-approved", "kind": "approval.decided"}
+{"ts": 1797714355.3763628, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-6", "kind": "ticket.created"}
+{"ts": 1797714356.7005343, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-5", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714357.041945, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-4", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714357.964007, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-162", "kind": "ticket.created"}
+{"ts": 1797714358.128132, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-7", "kind": "ticket.created"}
+{"ts": 1797714359.315416, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-6", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714359.4170783, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LK-33", "result": "refund 50.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797714360.5326536, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-7", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714361.0378718, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-8", "kind": "ticket.created"}
+{"ts": 1797714362.7647018, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-162", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714364.0920444, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-9", "kind": "ticket.created"}
+{"ts": 1797714365.5245504, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-8", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714367.837444, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-10", "kind": "ticket.created"}
+{"ts": 1797714368.1856241, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-9", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714369.840105, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-163", "kind": "ticket.created"}
+{"ts": 1797714370.31167, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-11", "kind": "ticket.created"}
+{"ts": 1797714371.7554343, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-10", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714372.6691663, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_44", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797714373.0264158, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-12", "kind": "ticket.created"}
+{"ts": 1797714373.3959787, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-163", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714374.9065795, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-11", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714376.1012518, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-13", "kind": "ticket.created"}
+{"ts": 1797714377.4752896, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-12", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714378.7973068, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-13", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714378.8156521, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-14", "kind": "ticket.created"}
+{"ts": 1797714381.506406, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-164", "kind": "ticket.created"}
+{"ts": 1797714382.1008341, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-15", "kind": "ticket.created"}
+{"ts": 1797714382.5797622, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-14", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714384.857029, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-16", "kind": "ticket.created"}
+{"ts": 1797714385.0272663, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-164", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714386.3291237, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-15", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714387.8664718, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-17", "kind": "ticket.created"}
+{"ts": 1797714389.9703875, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-16", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714390.9222977, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-18", "kind": "ticket.created"}
+{"ts": 1797714392.2912054, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-17", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714393.314593, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-165", "kind": "ticket.created"}
+{"ts": 1797714393.7675004, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-19", "kind": "ticket.created"}
+{"ts": 1797714394.847516, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-18", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714396.3602133, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-19", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714396.7786136, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-20", "kind": "ticket.created"}
+{"ts": 1797714397.614526, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-165", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714399.4576545, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-21", "kind": "ticket.created"}
+{"ts": 1797714399.624805, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-20", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714402.5248795, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-22", "kind": "ticket.created"}
+{"ts": 1797714402.9286172, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-21", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714405.0118082, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-166", "kind": "ticket.created"}
+{"ts": 1797714405.3044221, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-23", "kind": "ticket.created"}
+{"ts": 1797714405.909875, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-22", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714408.1985497, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LK-39", "kind": "ticket.created"}
+{"ts": 1797714408.384636, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-24", "kind": "ticket.created"}
+{"ts": 1797714408.645767, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-23", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714409.075767, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-166", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714411.3199272, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-25", "kind": "ticket.created"}
+{"ts": 1797714412.0008812, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LK-39", "result": "refund 9.00"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714413.268739, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-24", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714413.4959838, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-25", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714414.2587237, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-26", "kind": "ticket.created"}
+{"ts": 1797714416.8938878, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-167", "kind": "ticket.created"}
+{"ts": 1797714417.052099, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-26", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714417.223544, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-27", "kind": "ticket.created"}
+{"ts": 1797714420.3637896, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-28", "kind": "ticket.created"}
+{"ts": 1797714421.2679539, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-27", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714421.3774815, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-167", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714423.955318, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LW-29", "kind": "ticket.created"}
+{"ts": 1797714425.491418, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_45", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797714425.7012093, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-28", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714427.7741125, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LW-29", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714428.7532785, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-168", "kind": "ticket.created"}
+{"ts": 1797714436.5481641, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-168", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714440.4527206, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-169", "kind": "ticket.created"}
+{"ts": 1797714442.922533, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-169", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714452.1900203, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-170", "kind": "ticket.created"}
+{"ts": 1797714455.800272, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-170", "result": "handed to a person: reported after 7 days"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714463.775348, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-171", "kind": "ticket.created"}
+{"ts": 1797714472.5677314, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-171", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714475.0480247, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LK-34", "kind": "ticket.created"}
+{"ts": 1797714475.4429984, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-172", "kind": "ticket.created"}
+{"ts": 1797714480.1892207, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-172", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714487.4985814, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-173", "kind": "ticket.created"}
+{"ts": 1797714487.6885762, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-approval.decided-ap_18-approved", "kind": "approval.decided"}
+{"ts": 1797714490.9141521, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LK-34", "result": "refund 50.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797714493.2552402, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-173", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714499.058542, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-174", "kind": "ticket.created"}
+{"ts": 1797714502.2421873, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-174", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714504.5417168, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_47", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797714510.9021635, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-175", "kind": "ticket.created"}
+{"ts": 1797714513.0455956, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-175", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714522.3478765, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-176", "kind": "ticket.created"}
+{"ts": 1797714533.10825, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-176", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714539.9571235, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-177", "kind": "ticket.created"}
+{"ts": 1797714543.2628446, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LK-35", "kind": "ticket.created"}
+{"ts": 1797714546.9687836, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-178", "kind": "ticket.created"}
+{"ts": 1797714548.854587, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-177", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714551.0705855, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-178", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714558.463089, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-approval.decided-ap_19-approved", "kind": "approval.decided"}
+{"ts": 1797714558.4674518, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-179", "kind": "ticket.created"}
+{"ts": 1797714560.7142365, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LK-35", "result": "refund 50.00"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797714562.7720463, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-179", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714570.111956, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-180", "kind": "ticket.created"}
+{"ts": 1797714573.3090231, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-180", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714575.4262965, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_49", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797714581.6149285, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-181", "kind": "ticket.created"}
+{"ts": 1797714584.9610944, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-181", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714593.2058582, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-182", "kind": "ticket.created"}
+{"ts": 1797714598.9193494, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-182", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714605.675527, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-183", "kind": "ticket.created"}
+{"ts": 1797714609.9059746, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LK-40", "kind": "ticket.created"}
+{"ts": 1797714612.7507982, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-183", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714615.9903514, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LK-40", "result": "refund 9.00"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714617.1604512, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-184", "kind": "ticket.created"}
+{"ts": 1797714620.7135935, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-184", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714627.1443396, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "webhook-refund.settled-msg_01a28feb514f73b3b658ddcedb903ea7_evt_50", "kind": "refund.settled"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-903ea7a316 HTTP/1.1" 200 -
+{"ts": 1797714628.9909754, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-185", "kind": "ticket.created"}
+{"ts": 1797714632.2557025, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-185", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714640.4999177, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-186", "kind": "ticket.created"}
+{"ts": 1797714645.261451, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-186", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714652.046433, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-187", "kind": "ticket.created"}
+{"ts": 1797714656.5367098, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-187", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714663.8434367, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-188", "kind": "ticket.created"}
+{"ts": 1797714666.727258, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-188", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714675.3705506, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-189", "kind": "ticket.created"}
+{"ts": 1797714678.672073, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-189", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714687.151198, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-190", "kind": "ticket.created"}
+{"ts": 1797714692.045931, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-190", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714698.7997444, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-191", "kind": "ticket.created"}
+{"ts": 1797714701.923933, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-191", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714710.5746138, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-192", "kind": "ticket.created"}
+{"ts": 1797714714.0204911, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-192", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714722.3374417, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-193", "kind": "ticket.created"}
+{"ts": 1797714725.6747262, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-193", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714733.6807065, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-194", "kind": "ticket.created"}
+{"ts": 1797714736.4810915, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-194", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714745.4013822, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-195", "kind": "ticket.created"}
+{"ts": 1797714748.748402, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-195", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714757.2205145, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-196", "kind": "ticket.created"}
+{"ts": 1797714760.8749297, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-196", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714768.7539432, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-197", "kind": "ticket.created"}
+{"ts": 1797714771.9923923, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-197", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714780.4876895, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-198", "kind": "ticket.created"}
+{"ts": 1797714784.3609912, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-198", "result": "handed to a person: subscription not found"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714792.13638, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-199", "kind": "ticket.created"}
+{"ts": 1797714794.2554135, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-199", "result": "asked the customer"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714803.8549566, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "LR-200", "kind": "ticket.created"}
+{"ts": 1797714806.4913404, "event": "ticket_done", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "ticket": "LR-200", "result": "handed to a person: order contents unknown"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714878.2884169, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "again-LK-1", "kind": "ticket.created"}
+{"ts": 1797714878.7309997, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "again-LK-2", "kind": "ticket.created"}
+{"ts": 1797714879.9252825, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "again-LK-4", "kind": "ticket.created"}
+{"ts": 1797714881.3077188, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "again-LK-10", "kind": "ticket.created"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714882.5263498, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "again-LK-11", "kind": "ticket.created"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714883.2656841, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "again-LK-13", "kind": "ticket.created"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714884.6348484, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "again-LK-18", "kind": "ticket.created"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714885.6241457, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "again-LK-21", "kind": "ticket.created"}
+{"ts": 1797714886.6640706, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "again-LK-22", "kind": "ticket.created"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797714894.0996492, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "again-LR-77", "kind": "ticket.created"}
+{"ts": 1797714894.186584, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "1", "request_id": "again-LR-30", "kind": "ticket.created"}
+{"ts": 1797714895.350386, "event": "delivery", "product_id": "larkspur-pantry-app-903ea7a316", "version": "2", "request_id": "again-LW-5", "kind": "ticket.created"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -

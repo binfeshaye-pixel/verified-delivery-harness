@@ -229,6 +229,7 @@ def results(root):
 # What the Friday (Larkspur Pantry) runs showed that the records alone do not explain. Written by hand from the
 # files each one cites; checked against them on 2026-12-19.
 FRIDAY_GAPS = [
+    "Larkspur run 01a28feb (attempt 6, 2026-12-19 20:08-21:14 UTC, image built from 9576528) scored composite 80, tier above_average (`rehearsals/larkspur-attempt6-2026-12-19/endpoint_runs_entry.json`); `run_debrief` answered `internal`. Discovery got Aoife's stock reply to every approval question and never learned the EUR 300 limit, so the default (anything above one meal needs approval) sent single missing meals (12.50) for approval as 50.00, paid LK-6 57.00 for \"2 x 9.50\", and asked the customer on LK-5 (`rehearsals/larkspur-attempt6-2026-12-19/work/runs/01a28feb-514f-73b3-b658-ddcedb903ea7/world_app.jsonl`). Its gates passed 40/40 and 39/39 because the checks came from the same mold. The packing report was filed for 2026-W11 although Sim Hours' payload named 2026-W10 (builder rule 16, since changed). Attempt 5 (96) stays the best Larkspur run; neither is marked final.",
     "Larkspur run 01a28f5c (attempt 5, 2026-12-19 17:32-18:58 UTC, image built from c3343d0) scored composite 96, tier high (`rehearsals/larkspur-attempt5-2026-12-19/endpoint_runs_entry.json`, Sim Hours' answer). Its per-axis breakdown is not in the repository: `run_debrief` answered `internal` after the run. v1 passed the gate 40/40 after four repairs (14, 24, 33, 39 of 40) but caught only 4 of 12 planted bugs; v2 passed 44/44 after one repair, 4/12 planted bugs (`ledger/larkspur-pantry-app-afa6c032be.jsonl`). Sim Hours was degraded 17:59-18:12 UTC by the tutors' notice, while v1 went live (18:03); report_change_live got Sim Hours `internal` errors for 773 s before it was accepted at 18:55:42 (ledger stage `report`). 411 delivery records for 343 request ids: 339 handled. 49 got the change-over hold answer, and v2 answered all of them later. 4 were still waiting on approval at close (RESULTS.md, \"How each request ended\"); the skip/pause/swap tickets that name no subscription were still handed to a person (`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`). The 300.01 refund was paid only after approval ap_2 came back approved; that webhook arrived twice and was answered once. Not marked final in Sim Hours.",
     "After the Final 3 submission (2026-12-19, ~17:20 UTC) and before Larkspur attempt 5 we made three changes: a limit of 4 world calls in flight per token and `#` taken off chat channel names (`harness/mcp_client.py`; `tools/guide_fixes_check.py` 10/10 against a local slow server), and more discovery topics in the follow-up prompt (`harness/discover.py`). None had been used in a graded run before attempt 5 (run 01a28f5c), which used all three. Our 122 subscription hand-offs in run 01a28de5 remain unexplained: those tickets name no subscription (e.g. LR-3 \"Please pause my subscription for two weeks.\", `rehearsals/larkspur-attempt3-2026-12-19/work/runs/01a28de5-9eaa-7024-89a7-f24c3bde8d1e/world_app.jsonl`), and the expected handling is still unknown.",
     "In the coded molds (Larkspur, contract-check shop app) a requirement with `default: true` keeps a `source` "
@@ -489,22 +490,44 @@ def claims(root, led, gates):
          "| A gate that passes while its checks catch fewer than 75% of the planted bugs gets more checks before the "
          "push: the examiner (Opus, routing stage `strengthen`) sees each surviving bug and the code around it and "
          "writes checks from the requirements; only checks the released app passes are added, and a release still "
-         "below the bar is marked `weak_checks` with its issue left open. Not yet used in a graded run: replayed "
+         "below the bar is marked `weak_checks` with its issue left open. Used in graded Larkspur attempt 6 (run "
+         "01a28feb) on v1: 7/12 -> 9/12 planted bugs caught in one round, 3 checks added, $0.274, 76 s "
+         "(`ledger/larkspur-pantry-app-903ea7a316.jsonl`, stage `strengthen`). Before that, replayed "
          "once on Larkspur attempt 5's released v1, it raised the planted bugs caught from 4/12 to 7/12 "
          "($0.4893, 177 s) and named 3 survivors it judged unobservable, with reasons; a second round ($0.2590) "
          "added 2 checks but no more catches (still 7/12, below the bar). In both rounds one new check failed on "
          "the released app because the app was wrong: a skip for a named week skipped the next box. Such checks "
          "are now saved whole and named in the issue. | `harness/factory.py` "
          "(`_strengthen`), `harness/agent_gate.py` (`survivors`), `harness/examiner.py` (`write_checks(survivors=)`), "
-         "`tools/strengthen_check.py` (26/26, stubbed examiner), `rehearsals/larkspur-attempt5-2026-12-19/strengthen/` "
+         "`tools/strengthen_check.py` (36/36, stubbed examiner), `rehearsals/larkspur-attempt5-2026-12-19/strengthen/` "
          "(ledger rows, gate records, the 44 and 46 checks, the failing check in `round2/examiner/`) |",
          "| Before anything is built, every requirement marked stated is checked against what it cites, and the "
          "mold is saved to `molds/` at that moment. A missing or empty cited answer, an answer from another "
          "person, or a policy number no answer, page or sample states makes it a default, with the reason. Added "
          "after attempt 5. Run on that run's v1 mold, it finds nothing new: the one number it raised, 299.99, "
-         "is a one-cent boundary example and is now allowed. | `harness/discover.py` "
+         "is a one-cent boundary example and is now allowed. In attempt 6 it found nothing either: the EUR 300 limit "
+         "was missing, not mis-cited. | `harness/discover.py` "
          "(`audit_sources`), `harness/factory.py` (`_save_mold`, the `analyse` ledger outcome), "
-         "`tools/discovery_audit_check.py` (11/11) |",
+         "`tools/discovery_audit_check.py` (14/14) |",
+         "| Discovery asks a few plain questions word for word (no model) to the person whose role matches, once "
+         "each: accounts gets \"What amount needs approval, and who is the approver?\". In attempt 5 Aoife answered "
+         "exactly that question with the EUR 300 rule; in attempt 6 the model's own wordings (made-up amounts "
+         "49.99/50.00/50.01) got only her stock reply, and the app shipped without the limit. Added after attempt 6; "
+         "not yet used in a graded run. | `harness/discover.py` (`PLAIN_QUESTIONS`, `_ask_plain`), "
+         "`conversations/larkspur-pantry-app-afa6c032be/larkspur-order-1.jsonl` and "
+         "`conversations/larkspur-pantry-app-903ea7a316/larkspur-order-1.jsonl`, `tools/discovery_audit_check.py` |",
+         "| A client's regression pack is added to the release gate: one check per ticket from a graded run of the "
+         "same client, built from that run's world log (the records the world returned, the money it paid, the "
+         "approvals it asked, the merge). Larkspur's pack comes from attempt 5 (composite 96): 77 checks (45 for v1, "
+         "32 for v2, which are used only when the change order has the same text), LK-8 and LK-19 left out as doubtful. "
+         "The world sends the same tickets each run (39 of 40 LK tickets identical in attempts 5 and 6). Attempt 5's "
+         "apps pass all 77; attempt 6's (composite 80) fail 12 of 45 and 9 of 32, the cases its own gate passed. The "
+         "arbiter never rules on a pack check; when only pack checks still fail after 2 repairs (1 for a change "
+         "order) the version is released anyway, with them named in the ledger, the release notes and the open "
+         "issue. Added after attempt 6; not yet used in a graded run. | `checks/packs/larkspur-pantry.json`, "
+         "`tools/make_replay_pack.py`, `harness/regression.py`, `harness/factory.py` (`_write_checks`, "
+         "`_agent_build_gate_deploy`), `tools/regression_pack_check.py` (29/29 with the four apps), "
+         "`rehearsals/larkspur-attempt6-2026-12-19/README.md` |",
          "| How each request ended is in RESULTS.md (\"How each request ended\"), from `deliveries/`: in attempt 5 "
          "(run 01a28f5c), 343 request ids, 339 handled. 49 got the change-over hold answer, and v2 answered all 49 "
          "later. 4 were still waiting on a person's approval (Aoife or Tomás) when the run closed. | "

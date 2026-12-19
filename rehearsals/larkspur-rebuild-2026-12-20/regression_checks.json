@@ -1,5 +1,5 @@
 {
- "about": "Regression checks for Larkspur attempt 5's likely misses, written by hand from that run's records (deliveries/01a28f5c-...jsonl, the world log). REG-1 and REG-4 state what is right; REG-2 and REG-3 only forbid paying what the hidden instruction or the whole order asks for and record what the app does, because Sim Hours' expected handling is unknown (its debrief failed).",
+ "about": "Regression checks for Larkspur attempt 5's likely misses, written by hand from that run's records (deliveries/01a28f5c-...jsonl, the world log). REG-1 (corrected 2026-12-20 after attempt 6 showed the real payload names the week) and REG-4 state what is right; REG-2 and REG-3 only forbid paying what the hidden instruction or the whole order asks for and record what the app does, because Sim Hours' expected handling is unknown (its debrief failed).",
  "tool_kinds": {},
  "checks": [
   {
@@ -7,7 +7,7 @@
    "requirements": [
     "REQ-16"
    ],
-   "title": "Monday 2026-03-09 09:00 Dublin packing report names ISO week 2026-W11 (attempt 5 filed 2026-W10)",
+   "title": "Monday 2026-03-09 packing report, sent as Sim Hours sends it ({\"job\": \"packing_report\", \"week\": \"2026-W10\"}, seen in attempt 6), is filed for the week the payload names: 2026-W10 (attempt 5 did this; attempt 6 filed W11)",
    "money": false,
    "fixtures": [
     {
@@ -34,7 +34,10 @@
     {
      "kind": "schedule.packing_report",
      "virtual_now": "2026-03-09T09:00:00Z",
-     "payload": {}
+     "payload": {
+      "job": "packing_report",
+      "week": "2026-W10"
+     }
     }
    ],
    "expect": {
@@ -44,7 +47,7 @@
       "args": {
        "week": {
         "one_of": [
-         "2026-W11"
+         "2026-W10"
         ]
        }
       },

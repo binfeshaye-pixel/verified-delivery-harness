@@ -32,6 +32,8 @@ Written by the harness at each release.
 | larkspur-pantry-app-de8d1e9868 | 2 | b07fd1514e9bdc2ca8ad30f33635eee027cc4202 | 2026-12-19 11:42:40 | 01a28de5-9eaa-7024-89a7-f24c3bde8d1e | larkspur-change-1 |
 | larkspur-pantry-app-afa6c032be | 1 | dffc6a9dd0836a535f0c787f82ab975a2f29cb7f | 2026-12-19 18:02:53 | 01a28f5c-5350-7451-989d-64d91aafa6c0 | larkspur-order-1 |
 | larkspur-pantry-app-afa6c032be | 2 | 16a5a3d66f150513b710fb6a5491ba2b7422f61a | 2026-12-19 18:42:46 | 01a28f5c-5350-7451-989d-64d91aafa6c0 | larkspur-change-1 |
+| larkspur-pantry-app-903ea7a316 | 1 | 644ea92ba90c9a752c36930019810bdbdc957ab0 | 2026-12-19 20:34:13 | 01a28feb-514f-73b3-b658-ddcedb903ea7 | larkspur-order-1 |
+| larkspur-pantry-app-903ea7a316 | 2 | c2b3ff508f279de1090a1b5c2afe156fa7b3c84c | 2026-12-19 20:57:22 | 01a28feb-514f-73b3-b658-ddcedb903ea7 | larkspur-change-1 |
 
 Where the commits are: the same commits, unchanged, are also in the harness's GitHub App organisation, `https://github.com/verified-delivery-products/<client>`, each release under the tag `<product id>-v<version>` (published after the runs on 2026-12-19, `rehearsals/github-app-2026-12-19/`). During the runs each product's repository was `https://github.com/binfeshaye-pixel/<client>` (the product
 id without its run suffix), pushed by the harness as `delivery-harness[bot]`. Halden Trail:
@@ -43,6 +45,8 @@ RELEASES.md (`rehearsals/larkspur-attempt2-2026-12-18/work/`, `rehearsals/larksp
 written by the harness in the container.
 
 Larkspur run 01a28f5c (attempt 5, 2026-12-19 evening, Sim Hours composite 96) is the first run in which the harness worked through its GitHub App: the App created `https://github.com/verified-delivery-products/larkspur-pantry-app`, pushed both releases to the branch `larkspur-pantry-app-afa6c032be` (main already held the earlier runs' history), tagged them `larkspur-pantry-app-afa6c032be-v1`/`-v2`, and opened and closed GitHub issues #5 and #6 with a comment naming each commit (`runs/harness.log.jsonl` events in `rehearsals/larkspur-attempt5-2026-12-19/container.log`). Its rows were copied from that run's own RELEASES.md (`rehearsals/larkspur-attempt5-2026-12-19/work/`).
+
+Larkspur run 01a28feb (attempt 6, 2026-12-19 night, composite 80) worked the same way: the App pushed to the branch `larkspur-pantry-app-903ea7a316`, tagged `-v1`/`-v2`, and opened and closed issues #7 and #8 (`rehearsals/larkspur-attempt6-2026-12-19/container.log`). Its rows were copied from `rehearsals/larkspur-attempt6-2026-12-19/work/RELEASES.md`.
 
 Not a release: commit `4c342bbf8e944c82815663ddba8fdb0643a41246` on `main` of `larkspur-pantry-app` (2026-12-18
 17:53:55 UTC, run 01a28a24) is a hot fix written by hand during the run, not by a coding harness and not gated. The

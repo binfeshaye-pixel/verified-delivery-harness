@@ -83,6 +83,31 @@ def main():
     check("_save_mold writes molds/<product>/mold-v<n>.json stamped 'before build'",
           saved["saved"]["before"] == "build" and saved["requirements"][0]["default"] is True)
 
+    # the plain questions (discover._ask_plain), word for word, to the person whose role matches, once each.
+    # Larkspur's real roles, padded as Sim Hours sends them (conversations/larkspur-pantry-app-903ea7a316/)
+    people = [{"persona_id": "roisin", "name": "roisin", "role": "customer-care-lead      "},
+              {"persona_id": "declan", "name": "declan", "role": "kitchen-operations      "},
+              {"persona_id": "aoife", "name": "aoife", "role": "accounts      "}]
+    asked = []
+    real_ask = discover._ask
+    discover._ask = lambda fw, conv, oid, pid, q, rnd, why, qa, log: (asked.append((pid, q)), qa.append(
+        {"persona_id": pid, "question": q, "answer": "stock"}))
+    try:
+        qa = [{"persona_id": "aoife", "question": "Which refunds can the desk pay without asking anyone?",
+               "answer": "x"}]
+        discover._ask_plain(None, None, "o1", people, qa, None)
+        discover._ask_plain(None, None, "o1", people, qa, None)
+    finally:
+        discover._ask = real_ask
+    check("plain question: accounts is asked 'What amount needs approval, and who is the approver?' word for word",
+          ("aoife", "What amount needs approval, and who is the approver?") in asked, asked)
+    check("plain question: one already asked in the same words is not asked again, and a second pass asks nothing",
+          asked.count(("aoife", "What amount needs approval, and who is the approver?")) == 1 and
+          ("aoife", "Which refunds can the desk pay without asking anyone?") not in asked, asked)
+    check("plain question: kitchen gets the packing-report question; customer care gets none",
+          ("declan", "What must the weekly packing report contain?") in asked and
+          not any(p == "roisin" for p, _ in asked), asked)
+
     print(f"\n{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
 

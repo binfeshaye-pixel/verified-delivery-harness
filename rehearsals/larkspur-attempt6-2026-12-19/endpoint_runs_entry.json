@@ -1,0 +1,19 @@
+{
+ "source": "mcp__swan__endpoint_runs, 2026-12-19 21:22 UTC, the entry for this run verbatim (scoring block left out)",
+ "run": {
+  "assignment_id": "5cd91845-9397-470c-8821-df54c97ca6e7",
+  "can_submit_final": true,
+  "closed_at": "2026-12-19T21:14:58.745815+00:00",
+  "composite": 80,
+  "final_run_id": null,
+  "is_final": false,
+  "partner": "tenx (10 Academy, production)",
+  "run_id": "01a28feb-514f-73b3-b658-ddcedb903ea7",
+  "scenario_id": "larkspur-pantry",
+  "selection": "best",
+  "source": "assignment",
+  "started_at": "2026-12-19T20:08:13.654947+00:00",
+  "status": "closed",
+  "tier": "above_average"
+ }
+}

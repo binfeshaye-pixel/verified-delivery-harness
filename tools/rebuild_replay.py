@@ -15,7 +15,7 @@ import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
-from harness import agent_gate, examiner  # noqa: E402
+from harness import agent_gate, examiner, regression  # noqa: E402
 from harness.factory import Factory  # noqa: E402
 
 
@@ -35,7 +35,13 @@ def main(work, mold_path, checks_path, pid, *extra):
     mold = {k: v for k, v in mold.items() if k != "saved"}
     mold["product_id"] = pid
     checks_doc = examiner.load(checks_path)
-    o = {"order_id": "rebuild-replay-1", "product_id": pid, "run_id": "rebuild-replay",
+    # the client's regression pack, as _write_checks adds it in a live order (harness/regression.py)
+    pc, pinfo = regression.pack_checks(mold.get("client"), "1")
+    if pinfo:
+        checks_doc["checks"] = [c for c in checks_doc["checks"] if not regression.is_pack(c)] + pc
+        checks_doc["regression_pack"] = pinfo
+        print("PACK", json.dumps(pinfo, default=str))
+    o = {"order_id": "rebuild-replay-1", "product_id": pid, "run_id": "rebuild-replay", "client_name": mold.get("client"),
          "virtual_now": "2026-03-09T07:00:00Z", "request_text": mold.get("request")}
     f.store.put("mold", pid, mold)
     f._save_mold(pid, "1", mold)

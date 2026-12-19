@@ -1,0 +1,623 @@
+{
+ "product": "larkspur-pantry-app-903ea7a316",
+ "version": "1",
+ "attempt": 3,
+ "commit": "644ea92ba90c9a752c36930019810bdbdc957ab0",
+ "passed": true,
+ "passed_count": 43,
+ "total": 43,
+ "mutants_caught": 9,
+ "mutants_total": 12,
+ "mutants": {
+  "compare at replies.py:31": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C12",
+   "C13",
+   "C14",
+   "C16",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "C21",
+   "C22",
+   "C24",
+   "C26",
+   "C27",
+   "C32",
+   "C33",
+   "C35",
+   "C38",
+   "C39"
+  ],
+  "number at records.py:190": [
+   "v1-mut-C40"
+  ],
+  "negate at cases.py:203": [
+   "C21",
+   "C22",
+   "C23",
+   "C26",
+   "C33",
+   "C34",
+   "C35",
+   "C36"
+  ],
+  "boolean at desk.py:172": [
+   "C36"
+  ],
+  "compare at cases.py:145": [],
+  "number at textparse.py:327": [
+   "C10"
+  ],
+  "negate at desk.py:84": [
+   "v1-mut-C42"
+  ],
+  "boolean at cases.py:324": [
+   "C14",
+   "C15"
+  ],
+  "compare at cases.py:257": [
+   "C10"
+  ],
+  "number at desk.py:174": [],
+  "negate at textparse.py:150": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "C21",
+   "C22",
+   "C24",
+   "C26",
+   "C27",
+   "C32",
+   "C33",
+   "C35",
+   "C36",
+   "C38",
+   "C39",
+   "v1-mut-C40"
+  ],
+  "boolean at desk.py:392": []
+ },
+ "mutants_keyed": true,
+ "seconds": 2.16,
+ "failed_checks": {},
+ "other_failures": [],
+ "checks": [
+  {
+   "id": "C01",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R1",
+    "R2",
+    "R8",
+    "R16"
+   ]
+  },
+  {
+   "id": "C02",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "C03",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "C04",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "C05",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "C06",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R1",
+    "R9"
+   ]
+  },
+  {
+   "id": "C07",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "C08",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "C09",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "C10",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R16",
+    "R8"
+   ]
+  },
+  {
+   "id": "C11",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R16"
+   ]
+  },
+  {
+   "id": "C12",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R16",
+    "R8"
+   ]
+  },
+  {
+   "id": "C13",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R4",
+    "R16",
+    "R2"
+   ]
+  },
+  {
+   "id": "C14",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R5",
+    "R3",
+    "R16"
+   ]
+  },
+  {
+   "id": "C15",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R3"
+   ]
+  },
+  {
+   "id": "C16",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R2",
+    "R1",
+    "R8"
+   ]
+  },
+  {
+   "id": "C17",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R2"
+   ]
+  },
+  {
+   "id": "C18",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R4",
+    "R8",
+    "R10",
+    "R12",
+    "R9"
+   ]
+  },
+  {
+   "id": "C19",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R4",
+    "R10"
+   ]
+  },
+  {
+   "id": "C20",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R4",
+    "R10"
+   ]
+  },
+  {
+   "id": "C21",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R10",
+    "R4",
+    "R12"
+   ]
+  },
+  {
+   "id": "C22",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R10",
+    "R12"
+   ]
+  },
+  {
+   "id": "C23",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R10",
+    "R4"
+   ]
+  },
+  {
+   "id": "C24",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R5",
+    "R8"
+   ]
+  },
+  {
+   "id": "C25",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R5"
+   ]
+  },
+  {
+   "id": "C26",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R4",
+    "R5",
+    "R10"
+   ]
+  },
+  {
+   "id": "C27",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R9",
+    "R4"
+   ]
+  },
+  {
+   "id": "C28",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R9"
+   ]
+  },
+  {
+   "id": "C29",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R9"
+   ]
+  },
+  {
+   "id": "C30",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R11"
+   ]
+  },
+  {
+   "id": "C31",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R11"
+   ]
+  },
+  {
+   "id": "C32",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R6",
+    "R4"
+   ]
+  },
+  {
+   "id": "C33",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R7",
+    "R4",
+    "R12"
+   ]
+  },
+  {
+   "id": "C34",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R7"
+   ]
+  },
+  {
+   "id": "C35",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R7",
+    "R12"
+   ]
+  },
+  {
+   "id": "C36",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R7",
+    "R13"
+   ]
+  },
+  {
+   "id": "C37",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R4",
+    "R16"
+   ]
+  },
+  {
+   "id": "C38",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R15",
+    "R4"
+   ]
+  },
+  {
+   "id": "C39",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R12",
+    "R4"
+   ]
+  },
+  {
+   "id": "C40",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R14",
+    "R1"
+   ]
+  },
+  {
+   "id": "v1-mut-C40",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "v1-mut-C41",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R4",
+    "R10"
+   ]
+  },
+  {
+   "id": "v1-mut-C42",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "R4",
+    "R10"
+   ]
+  }
+ ],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "strengthened": {
+  "before": [
+   7,
+   12
+  ],
+  "after": [
+   9,
+   12
+  ],
+  "rounds": 1,
+  "added": [
+   "v1-mut-C40",
+   "v1-mut-C41",
+   "v1-mut-C42"
+  ],
+  "failing_new_checks": [],
+  "unobservable": [
+   {
+    "planted_bug": "number at desk.py:174",
+    "why": "Changing the slice length only changes the text of the idempotency key for the wait-status call. The ticket still gets the same 'pending'/'open' status, and the key stays stable across repeats. No requirement fixes how keys are written, so no observable behaviour changes."
+   },
+   {
+    "planted_bug": "boolean at desk.py:392",
+    "why": "R14 asks for per-day active/skipped counts in the packing report, but it leaves the report format unspecified. A free-text summary can only be matched with 'contains', and that cannot tell 'skipped 1, active 0' from 'skipped 0, active 1' without assuming wording the client never gave. The source the report uses to list subscriptions is also unspecified, so any fixture would depend on internals."
+   }
+  ],
+  "error": null
+ },
+ "weak_checks": null,
+ "arbiter": [],
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

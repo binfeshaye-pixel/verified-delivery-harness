@@ -358,6 +358,8 @@ def public_summary(verdict):
         "checks": [{"id": r["id"], "money": r.get("money"), "runs": r.get("runs"), "resent": r.get("resent"),
                     "passed": r["passed"], "requirements": r.get("requirements")} for r in verdict.get("results", [])],
         "released_with_omissions": verdict.get("released_with_omissions") or [],
+        # regression-pack checks (harness/regression.py) still failing when the version was released anyway
+        "released_with_pack_failures": verdict.get("released_with_pack_failures") or [],
         "omission_symptoms": verdict.get("omission_symptoms") or {},
         # the strengthening pass (factory._strengthen): planted bugs caught before/after, checks added; the failing
         # new checks are listed by id and title only (their expectations stay under examiner/)

@@ -213,6 +213,32 @@ def _ask(fw, conv, oid, persona, q, rnd, why, qa, log):
     _log(conv, {"order_id": oid, **qa[-1]})
 
 
+# Plain questions asked word for word (no model) to the person whose role matches, once each, after round 1. A
+# person can keep a rule back from every other wording: in Larkspur attempt 5 Aoife gave the EUR 300 approval limit
+# to "What amount needs approval, and who is the approver?"; in attempt 6 the model's own wordings (with made-up
+# amounts) got only her stock reply 20 times, and the app shipped without the limit.
+PLAIN_QUESTIONS = [
+    (("account", "finance", "billing", "payment", "controller", "cfo"), [
+        "What amount needs approval, and who is the approver?",
+        "Which refunds can the desk pay without asking anyone?",
+    ]),
+    (("kitchen", "operations", "packing", "warehouse", "fulfil"), [
+        "What must the weekly packing report contain?",
+    ]),
+]
+
+
+def _ask_plain(fw, conv, oid, people, qa, log):
+    for p in people:
+        role = f"{p.get('role', '')} {p.get('name', '')}".lower()
+        for keys, qs in PLAIN_QUESTIONS:
+            if not any(k in role for k in keys):
+                continue
+            for q in qs:
+                if not any(r["persona_id"] == p["persona_id"] and _norm_q(r["question"]) == _norm_q(q) for r in qa):
+                    _ask(fw, conv, oid, p["persona_id"], q, 1, "plain question (asked word for word)", qa, log)
+
+
 def _ask_suggested(fw, conv, oid, people, qa, log):
     """Each person's own suggested questions from `view`, word for word, unless asked in those words already. Some people
     answer a topic only when asked this way: on Halden this recovered a requirement no other wording reached."""
@@ -265,6 +291,7 @@ words (no "and"-lists of topics: a bundled question gets a person's general answ
         if isinstance(q, dict) and q.get("persona_id") in known and q.get("question"):
             _ask(fw, conv, oid, q["persona_id"], q["question"], 1, q.get("why"), qa, log)
     _ask_suggested(fw, conv, oid, people, qa, log)
+    _ask_plain(fw, conv, oid, people, qa, log)
 
     # rounds 2-3: follow-ups on what is still unknown
     # Halden (2026-12-16): its people said "ask me about a specific one" and named topics; 16 of 17 hidden rules
@@ -294,7 +321,10 @@ person), ask the lead once; never assume a channel name. A person who keeps givi
 told you that topic: "stock_replies" lists each person's repeated answers; ask them about something different,
 or ask someone else. Each question asks ONE thing in under 20 words. Make sure these were asked directly, each to
 the person most likely to know, unless already answered: the amount above which a refund or credit needs approval
-and who approves it (ask with amounts just under, at and just over the limit); the time window for a complaint or
+and who approves it (ask plainly first, in words like "What amount needs approval, and who is the approver?";
+only after a person has named an amount, ask about just under, at and just over THAT amount; never make up an amount
+to ask about: Larkspur attempt 6 asked about 49.99/50.00/50.01, got stock replies, and never learned the real
+EUR 300 limit that the plain question had found in attempt 5); the time window for a complaint or
 refund; where a request handed to a person goes; what to do when a payment or other service call fails or times
 out; what a scheduled report must contain (ask for a worked example); and cases bigger than the usual one (a whole
 order missing, several items in one complaint). Also ask, one topic each: what proof a claim needs and what

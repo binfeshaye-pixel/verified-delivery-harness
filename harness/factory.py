@@ -29,7 +29,7 @@ from .llm import LLM
 from .mcp_client import MCPClient, run_ended_text
 from .store import Store
 from . import gate
-from . import agent_gate, agents, builder, discover, examiner, github_app, osuser
+from . import agent_gate, agents, builder, discover, examiner, github_app, osuser, regression
 from .discovery import _answer_text
 from .shapes import walk
 
@@ -882,8 +882,9 @@ class Factory:
             # gate again and send repairs after a rule the requirements do not state
             ruled = set(old_doc.get("ruled_wrong") or []) | self._ruled_wrong(pid)
             # keep every old check whose requirements did not change; add the new ones
+            # a regression pack's checks belong to one version: the new version gets its own below
             keep = [c for c in old_doc.get("checks", []) if not set(c.get("requirements") or []) & set(focus)
-                    and c.get("id") not in ruled]
+                    and c.get("id") not in ruled and not regression.is_pack(c)]
             # a kept check can still depend on a changed number without citing it (a deposit-cap check that
             # expects the old daily fee): the examiner reviews the kept checks and drops the stale ones, whose
             # requirements are then re-covered by the top-up below. The review needs only the kept checks, so it
@@ -937,11 +938,18 @@ class Factory:
             cov = examiner.coverage(mold, doc["checks"])
             missing = [r for r, cs in cov.items() if not cs]
         doc["coverage"], doc["uncovered"] = cov, missing
+        # the client's regression pack (harness/regression.py): checks from a graded run of the same client, for
+        # what this run's mold may have got wrong. They cite no requirement, so coverage above is the examiner's
+        pc, pinfo = regression.pack_checks(o.get("client_name"), version, o.get("request_text"))
+        if pinfo:
+            doc["checks"] = [c for c in doc["checks"] if not regression.is_pack(c)] + pc
+            doc["regression_pack"] = pinfo
         path = examiner.save(self.root, self._base(pid), version, doc)
         self.store.put("checks_path", pid, path)    # the path only: the checks never go into the shared DB
         self._ledger_usages(pid, oid, run, "examine", usages, t0,
                             f"{len(doc['checks'])} checks ({sum(1 for c in doc['checks'] if c.get('money'))} money), "
-                            f"{len(doc.get('dropped', []))} malformed dropped, uncovered {missing}",
+                            f"{len(doc.get('dropped', []))} malformed dropped, uncovered {missing}"
+                            + (f"; regression pack {pinfo['file']}: {pinfo['used']} checks" if pinfo else ""),
                             version=version, checks_file=os.path.relpath(path, self.root))
         return doc
 
@@ -1291,7 +1299,14 @@ class Factory:
             stuck = (attempt < repairs and len(tried) >= 2 and not tried[-1]["fatal"]
                      and tried[-1]["failing"] == tried[-2]["failing"]
                      and not tried[-1]["failing"] <= {x["check"] for x in rulings})
-            if attempt == repairs or stuck:
+            # only regression-pack checks failing: a few repairs, not all of them. The pack's rules may not be in
+            # this run's mold, and each repair holds the release (a change order's tickets wait for it)
+            ids = {c["id"]: c for c in checks_doc["checks"]}
+            only_pack = bool(tried[-1]["failing"]) and not tried[-1]["fatal"] and \
+                all(regression.is_pack(ids.get(i)) for i in tried[-1]["failing"])
+            pack_done = only_pack and attempt >= int(os.environ.get(
+                "HARNESS_PACK_REPAIRS" if kind == "new" else "HARNESS_PACK_REPAIRS_CHANGE", "2" if kind == "new" else "1"))
+            if attempt == repairs or stuck or pack_done:
                 # the arbiter rules on each failing check (wrong check vs wrong app); last chance, or early if stuck
                 if stuck:
                     self.log("arbiter_early", product_id=pid, version=version, attempt=attempt,
@@ -1302,7 +1317,10 @@ class Factory:
                 by_id = {c["id"]: c for c in checks_doc["checks"]}
                 ruled = {x["check"] for x in rulings}
                 for r in verdict["results"]:
-                    if not r["passed"] and arb is not None and r["id"] not in ruled:
+                    # a regression-pack check comes from a graded run, not from this mold: the arbiter, which judges
+                    # checks against the mold, does not rule on it
+                    if not r["passed"] and arb is not None and r["id"] not in ruled and \
+                            not regression.is_pack(by_id.get(r["id"])):
                         ruling, us = examiner.arbitrate(mold, by_id[r["id"]], r["observed"], r["problems"], arb)
                         usages += us
                         rulings.append({"check": r["id"], **ruling})
@@ -1357,7 +1375,7 @@ class Factory:
                                             f"kept on set-aside/v{version} ({set_aside[:8]})")
                     break
                 verdict = last_verdict
-                if attempt < repairs:
+                if attempt < repairs and not pack_done:
                     # early arbiter, and the app is still wrong on something: keep repairing, without the checks it
                     # dropped (the next gates leave them out; the repair report below names only the rest)
                     verdict = {**verdict, "results": [r for r in verdict["results"] if r["id"] not in dropped]}
@@ -1372,21 +1390,35 @@ class Factory:
                 # last resort: every remaining failure is a non-money action the app never attempted (no money check, no
                 # forbidden call). Release with those checks recorded as known omissions rather than leave the
                 # client with no app (or the old rules); anything else is refused.
-                omitted = agent_gate.omissions_only(verdict)
-                if omitted and os.environ.get("HARNESS_RELEASE_OMISSIONS", "1") != "0":
+                # A regression-pack check still failing after every repair does not stop the release on its own:
+                # without the pack this version would have shipped. Its failures are recorded with the release
+                # (released_with_pack_failures) and the other checks must still pass or be known omissions.
+                pack_fail = [r["id"] for r in verdict["results"]
+                             if not r["passed"] and regression.is_pack(by_id.get(r["id"]))]
+                rest = {**verdict, "results": [r for r in verdict["results"] if r["id"] not in pack_fail],
+                        "failures": [f for f in verdict.get("failures", [])
+                                     if not any(f.startswith(f"{i}: ") for i in pack_fail)]}
+                rest_failing = [r for r in rest["results"] if not r["passed"]] or \
+                    [f for f in rest["failures"] if f.startswith(("smoke", "import", "concurrency"))]
+                omitted = agent_gate.omissions_only(rest) if rest_failing else []
+                if omitted and os.environ.get("HARNESS_RELEASE_OMISSIONS", "1") == "0":
+                    omitted = []
+                if (omitted or (pack_fail and not rest_failing)):
                     t0 = _now()
                     v2 = agent_gate.run_gate(snap, checks_doc, n_mutants=int(os.environ.get("HARNESS_MUTANTS", "12")),
-                                             dropped_by_arbiter=list(dropped) + omitted)
+                                             dropped_by_arbiter=list(dropped) + omitted + pack_fail)
                     v2.update({"attempt": attempt, "arbiter": rulings, "released_with_omissions": omitted,
+                               "released_with_pack_failures": pack_fail,
                                "omission_symptoms": agent_gate.public_summary(verdict)["failed_checks"]})
                     self._agent_gate_record(pid, version, f"{attempt}-omissions", commit, v2, checks_doc)
                     self.ledger(pid, order_id=oid, run_id=run, stage="evaluate", harness="agent-gate", model="none",
                                 tokens_in=0, tokens_out=0, cost_usd=0, seconds=round(_now() - t0, 2),
                                 outcome=("pass" if v2["passed"] else "fail") +
                                 f" {v2['passed_count']}/{v2['total']} with {len(omitted)} known omissions "
-                                f"{omitted}, mutants {v2['mutants_caught']}/{v2['mutants_total']}",
+                                f"{omitted} and {len(pack_fail)} regression-pack failures {pack_fail}, mutants "
+                                f"{v2['mutants_caught']}/{v2['mutants_total']}",
                                 commit=commit, version=version, released_with_omissions=omitted,
-                                failed_checks=agent_gate.public_summary(verdict)["failed_checks"])
+                                released_with_pack_failures=pack_fail, failed_checks=agent_gate.public_summary(verdict)["failed_checks"])
                     if v2["passed"]:
                         verdict = v2
                         break
@@ -1440,6 +1472,9 @@ class Factory:
                             + (f"; released with known omissions {verdict['released_with_omissions']} (actions the "
                                f"app never attempts; none moves money)" if verdict.get("released_with_omissions")
                                else "")
+                            + (f"; regression-pack checks still failing after the repairs: "
+                               f"{verdict['released_with_pack_failures']}" if verdict.get("released_with_pack_failures")
+                               else "")
                             + (f"; built with unconfirmed details: {unc}" if (unc := (
                                 (mold.get("changes") or [{}])[-1].get("unconfirmed") if kind == "change" else None))
                                else "") + _push_note(pushed)}
@@ -1451,6 +1486,8 @@ class Factory:
             verdict.get("set_aside") else "",
             f"Released with known omissions {verdict['released_with_omissions']}." if
             verdict.get("released_with_omissions") else "",
+            f"Released with regression-pack checks failing: {verdict['released_with_pack_failures']}." if
+            verdict.get("released_with_pack_failures") else "",
             f"Requirements not tested by the gate: {verdict['requirements_unjudged']}." if
             verdict.get("requirements_unjudged") else "",
             f"The checks catch only {verdict['mutants_caught']}/{verdict['mutants_total']} planted bugs, below the "

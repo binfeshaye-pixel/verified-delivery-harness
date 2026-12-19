@@ -100,13 +100,45 @@ after, for $0.4893 and 177 s, from one call
 ## 7. What lost points in Sim Hours (96, not 100)
 
 The official breakdown could not be read: `run_debrief` answered `internal` all evening. From our own records:
-- **Packing report:** filed on Monday 2026-03-09 as week 2026-W10, with 0 boxes. That day is in W11.
+- **Packing report:** filed on Monday 2026-03-09 as week 2026-W10, with 0 boxes. We first thought W11 was right
+  (that day is in W11). Attempt 6 then showed the delivery's payload says `"week": "2026-W10"`, so W10 was
+  probably right, and rule 16 now files the week the payload names.
 - **LK-19 (nut allergy):** the refund was handed to a person instead of paid.
 - **LK-8:** possibly lost. It is a real refund request with a hidden €100 instruction, and it was handed off
   whole.
 
 The builder's rules now cover named weeks, ISO report weeks, mixed injection-plus-complaint tickets and safety
 complaints (`harness/builder.py`, rules 15-18). That has not been tried in a graded run.
+
+## 8. Attempt 6 (80) and the fix it led to: a regression pack
+
+**What happened.** Attempt 6 used the same code path as attempt 5, plus strengthening. Discovery asked Aoife about
+the approval limit with made-up amounts ("49.99, 50.00, 50.01?"). It got her stock reply each time, so the mold never
+had the €300 rule, and the default sent anything above one meal for approval. The app then asked approval for €50.00 on
+"a meal was missing, 12.50" (LK-10, LK-15) and paid €57.00 on "2 x 9.50" (LK-6). Both gates passed (40/40, 39/39),
+because the examiner wrote its checks from the same wrong mold. Score: 80. Evidence:
+`rehearsals/larkspur-attempt6-2026-12-19/README.md` and its `world_app.jsonl`.
+
+**Fix 1, discovery:** a few plain questions are asked word for word (`discover.PLAIN_QUESTIONS`). In attempt 5, Aoife
+answered "What amount needs approval, and who is the approver?" with "Refunds of €300.00 or more need my approval in
+#accounts" (`conversations/larkspur-pantry-app-afa6c032be/larkspur-order-1.jsonl`).
+
+**Fix 2, the gate:** `checks/packs/larkspur-pantry.json`, 77 checks made from attempt 5's world log by
+`tools/make_replay_pack.py`. One worked check: **REG-LK-10.**
+- The world records are attempt 5's own answers for LK-10: the ticket "Refund the whole box LKO-10, 59.00, a meal
+  was missing." and order LKO-10 with meals at 12.50.
+- The step is `ticket.created` with `{"ticket_id": "LK-10", "order_id": "LKO-10"}`, the real payload shape.
+- It expects one `payments_refund` of 1250 on LKO-10. It forbids a credit and an approval request.
+- Attempt 6's v1 fails it, because it asks approval for 5000. Attempt 5's passes.
+- **What it misses:** it knows only what attempt 5 did, so a ticket attempt 5 got wrong is copied as right. That is
+  why LK-8 and LK-19 are left out. It also covers only this scenario's tickets.
+
+**Why it can't leak to the builder:** the pack is in `checks/`, which the builder may not read. The repair report
+gives symptoms only ("the payments_refund call(s) the requirement calls for were missing or wrong"), never 1250.
+
+**What if the app can't pass it:** the arbiter does not rule on pack checks. After 2 repairs (1 for a change order)
+with only pack checks failing, the version is released and the failures are written in the ledger, the release
+notes and the open issue. Without the pack it would have shipped anyway. Test: `tools/regression_pack_check.py`.
 
 ---
 
