@@ -199,7 +199,8 @@ def results(root):
 # What the Friday (Larkspur Pantry) runs showed that the records alone do not explain. Written by hand from the
 # files each one cites; checked against them on 2026-12-19.
 FRIDAY_GAPS = [
-    "After the Final 3 submission (2026-12-19, ~17:20 UTC) and before Larkspur attempt 5 we made three changes: a limit of 4 world calls in flight per token and `#` taken off chat channel names (`harness/mcp_client.py`; `tools/guide_fixes_check.py` 10/10 against a local slow server), and more discovery topics in the follow-up prompt (`harness/discover.py`). None had been used in a graded run before attempt 5. Our 122 subscription hand-offs in run 01a28de5 remain unexplained: those tickets name no subscription (e.g. LR-3 \"Please pause my subscription for two weeks.\", `rehearsals/larkspur-attempt3-2026-12-19/work/runs/01a28de5-9eaa-7024-89a7-f24c3bde8d1e/world_app.jsonl`), and the expected handling is still unknown.",
+    "Larkspur run 01a28f5c (attempt 5, 2026-12-19 17:32-18:58 UTC, image built from c3343d0) scored composite 96, tier high (`rehearsals/larkspur-attempt5-2026-12-19/endpoint_runs_entry.json`, Sim Hours' answer). Its per-axis breakdown is not in the repository: `run_debrief` answered `internal` after the run. v1 passed the gate 40/40 after four repairs (14, 24, 33, 39 of 40) but caught only 4 of 12 planted bugs; v2 passed 44/44 after one repair, 4/12 planted bugs (`ledger/larkspur-pantry-app-afa6c032be.jsonl`). Sim Hours was degraded 17:59-18:12 UTC by the tutors' notice, while v1 went live (18:03); report_change_live got Sim Hours `internal` errors for 773 s before it was accepted at 18:55:42 (ledger stage `report`). 411 deliveries: 341 handled, 70 deferred; the skip/pause/swap tickets that name no subscription were still handed to a person (`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`). The 300.01 refund was paid only after approval ap_2 came back approved; that webhook arrived twice and was answered once. Not marked final in Sim Hours.",
+    "After the Final 3 submission (2026-12-19, ~17:20 UTC) and before Larkspur attempt 5 we made three changes: a limit of 4 world calls in flight per token and `#` taken off chat channel names (`harness/mcp_client.py`; `tools/guide_fixes_check.py` 10/10 against a local slow server), and more discovery topics in the follow-up prompt (`harness/discover.py`). None had been used in a graded run before attempt 5 (run 01a28f5c), which used all three. Our 122 subscription hand-offs in run 01a28de5 remain unexplained: those tickets name no subscription (e.g. LR-3 \"Please pause my subscription for two weeks.\", `rehearsals/larkspur-attempt3-2026-12-19/work/runs/01a28de5-9eaa-7024-89a7-f24c3bde8d1e/world_app.jsonl`), and the expected handling is still unknown.",
     "In the coded molds (Larkspur, contract-check shop app) a requirement with `default: true` keeps a `source` "
     "naming the question that was asked about it, whose answer did not settle it (e.g. `molds/"
     "larkspur-pantry-app-de8d1e9868/mold-v1.json` REQ-16 cites Roisin's question 1, answered with small talk); "
@@ -330,7 +331,7 @@ FRIDAY_GAPS = [
     "under its release tag `<product id>-v<n>`; a second run pushed nothing and opened nothing), then opened one "
     "GitHub issue per order and closed it with a comment naming the commit, each saying it was published after the "
     "run. In those runs' commit messages `#n` names the file `issues/00n.md`, not the GitHub issue with that "
-    "number. No graded run has used the App yet.",
+    "number. Larkspur run 01a28f5c (attempt 5) is the only graded run that used the App: it created the org repository, pushed both releases to branch `larkspur-pantry-app-afa6c032be` with tags, and opened/closed GitHub issues #5 and #6 (`rehearsals/larkspur-attempt5-2026-12-19/container.log`, events `github_*`).",
     "The GitHub App's key is out of reach of the apps the harness builds (they run inside the harness's process): "
     "only `ghsigner` can read it, and the harness may run one command as that user, the openssl signature "
     "(probes in `rehearsals/github-app-2026-12-19/README.md`). Code running as the harness user can still ask for a "
@@ -364,7 +365,7 @@ FRIDAY_GAPS = [
     "the app answered `rejected` (\"ticket not found\") for 26 tickets, plus 1 after a connection error, and "
     "handed 8 refunds to a person after `payments_refund` gave up (`deliveries/"
     "01a28de5-9eaa-7024-89a7-f24c3bde8d1e.jsonl`). After the run (2f3f5ab) the client retries server-level "
-    "errors and a give-up reads as an outage, so the delivery is re-sent later; no graded run has used it yet.",
+    "errors and a give-up reads as an outage, so the delivery is re-sent later; first used in graded run 01a28f5c (attempt 5).",
     "Larkspur run 01a28de5: 122 of 263 deliveries were skip, pause, cancel or swap tickets handed to a person "
     "because neither the ticket nor its order carries a `subscription_id` and no world tool finds a subscription "
     "by customer (`work/runs/01a28de5-9eaa-7024-89a7-f24c3bde8d1e/world_tools.json` in "

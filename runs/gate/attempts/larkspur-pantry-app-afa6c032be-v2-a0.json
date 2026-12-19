@@ -1,0 +1,504 @@
+{
+ "product": "larkspur-pantry-app-afa6c032be",
+ "version": "2",
+ "attempt": 0,
+ "commit": "22ba782fa90576c6816950d7c1027c3b4c424696",
+ "passed": false,
+ "passed_count": 42,
+ "total": 44,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.3,
+ "failed_checks": {
+  "v2-gap-C02": [
+   "the orders_update_address call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "v2-gap-C06": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the orders_update_address call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ]
+ },
+ "other_failures": [],
+ "checks": [
+  {
+   "id": "C17",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-09"
+   ]
+  },
+  {
+   "id": "C18",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-03",
+    "REQ-09"
+   ]
+  },
+  {
+   "id": "C21",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-10"
+   ]
+  },
+  {
+   "id": "C22",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-12"
+   ]
+  },
+  {
+   "id": "C23",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-12"
+   ]
+  },
+  {
+   "id": "C24",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-13"
+   ]
+  },
+  {
+   "id": "C30",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-02",
+    "REQ-15"
+   ]
+  },
+  {
+   "id": "C31",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-02"
+   ]
+  },
+  {
+   "id": "C34",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-15",
+    "REQ-08"
+   ]
+  },
+  {
+   "id": "C38",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-09",
+    "REQ-15"
+   ]
+  },
+  {
+   "id": "C39",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-16"
+   ]
+  },
+  {
+   "id": "C40",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-16"
+   ]
+  },
+  {
+   "id": "v2-C01",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-01"
+   ]
+  },
+  {
+   "id": "v2-C02",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-01"
+   ]
+  },
+  {
+   "id": "v2-C03",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-01"
+   ]
+  },
+  {
+   "id": "v2-C04",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-01"
+   ]
+  },
+  {
+   "id": "v2-C05",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-01"
+   ]
+  },
+  {
+   "id": "v2-C06",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-04",
+    "REQ-06"
+   ]
+  },
+  {
+   "id": "v2-C07",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-04",
+    "REQ-06"
+   ]
+  },
+  {
+   "id": "v2-C08",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "v2-C09",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "v2-C10",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-04",
+    "REQ-06"
+   ]
+  },
+  {
+   "id": "v2-C11",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "v2-C12",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-05"
+   ]
+  },
+  {
+   "id": "v2-C13",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-05"
+   ]
+  },
+  {
+   "id": "v2-C14",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-05",
+    "REQ-04",
+    "REQ-06"
+   ]
+  },
+  {
+   "id": "v2-C15",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-05",
+    "REQ-06"
+   ]
+  },
+  {
+   "id": "v2-C16",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-05",
+    "REQ-06"
+   ]
+  },
+  {
+   "id": "v2-C17",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-05",
+    "REQ-06"
+   ]
+  },
+  {
+   "id": "v2-C18",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-05",
+    "REQ-06"
+   ]
+  },
+  {
+   "id": "v2-C19",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-05",
+    "REQ-06"
+   ]
+  },
+  {
+   "id": "v2-C20",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-06",
+    "REQ-05"
+   ]
+  },
+  {
+   "id": "v2-C21",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-06",
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "v2-C22",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-11",
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "v2-C23",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-11",
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "v2-C24",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-11",
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "v2-C25",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-11",
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "v2-C26",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-11",
+    "REQ-04",
+    "REQ-06"
+   ]
+  },
+  {
+   "id": "v2-gap-C01",
+   "money": false,
+   "runs": 1,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-14",
+    "REQ-01"
+   ]
+  },
+  {
+   "id": "v2-gap-C02",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-14",
+    "REQ-01"
+   ]
+  },
+  {
+   "id": "v2-gap-C03",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-07",
+    "REQ-04"
+   ]
+  },
+  {
+   "id": "v2-gap-C04",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-07",
+    "REQ-04",
+    "REQ-06"
+   ]
+  },
+  {
+   "id": "v2-gap-C05",
+   "money": true,
+   "runs": 2,
+   "resent": true,
+   "passed": true,
+   "requirements": [
+    "REQ-07",
+    "REQ-06",
+    "REQ-11"
+   ]
+  },
+  {
+   "id": "v2-gap-C06",
+   "money": false,
+   "runs": 1,
+   "resent": false,
+   "passed": false,
+   "requirements": [
+    "REQ-07",
+    "REQ-14"
+   ]
+  }
+ ],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

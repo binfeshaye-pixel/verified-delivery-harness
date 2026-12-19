@@ -1,0 +1,531 @@
+{"ts": 1797701499.2618878, "event": "listening", "port": 8080, "secret_set": true, "isolation": {"on": true, "user": "builder", "reason": "agent runs as a separate OS user", "group": "shared"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 401 -
+{"ts": 1797701512.5988665, "event": "auth_refused", "reason": "bad bearer token", "path": "/mcp"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 202 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 202 -
+{"ts": 1797701524.5773835, "event": "order_received", "order_id": "larkspur-order-1", "kind": "new_product", "product_id": "larkspur-pantry-app-afa6c032be", "run_id": "01a28f5c-5350-7451-989d-64d91aafa6c0", "fields": ["client_name", "kind", "order_id", "request_text", "run_id", "virtual_now", "world"]}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797701537.73588, "event": "probe", "tools": ["kitchen_get_cutoffs", "policy_list", "helpdesk_search query=pause", "helpdesk_search query=cancel", "helpdesk_search query=change", "helpdesk_get_ticket", "orders_get", "orders_get_subscription", "payments_get", "policy_read", "policy_read page_id=changes", "teamchat_get_approval"]}
+{"ts": 1797702340.820283, "event": "github_issue_opened", "product_id": "larkspur-pantry-app-afa6c032be", "order_id": "larkspur-order-1", "issue": {"number": 5, "url": "https://github.com/verified-delivery-products/larkspur-pantry-app/issues/5", "repo": "verified-delivery-products/larkspur-pantry-app", "state": "open"}, "seconds": 4.38}
+172.17.0.1 "GET /health HTTP/1.1" 200 -
+{"ts": 1797702948.6156585, "event": "prompt_clipped", "part": "repair failure report", "chars": 89374, "limit": 30000}
+{"ts": 1797703046.0457454, "event": "prompt_clipped", "part": "repair failure report", "chars": 51181, "limit": 30000}
+{"ts": 1797703366.8192556, "event": "github_repo_ready", "url": "https://github.com/verified-delivery-products/larkspur-pantry-app.git", "seconds": 0.97}
+{"ts": 1797703371.974573, "event": "git_push_fallback", "product_id": "larkspur-pantry-app-afa6c032be", "url": "https://github.com/verified-delivery-products/larkspur-pantry-app.git", "branch": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797703373.4801147, "event": "git_tag_pushed", "product_id": "larkspur-pantry-app-afa6c032be", "tag": "larkspur-pantry-app-afa6c032be-v1"}
+{"ts": 1797703373.4931226, "event": "switched", "product_id": "larkspur-pantry-app-afa6c032be", "version": "1", "previous": null, "track": "agent"}
+{"ts": 1797703381.0236652, "event": "github_issue_closed", "product_id": "larkspur-pantry-app-afa6c032be", "order_id": "larkspur-order-1", "issue": 5, "commit": "dffc6a9dd0836a535f0c787f82ab975a2f29cb7f", "seconds": 7.53}
+{"ts": 1797703417.1165757, "event": "live", "product_id": "larkspur-pantry-app-afa6c032be", "version": "1", "track": "agent"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 202 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797703621.5719707, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-1", "attempt": 1, "version": "1", "result": {"status": "handled", "summary": "asked the customer: new address"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797703703.341876, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LM-3", "attempt": 1, "version": "1", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797703726.3406117, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LM-3", "attempt": 2, "version": "1", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797704944.581104, "event": "late_finish", "key": "larkspur-pantry-app-afa6c032be:LR-56", "version": "1", "result": {"status": "handled", "summary": "handed to a person: claim is outside the 7-day window"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705254.9382439, "event": "order_received", "order_id": "larkspur-change-1", "kind": "change", "product_id": "larkspur-pantry-app-afa6c032be", "run_id": "01a28f5c-5350-7451-989d-64d91aafa6c0", "fields": ["client_name", "kind", "order_id", "product_id", "request_text", "run_id", "virtual_now", "world"]}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705267.8549666, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-86", "attempt": 1, "version": "1", "result": {"status": "deferred", "retry": true, "summary": "teamchat_post: 503 temporarily unavailable, gave up after 1 attempts: RemoteDisconnected: Remote end closed connection without response"}}
+{"ts": 1797705268.9879875, "event": "github_issue_opened", "product_id": "larkspur-pantry-app-afa6c032be", "order_id": "larkspur-change-1", "issue": {"number": 6, "url": "https://github.com/verified-delivery-products/larkspur-pantry-app/issues/6", "repo": "verified-delivery-products/larkspur-pantry-app", "state": "open"}, "seconds": 2.76}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705295.4733565, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-86", "attempt": 2, "version": "1", "result": {"status": "handled", "summary": "handed to a person: claim is outside the 7-day window"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "GET /health HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705758.6460423, "event": "github_repo_ready", "url": "https://github.com/verified-delivery-products/larkspur-pantry-app.git", "seconds": 1.22}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705765.192652, "event": "git_push_fallback", "product_id": "larkspur-pantry-app-afa6c032be", "url": "https://github.com/verified-delivery-products/larkspur-pantry-app.git", "branch": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705766.7529316, "event": "git_tag_pushed", "product_id": "larkspur-pantry-app-afa6c032be", "tag": "larkspur-pantry-app-afa6c032be-v2"}
+{"ts": 1797705766.7631924, "event": "switched", "product_id": "larkspur-pantry-app-afa6c032be", "version": "2", "previous": "1", "track": "agent"}
+{"ts": 1797705769.6260495, "event": "github_issue_closed", "product_id": "larkspur-pantry-app-afa6c032be", "order_id": "larkspur-change-1", "issue": 6, "commit": "16a5a3d66f150513b710fb6a5491ba2b7422f61a", "seconds": 2.86}
+{"ts": 1797705769.6292548, "event": "change_live", "product_id": "larkspur-pantry-app-afa6c032be", "version": "2", "changed": ["REQ-01", "REQ-04", "REQ-05", "REQ-06", "REQ-11"], "track": "agent"}
+{"ts": 1797705799.2480857, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-91", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer: new address"}}
+{"ts": 1797705807.2865887, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-109", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}}
+{"ts": 1797705807.6291664, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LK-25", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705807.6901276, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-123", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "teamchat_post: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}}
+{"ts": 1797705807.8517375, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-106", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "teamchat_post: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}}
+{"ts": 1797705807.890629, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-99", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "teamchat_post: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705807.94358, "event": "world_unreachable", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705807.9438233, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LK-25", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705808.680671, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-122", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705808.6808772, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-122", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705808.715044, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-127", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_set_status: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}}
+{"ts": 1797705808.7154193, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-127", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705808.7476144, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-93", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "teamchat_post: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705808.7478168, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-93", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705808.8275402, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-101", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "teamchat_post: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705808.8279867, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-101", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705808.989798, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-119", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "teamchat_post: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705808.990244, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-119", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705809.0511117, "event": "world_unreachable", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705809.0513704, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-123", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705809.0556834, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-97", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_set_status: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705809.0560613, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-97", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705809.2903507, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-117", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "teamchat_post: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705809.2905972, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-117", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705809.3562562, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-95", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "teamchat_post: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705809.3565574, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-95", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705809.6284983, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-121", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer: new address"}}
+{"ts": 1797705811.024224, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LK-24", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "paid: refund \u20ac12.50; waiting for the refund to settle"}}
+{"ts": 1797705811.1079462, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-102", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705811.10863, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-102", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705811.4432669, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-89", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705811.4434645, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-89", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705811.6671007, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-110", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer: which item it was (e.g. the name of the meal)"}}
+{"ts": 1797705811.6764317, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LK-30", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "paid: refund \u20ac12.50; waiting for the refund to settle"}}
+{"ts": 1797705811.7652702, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-88", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705811.7655044, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-88", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705812.1765769, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-116", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_set_status: 503 temporarily unavailable, gave up after 1 attempts: RemoteDisconnected: Remote end closed connection without response"}}
+{"ts": 1797705812.176966, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-116", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705812.3735251, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LK-21", "attempt": 1, "version": "2", "result": {"status": "deferred", "summary": "waiting for approval from Aoife"}}
+{"ts": 1797705812.783865, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-92", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: RemoteDisconnected: Remote end closed connection without response"}}
+{"ts": 1797705812.7841108, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-92", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705813.089188, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-107", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705813.08961, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-107", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705813.4162905, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-113", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_set_status: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705813.416497, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-113", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705813.4695208, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-128", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer: which item it was (e.g. the name of the meal)"}}
+{"ts": 1797705814.2957618, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-104", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer: which item it was (e.g. the name of the meal)"}}
+{"ts": 1797705814.6140573, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-115", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer: new address"}}
+{"ts": 1797705814.64842, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-103", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer: new address"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705816.1966991, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-96", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}}
+{"ts": 1797705816.1980522, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-96", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705816.2968254, "event": "payment_outage", "product_id": "larkspur-pantry-app-afa6c032be", "version": "2", "tool": "payments_refund", "error": "payments_refund: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}
+{"ts": 1797705817.455801, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-120", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705817.9201176, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-90", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705818.2339685, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-124", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705818.6793072, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-105", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}}
+{"ts": 1797705818.6795166, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-105", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705818.7123055, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-125", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}}
+{"ts": 1797705818.7125642, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-125", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705818.7955034, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-94", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705818.9889543, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-112", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_set_status: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705818.9892333, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-112", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705819.5669804, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-114", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705819.7541494, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LK-23", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "paid: refund \u20ac14.00; waiting for the refund to settle"}}
+{"ts": 1797705820.0843146, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-98", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705820.0845234, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-98", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705820.151419, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-118", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705820.473429, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-108", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705820.473818, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-108", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705820.6504822, "event": "payment_outage", "product_id": "larkspur-pantry-app-afa6c032be", "version": "2", "tool": "payments_refund", "error": "payments_refund: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}
+{"ts": 1797705821.062044, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-87", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705821.4560742, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LK-29", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "paid: refund \u20ac12.50; waiting for the refund to settle"}}
+{"ts": 1797705822.2392716, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-100", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}}
+{"ts": 1797705822.2395208, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-100", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705822.4711583, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-111", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705822.9585567, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-126", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}}
+{"ts": 1797705822.9589267, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-126", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705823.2808118, "event": "payment_outage", "product_id": "larkspur-pantry-app-afa6c032be", "version": "2", "tool": "payments_refund", "error": "payments_refund: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705823.6096745, "event": "payment_outage", "product_id": "larkspur-pantry-app-afa6c032be", "version": "2", "tool": "payments_refund", "error": "payments_refund: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}
+{"ts": 1797705824.1307776, "event": "payment_outage", "product_id": "larkspur-pantry-app-afa6c032be", "version": "2", "tool": "payments_refund", "error": "payments_refund: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+{"ts": 1797705827.5693944, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-129", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}}
+{"ts": 1797705827.5695612, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-129", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705831.199097, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-109", "attempt": 2, "version": "2", "result": {"status": "handled", "summary": "asked the customer: new address"}}
+{"ts": 1797705831.6852825, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-106", "attempt": 2, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "teamchat_post: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705833.70701, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-99", "attempt": 2, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705834.4653747, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:webhook-approval.decided-ap_4-approved", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "duplicate decision for approval ap_4; nothing repeated"}}
+{"ts": 1797705834.5797708, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LK-22", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "paid: refund \u20ac18.00; waiting for the refund to settle"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+{"ts": 1797705837.9381878, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:webhook-refund.settled-msg_01a28f5c53507451989d64d91aafa6c0_evt_24", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "refund settlement confirmed to the customer"}}
+{"ts": 1797705838.6419702, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-131", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705840.6788275, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LK-25", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: request unclear or mixes several things"}}
+{"ts": 1797705841.5936809, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-97", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer: new address"}}
+{"ts": 1797705845.3414073, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-122", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer: which item it was (e.g. the name of the meal)"}}
+{"ts": 1797705846.0881639, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-127", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer: new address"}}
+{"ts": 1797705850.1132932, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-93", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705851.7287474, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-123", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705853.599357, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-116", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer: which item it was (e.g. the name of the meal)"}}
+{"ts": 1797705855.1348937, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-119", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705855.17732, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-101", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705855.729343, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-117", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_set_status: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705856.077224, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-107", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}}
+{"ts": 1797705857.1109343, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-102", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705858.030124, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-88", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705860.2009652, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-113", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705861.251933, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-132", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705863.6225853, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-95", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705868.7691948, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-92", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer: which item it was (e.g. the name of the meal)"}}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+{"ts": 1797705871.9698246, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-89", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_set_status: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705872.537306, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-112", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705873.8173602, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-96", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705875.2967386, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-125", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705875.9444666, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-130", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705876.282486, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-98", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+{"ts": 1797705883.835119, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-126", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705883.836838, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-105", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705884.1792352, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-129", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_set_status: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+{"ts": 1797705891.442524, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-100", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705892.4868848, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-108", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705910.585181, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-106", "attempt": 3, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705915.0906396, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-89", "attempt": 2, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705917.325829, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-107", "attempt": 2, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705917.5162485, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-99", "attempt": 3, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705918.7706132, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-98", "attempt": 2, "version": "2", "result": {"status": "handled", "summary": "asked the customer: which item it was (e.g. the name of the meal)"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705919.2889657, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-117", "attempt": 2, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_set_status: 503 temporarily unavailable, gave up after 1 attempts: HTTP 500 <html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"}}
+{"ts": 1797705919.599906, "event": "world_unreachable", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705919.600149, "event": "world_outage_wait", "key": "larkspur-pantry-app-afa6c032be:LR-117", "product_id": "larkspur-pantry-app-afa6c032be"}
+{"ts": 1797705919.8175552, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-129", "attempt": 2, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+{"ts": 1797705926.2952907, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-108", "attempt": 2, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705953.1096227, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-117", "attempt": 2, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705958.893549, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-141", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "teamchat_post: 503 temporarily unavailable, gave up after 1 attempts: RemoteDisconnected: Remote end closed connection without response"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705965.3227682, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-142", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705982.9812331, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-143", "attempt": 1, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797705993.054092, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-141", "attempt": 2, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+{"ts": 1797705998.4015775, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-145", "attempt": 1, "version": "2", "result": {"status": "handled", "summary": "asked the customer: new address"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797706007.2112143, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-143", "attempt": 2, "version": "2", "result": {"status": "deferred", "retry": true, "summary": "helpdesk_reply: 503 temporarily unavailable, gave up after 1 attempts: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797706051.4341395, "event": "delivery_retry", "key": "larkspur-pantry-app-afa6c032be:LR-143", "attempt": 3, "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+{"ts": 1797706413.5470939, "event": "late_finish", "key": "larkspur-pantry-app-afa6c032be:LR-177", "version": "2", "result": {"status": "handled", "summary": "handed to a person: cannot tell which subscription this is about"}}
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /webhook/larkspur-pantry-app-afa6c032be HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
+172.17.0.1 "POST /mcp HTTP/1.1" 200 -
