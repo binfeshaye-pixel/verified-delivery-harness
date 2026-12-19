@@ -47,7 +47,7 @@ def _harvest(obj, values):
                 values.setdefault(str(k).lower(), []).append(v)
 
 
-def probe(fw, tools, view, log, max_calls=45, per_list=25):
+def probe(fw, tools, view, log, max_calls=45, per_list=25, words=()):
     """Sample records from read-only tools on the practice copy, so builder and examiner see real shapes.
     Tools that need no arguments (lists) go first; the ids they return then fill the arguments of the get tools,
     so a `view` that names no ids still yields samples."""
@@ -82,7 +82,15 @@ def probe(fw, tools, view, log, max_calls=45, per_list=25):
         props = schema.get("properties") or {}
         return list(schema["required"]) if isinstance(schema.get("required"), list) else list(props)
 
-    reads.sort(key=lambda t: bool(needs(t)))
+    def free_text(t):
+        # a search tool whose only required arguments are free text (helpdesk_search {"query"}): filled with words
+        # from the client's request, so its hits give real ticket and order ids. Larkspur attempt 3 (2026-12-19)
+        # sampled no real order: the builder never saw that order lines are {"item", "kind", "price": "12.50",
+        # "qty"} and its app asked "which item?" of customers who had named the item (34 tickets).
+        req = needs(t)
+        return bool(req) and all(str(a).lower() in FREE_TEXT_ARGS for a in req)
+
+    reads.sort(key=lambda t: 0 if not needs(t) else 1 if free_text(t) else 2)
     samples, n = {}, 0
 
     def sample(t, args, label):
@@ -99,10 +107,17 @@ def probe(fw, tools, view, log, max_calls=45, per_list=25):
             samples[label] = {"args": args, "error": str(e)[:300]}
         n += 1
 
+    used = {}
     for t in reads:
         if n >= max_calls:
             break
         req = needs(t)
+        if free_text(t):
+            for w in list(dict.fromkeys(str(x) for x in words if x))[:3]:
+                if n >= max_calls:
+                    break
+                sample(t, {a: w for a in req}, f"{t['name']} {req[0]}={w}")
+            continue
         args = {}
         for a in req:
             cand = candidates(t["name"], a)
@@ -110,6 +125,7 @@ def probe(fw, tools, view, log, max_calls=45, per_list=25):
                 args[a] = cand[0]
         if req and len(args) < len(req):
             continue
+        used[t["name"]] = dict(args)
         sample(t, args, t["name"])
         # a get tool with one argument filled from its own service's list (policy_read <- policy_list's pages):
         # read every listed item, not just the first. Larkspur attempt 2 read one of two policy pages and missed
@@ -122,8 +138,45 @@ def probe(fw, tools, view, log, max_calls=45, per_list=25):
                 if n >= max_calls:
                     break
                 sample(t, {req[0]: v}, f"{t['name']} {req[0]}={v}")
+    # second pass: a get tool that was asked with an id that turned out unknown (or a placeholder from the view)
+    # is asked again once with an id a later answer gave (helpdesk_get_ticket -> order_id -> orders_get)
+    for t in reads:
+        if n >= max_calls:
+            break
+        name, req = t["name"], needs(t)
+        if not req or free_text(t) or (name in samples and not _failed(samples[name])):
+            continue
+        args = {}
+        for a in req:
+            own = by_ns.get(ns(name)) or {}
+            cand = values.get(a.lower()) or own.get(a.lower())
+            if cand:
+                args[a] = cand[0]
+        if len(args) == len(req) and args != used.get(name):
+            sample(t, args, f"{name} (real id)")
     log("probe", tools=list(samples))
     return samples
+
+
+FREE_TEXT_ARGS = {"query", "q", "search", "text", "term", "terms", "keyword", "keywords"}
+_STOP = {"customers", "write", "build", "handles", "these", "systems", "keeps", "their", "about", "with", "that",
+         "this", "from", "what", "which", "where", "there", "would", "should", "please", "team", "talk", "right"}
+
+
+def search_words(text):
+    """Words from the client's request to try in a search tool: longer, content-bearing words first."""
+    ws = [w.lower() for w in re.findall(r"[A-Za-z][A-Za-z-]{4,}", str(text or ""))]
+    return [w for w in dict.fromkeys(ws) if w not in _STOP][:6]
+
+
+def _failed(sample):
+    """True when a probe sample is an error or a business refusal ({"error": "order_unknown"})."""
+    if "error" in sample:
+        return True
+    for _, d in walk(sample.get("result")):
+        if d.get("status") == "error" or (isinstance(d.get("error"), str) and d.get("error")):
+            return True
+    return False
 
 
 def _norm_q(q):
@@ -184,7 +237,7 @@ def run(fw, order, pid, conv, log, backend, tool_list):
     tools = app_tools(tool_list)
     _log(conv, {"order_id": oid, "request": order.get("request_text"), "people": people,
                 "tools": [t.get("name") for t in tools]})
-    samples = probe(fw, tools, view, log)
+    samples = probe(fw, tools, view, log, words=search_words(order.get("request_text")))
     ctx = {"client": order.get("client_name"), "request": order.get("request_text"),
            "people": people, "world_view": json.dumps(view, default=str)[:6000],
            "app_tools": [{"name": t.get("name"), "description": (t.get("description") or "")[:200]} for t in tools]}

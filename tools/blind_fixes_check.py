@@ -134,6 +134,27 @@ class PW:
 w = PW(9); s = probe(w, [schema("policy_list", {"category": {"type": "string"}}, []), schema("policy_read", {"page_id": {"type": "string"}}, ["page_id"])], {}, lambda *a, **k: None)
 ok("optional-filter list is read and all 9 pages sampled", w.calls.count("policy_read") == 9, w.calls.count("policy_read"))
 
+# ---- 4b. probe: a search tool finds real ids; a get tool asked with a placeholder is asked again with a real one
+class SW:
+    def __init__(self): self.calls = []
+    def call(self, t, a):
+        self.calls.append((t, dict(a)))
+        env = lambda r: {"ok": True, "data": {"status": "ok", "response": r}}
+        err = lambda e: {"ok": True, "data": {"status": "error", "response": {"error": e}}}
+        if t == "helpdesk_search":
+            return env({"tickets": [{"ticket_id": "PK-1"}]}) if a["query"] == "missing" else env({"tickets": []})
+        if t == "helpdesk_get_ticket":
+            return env({"ticket": {"order_id": "PKO-1"}}) if a["ticket_id"] == "PK-1" else err("ticket_unknown")
+        if t == "orders_get":
+            return env({"order": {"lines": [{"item": "fish pie", "price": "14.00", "qty": 1}]}}) if a["order_id"] == "PKO-1" else err("order_unknown")
+        return err("x")
+w = SW(); probe(w, [schema("orders_get", {"order_id": {"type": "string"}}, ["order_id"]),
+                    schema("helpdesk_get_ticket", {"ticket_id": {"type": "string"}}, ["ticket_id"]),
+                    schema("helpdesk_search", {"query": {"type": "string"}}, ["query"])],
+                {"order_id": "acme", "ticket_id": "acme"}, lambda *a, **k: None, words=["pause", "missing"])
+ok("search finds a real ticket, then its real order is sampled",
+   ("orders_get", {"order_id": "PKO-1"}) in w.calls and ("helpdesk_get_ticket", {"ticket_id": "PK-1"}) in w.calls, w.calls)
+
 # ---- 5. question cap and refusals
 ok("service error is not an answer", _answer_text({"ok": False, "error": "unavailable", "message": "Service temporarily offline"}) is None)
 ok("real answer still read", _answer_text({"ok": True, "data": {"answer": "Refunds within 7 days."}}) == "Refunds within 7 days.")

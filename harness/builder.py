@@ -112,6 +112,16 @@ Rules every app must follow:
    Scheduled reports are built from the records, never from placeholder zeros.
 13. Few world calls per delivery: read each record once, never loop over every ticket or order of a customer
    (one Larkspur ticket made 25 calls while the world took seconds per call).
+14. Which item and how much: read an order's contents under whatever key the record uses (`lines`, `items`,
+   `meals`...) and each line's name under any of its text fields (`item`, `name`, `meal`, `title`), price as a
+   number or a string ("12.50") or in minor units, and `qty`. Match the customer's words to a line by its words,
+   not the whole name: "the fish" is the line "fish pie", "a meal" is a generic line "meal". Count what they say
+   ("two meals", "3 x 12.50", "both salads"; at most the line's qty) and pay price x count. Ask "which item?"
+   only when no line matches and no amount is given (Larkspur attempt 3 asked it of 34 customers who had named
+   the item, because the app read only `name`). Several items in one message (bread missing and yoghurt spoiled,
+   photo attached) are each judged by their own rule and paid together as one sum under SPEC.md's limits; do not
+   hand a message off just because it names two problems. The amount follows the records and the rules, not the
+   customer's demand: "refund the whole box, a meal was missing" is one missing meal.
 """
 
 BUILD_PROMPT = """You are building a production app for a client, inside this repository.

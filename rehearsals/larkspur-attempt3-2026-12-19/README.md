@@ -36,5 +36,14 @@
    behaviour to be confirmed from the debrief.
 3. Persona answers during the slow stretch were often filler ("At 09:00: Sunday evenings bring the most
    tickets..."), see `work/conversations/`.
+4. **"Which item?" asked of customers who named the item** (LK-2, LK-23, LK-37..40, and LK-13/21/22 counted one
+   meal of two or three): the live orders list their contents as `lines: [{"item": "fish pie", "kind": "meal",
+   "price": "14.00", "qty": 1}]`, but discovery sampled no real order (it asked for the placeholder id
+   "larkspur-pantry"), so the app read only `name`/`title` and matched whole names. Fixed in the harness
+   afterwards: the probe searches the practice copy with words from the request and re-asks get tools with the
+   real ids it finds; builder rule 14 (match by words, any name field, count quantities, several items in one
+   message paid as one sum, amount from the records not the demand); the examiner writes such complaints.
+   Mixed complaints (LK-14) and "refund the whole box, a meal was missing" (LK-10) were handed off; the new rule
+   pays them from the records. Never delivered to the harness: LK-5..9, 34, 41, 42 (no trace of them).
 
 `work/data` (SQLite with world tokens and webhook secrets) and `work/products` were removed before commit.
