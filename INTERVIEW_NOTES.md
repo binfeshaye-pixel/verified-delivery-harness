@@ -47,6 +47,11 @@ symptoms, one repair at a time.
   organisation `verified-delivery-products`, not my personal account (`harness/github_app.py`,
   `factory._push`).
 - **Time:** 18:02:53 UTC on Saturday 2026-12-19, after the scenario opened (Friday 2026-12-18, 06:00 UTC), so no early-release rule is broken.
+- **Ledger:** `ledger/larkspur-pantry-app-afa6c032be.jsonl` has a `deploy` row whose `commit` is the full id
+  dffc6a9dd0836a535f0c787f82ab975a2f29cb7f, at the same second as the RELEASES.md row.
+- **Checked by code, every time the report is written:** `tools/report.py` (`release_checks`) compares every row of
+  RELEASES.md with the ledger and with the Friday opening time: 30/30 have a matching `deploy` row, 30/30 within
+  2 minutes of it, 8/8 Larkspur releases after 2026-12-18 06:00 UTC (RESULTS.md, "Release checks").
 
 ## 4. One check, the rule it covers, and what it misses
 
@@ -86,6 +91,10 @@ covers REQ-15 (pauses) and REQ-01 (cutoffs).
 - Per-ticket locks are in the shared store, so both versions use the same locks.
 
 ## 6. One routing choice and what the ledger shows
+
+(`routing.json` `history` holds only changes of a stage's model. The 2026-12-18 switch from an order's
+`model_gateway` to the harness's own Claude Code login changed who pays, not which model runs, so it is listed under
+`configuration`, with the reason it has no before/after measurement: no build ever ran through a gateway.)
 
 The examiner stays on Opus, not Sonnet (`harness/routing.json` history, 2026-12-15).
 - **Measured on one change order:** Opus $0.94, 316.5 s, 46/46 of its checks pass on the accepted app, 8/12

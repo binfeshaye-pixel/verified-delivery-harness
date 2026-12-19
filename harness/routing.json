@@ -1,5 +1,5 @@
 {
-  "about": "Which harness/model runs each stage, and why. Read by harness/agents.py (model_for, harness_for). Every change to this file is appended to `history` with its reason and measured effect (see RESULTS.md).",
+  "about": "Which harness/model runs each stage, and why. Read by harness/agents.py (model_for, harness_for). Every change of a stage's model or harness is appended to `history` with its reason and measured effect (see RESULTS.md); a change of which account pays, with no model change, goes to `configuration`.",
   "stages": {
     "analyse": {
       "model": "sonnet",
@@ -76,20 +76,23 @@
       "effect": "Measured once each on the tool-library change order 1 (22 requirements whose checks went stale, real v2 mold, gated against the accepted v2; rehearsals/tool-library-2026-12-15/routing_measurement/): opus 316.5 s, $0.94, 46 checks, 22/22 covered, 46/46 pass, 8/12 planted bugs caught; sonnet 214.7 s, $0.43, 46 checks, 22/22 covered, 45/46 pass (one check failed on the accepted app; which check, and whether it or the app was wrong, was not saved), planted bugs not run because the gate failed."
     },
     {
-      "when": "2026-12-18",
-      "stage": "configuration, not a model choice: which account pays for all model stages of a Sim Hours order (analyse, examine, implement, repair, change, arbiter)",
-      "from": "an order's model_gateway, whenever an order offers one (the default before this change)",
-      "to": "the harness's own Claude Code login; an order's model_gateway is used only if HARNESS_ORDER_GATEWAY=on (harness/agents.py, order_gateway_on). Model ids per stage unchanged (Opus examines and arbitrates, Sonnet builds)",
-      "reason": "For the Friday run the course offered a small free API key; the student kept the Claude Code login instead, because one coded build costs more than a small metered budget would cover (first-build costs below). Sim Hours sent no model_gateway in the Week 2 graded runs (Final 1 rubric: \"cost: not measured in this run, because Sim Hours sends no model_gateway in Week 2\"), so in those runs the switch changed nothing.",
-      "effect": "No before/after pair exists, since no build has ever run through a gateway; what the login paid instead is measured from the ledger, all stages of each Larkspur run's first order (larkspur-order-1: analyse, examine, implement, repairs and, where used, the arbiter; RESULTS.md per-order table): 01a28987 $4.2064 (ledger/larkspur-pantry-app-2626a26770.jsonl), 01a28a24 $3.9028 (ledger/larkspur-pantry-app-f262e1934a.jsonl), 01a28de5 $3.3922 (ledger/larkspur-pantry-app-de8d1e9868.jsonl). Sim Hours does not meter this cost. Effect on graded runs: none, since Sim Hours sent no gateway: its own grade of run 01a28e8d says so on the cost axis (\"not measured: the run used no model gateway\", rehearsals/larkspur-attempt4-2026-12-19/run_end_grade.json); from now on the order_received log line lists the order's field names, so a later run shows whether a gateway was offered."
-    },
-    {
       "when": "2026-12-19",
       "stage": "strengthen (new stage, after the gate passes and before the push)",
       "from": "no stage: a version that passed its checks was released whatever share of planted bugs they caught",
       "to": "opus (the examiner's model), shown the surviving planted bugs and the code around each",
       "reason": "Larkspur attempt 5's v1 passed 40/40 while its checks caught only 4 of 12 planted bugs (ledger/larkspur-pantry-app-afa6c032be.jsonl, evaluate row), so the gate said little about the bugs it did not test. Opus, not Sonnet, because the examiner and its follow-ups stay off the builder's model (see the 2026-12-15 row: Sonnet's one extra check failed on an accepted app). Sonnet was not measured on this stage.",
       "effect": "Measured once, replayed on attempt 5's released v1 with its own 40 checks (tools/strengthen_replay.py; rehearsals/larkspur-attempt5-2026-12-19/strengthen/ledger/larkspur-pantry-app-afa6c032be.jsonl, stage strengthen): planted bugs caught 4/12 before, 7/12 after; 5 checks written, 4 added (the released app passed them), 1 failed on the released app and was not used (v1-mut-C40, a skip 'for the week of January 11th, 2027'); 3 surviving bugs judged unobservable from the requirements, with reasons; cost $0.4893 (13,104 tokens in, 19,224 out), 177.4 s, 1 call. Gate after: 44/44 (rehearsals/.../strengthen/runs/gate/larkspur-pantry-app-afa6c032be-v1.json). Still below the 75% bar, so such a release is now marked weak_checks and its issue stays open. Not yet used in a graded run. A second round (HARNESS_STRENGTHEN_ROUNDS, added after; replayed from the 44 checks, rehearsals/larkspur-attempt5-2026-12-19/strengthen/round2/, $0.2590, 73.6 s, 1 call) added 2 checks that caught no further planted bug (still 7/12) and judged 2 survivors unobservable again; its one failing check (v1-mut-C40, a skip for 'the week of January 4th, 2027') failed the same way as round 1's: the released app skips the next box whatever week is named (v1 app/desk.py line 466 uses the next box's week). Two independent checks found that real app bug; the harness now saves such checks whole (examiner/<product>/failing-new-checks-v<n>.json) and names them in the issue, which stays open. Planted bugs still surviving: parse.py:5 and parse.py:213 (number changes), plus the 3 judged unobservable."
+    }
+  ],
+  "configuration": [
+    {
+      "when": "2026-12-18",
+      "stage": "configuration, not a model choice: which account pays for all model stages of a Sim Hours order (analyse, examine, implement, repair, change, arbiter)",
+      "from": "an order's model_gateway, whenever an order offers one (the default before this change)",
+      "to": "the harness's own Claude Code login; an order's model_gateway is used only if HARNESS_ORDER_GATEWAY=on (harness/agents.py, order_gateway_on). Model ids per stage unchanged (Opus examines and arbitrates, Sonnet builds)",
+      "reason": "For the Friday run the course offered a small free API key; the student kept the Claude Code login instead, because one coded build costs more than a small metered budget would cover (first-build costs below). Sim Hours sent no model_gateway in the Week 2 graded runs (Final 1 rubric: \"cost: not measured in this run, because Sim Hours sends no model_gateway in Week 2\"), so in those runs the switch changed nothing.",
+      "effect": "No before/after pair exists, since no build has ever run through a gateway; what the login paid instead is measured from the ledger, all stages of each Larkspur run's first order (larkspur-order-1: analyse, examine, implement, repairs and, where used, the arbiter; RESULTS.md per-order table): 01a28987 $4.2064 (ledger/larkspur-pantry-app-2626a26770.jsonl), 01a28a24 $3.9028 (ledger/larkspur-pantry-app-f262e1934a.jsonl), 01a28de5 $3.3922 (ledger/larkspur-pantry-app-de8d1e9868.jsonl). Sim Hours does not meter this cost. Effect on graded runs: none, since Sim Hours sent no gateway: its own grade of run 01a28e8d says so on the cost axis (\"not measured: the run used no model gateway\", rehearsals/larkspur-attempt4-2026-12-19/run_end_grade.json); from now on the order_received log line lists the order's field names, so a later run shows whether a gateway was offered.",
+      "why_not_in_history": "Moved here from `history` on 2026-12-20: it changed which account pays for the model calls, not which model runs any stage, so it is not a routing choice. It stays disclosed: no before/after measurement exists, because no build has ever run through a gateway."
     }
   ],
   "tracks": {

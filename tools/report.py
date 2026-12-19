@@ -42,6 +42,65 @@ def _sum(rows, k):
     return sum((r.get(k) or 0) for r in rows if isinstance(r.get(k), (int, float)))
 
 
+# Friday's scenario (Larkspur Pantry) opened in Sim Hours at this time; a release of its product before it would
+# mean the product was built before the client was met (Final 3 rubric, Build and traceability).
+FRIDAY_PRODUCT = "larkspur-pantry-app"
+FRIDAY_OPENS = "2026-12-18 06:00:00"
+
+
+def release_rows(root):
+    """RELEASES.md table rows with a full commit id: (product, version, commit, time UTC, run, order)."""
+    rows = []
+    path = os.path.join(root, "RELEASES.md")
+    if not os.path.exists(path):
+        return rows
+    for line in open(path, encoding="utf-8"):
+        cells = [c.strip() for c in line.split("|")]
+        if len(cells) > 6 and len(cells[3]) == 40 and all(ch in "0123456789abcdef" for ch in cells[3]):
+            rows.append(tuple(cells[1:7]))
+    return rows
+
+
+def release_checks(root):
+    """Check every RELEASES.md row against the ledger and the Friday opening time. Returns RESULTS.md lines."""
+    import calendar
+    def epoch(t):
+        return calendar.timegm(time.strptime(t, "%Y-%m-%d %H:%M:%S"))
+    rows = release_rows(root)
+    no_deploy, early, far = [], [], []
+    for pid, ver, sha, when, run, order in rows:
+        deploys = []
+        lp = os.path.join(root, "ledger", f"{pid}.jsonl")
+        if os.path.exists(lp):
+            for line in open(lp, encoding="utf-8"):
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                if r.get("stage") == "deploy" and r.get("commit") == sha:
+                    deploys.append(r)
+        if not deploys:
+            no_deploy.append(f"{pid} v{ver} {sha[:7]}")
+        else:
+            gap = min(abs(float(r.get("ts", 0)) - epoch(when)) for r in deploys)
+            if gap > 120:
+                far.append(f"{pid} v{ver} {sha[:7]} ({gap:.0f} s)")
+        if pid.startswith(FRIDAY_PRODUCT) and when < FRIDAY_OPENS:
+            early.append(f"{pid} v{ver} {sha[:7]} at {when}")
+    friday = [r for r in rows if r[0].startswith(FRIDAY_PRODUCT)]
+    L = ["", "## Release checks (RELEASES.md against the ledger)", "",
+         "Run by `tools/report.py` (`release_checks`) every time this file is written.", "",
+         "| check | result |", "|---|---|",
+         f"| every release commit has a `deploy` row with the same full commit id in `ledger/<product>.jsonl` | "
+         f"{len(rows) - len(no_deploy)}/{len(rows)}" + (f"; missing: {', '.join(no_deploy)}" if no_deploy else "") + " |",
+         f"| that `deploy` row is within 2 minutes of the RELEASES.md time | "
+         f"{len(rows) - len(no_deploy) - len(far)}/{len(rows) - len(no_deploy)}" + (f"; further: {', '.join(far)}" if far else "") + " |",
+         f"| no release of Friday's product (`{FRIDAY_PRODUCT}-*`) is dated before the scenario opened, "
+         f"{FRIDAY_OPENS} UTC | {len(friday) - len(early)}/{len(friday)} after it"
+         + (f"; EARLY: {', '.join(early)}" if early else "") + " |"]
+    return L
+
+
 def results(root):
     led = _jsonl(os.path.join(root, "ledger", "*.jsonl"))
     dels = _jsonl(os.path.join(root, "deliveries", "*.jsonl"))
@@ -209,6 +268,8 @@ def results(root):
             L.append(f"| `{os.path.relpath(p, root).replace(os.sep, '/')}` | {g.get('passed')} | "
                      f"{g.get('passed_count')}/{g.get('total')} | {', '.join(map(str, (g.get('failed_checks') or {}).keys()))[:120] or '-'} |")
 
+    L += release_checks(root)
+
     # routing
     L += ["", "## Routing (`harness/routing.json`)", "", "| stage | model / harnesses | why |", "|---|---|---|"]
     for st, cfg in routing["stages"].items():
@@ -223,6 +284,13 @@ def results(root):
     else:
         L.append("None yet. Each change is appended to `routing.json` `history` with the reason and the measured "
                  "effect (cost, time, gate pass rate before/after from the ledger).")
+    if routing.get("configuration"):
+        L += ["", "### Configuration changes (which account pays; no stage's model changed)", "",
+              "| when | what | from | to | reason | measured effect | why not a routing change |",
+              "|---|---|---|---|---|---|---|"]
+        for h in routing["configuration"]:
+            L.append(f"| {h.get('when')} | {h.get('stage')} | {h.get('from')} | {h.get('to')} | {h.get('reason')} | "
+                     f"{h.get('effect')} | {h.get('why_not_in_history', '')} |")
     return "\n".join(L) + "\n", led, gates
 
 
@@ -571,7 +639,9 @@ def claims(root, led, gates):
          "Friday product of record is attempt 5's (run 01a28f5c): the GitHub App created "
          "`verified-delivery-products/larkspur-pantry-app` (branch `larkspur-pantry-app-afa6c032be`), and its "
          "commits dffc6a9 (v1, issue #5) and 16a5a3d (v2, issue #6) match the `deploy` rows of "
-         "`ledger/larkspur-pantry-app-afa6c032be.jsonl` |",
+         "`ledger/larkspur-pantry-app-afa6c032be.jsonl`. `tools/report.py` (`release_checks`) checks every row of "
+         "RELEASES.md against the ledger and the Friday opening time each time it runs (RESULTS.md, \"Release "
+         "checks\") |",
          f"| Coded builds were made by a registered coding harness ({len(coded)} ledger rows). | `ledger/*.jsonl` "
          "stages implement/change/repair |",
          "", "## Gaps", ""]
