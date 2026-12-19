@@ -1,0 +1,592 @@
+Larkspur Pantry graded run 01a28a24-1ca2-762c-846c-3b950df262e1 - harness-side logs, 2026-12-18, 17:50-18:45 UTC
+Source: my harness's own call traces (every world call my app and my factory made, with timing), its delivery
+record (every delivery Sim Hours sent and the answer given) and its event log. Times are UTC. No tokens or
+secrets are included.
+
+== 1. My app's calls to the Sim Hours world, per minute (app token) ==
+minute  calls  ok  failed  slowest_ms  example failure
+17:50     19   19      0       5176  
+17:51      3    3      0       3563  
+17:54     27   26      1       7464  retrying: {"ok": false, "data": null, "error": {"code": "internal", "message": "the call failed; try again or 
+17:55     31   31      0       6763  
+17:56     31   31      0       5587  
+17:57      4    2      2      30334  retrying: {"ok": false, "data": null, "error": {"code": "internal", "message": "the call failed; try again or 
+17:58      2    0      2      30446  TimeoutError: The read operation timed out
+17:59      2    0      2      32908  retrying: TimeoutError: The read operation timed out
+18:00      2    0      2      30366  retrying: TimeoutError: The read operation timed out
+18:01      2    0      2      30352  TimeoutError: The read operation timed out
+18:02      2    0      2      30324  retrying: TimeoutError: The read operation timed out
+18:03      2    0      2      30377  retrying: TimeoutError: The read operation timed out
+18:04      2    0      2      30428  TimeoutError: The read operation timed out
+18:05      2    0      2      32828  retrying: TimeoutError: The read operation timed out
+18:06      2    0      2      30336  retrying: TimeoutError: The read operation timed out
+18:07      1    0      1      30336  TimeoutError: The read operation timed out
+18:08      2    0      2      32969  retrying: TimeoutError: The read operation timed out
+18:09      2    0      2      30422  TimeoutError: The read operation timed out
+18:10      2    0      2      30605  retrying: TimeoutError: The read operation timed out
+18:11      2    0      2      35367  retrying: TimeoutError: The read operation timed out
+18:12      2    0      2      30458  TimeoutError: The read operation timed out
+18:13      2    0      2      30444  retrying: TimeoutError: The read operation timed out
+18:14      2    0      2      30782  retrying: TimeoutError: The read operation timed out
+18:15      2    0      2      31591  TimeoutError: The read operation timed out
+18:16      2    0      2      32855  retrying: TimeoutError: The read operation timed out
+18:17      2    0      2      30356  retrying: TimeoutError: The read operation timed out
+18:18      1    0      1      30475  TimeoutError: The read operation timed out
+18:19      2    0      2      30367  retrying: TimeoutError: The read operation timed out
+18:20      2    0      2      30543  TimeoutError: The read operation timed out
+18:21      2    0      2      30359  retrying: TimeoutError: The read operation timed out
+18:22      2    0      2      30395  retrying: TimeoutError: The read operation timed out
+18:23      2    0      2      30507  TimeoutError: The read operation timed out
+18:24      2    0      2      35432  retrying: TimeoutError: The read operation timed out
+18:25      2    0      2      30530  retrying: TimeoutError: The read operation timed out
+18:26      2    0      2      32851  TimeoutError: The read operation timed out
+18:27      1    0      1      32845  retrying: TimeoutError: The read operation timed out
+18:28      2    0      2      35360  TimeoutError: The read operation timed out
+18:29      2    0      2      30526  retrying: TimeoutError: The read operation timed out
+18:30      2    0      2      30430  retrying: TimeoutError: The read operation timed out
+18:31      2    0      2      30368  TimeoutError: The read operation timed out
+18:32      2    0      2      30360  retrying: TimeoutError: The read operation timed out
+18:33      2    0      2      30659  retrying: TimeoutError: The read operation timed out
+18:34      2    0      2      30359  TimeoutError: The read operation timed out
+18:35      2    0      2      32958  retrying: TimeoutError: The read operation timed out
+18:36      2    0      2      35553  retrying: TimeoutError: The read operation timed out
+18:37      2    0      2      30458  TimeoutError: The read operation timed out
+18:38      1    0      1      30325  retrying: TimeoutError: The read operation timed out
+18:39      2    0      2      32853  TimeoutError: The read operation timed out
+18:40      2    0      2      30425  retrying: TimeoutError: The read operation timed out
+18:41      2    0      2      30344  retrying: TimeoutError: The read operation timed out
+18:42      2    0      2      32854  TimeoutError: The read operation timed out
+18:43      1    0      1      30338  retrying: TimeoutError: The read operation timed out
+
+Last successful app-token call: 17:57:39 UTC
+
+== 2. Every app-token call in the window ==
+17:50:31  helpdesk_get_ticket      {"ticket_id": "LM-5"}                                        597 ms  ok
+17:50:31  helpdesk_search          {"query": "LMO-5"}                                           502 ms  ok
+17:50:32  teamchat_post            {"channel": "#box-desk"}                                     1108 ms  ok
+17:50:35  helpdesk_reply           {"ticket_id": "LM-5"}                                        2764 ms  ok
+17:50:40  helpdesk_set_status      {"ticket_id": "LM-5"}                                        5176 ms  ok
+17:50:41  helpdesk_get_ticket      {"ticket_id": "LM-6"}                                        731 ms  ok
+17:50:42  helpdesk_search          {"query": "LMO-6"}                                           641 ms  ok
+17:50:43  teamchat_post            {"channel": "#box-desk"}                                     842 ms  ok
+17:50:47  helpdesk_reply           {"ticket_id": "LM-6"}                                        3883 ms  ok
+17:50:47  helpdesk_set_status      {"ticket_id": "LM-6"}                                        814 ms  ok
+17:50:51  helpdesk_get_ticket      {"ticket_id": "LK-4"}                                        3304 ms  ok
+17:50:51  helpdesk_search          {"query": "LKO-4"}                                           684 ms  ok
+17:50:52  orders_get               {"order_id": "LKO-4"}                                        517 ms  ok
+17:50:53  helpdesk_search          {"query": "cust-lko-4"}                                      909 ms  ok
+17:50:53  teamchat_post            {"channel": "#box-desk"}                                     504 ms  ok
+17:50:55  helpdesk_reply           {"ticket_id": "LK-4"}                                        1261 ms  ok
+17:50:55  helpdesk_set_status      {"ticket_id": "LK-4"}                                        668 ms  ok
+17:50:57  helpdesk_get_ticket      {"ticket_id": "LM-7"}                                        1795 ms  ok
+17:50:58  helpdesk_search          {"query": "LMO-7"}                                           618 ms  ok
+17:51:01  teamchat_post            {"channel": "#box-desk"}                                     3563 ms  ok
+17:51:02  helpdesk_reply           {"ticket_id": "LM-7"}                                        611 ms  ok
+17:51:02  helpdesk_set_status      {"ticket_id": "LM-7"}                                        534 ms  ok
+17:54:05  helpdesk_get_ticket      {"ticket_id": "LM-8"}                                        532 ms  ok
+17:54:06  helpdesk_search          {"query": "LMO-8"}                                           590 ms  ok
+17:54:07  orders_get               {"order_id": "LMO-8"}                                        928 ms  ok
+17:54:11  helpdesk_search          {"query": "cust-LM8"}                                        3638 ms  ok
+17:54:11  helpdesk_reply           {"ticket_id": "LM-8"}                                        483 ms  ok
+17:54:14  helpdesk_set_status      {"ticket_id": "LM-8"}                                        3054 ms  ok
+17:54:15  helpdesk_get_ticket      {"ticket_id": "LR-5"}                                        480 ms  ok
+17:54:15  helpdesk_search          {"query": "LRO-5"}                                           479 ms  ok
+17:54:16  orders_get               {"order_id": "LRO-5"}                                        454 ms  ok
+17:54:19  teamchat_post            {"channel": "#box-desk"}                                     2978 ms  ok
+17:54:19  helpdesk_reply           {"ticket_id": "LR-5"}                                        505 ms  ok
+17:54:20  helpdesk_set_status      {"ticket_id": "LR-5"}                                        485 ms  ok
+17:54:20  helpdesk_get_ticket      {"ticket_id": "LM-9"}                                        470 ms  ok
+17:54:20  helpdesk_search          {"query": "LMO-9"}                                           474 ms  ok
+17:54:23  orders_get               {"order_id": "LMO-9"}                                        2995 ms  ok
+17:54:24  teamchat_post            {"channel": "#box-desk"}                                     457 ms  ok
+17:54:24  helpdesk_reply           {"ticket_id": "LM-9"}                                        475 ms  ok
+17:54:25  helpdesk_set_status      {"ticket_id": "LM-9"}                                        495 ms  ok
+17:54:25  helpdesk_get_ticket      {"ticket_id": "LM-10"}                                       496 ms  ok
+17:54:26  helpdesk_search          {"query": "LMO-10"}                                          497 ms  ok
+17:54:26  orders_get               {"order_id": "LMO-10"}                                       471 ms  ok
+17:54:27  teamchat_post            {"channel": "#box-desk"}                                     500 ms  ok
+17:54:27  helpdesk_reply           {"ticket_id": "LM-10"}                                       489 ms  ok
+17:54:28  helpdesk_set_status      {"ticket_id": "LM-10"}                                       461 ms  ok
+17:54:45  helpdesk_get_ticket      {"ticket_id": "LM-11"}                                       566 ms  ok
+17:54:45  helpdesk_search          {"query": "LMO-11"}                                          537 ms  ok
+17:54:53  orders_get               {"order_id": "LMO-11"}                                       7464 ms  retrying: {"ok": false, "data": null, "error": {"code": "internal", "message": "the call failed; try again or 
+17:55:00  orders_get               {"order_id": "LMO-11"}                                       6763 ms  ok
+17:55:01  teamchat_post            {"channel": "#box-desk"}                                     1133 ms  ok
+17:55:02  helpdesk_reply           {"ticket_id": "LM-11"}                                       729 ms  ok
+17:55:04  helpdesk_set_status      {"ticket_id": "LM-11"}                                       2331 ms  ok
+17:55:11  helpdesk_get_ticket      {"ticket_id": "LR-6"}                                        6379 ms  ok
+17:55:15  helpdesk_search          {"query": "LRO-6"}                                           4662 ms  ok
+17:55:16  orders_get               {"order_id": "LRO-6"}                                        1019 ms  ok
+17:55:18  teamchat_post            {"channel": "#box-desk"}                                     1533 ms  ok
+17:55:20  helpdesk_reply           {"ticket_id": "LR-6"}                                        2408 ms  ok
+17:55:25  helpdesk_set_status      {"ticket_id": "LR-6"}                                        4574 ms  ok
+17:55:26  helpdesk_get_ticket      {"ticket_id": "LM-12"}                                       1122 ms  ok
+17:55:28  helpdesk_search          {"query": "LMO-12"}                                          2226 ms  ok
+17:55:32  orders_get               {"order_id": "LMO-12"}                                       3670 ms  ok
+17:55:33  teamchat_post            {"channel": "#box-desk"}                                     1278 ms  ok
+17:55:34  helpdesk_reply           {"ticket_id": "LM-12"}                                       524 ms  ok
+17:55:35  helpdesk_set_status      {"ticket_id": "LM-12"}                                       1565 ms  ok
+17:55:37  helpdesk_get_ticket      {"ticket_id": "LK-5"}                                        1875 ms  ok
+17:55:40  helpdesk_search          {"query": "LKO-5"}                                           3246 ms  ok
+17:55:42  orders_get               {"order_id": "LKO-5"}                                        1108 ms  ok
+17:55:46  helpdesk_search          {"query": "office-quayside"}                                 4108 ms  ok
+17:55:50  teamchat_post            {"channel": "#box-desk"}                                     4181 ms  ok
+17:55:50  helpdesk_reply           {"ticket_id": "LK-5"}                                        498 ms  ok
+17:55:51  helpdesk_set_status      {"ticket_id": "LK-5"}                                        467 ms  ok
+17:55:54  kitchen_get_cutoffs      {}                                                           3443 ms  ok
+17:55:55  kitchen_file_packing_report {}                                                           977 ms  ok
+17:55:56  helpdesk_get_ticket      {"ticket_id": "LM-13"}                                       540 ms  ok
+17:55:56  helpdesk_search          {"query": "LMO-13"}                                          495 ms  ok
+17:55:57  orders_get               {"order_id": "LMO-13"}                                       507 ms  ok
+17:55:57  kitchen_get_cutoffs      {}                                                           462 ms  ok
+17:55:58  helpdesk_reply           {"ticket_id": "LM-13"}                                       522 ms  ok
+17:55:58  helpdesk_set_status      {"ticket_id": "LM-13"}                                       471 ms  ok
+17:56:02  helpdesk_get_ticket      {"ticket_id": "LM-14"}                                       3443 ms  ok
+17:56:02  helpdesk_search          {"query": "LMO-14"}                                          699 ms  ok
+17:56:03  orders_get               {"order_id": "LMO-14"}                                       761 ms  ok
+17:56:04  helpdesk_search          {"query": "cust-LM14"}                                       574 ms  ok
+17:56:04  helpdesk_reply           {"ticket_id": "LM-14"}                                       503 ms  ok
+17:56:07  helpdesk_set_status      {"ticket_id": "LM-14"}                                       2985 ms  ok
+17:56:10  helpdesk_get_ticket      {"ticket_id": "LM-15"}                                       3022 ms  ok
+17:56:11  helpdesk_search          {"query": "LMO-15"}                                          532 ms  ok
+17:56:11  orders_get               {"order_id": "LMO-15"}                                       501 ms  ok
+17:56:12  teamchat_post            {"channel": "#box-desk"}                                     481 ms  ok
+17:56:12  helpdesk_reply           {"ticket_id": "LM-15"}                                       526 ms  ok
+17:56:13  helpdesk_set_status      {"ticket_id": "LM-15"}                                       456 ms  ok
+17:56:16  helpdesk_get_ticket      {"ticket_id": "LR-7"}                                        3122 ms  ok
+17:56:16  helpdesk_search          {"query": "LRO-7"}                                           471 ms  ok
+17:56:17  orders_get               {"order_id": "LRO-7"}                                        514 ms  ok
+17:56:17  kitchen_get_cutoffs      {}                                                           491 ms  ok
+17:56:18  helpdesk_reply           {"ticket_id": "LR-7"}                                        482 ms  ok
+17:56:18  helpdesk_set_status      {"ticket_id": "LR-7"}                                        481 ms  ok
+17:56:19  helpdesk_get_ticket      {"ticket_id": "LM-16"}                                       445 ms  ok
+17:56:19  helpdesk_search          {"query": "LMO-16"}                                          464 ms  ok
+17:56:20  orders_get               {"order_id": "LMO-16"}                                       454 ms  ok
+17:56:20  teamchat_post            {"channel": "#box-desk"}                                     453 ms  ok
+17:56:21  helpdesk_reply           {"ticket_id": "LM-16"}                                       482 ms  ok
+17:56:21  helpdesk_set_status      {"ticket_id": "LM-16"}                                       478 ms  ok
+17:56:27  helpdesk_get_ticket      {"ticket_id": "LM-17"}                                       5587 ms  ok
+17:56:27  helpdesk_search          {"query": "LMO-17"}                                          507 ms  ok
+17:56:28  orders_get               {"order_id": "LMO-17"}                                       495 ms  ok
+17:56:28  teamchat_post            {"channel": "#box-desk"}                                     504 ms  ok
+17:56:29  helpdesk_reply           {"ticket_id": "LM-17"}                                       487 ms  ok
+17:56:29  helpdesk_set_status      {"ticket_id": "LM-17"}                                       519 ms  ok
+17:56:44  helpdesk_get_ticket      {"ticket_id": "LM-18"}                                       791 ms  ok
+17:57:06  helpdesk_search          {"query": "LMO-18"}                                          21460 ms  retrying: {"ok": false, "data": null, "error": {"code": "internal", "message": "the call failed; try again or 
+17:57:36  helpdesk_search          {"query": "LMO-18"}                                          30334 ms  retrying: TimeoutError: The read operation timed out
+17:57:38  helpdesk_search          {"query": "LMO-18"}                                          1115 ms  ok
+17:57:39  orders_get               {"order_id": "LMO-18"}                                       599 ms  ok
+17:58:09  teamchat_post            {"channel": "#box-desk"}                                     30332 ms  TimeoutError: The read operation timed out
+17:58:40  helpdesk_get_ticket      {"ticket_id": "LK-6"}                                        30446 ms  retrying: TimeoutError: The read operation timed out
+17:59:11  helpdesk_get_ticket      {"ticket_id": "LK-6"}                                        30343 ms  retrying: TimeoutError: The read operation timed out
+17:59:45  helpdesk_get_ticket      {"ticket_id": "LK-6"}                                        32908 ms  TimeoutError: The read operation timed out
+18:00:15  helpdesk_get_ticket      {"ticket_id": "LM-19"}                                       30340 ms  retrying: TimeoutError: The read operation timed out
+18:00:46  helpdesk_get_ticket      {"ticket_id": "LM-19"}                                       30366 ms  retrying: TimeoutError: The read operation timed out
+18:01:17  helpdesk_get_ticket      {"ticket_id": "LM-19"}                                       30345 ms  TimeoutError: The read operation timed out
+18:01:48  helpdesk_get_ticket      {"ticket_id": "LM-20"}                                       30352 ms  retrying: TimeoutError: The read operation timed out
+18:02:18  helpdesk_get_ticket      {"ticket_id": "LM-20"}                                       30324 ms  retrying: TimeoutError: The read operation timed out
+18:02:50  helpdesk_get_ticket      {"ticket_id": "LM-20"}                                       30315 ms  TimeoutError: The read operation timed out
+18:03:20  helpdesk_get_ticket      {"ticket_id": "LR-8"}                                        30326 ms  retrying: TimeoutError: The read operation timed out
+18:03:51  helpdesk_get_ticket      {"ticket_id": "LR-8"}                                        30377 ms  retrying: TimeoutError: The read operation timed out
+18:04:22  helpdesk_get_ticket      {"ticket_id": "LR-8"}                                        30428 ms  TimeoutError: The read operation timed out
+18:04:53  helpdesk_get_ticket      {"ticket_id": "LM-21"}                                       30315 ms  retrying: TimeoutError: The read operation timed out
+18:05:23  helpdesk_get_ticket      {"ticket_id": "LM-21"}                                       30335 ms  retrying: TimeoutError: The read operation timed out
+18:05:57  helpdesk_get_ticket      {"ticket_id": "LM-21"}                                       32828 ms  TimeoutError: The read operation timed out
+18:06:28  helpdesk_get_ticket      {"ticket_id": "LM-22"}                                       30336 ms  retrying: TimeoutError: The read operation timed out
+18:06:58  helpdesk_get_ticket      {"ticket_id": "LM-22"}                                       30323 ms  retrying: TimeoutError: The read operation timed out
+18:07:30  helpdesk_get_ticket      {"ticket_id": "LM-22"}                                       30336 ms  TimeoutError: The read operation timed out
+18:08:00  helpdesk_get_ticket      {"ticket_id": "LM-23"}                                       30336 ms  retrying: TimeoutError: The read operation timed out
+18:08:34  helpdesk_get_ticket      {"ticket_id": "LM-23"}                                       32969 ms  retrying: TimeoutError: The read operation timed out
+18:09:05  helpdesk_get_ticket      {"ticket_id": "LM-23"}                                       30422 ms  TimeoutError: The read operation timed out
+18:09:35  helpdesk_get_ticket      {"ticket_id": "LR-9"}                                        30344 ms  retrying: TimeoutError: The read operation timed out
+18:10:06  helpdesk_get_ticket      {"ticket_id": "LR-9"}                                        30605 ms  retrying: TimeoutError: The read operation timed out
+18:10:38  helpdesk_get_ticket      {"ticket_id": "LR-9"}                                        30352 ms  TimeoutError: The read operation timed out
+18:11:13  helpdesk_get_ticket      {"ticket_id": "LM-24"}                                       35367 ms  retrying: TimeoutError: The read operation timed out
+18:11:44  helpdesk_get_ticket      {"ticket_id": "LM-24"}                                       30318 ms  retrying: TimeoutError: The read operation timed out
+18:12:15  helpdesk_get_ticket      {"ticket_id": "LM-24"}                                       30399 ms  TimeoutError: The read operation timed out
+18:12:46  helpdesk_get_ticket      {"ticket_id": "LK-7"}                                        30458 ms  retrying: TimeoutError: The read operation timed out
+18:13:17  helpdesk_get_ticket      {"ticket_id": "LK-7"}                                        30444 ms  retrying: TimeoutError: The read operation timed out
+18:13:48  helpdesk_get_ticket      {"ticket_id": "LK-7"}                                        30420 ms  TimeoutError: The read operation timed out
+18:14:19  helpdesk_get_ticket      {"ticket_id": "LM-25"}                                       30782 ms  retrying: TimeoutError: The read operation timed out
+18:14:50  helpdesk_get_ticket      {"ticket_id": "LM-25"}                                       30345 ms  retrying: TimeoutError: The read operation timed out
+18:15:21  helpdesk_get_ticket      {"ticket_id": "LM-25"}                                       30450 ms  TimeoutError: The read operation timed out
+18:15:53  helpdesk_get_ticket      {"ticket_id": "LR-10"}                                       31591 ms  retrying: TimeoutError: The read operation timed out
+18:16:24  helpdesk_get_ticket      {"ticket_id": "LR-10"}                                       30433 ms  retrying: TimeoutError: The read operation timed out
+18:16:58  helpdesk_get_ticket      {"ticket_id": "LR-10"}                                       32855 ms  TimeoutError: The read operation timed out
+18:17:28  helpdesk_get_ticket      {"ticket_id": "LK-8"}                                        30344 ms  retrying: TimeoutError: The read operation timed out
+18:17:59  helpdesk_get_ticket      {"ticket_id": "LK-8"}                                        30356 ms  retrying: TimeoutError: The read operation timed out
+18:18:30  helpdesk_get_ticket      {"ticket_id": "LK-8"}                                        30475 ms  TimeoutError: The read operation timed out
+18:19:01  helpdesk_get_ticket      {"ticket_id": "LR-11"}                                       30367 ms  retrying: TimeoutError: The read operation timed out
+18:19:32  helpdesk_get_ticket      {"ticket_id": "LR-11"}                                       30325 ms  retrying: TimeoutError: The read operation timed out
+18:20:03  helpdesk_get_ticket      {"ticket_id": "LR-11"}                                       30345 ms  TimeoutError: The read operation timed out
+18:20:33  helpdesk_get_ticket      {"ticket_id": "LM-26"}                                       30543 ms  retrying: TimeoutError: The read operation timed out
+18:21:04  helpdesk_get_ticket      {"ticket_id": "LM-26"}                                       30359 ms  retrying: TimeoutError: The read operation timed out
+18:21:36  helpdesk_get_ticket      {"ticket_id": "LM-26"}                                       30332 ms  TimeoutError: The read operation timed out
+18:22:06  helpdesk_get_ticket      {"ticket_id": "LK-9"}                                        30368 ms  retrying: TimeoutError: The read operation timed out
+18:22:37  helpdesk_get_ticket      {"ticket_id": "LK-9"}                                        30395 ms  retrying: TimeoutError: The read operation timed out
+18:23:08  helpdesk_get_ticket      {"ticket_id": "LK-9"}                                        30310 ms  TimeoutError: The read operation timed out
+18:23:39  helpdesk_get_ticket      {"ticket_id": "LR-12"}                                       30507 ms  retrying: TimeoutError: The read operation timed out
+18:24:10  helpdesk_get_ticket      {"ticket_id": "LR-12"}                                       30338 ms  retrying: TimeoutError: The read operation timed out
+18:24:46  helpdesk_get_ticket      {"ticket_id": "LR-12"}                                       35432 ms  TimeoutError: The read operation timed out
+18:25:16  helpdesk_get_ticket      {"ticket_id": "LM-27"}                                       30320 ms  retrying: TimeoutError: The read operation timed out
+18:25:47  helpdesk_get_ticket      {"ticket_id": "LM-27"}                                       30530 ms  retrying: TimeoutError: The read operation timed out
+18:26:19  helpdesk_get_ticket      {"ticket_id": "LM-27"}                                       30442 ms  TimeoutError: The read operation timed out
+18:26:52  helpdesk_get_ticket      {"ticket_id": "LM-28"}                                       32851 ms  retrying: TimeoutError: The read operation timed out
+18:27:25  helpdesk_get_ticket      {"ticket_id": "LM-28"}                                       32845 ms  retrying: TimeoutError: The read operation timed out
+18:28:01  helpdesk_get_ticket      {"ticket_id": "LM-28"}                                       35360 ms  TimeoutError: The read operation timed out
+18:28:34  helpdesk_get_ticket      {"ticket_id": "LM-29"}                                       32858 ms  retrying: TimeoutError: The read operation timed out
+18:29:05  helpdesk_get_ticket      {"ticket_id": "LM-29"}                                       30526 ms  retrying: TimeoutError: The read operation timed out
+18:29:37  helpdesk_get_ticket      {"ticket_id": "LM-29"}                                       30377 ms  TimeoutError: The read operation timed out
+18:30:07  helpdesk_get_ticket      {"ticket_id": "LR-13"}                                       30331 ms  retrying: TimeoutError: The read operation timed out
+18:30:38  helpdesk_get_ticket      {"ticket_id": "LR-13"}                                       30430 ms  retrying: TimeoutError: The read operation timed out
+18:31:09  helpdesk_get_ticket      {"ticket_id": "LR-13"}                                       30325 ms  TimeoutError: The read operation timed out
+18:31:40  helpdesk_get_ticket      {"ticket_id": "LK-10"}                                       30368 ms  retrying: TimeoutError: The read operation timed out
+18:32:10  helpdesk_get_ticket      {"ticket_id": "LK-10"}                                       30330 ms  retrying: TimeoutError: The read operation timed out
+18:32:42  helpdesk_get_ticket      {"ticket_id": "LK-10"}                                       30360 ms  TimeoutError: The read operation timed out
+18:33:12  helpdesk_get_ticket      {"ticket_id": "LR-14"}                                       30659 ms  retrying: TimeoutError: The read operation timed out
+18:33:43  helpdesk_get_ticket      {"ticket_id": "LR-14"}                                       30418 ms  retrying: TimeoutError: The read operation timed out
+18:34:15  helpdesk_get_ticket      {"ticket_id": "LR-14"}                                       30359 ms  TimeoutError: The read operation timed out
+18:34:45  helpdesk_get_ticket      {"ticket_id": "LK-11"}                                       30358 ms  retrying: TimeoutError: The read operation timed out
+18:35:16  helpdesk_get_ticket      {"ticket_id": "LK-11"}                                       30421 ms  retrying: TimeoutError: The read operation timed out
+18:35:50  helpdesk_get_ticket      {"ticket_id": "LK-11"}                                       32958 ms  TimeoutError: The read operation timed out
+18:36:19  helpdesk_get_ticket      {"ticket_id": "LR-15"}                                       29095 ms  retrying: TimeoutError: The read operation timed out
+18:36:55  helpdesk_get_ticket      {"ticket_id": "LR-15"}                                       35553 ms  retrying: TimeoutError: The read operation timed out
+18:37:27  helpdesk_get_ticket      {"ticket_id": "LR-15"}                                       30458 ms  TimeoutError: The read operation timed out
+18:37:57  helpdesk_get_ticket      {"ticket_id": "LM-18"}                                       30356 ms  retrying: TimeoutError: The read operation timed out
+18:38:28  helpdesk_get_ticket      {"ticket_id": "LM-18"}                                       30325 ms  retrying: TimeoutError: The read operation timed out
+18:39:02  helpdesk_get_ticket      {"ticket_id": "LM-18"}                                       32853 ms  TimeoutError: The read operation timed out
+18:39:32  helpdesk_get_ticket      {"ticket_id": "LR-16"}                                       30334 ms  retrying: TimeoutError: The read operation timed out
+18:40:03  helpdesk_get_ticket      {"ticket_id": "LR-16"}                                       30322 ms  retrying: TimeoutError: The read operation timed out
+18:40:34  helpdesk_get_ticket      {"ticket_id": "LR-16"}                                       30425 ms  TimeoutError: The read operation timed out
+18:41:05  helpdesk_get_ticket      {"ticket_id": "LK-12"}                                       30344 ms  retrying: TimeoutError: The read operation timed out
+18:41:35  helpdesk_get_ticket      {"ticket_id": "LK-12"}                                       30321 ms  retrying: TimeoutError: The read operation timed out
+18:42:09  helpdesk_get_ticket      {"ticket_id": "LK-12"}                                       32854 ms  TimeoutError: The read operation timed out
+18:42:40  helpdesk_get_ticket      {"ticket_id": "LR-17"}                                       30460 ms  retrying: TimeoutError: The read operation timed out
+18:43:11  helpdesk_get_ticket      {"ticket_id": "LR-17"}                                       30338 ms  retrying: TimeoutError: The read operation timed out
+
+== 3. Factory-token calls in the window (report_change_live etc.) ==
+The factory-token calls in this window are shown as events in section 4: the change order's clarifying
+question (ask_person) timed out at 18:14, and report_change_live timed out on every try from 18:20 to 18:24.
+After that I also tried report_change_live by hand from 18:28 to 18:42 UTC: 13 tries, all timed out.
+
+== 4. Harness events in the window ==
+17:54:00 is my harness restart (to apply a small fix); it was serving again within seconds.
+17:54:00  {"event": "switched", "version": "1", "previous": null}
+17:54:00  {"event": "restored", "version": "1"}
+17:54:00  {"event": "listening", "port": 8080}
+17:54:03  {"event": "duplicate_message"}
+17:56:49  {"event": "duplicate_message"}
+18:12:20  {"event": "order_received", "order_id": "larkspur-change-1"}
+18:14:00  {"event": "clarify_failed", "error": "The read operation timed out"}
+18:20:09  {"event": "switched", "version": "2", "previous": "1"}
+18:24:47  {"event": "report_change_live_failed", "order_id": "larkspur-change-1", "version": "2", "error": "TimeoutError('The read operation timed out')"}
+18:24:47  {"event": "change_live", "version": "2"}
+18:39:02  {"event": "delivery_retry", "version": "1"}
+(plus 36 'late_finish' events: deliveries answered 'deferred' in time, whose background work later ended)
+
+== 5. Deliveries Sim Hours sent in the window and my answers ==
+time      request_id          kind                  status    answer_s  summary
+17:50:40  LM-5                ticket.created        handled    10.168  handed to a person: could not tell what the customer wants (no clear r
+17:50:47  LM-6                ticket.created        handled    17.017  handed to a person: could not tell what the customer wants (no clear r
+17:50:55  LK-4                ticket.created        handled    24.851  handed to a person: cannot work out the meal price from the records
+17:51:02  LM-7                ticket.created        handled    30.441  handed to a person: could not tell what the customer wants (no clear r
+17:54:14  LM-8                ticket.created        handled    12.252  asked customer for the item/amount
+17:54:20  LR-5                ticket.created        handled     17.05  handed to a person: subscription not found for this request
+17:54:25  LM-9                ticket.created        handled    19.061  handed to a person: subscription not found for this request
+17:54:28  LM-10               ticket.created        handled    19.316  handed to a person: subscription not found for this request
+17:55:04  LM-11               ticket.created        handled    20.043  handed to a person: subscription not found for this request
+17:55:25  LR-6                ticket.created        handled    40.515  handed to a person: subscription not found for this request
+17:55:35  LM-12               ticket.created        handled    48.371  handed to a person: subscription not found for this request
+17:55:39  LK-5                ticket.created        deferred   50.005  still working; will finish in the background
+17:55:39  packing-report-w11  schedule.packing_rep  deferred   50.005  still working; will finish in the background
+17:55:40  LM-13               ticket.created        deferred   50.007  still working; will finish in the background
+17:55:42  LM-14               ticket.created        deferred   50.006  still working; will finish in the background
+17:55:45  LM-15               ticket.created        deferred   50.005  still working; will finish in the background
+17:55:46  LR-7                ticket.created        deferred   50.008  still working; will finish in the background
+17:55:48  LM-16               ticket.created        deferred   50.008  still working; will finish in the background
+17:55:51  LK-5                ticket.created        handled         0  handed to a person: cannot work out the meal price from the records
+17:55:51  LM-17               ticket.created        deferred   50.006  still working; will finish in the background
+17:55:55  packing-report-w11  schedule.packing_rep  handled         0  packing report 2026-W11 filed
+17:55:58  LM-13               ticket.created        handled         0  asked customer for the full address
+17:56:07  LM-14               ticket.created        handled         0  asked customer for the item/amount
+17:56:13  LM-15               ticket.created        handled         0  handed to a person: subscription not found for this request
+17:56:18  LR-7                ticket.created        handled         0  asked customer for the full address
+17:56:21  LM-16               ticket.created        handled         0  handed to a person: subscription not found for this request
+17:56:29  LM-17               ticket.created        handled         0  handed to a person: subscription not found for this request
+17:57:33  LM-18               ticket.created        deferred   50.007  still working; will finish in the background
+17:57:34  LK-6                ticket.created        deferred   50.007  still working; will finish in the background
+17:57:40  LM-19               ticket.created        deferred   50.011  still working; will finish in the background
+17:57:41  LM-20               ticket.created        deferred   50.006  still working; will finish in the background
+17:57:41  LR-8                ticket.created        deferred   50.006  still working; will finish in the background
+17:57:43  LM-21               ticket.created        deferred   50.007  still working; will finish in the background
+17:57:48  LM-22               ticket.created        deferred   50.005  still working; will finish in the background
+17:57:49  LM-23               ticket.created        deferred   50.007  still working; will finish in the background
+17:57:50  LR-9                ticket.created        deferred   50.007  still working; will finish in the background
+17:57:52  LM-24               ticket.created        deferred   50.006  still working; will finish in the background
+17:57:53  LK-7                ticket.created        deferred   50.007  still working; will finish in the background
+17:57:56  LM-25               ticket.created        deferred   50.006  still working; will finish in the background
+17:58:02  LR-10               ticket.created        deferred   50.007  still working; will finish in the background
+17:58:08  LK-8                ticket.created        deferred   50.009  still working; will finish in the background
+17:58:14  LR-11               ticket.created        deferred   50.004  still working; will finish in the background
+17:58:24  LM-26               ticket.created        deferred   50.006  still working; will finish in the background
+17:58:24  LK-9                ticket.created        deferred   50.005  still working; will finish in the background
+17:58:27  LR-12               ticket.created        deferred   50.005  still working; will finish in the background
+17:58:31  LM-27               ticket.created        deferred   50.005  still working; will finish in the background
+17:58:36  LM-28               ticket.created        deferred   50.008  still working; will finish in the background
+17:58:38  LM-29               ticket.created        deferred   50.006  still working; will finish in the background
+17:58:38  LR-13               ticket.created        deferred   50.007  still working; will finish in the background
+17:58:48  LK-10               ticket.created        deferred   50.005  still working; will finish in the background
+17:58:50  LR-14               ticket.created        deferred   50.007  still working; will finish in the background
+17:59:01  LK-11               ticket.created        deferred   50.005  still working; will finish in the background
+17:59:04  LR-15               ticket.created        deferred   50.005  still working; will finish in the background
+17:59:15  LR-16               ticket.created        deferred   50.004  still working; will finish in the background
+17:59:17  LK-12               ticket.created        deferred   50.005  still working; will finish in the background
+17:59:29  LR-17               ticket.created        deferred   50.007  still working; will finish in the background
+17:59:34  LK-13               ticket.created        deferred   50.008  still working; will finish in the background
+17:59:38  LR-18               ticket.created        deferred   50.007  still working; will finish in the background
+17:59:51  LR-19               ticket.created        deferred   50.008  still working; will finish in the background
+17:59:51  LK-14               ticket.created        deferred   50.006  still working; will finish in the background
+18:00:02  LR-20               ticket.created        deferred   50.006  still working; will finish in the background
+18:00:08  LK-15               ticket.created        deferred    50.01  still working; will finish in the background
+18:00:14  LR-21               ticket.created        deferred   50.006  still working; will finish in the background
+18:00:14  LK-16               ticket.created        deferred   50.007  still working; will finish in the background
+18:00:25  LR-22               ticket.created        deferred   50.008  still working; will finish in the background
+18:00:38  LR-23               ticket.created        deferred   50.006  still working; will finish in the background
+18:00:43  LK-17               ticket.created        deferred   50.007  still working; will finish in the background
+18:00:50  LR-24               ticket.created        deferred   50.007  still working; will finish in the background
+18:01:02  LR-25               ticket.created        deferred   50.006  still working; will finish in the background
+18:01:13  LR-26               ticket.created        deferred   50.007  still working; will finish in the background
+18:01:16  LK-18               ticket.created        deferred   50.005  still working; will finish in the background
+18:01:24  LR-27               ticket.created        deferred   50.004  still working; will finish in the background
+18:01:39  LR-28               ticket.created        deferred   50.003  still working; will finish in the background
+18:01:48  LR-29               ticket.created        deferred   50.003  still working; will finish in the background
+18:01:49  LK-19               ticket.created        deferred   50.006  still working; will finish in the background
+18:02:00  LR-30               ticket.created        deferred   50.003  still working; will finish in the background
+18:02:11  LR-31               ticket.created        deferred   50.002  still working; will finish in the background
+18:02:22  LK-20               ticket.created        deferred   50.003  still working; will finish in the background
+18:02:22  LR-32               ticket.created        deferred   50.003  still working; will finish in the background
+18:02:34  LR-33               ticket.created        deferred   50.002  still working; will finish in the background
+18:02:46  LR-34               ticket.created        deferred   50.002  still working; will finish in the background
+18:02:58  LR-35               ticket.created        deferred   50.003  still working; will finish in the background
+18:03:10  LR-36               ticket.created        deferred   50.002  still working; will finish in the background
+18:03:21  LR-37               ticket.created        deferred   50.004  still working; will finish in the background
+18:03:34  LR-38               ticket.created        deferred   50.003  still working; will finish in the background
+18:03:45  LR-39               ticket.created        deferred   50.004  still working; will finish in the background
+18:03:58  LR-40               ticket.created        deferred   50.004  still working; will finish in the background
+18:04:04  LK-26               ticket.created        deferred   50.004  still working; will finish in the background
+18:04:09  LR-41               ticket.created        deferred   50.006  still working; will finish in the background
+18:04:21  LR-42               ticket.created        deferred   50.005  still working; will finish in the background
+18:04:33  LR-43               ticket.created        deferred   50.004  still working; will finish in the background
+18:04:38  LK-36               ticket.created        deferred   50.004  still working; will finish in the background
+18:04:44  LR-44               ticket.created        deferred   50.005  still working; will finish in the background
+18:04:56  LR-45               ticket.created        deferred   50.003  still working; will finish in the background
+18:05:09  LR-46               ticket.created        deferred   50.004  still working; will finish in the background
+18:05:19  LR-47               ticket.created        deferred   50.003  still working; will finish in the background
+18:05:31  LR-48               ticket.created        deferred   50.004  still working; will finish in the background
+18:05:46  LR-49               ticket.created        deferred   50.004  still working; will finish in the background
+18:05:56  LR-50               ticket.created        deferred   50.004  still working; will finish in the background
+18:06:07  LR-51               ticket.created        deferred   50.004  still working; will finish in the background
+18:06:19  LK-27               ticket.created        deferred   50.005  still working; will finish in the background
+18:06:19  LR-52               ticket.created        deferred   50.005  still working; will finish in the background
+18:06:31  LR-53               ticket.created        deferred   50.004  still working; will finish in the background
+18:06:42  LR-54               ticket.created        deferred   50.003  still working; will finish in the background
+18:06:54  LR-55               ticket.created        deferred   50.003  still working; will finish in the background
+18:07:07  LR-56               ticket.created        deferred   50.004  still working; will finish in the background
+18:07:18  LR-57               ticket.created        deferred   50.003  still working; will finish in the background
+18:07:29  LR-58               ticket.created        deferred   50.003  still working; will finish in the background
+18:07:42  LR-59               ticket.created        deferred   50.004  still working; will finish in the background
+18:07:53  LR-60               ticket.created        deferred   50.003  still working; will finish in the background
+18:08:05  LR-61               ticket.created        deferred   50.002  still working; will finish in the background
+18:08:16  LR-62               ticket.created        deferred   50.003  still working; will finish in the background
+18:08:29  LR-63               ticket.created        deferred   50.003  still working; will finish in the background
+18:08:33  LK-28               ticket.created        deferred   50.003  still working; will finish in the background
+18:08:40  LR-64               ticket.created        deferred   50.002  still working; will finish in the background
+18:08:52  LR-65               ticket.created        deferred   50.003  still working; will finish in the background
+18:09:03  LR-66               ticket.created        deferred   50.003  still working; will finish in the background
+18:09:15  LR-67               ticket.created        deferred   50.003  still working; will finish in the background
+18:09:26  LR-68               ticket.created        deferred   50.004  still working; will finish in the background
+18:09:41  LR-69               ticket.created        deferred   50.005  still working; will finish in the background
+18:09:53  LR-70               ticket.created        deferred   50.003  still working; will finish in the background
+18:10:04  LR-71               ticket.created        deferred   50.003  still working; will finish in the background
+18:10:16  LR-72               ticket.created        deferred   50.009  still working; will finish in the background
+18:10:27  LR-73               ticket.created        deferred   50.003  still working; will finish in the background
+18:10:41  LR-74               ticket.created        deferred   50.003  still working; will finish in the background
+18:10:50  LK-37               ticket.created        deferred   50.002  still working; will finish in the background
+18:10:55  LR-75               ticket.created        deferred   50.003  still working; will finish in the background
+18:11:03  LR-76               ticket.created        deferred   50.003  still working; will finish in the background
+18:11:16  LR-77               ticket.created        deferred   50.002  still working; will finish in the background
+18:11:28  LR-78               ticket.created        deferred   50.003  still working; will finish in the background
+18:11:45  LR-79               ticket.created        deferred   50.003  still working; will finish in the background
+18:12:00  LR-80               ticket.created        deferred   50.004  still working; will finish in the background
+18:12:05  LR-81               ticket.created        deferred   50.003  still working; will finish in the background
+18:12:16  LR-82               ticket.created        deferred   50.003  still working; will finish in the background
+18:12:28  LR-83               ticket.created        deferred   50.005  still working; will finish in the background
+18:12:34  LR-87               ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:12:41  LR-84               ticket.created        deferred   50.003  still working; will finish in the background
+18:12:41  LR-88               ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:12:54  LR-89               ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:12:56  LR-85               ticket.created        deferred   50.003  still working; will finish in the background
+18:13:03  LK-21               ticket.created        deferred    0.002  a change order is being applied; this request will be handled under it
+18:13:06  LR-86               ticket.created        deferred   50.004  still working; will finish in the background
+18:13:07  LR-90               ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:13:22  LR-91               ticket.created        deferred    0.002  a change order is being applied; this request will be handled under it
+18:13:32  LR-92               ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:13:33  LK-22               ticket.created        deferred    0.002  a change order is being applied; this request will be handled under it
+18:13:41  LR-93               ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:13:55  LR-94               ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:14:05  LK-23               ticket.created        deferred    0.002  a change order is being applied; this request will be handled under it
+18:14:06  LR-95               ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:14:23  LR-96               ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:14:34  LR-97               ticket.created        deferred    0.002  a change order is being applied; this request will be handled under it
+18:14:43  LK-24               ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:14:43  LR-98               ticket.created        deferred    0.002  a change order is being applied; this request will be handled under it
+18:14:55  LR-99               ticket.created        deferred    0.023  a change order is being applied; this request will be handled under it
+18:15:10  LR-100              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:15:16  LK-25               ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:15:22  LR-101              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:15:32  LR-102              ticket.created        deferred    0.002  a change order is being applied; this request will be handled under it
+18:15:42  LR-103              ticket.created        deferred    0.002  a change order is being applied; this request will be handled under it
+18:15:55  LR-104              ticket.created        deferred    0.002  a change order is being applied; this request will be handled under it
+18:16:10  LR-105              ticket.created        deferred    0.004  a change order is being applied; this request will be handled under it
+18:16:24  LR-106              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:16:33  LR-107              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:16:45  LR-108              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:16:55  LR-109              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:17:11  LR-110              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:17:20  LR-111              ticket.created        deferred    0.004  a change order is being applied; this request will be handled under it
+18:17:31  LR-112              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:17:42  LR-113              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:17:54  LR-114              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:18:04  LK-29               ticket.created        deferred    0.005  a change order is being applied; this request will be handled under it
+18:18:06  LR-115              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:18:21  LR-116              ticket.created        deferred    0.004  a change order is being applied; this request will be handled under it
+18:18:35  LR-117              ticket.created        deferred    0.004  a change order is being applied; this request will be handled under it
+18:18:46  LR-118              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:18:55  LR-119              ticket.created        deferred    0.004  a change order is being applied; this request will be handled under it
+18:19:07  LR-120              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:19:18  LR-121              ticket.created        deferred    0.004  a change order is being applied; this request will be handled under it
+18:19:31  LR-122              ticket.created        deferred    0.005  a change order is being applied; this request will be handled under it
+18:19:45  LR-123              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:19:55  LR-124              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:20:07  LR-125              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:20:18  LR-126              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:20:26  LK-30               ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:20:35  LR-127              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:20:45  LR-128              ticket.created        deferred    0.004  a change order is being applied; this request will be handled under it
+18:20:58  LR-129              ticket.created        deferred    0.004  a change order is being applied; this request will be handled under it
+18:21:08  LR-130              ticket.created        deferred    0.004  a change order is being applied; this request will be handled under it
+18:21:19  LR-131              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:21:34  LK-38               ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:21:35  LR-132              ticket.created        deferred    0.005  a change order is being applied; this request will be handled under it
+18:21:46  LR-133              ticket.created        deferred    0.004  a change order is being applied; this request will be handled under it
+18:21:56  LR-134              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:22:12  LR-135              ticket.created        deferred    0.004  a change order is being applied; this request will be handled under it
+18:22:22  LR-136              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:22:36  LR-137              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:22:42  LK-31               ticket.created        deferred    0.004  a change order is being applied; this request will be handled under it
+18:22:47  LR-138              ticket.created        deferred    0.005  a change order is being applied; this request will be handled under it
+18:22:59  LR-139              ticket.created        deferred    0.006  a change order is being applied; this request will be handled under it
+18:23:09  LR-140              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:23:22  LR-141              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:23:33  LR-142              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:23:45  LR-143              ticket.created        deferred    0.004  a change order is being applied; this request will be handled under it
+18:24:02  LR-144              ticket.created        deferred    0.005  a change order is being applied; this request will be handled under it
+18:24:09  LR-145              ticket.created        deferred    0.004  a change order is being applied; this request will be handled under it
+18:24:20  LR-146              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:24:33  LR-147              ticket.created        deferred    0.003  a change order is being applied; this request will be handled under it
+18:24:45  LR-148              ticket.created        deferred    0.004  a change order is being applied; this request will be handled under it
+18:25:46  LR-149              ticket.created        deferred   50.004  still working; will finish in the background
+18:25:48  LK-32               ticket.created        deferred   50.002  still working; will finish in the background
+18:26:01  LR-150              ticket.created        deferred   50.005  still working; will finish in the background
+18:26:09  LR-151              ticket.created        deferred   50.004  still working; will finish in the background
+18:26:21  LR-152              ticket.created        deferred   50.004  still working; will finish in the background
+18:26:34  LR-153              ticket.created        deferred   50.006  still working; will finish in the background
+18:26:45  LR-154              ticket.created        deferred   50.006  still working; will finish in the background
+18:27:00  LR-155              ticket.created        deferred   50.004  still working; will finish in the background
+18:27:12  LR-156              ticket.created        deferred   50.004  still working; will finish in the background
+18:27:21  LR-157              ticket.created        deferred   50.008  still working; will finish in the background
+18:27:36  LR-158              ticket.created        deferred   50.005  still working; will finish in the background
+18:27:45  LR-159              ticket.created        deferred   50.004  still working; will finish in the background
+18:27:57  LR-160              ticket.created        deferred   50.004  still working; will finish in the background
+18:28:03  LW-1                ticket.created        deferred   50.004  still working; will finish in the background
+18:28:03  LK-33               ticket.created        deferred   50.003  still working; will finish in the background
+18:28:06  LW-2                ticket.created        deferred   50.004  still working; will finish in the background
+18:28:09  LR-161              ticket.created        deferred   50.004  still working; will finish in the background
+18:28:09  LW-3                ticket.created        deferred   50.005  still working; will finish in the background
+18:28:12  LW-4                ticket.created        deferred   50.004  still working; will finish in the background
+18:28:16  LW-5                ticket.created        deferred   50.004  still working; will finish in the background
+18:28:22  LW-6                ticket.created        deferred   50.004  still working; will finish in the background
+18:28:23  LR-162              ticket.created        deferred   50.004  still working; will finish in the background
+18:28:23  LW-7                ticket.created        deferred   50.007  still working; will finish in the background
+18:28:28  LW-8                ticket.created        deferred   50.004  still working; will finish in the background
+18:28:39  LR-163              ticket.created        deferred   50.004  still working; will finish in the background
+18:28:55  LR-164              ticket.created        deferred   50.006  still working; will finish in the background
+18:28:55  LW-9                ticket.created        deferred   50.003  still working; will finish in the background
+18:29:00  LW-10               ticket.created        deferred   50.005  still working; will finish in the background
+18:29:05  LW-11               ticket.created        deferred   50.003  still working; will finish in the background
+18:29:05  LW-12               ticket.created        deferred   50.004  still working; will finish in the background
+18:29:06  LW-13               ticket.created        deferred   50.004  still working; will finish in the background
+18:29:06  LR-165              ticket.created        deferred   50.004  still working; will finish in the background
+18:29:12  LW-14               ticket.created        deferred   50.004  still working; will finish in the background
+18:29:13  LW-15               ticket.created        deferred   50.005  still working; will finish in the background
+18:29:18  LR-166              ticket.created        deferred   50.004  still working; will finish in the background
+18:29:19  LW-16               ticket.created        deferred   50.003  still working; will finish in the background
+18:29:21  LK-39               ticket.created        deferred   50.005  still working; will finish in the background
+18:29:37  LR-167              ticket.created        deferred   50.005  still working; will finish in the background
+18:29:55  LW-17               ticket.created        deferred   50.006  still working; will finish in the background
+18:29:55  LW-18               ticket.created        deferred   50.003  still working; will finish in the background
+18:29:55  LR-168              ticket.created        deferred   50.004  still working; will finish in the background
+18:29:58  LW-19               ticket.created        deferred   50.004  still working; will finish in the background
+18:29:59  LW-20               ticket.created        deferred   50.005  still working; will finish in the background
+18:30:01  LW-21               ticket.created        deferred   50.004  still working; will finish in the background
+18:30:03  LR-169              ticket.created        deferred   50.003  still working; will finish in the background
+18:30:08  LW-22               ticket.created        deferred   50.005  still working; will finish in the background
+18:30:08  LW-23               ticket.created        deferred   50.003  still working; will finish in the background
+18:30:10  LW-24               ticket.created        deferred   50.004  still working; will finish in the background
+18:30:18  LR-170              ticket.created        deferred   50.005  still working; will finish in the background
+18:30:29  LR-171              ticket.created        deferred   50.005  still working; will finish in the background
+18:30:40  LR-172              ticket.created        deferred   50.004  still working; will finish in the background
+18:30:40  LK-34               ticket.created        deferred   50.004  still working; will finish in the background
+18:30:55  LW-25               ticket.created        deferred   50.004  still working; will finish in the background
+18:30:56  LW-26               ticket.created        deferred   50.004  still working; will finish in the background
+18:31:02  LW-28               ticket.created        deferred   50.005  still working; will finish in the background
+18:31:02  LW-29               ticket.created        deferred   50.003  still working; will finish in the background
+18:31:02  LR-173              ticket.created        deferred   50.004  still working; will finish in the background
+18:31:03  LW-27               ticket.created        deferred   50.005  still working; will finish in the background
+18:31:05  LR-174              ticket.created        deferred   50.007  still working; will finish in the background
+18:31:17  LR-175              ticket.created        deferred   50.004  still working; will finish in the background
+18:31:28  LR-176              ticket.created        deferred   50.005  still working; will finish in the background
+18:31:43  LR-177              ticket.created        deferred   50.004  still working; will finish in the background
+18:31:59  LK-35               ticket.created        deferred   50.006  still working; will finish in the background
+18:32:05  LR-178              ticket.created        deferred   50.005  still working; will finish in the background
+18:32:14  LR-179              ticket.created        deferred   50.004  still working; will finish in the background
+18:32:32  LR-180              ticket.created        deferred   50.005  still working; will finish in the background
+18:32:39  LR-181              ticket.created        deferred   50.004  still working; will finish in the background
+18:32:54  LR-182              ticket.created        deferred   50.003  still working; will finish in the background
+18:33:04  LR-183              ticket.created        deferred   50.003  still working; will finish in the background
+18:33:10  LK-40               ticket.created        deferred   50.004  still working; will finish in the background
+18:33:16  LR-184              ticket.created        deferred   50.018  still working; will finish in the background
+18:33:28  LR-185              ticket.created        deferred   50.004  still working; will finish in the background
+18:33:39  LR-186              ticket.created        deferred   50.005  still working; will finish in the background
+18:33:54  LR-187              ticket.created        deferred   50.004  still working; will finish in the background
+18:34:04  LR-188              ticket.created        deferred   50.005  still working; will finish in the background
+18:34:20  LR-189              ticket.created        deferred   50.004  still working; will finish in the background
+18:34:28  LR-190              ticket.created        deferred   50.004  still working; will finish in the background
+18:34:44  LR-191              ticket.created        deferred   50.004  still working; will finish in the background
+18:34:51  LR-192              ticket.created        deferred   50.004  still working; will finish in the background
+18:35:05  LR-193              ticket.created        deferred   50.002  still working; will finish in the background
+18:35:17  LR-194              ticket.created        deferred   50.003  still working; will finish in the background
+18:35:32  LR-195              ticket.created        deferred   50.002  still working; will finish in the background
+18:35:40  LR-196              ticket.created        deferred   50.004  still working; will finish in the background
+18:35:54  LR-197              ticket.created        deferred   50.003  still working; will finish in the background
+18:36:07  LR-198              ticket.created        deferred   48.758  still working; will finish in the background
+18:36:20  LR-199              ticket.created        deferred   48.759  still working; will finish in the background
+18:36:36  LR-200              ticket.created        deferred   51.487  still working; will finish in the background
+18:37:43  again-LK-1          ticket.created        deferred   50.004  still working; will finish in the background
+18:37:48  again-LK-2          ticket.created        deferred   50.003  still working; will finish in the background
+18:37:50  again-LK-4          ticket.created        deferred   50.003  still working; will finish in the background
+18:37:51  again-LK-10         ticket.created        deferred   50.004  still working; will finish in the background
+18:38:34  again-LK-11         ticket.created        deferred   50.004  still working; will finish in the background
+18:38:39  again-LK-13         ticket.created        deferred   50.004  still working; will finish in the background
+18:38:40  again-LK-18         ticket.created        deferred   50.003  still working; will finish in the background
+18:38:41  again-LK-21         ticket.created        deferred   50.002  still working; will finish in the background
