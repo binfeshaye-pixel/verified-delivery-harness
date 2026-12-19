@@ -30,6 +30,9 @@ class App:
 ```
 
 `delivery` is `{"request_id": str, "kind": str, "virtual_now": str|None, "payload": dict}`.
+Time: the world runs on its own clock. Every date or time decision (notice periods, cutoffs, windows, "today",
+"from now on") uses `delivery["virtual_now"]` and the records' own timestamps, never `datetime.now()`,
+`date.today()` or `time.time()`: the machine's date is not the world's.
 `handle` returns `{"status": "handled" | "deferred" | "rejected", "summary": "<one line>"}`:
 - `handled`: done (including "handed to a person" and "asked the customer");
 - `deferred`: waiting for something (an approval decision);

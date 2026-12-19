@@ -1245,7 +1245,11 @@ class Factory:
                 self.log("clarify_failed", error=str(e))
                 return None
         backend = agents.model_for("analyse", o.get("model_gateway"))
-        reqs, changed, clar, usages, unresolved = discover.analyse_change(mold, text, backend, ask, conv, oid)
+        # the world's own clock ("today" in the change), not the real date: the order's virtual time, else the
+        # product's latest one
+        vnow = o.get("virtual_now") or (self.store.get("vclock", pid) or {}).get("virtual_now")
+        reqs, changed, clar, usages, unresolved = discover.analyse_change(mold, text, backend, ask, conv, oid,
+                                                                          virtual_now=vnow)
         unconfirmed = []
         if changed and unresolved:
             # asked once and still not sure (or a number nobody stated). The client ordered this change, so the live
@@ -1290,7 +1294,12 @@ class Factory:
                 "store the rule with the record when it is opened.\n\nApply every part of the change exactly as "
                 "written. A clarifying question that got no answer is not a \"no\": keep the change's own words. "
                 "A value the change states (a limit, a cutoff, a time) beats the same value read from a service, "
-                "which may still show the old one. Rules the change does not mention stay as they are.\n")
+                "which may still show the old one. Rules the change does not mention stay as they are.\n\n"
+                f"The world runs on its own clock: this change arrived at virtual time {vnow or 'unknown'}. "
+                "\"Today\" and \"from now on\" mean that time, never the real date (the machine's clock "
+                "is not the world's). Deliveries timed before the change already go to the previous version. "
+                "If a rule depends on when something came in (a ticket's created time), compare it with the "
+                "change's virtual date above, and never with the real date.\n")
         try:
             release = self._agent_build_gate_deploy(o, ctx, mold, checks, version, "change",
                                                     f"Change order {oid}: {text[:80]}", body, focus=changed,

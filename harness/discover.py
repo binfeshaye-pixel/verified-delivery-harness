@@ -356,7 +356,12 @@ def _mold(order, pid, people, tools, samples, view, reqs, decisions, app_kind, k
 
 
 CHANGE_SYSTEM = ("You update an app's requirements for a change order. Change only what the change says; every "
-                 "number must come from the change text or a person's answer. Return only JSON.")
+                 "number must come from the change text or a person's answer. "
+                 # 2026-12-19 vet rehearsal: "before today keeps the old rules" became "created on or after
+                 # 2026-12-19" (the real date) while the world's date was 2026-12-18; every post-change ticket then
+                 # got the old $150 card cap (15/20, the five post-change tickets wrong)
+                 "The world runs on its own clock: 'today', 'now' and 'from now on' in a change mean the change order's virtual time ('virtual_now' in the input), never the real calendar date. Write any date in a requirement from virtual_now (a rule 'from today' starts on virtual_now's date) and never use or ask about the real date. "
+                 "Return only JSON.")
 
 
 _NUM = re.compile(r"\d+(?:\.\d+)?")
@@ -423,14 +428,15 @@ def unsupported_numbers(mold, text, clar, reqs, changed):
     return out
 
 
-def analyse_change(mold, text, backend, ask, conv, oid):
+def analyse_change(mold, text, backend, ask, conv, oid, virtual_now=None):
     """Patch the requirements for a change order; ask the owner about anything unclear. Returns
     (new_requirements, changed_ids, clarifications, usages, unresolved): `unresolved` lists what is still
     unclear after the one round of questions, or numbers nobody gave; the caller builds the change anyway and
     records them as unconfirmed."""
     usages, clar = [], []
     obj, us = complete_json(backend, CHANGE_SYSTEM, json.dumps(
-        {"requirements": mold["requirements"], "people": mold.get("people"), "change_order": text}, default=str) + """
+        {"requirements": mold["requirements"], "people": mold.get("people"), "change_order": text,
+         "virtual_now": virtual_now}, default=str) + """
 
 Return {"changed": [{"id": "existing or new id", "text": "...", "params": {...}}],
         "removed": ["id"], "unclear": [{"persona_id": "who would know", "question": "..."}]}""", max_tokens=6000)
@@ -444,7 +450,7 @@ Return {"changed": [{"id": "existing or new id", "text": "...", "params": {...}}
     if clar:
         obj2, us = complete_json(backend, CHANGE_SYSTEM, json.dumps(
             {"requirements": mold["requirements"], "change_order": text, "first_reading": obj,
-             "clarifications": clar}, default=str) + """
+             "clarifications": clar, "virtual_now": virtual_now}, default=str) + """
 
 Apply the clarifications. Return the same JSON shape (changed, removed; unclear: []).""", max_tokens=6000)
         usages += us
