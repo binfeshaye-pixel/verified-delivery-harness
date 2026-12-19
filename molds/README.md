@@ -47,14 +47,13 @@ really a default (the analyser's choice) although the requirement is marked stat
 | `contract-check-shop-app-2bf9543833/mold-v1.json` | REQ-01 | `params.method: card_refund` (refund to the card the order was paid with) | "Refund what the customer asks for, up to what they paid." (Sam, question 1, `conversations/contract-check-shop-app-2bf9543833/check-order-1.jsonl` line 2) |
 | same | REQ-02 | `params.over_cap_action: hand_to_owner` (a request above the paid amount goes to the shop owner) | same answer; question 2, about the limit, got small talk ("At 09:00: The test shop gets a handful of orders a day.", line 3) |
 | `contract-check-shop-app-e2ebf1e390/mold-v1.json` | REQ-01 | `params.destination: original_card` | same answer from Sam, question 1 |
-| `larkspur-pantry-app-de8d1e9868/mold-v1.json`, `mold-v2.json` | REQ-09 | "beyond it, hand to a human" | page `changes`: "contact us within 7 days" (see below) |
+| `larkspur-pantry-app-de8d1e9868/mold-v1.json`, `mold-v2.json` | REQ-09 | "7 days from delivered_at" (`params.from`) and "beyond it, hand to a human" | page `changes`: "contact us within 7 days" (no start given, see below); Roisin was asked when the window starts and answered with small talk (question 23, line 24) |
 | `larkspur-pantry-app-f262e1934a/mold-v1.json`, `mold-v2.json` | REQ-03 | "never above the order's remaining amount" | "Missing items are refunded to the card at the meal's price." (Aoife, question 9) |
 | `larkspur-pantry-app-de8d1e9868/mold-v1.json`, `mold-v2.json` | REQ-06 | "Never reply on a merged ticket." | "Merge the second ticket into the first and act once." (Roisin, question 5, line 6) |
 | `larkspur-pantry-app-de8d1e9868/mold-v1.json` | REQ-10 | "for spoiled items Aoife's rule (store credit with photo) wins over the page" | Aoife gave her rule (question 11, line 12) and the page `changes` says damaged items go to the card; nobody said which wins |
 | `larkspur-pantry-app-de8d1e9868/mold-v2.json` | REQ-01 | the new Thursday cutoff counts for this week's box ("effective 2026-03-10") | Declan was asked whether this week's Thursday box is already closed; no answer (`conversations/larkspur-pantry-app-de8d1e9868/larkspur-change-1.jsonl`, line 2) |
 | `larkspur-pantry-app-f262e1934a/mold-v1.json`, `mold-v2.json` | REQ-06 | "reply only on the surviving ticket, never on the merged one" | "Merge the second ticket into the first and act once." (Roisin, question 4, line 5) |
 | `larkspur-pantry-app-f262e1934a/mold-v2.json` | REQ-03 | "On rejected, do not pay and tell the customer." | the change order does not say it; Aoife's question was not answered (`.../larkspur-change-1.jsonl`, line 1) |
-| same | REQ-04 | no approval limit for spoiled-item card refunds | Aoife was asked whether the EUR 20 approval also covers them; no answer (same line 1) |
 | `larkspur-pantry-app-346f49924c/mold-v1.json` | REQ-01 | "and the customer is told so" | Declan, question 6 (line 7): cutoffs; "A change after the cutoff applies to the following week." |
 | same | REQ-02 | "updated 2025-09-14" | Declan, question 6, did not give it; the date is in the probe sample of `policy_list`, not his answer |
 | same | REQ-04 | "never more than the order's remaining amount" | "Missing items are refunded to the card at the meal's price." (Aoife, question 11, line 12) |
@@ -62,6 +61,17 @@ really a default (the analyser's choice) although the requirement is marked stat
 | same | REQ-08 | "verify the signature" | "any refund or change on an office order needs my approval in #office-orders first" (Tomas, question 18, line 19) |
 | same | REQ-10 | "measured from delivered_at in the order's timezone"; "Claims later than that go to a human" | page `changes`: "contact us within 7 days" |
 | same | REQ-18 | "tell the customer" | Declan, question 8 (line 9): the cutoff answer again |
+
+Two requirements already marked `default: true` ignore a fact the change order states. The change order
+(`larkspur-change-1`) says "refunds for missing items over €20 need Aoife's approval in #accounts (no approval was
+needed below €300 before)": the client's old limit was €300, and nothing in the order changes it for other refunds.
+
+| mold | requirement | what it says | what it should have used |
+|---|---|---|---|
+| `larkspur-pantry-app-de8d1e9868/mold-v2.json` | REQ-11 | spoiled-item and other refunds above €30.00 go to approval (`other_refunds_auto_limit_minor: 3000`); reason: "Nobody stated the limit; the boundary probe 29.99/30.00/30.01 was unanswered" (the v1 reason, kept) | the €300 the change order gives for the old rule; refunds between €30 and €300 other than missing items were sent to approval although the client's stated rule did not ask for it |
+| `larkspur-pantry-app-f262e1934a/mold-v2.json` | REQ-12 | "Approval threshold for refunds/credits is unknown" (`threshold_minor_units: null`), approval "above a low amount" | the same €300; Aoife's clarification quoted it ("no approval was needed below €300 before", `conversations/larkspur-pantry-app-f262e1934a/larkspur-change-1.jsonl` line 1) and got no answer, but the analyser still wrote "unknown" |
+
+Both are in the `mold-v2.corrections.json` files (`"kind": "default ignores a stated fact"`).
 
 ## Known errors in the Halden-template molds of the contract checks
 

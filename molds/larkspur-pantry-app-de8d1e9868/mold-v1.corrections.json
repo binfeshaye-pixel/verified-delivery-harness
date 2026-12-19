@@ -5,9 +5,9 @@
  "corrections": [
   {
    "requirement": "REQ-09",
-   "part": "beyond it, hand to a human",
+   "part": "7 days counted from delivered_at; beyond it, hand to a human",
    "default": true,
-   "reason": "page `changes` says only \"contact us within 7 days\""
+   "reason": "page `changes` says only \"contact us within 7 days\" (no start); Roisin's question 23 about when the window starts got small talk"
   },
   {
    "requirement": "REQ-06",

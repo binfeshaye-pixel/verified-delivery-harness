@@ -1,7 +1,7 @@
 {
  "mold": "molds/larkspur-pantry-app-f262e1934a/mold-v2.json",
  "audited": "2026-12-19",
- "note": "The mold file is left as released. Each part below is in a requirement marked default: false, but nobody said it: read it as default: true with the reason given. See molds/README.md.",
+ "note": "The mold file is left as released. Each part below is in a requirement marked default: false, but nobody said it: read it as default: true with the reason given. An entry with \"kind\": \"default ignores a stated fact\" is a default whose reason missed something the client did state. See molds/README.md.",
  "corrections": [
   {
    "requirement": "REQ-03",
@@ -22,10 +22,11 @@
    "reason": "the change order does not say it, and Aoife's clarification got no answer"
   },
   {
-   "requirement": "REQ-04",
-   "part": "no approval limit for spoiled-item card refunds",
+   "requirement": "REQ-12",
+   "kind": "default ignores a stated fact",
+   "part": "approval threshold unknown (threshold_minor_units: null); approval above a low amount",
    "default": true,
-   "reason": "Aoife was asked whether the EUR 20 approval also covers spoiled-item refunds; no answer"
+   "reason": "the change order says \"no approval was needed below €300 before\"; Aoife's clarification quoted it and got no answer"
   }
  ]
 }

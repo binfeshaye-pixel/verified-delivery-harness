@@ -1078,6 +1078,12 @@ class Factory:
                         if ruling["verdict"] == "check_wrong":
                             dropped.append(r["id"])
                 self._ledger_usages(pid, oid, run, "arbiter", usages, t0, json.dumps(rulings)[:800], version=version)
+                # the ledger keeps 800 characters; every ruling in full is kept here (refused builds included)
+                d = os.path.join(self.root, "runs", "gate", "attempts")
+                os.makedirs(d, exist_ok=True)
+                with open(os.path.join(d, f"{pid}-v{version}-rulings.json"), "w", encoding="utf-8") as f:
+                    json.dump({"product": pid, "version": version, "count": len(rulings), "rulings": rulings},
+                              f, indent=1, default=str)
                 # re-gate without the dropped checks, starting from the EARLIEST attempt whose only failures were
                 # dropped checks: repairs made to satisfy a check later ruled wrong are not released if an
                 # earlier commit already did everything else (they stay on a set-aside branch)
@@ -1266,7 +1272,7 @@ class Factory:
             # version is known to be wrong under the new rules; the new one is at most unsure on the named details.
             # It is built and gated, and what stayed unconfirmed is recorded (ledger, mold, release notes) instead
             # of refusing the whole change (refusing cost every later decision in the 2026-12-16 rehearsal).
-            unconfirmed = unresolved[:6]
+            unconfirmed = list(unresolved)     # all of them: none may drop silently
             self.log("change_unconfirmed", product_id=pid, order_id=oid, details=unconfirmed)
         if not changed:
             # nothing to build: refuse rather than ship a version that changes nothing (as the template track does)

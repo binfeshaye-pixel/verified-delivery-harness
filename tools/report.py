@@ -151,11 +151,19 @@ def results(root):
     for path, g in gates:
         n = len(g.get("arbiter") or [])
         key = (g.get("product"), str(g.get("version")))
-        arb = f"{n} rulings" if late.get(key, 0) <= n else \
-            f"{late[key]} rulings (in the ledger's `arbiter` row; made after this record was written)"
+        if late.get(key, 0) <= n:
+            arb = f"{n} rulings"
+        else:
+            # the arbiter rules once on each check failing in this last verdict (harness/factory.py, `for r in
+            # verdict["results"]`), so the count is the failing checks; the ledger row kept only the first 800
+            # characters of their text, so only some rulings can be read
+            full = int(g.get("total") or 0) - int(g.get("passed_count") or 0)
+            arb = (f"{full} rulings, one per failing check, made after this record was written; the ledger's "
+                   f"`arbiter` row kept the text of only the first {late[key]} (800 characters), the rest is lost")
         L.append(f"| `{path}` | {g.get('passed')} | {g.get('passed_count')}/{g.get('total')} | "
                  f"{g.get('mutants_caught', 0)}/{g.get('mutants_total', 0)} | {arb} |")
-    attempts = sorted(glob.glob(os.path.join(root, "runs", "gate", "attempts", "*.json")))
+    attempts = sorted(p for p in glob.glob(os.path.join(root, "runs", "gate", "attempts", "*.json"))
+                      if not p.endswith("-rulings.json"))     # the arbiter's full rulings, not a verdict
     if attempts:
         L += ["", "### Every gate attempt (coded apps), refused ones included", "",
               "A refused attempt is followed by a repair; the table above keeps only each version's last verdict.", "",
@@ -193,18 +201,22 @@ FRIDAY_GAPS = [
     "limit; the boundary probe 29.99/30.00/30.01 was unanswered\"). A stated requirement can also carry more than "
     "its person said: every coded requirement marked stated was compared with its source (attempt 4's mold "
     "346f49924c after that run; the Larkspur molds again on 2026-12-19 after round-6 review found REQ-06 missed), "
-    "and eighteen parts add something nobody said, or decide a question nobody answered (table in "
+    "and seventeen parts add something nobody said, or decide a question nobody answered (table in "
     "`molds/README.md`, 'Known errors in the coded molds'; tool hints such as acting on the approval webhook are "
     "not counted). Each affected mold has a `mold-vN.corrections.json` beside it marking those parts `default: "
     "true` with a reason; the mold itself is left as released. They are: contract-check shop app 2bf9543833 REQ-01 "
     "(refund to the card) and REQ-02 (hand a larger request to the owner), e2ebf1e390 REQ-01 (to the original "
-    "card); Larkspur de8d1e9868 REQ-09 (hand to a human after 7 days), REQ-06 (never reply on a merged ticket), "
+    "card); Larkspur de8d1e9868 REQ-09 (7 days counted from delivered_at, and a human after that), REQ-06 (never reply on a merged ticket), "
     "REQ-10 in v1 (Aoife's rule wins over the page) and REQ-01 in v2 (the new cutoff counts this week); "
     "f262e1934a REQ-03 (never above the remaining amount), REQ-06 (reply only on the surviving ticket), and in v2 "
-    "REQ-03 (tell the customer on a rejection) and REQ-04 (no approval limit for spoiled refunds); 346f49924c "
+    "REQ-03 (tell the customer on a rejection); 346f49924c "
     "REQ-01 and REQ-18 (tell the customer), REQ-02 (the page's date), REQ-04 (never more than the remaining "
     "amount), REQ-06 (never reply on the merged ticket), REQ-08 (verify the signature) and REQ-10 (hand to a human "
-    "after 7 days, in the order's timezone).",
+    "after 7 days, in the order's timezone). Two requirements already marked defaults ignore a fact the change "
+    "order states (\"no approval was needed below €300 before\"): de8d1e9868 v2 REQ-11 keeps v1's €30 approval "
+    "limit for spoiled-item and other refunds with v1's reason, and f262e1934a v2 REQ-12 calls the threshold "
+    "unknown although Aoife's clarification quoted the €300; so refunds between €30 and €300 other than missing "
+    "items went to approval against the client's stated old rule (`molds/README.md`, both `mold-v2.corrections.json`).",
     "A change order's clarification that nobody answered was not recorded as unconfirmed: in both Larkspur v2 "
     "molds every clarification has `answer: null` but `changes[].unconfirmed` is `[]` (the second reading was told "
     "to return `unclear: []`), so Declan's and Aoife's open questions were decided silently (rows above). Fixed "
@@ -229,7 +241,8 @@ FRIDAY_GAPS = [
     "version, and v2's first recorded answer came at 18:25:46 (`deferred`, like all 88 of v2's answers in that run ; `deliveries/01a28a24-1ca2-762c-846c-3b950df262e1.jsonl`). "
     "New tickets under the change were held from 18:12:34 to 18:24:45; the 468 s quoted for that run measures "
     "the change order to the switch, not the hold. The 71 held there were never answered again before the run "
-    "closed at 18:38:06 (no later record; the app served one ticket at a time under `store.lock()`, "
+    "closed at 18:38:06 (its last 4 records, `again-LK-11`, `-13`, `-18` and `-21`, are written 18:38:34 to 18:38:41, after the close, all `deferred`; "
+    "the app served one ticket at a time under `store.lock()`, "
     "`rehearsals/larkspur-attempt2-2026-12-18/README.md`). Fixed in 589ed5e: the hold is released at the switch "
     "and held tickets are polled every 2 s; in run 01a28de5 all 44 held tickets were decided by v2.",
     "Larkspur run 01a28e8d (attempt 4, 2026-12-19, code 0f3f631) released nothing: the gate refused version 1 "
@@ -239,7 +252,15 @@ FRIDAY_GAPS = [
     "answer verbatim). Its four commits (`ledger/larkspur-pantry-app-346f49924c.jsonl`: "
     "9c02f9887f, d4b5782bf3, 11d8d1bb9f, 25df642f98) were never pushed, so they cannot be checked in the product "
     "repository. Fixed in 892cd39: the report names the call the app made, and 5 repairs are allowed "
-    "(`rehearsals/larkspur-attempt4-2026-12-19/README.md`).",
+    "(`rehearsals/larkspur-attempt4-2026-12-19/README.md`). No version went live, so the run has no "
+    "`deliveries/` file; its coding transcripts are in `runs/01a28e8d-b098-738e-ba4f-bf775a346f49/builder/` and its "
+    "world log in `rehearsals/larkspur-attempt4-2026-12-19/work/runs/`.",
+    "The arbiter's rulings on the two refused Larkspur builds are mostly lost: it ruled once on each failing check "
+    "of the last verdict, 8 for 2626a26770 (26/34) and 5 for 346f49924c (35/40) (ledger `arbiter` rows: `calls` 8 "
+    "and 5), but the ledger keeps only the first 800 characters of the rulings, which hold the first 2 of each, and "
+    "no ruling file was written when no earlier attempt could be re-gated; their stated verdicts and reasons for "
+    "the other 9 checks cannot be read. RESULTS.md's gate table gives the counts. Fixed afterwards: every ruling is "
+    "saved in full to `runs/gate/attempts/<product>-v<n>-rulings.json` (`harness/factory.py`).",
     "Larkspur run 01a28987's four version-1 commits (`ledger/larkspur-pantry-app-2626a26770.jsonl`: c12ed60392, "
     "bf3fefc043, 5b022322ef, b6a5628a6e) cannot be checked: the gate refused each, the harness pushes only a "
     "commit that passed its gate, and the local repository was in the container and not kept "
@@ -258,7 +279,9 @@ FRIDAY_GAPS = [
     "arrived: 1 was served by v1 at once and 44, dated after the change, were held (`deferred`, no version) and "
     "all 44 were then decided by v2 (35 handled, 9 rejected) (`deliveries/01a28de5-9eaa-7024-89a7-f24c3bde8d1e."
     "jsonl`). The switch itself keeps serving (old version kept loaded, pointer swapped), but traffic under the "
-    "new rules waits for the build: about 9 minutes here.",
+    "new rules waits: the 44 held tickets waited 302 to 1,310 s (median 986 s) from their first answer to v2's "
+    "decision: v2 went live about 9 minutes after the change (11:33:26 to 11:42:40) and then decided "
+    "the held tickets one by one until 11:55:51, 13 minutes after the switch.",
     "The GitHub account `binfeshaye-pixel` is a separate account made for this project (no personal account is "
     "used): the harness creates each product repository with that account's token (`harness/factory.py`, "
     "`_ensure_github_repo`, `user/repos`) and commits as `delivery-harness[bot]`; the same account also hosts this "
