@@ -30,7 +30,7 @@ with tempfile.TemporaryDirectory() as temp:
     fac = Factory(temp); pid = "p"
     fac.live[pid] = "1"; fac.store.put("live", pid, {"track": "agent"}); fac.store.put("mold", pid, {"requirements": []})
     entered, release, second = threading.Event(), threading.Event(), threading.Event()
-    def clarify(mold, request, backend, ask, conv, oid):
+    def clarify(mold, request, backend, ask, conv, oid, **kw):
         if oid == "change-2": second.set()
         return [{"id": "req-1", "text": request}], ["req-1"], [], [], []
     def deploy(order, ctx, mold, checks, version, *a, **k):
