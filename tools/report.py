@@ -194,11 +194,6 @@ FRIDAY_GAPS = [
     "all 44 were then decided by v2 (35 handled, 9 rejected) (`deliveries/01a28de5-9eaa-7024-89a7-f24c3bde8d1e."
     "jsonl`). The switch itself keeps serving (old version kept loaded, pointer swapped), but traffic under the "
     "new rules waits for the build: about 9 minutes here.",
-    "The Docker contract check of 2026-12-18 (`rehearsals/simhours-contract-check-docker-2026-12-18/run2/work/runs/"
-    "gate/contract-check-shop-app-75796dd9b0-v1.json`) released v1 at 31/31 with REQ-15 in "
-    "`requirements_unjudged`: the arbiter set its only check aside, so that rule was not tested before release. "
-    "That run's records are not merged into the root, so the auto-generated gap for unjudged requirements above "
-    "does not list it.",
     "The GitHub account `binfeshaye-pixel` is a separate account made for this project (no personal account is "
     "used): the harness creates each product repository with that account's token (`harness/factory.py`, "
     "`_ensure_github_repo`, `user/repos`) and commits as `delivery-harness[bot]`; the same account also hosts this "
@@ -257,6 +252,11 @@ FRIDAY_GAPS = [
     "service list, and the gate refused version 1 after three repairs (26/34 checks); it has a ledger, a "
     "conversation and gate records but no row in RELEASES.md and no deliveries file "
     "(`rehearsals/larkspur-attempt1-2026-12-18/README.md`).",
+    "Contract check run 01a28daf (2026-12-19, Sim Hours composite 88, not graded) lost its records: the container "
+    "was recreated at 10:16 UTC before its working folder was copied out, so it has no ledger, deliveries, "
+    "conversation or gate file and no RELEASES.md row; only its four harness commits survive, each naming its run "
+    "and a ledger row that no longer exists (`rehearsals/contract-check-2026-12-19/`). Its cost and gate results are "
+    "unknown and not counted in RESULTS.md.",
     "The Halden runs' delivery cost of $0 assumes the optional ticket reader was off: HARNESS_TICKET_LLM defaults to "
     "off (`harness/factory.py`), `start.ps1` and the Docker run command do not set it, and no Halden run folder "
     "records it; the setting itself was not saved per run, and its calls would not be in the ledger.",
@@ -446,8 +446,10 @@ def claims(root, led, gates):
     gaps.append("The coded track's model stages have only been run through Claude Code's own login and an API "
                 "key (the Pine Valley ledger shows `claude-cli`), never through a Sim Hours `model_gateway`. Since "
                 "2026-12-18 an order's `model_gateway` is ignored unless HARNESS_ORDER_GATEWAY=on (`harness/agents.py`, "
-                "`order_gateway_on`): its budget (about $3) is below one coded build's recorded cost, so model calls "
-                "use the harness's own Claude Code login and Sim Hours does not measure their cost itself. They "
+                "`order_gateway_on`), so model calls use the harness's own Claude Code login and Sim Hours does not "
+                "measure their cost itself. In the Week 2 graded runs Sim Hours sent no `model_gateway` at all (the "
+                "Final 1 rubric: \"cost: not measured in this run, because Sim Hours sends no model_gateway in Week "
+                "2\"), so this setting changed no graded run. They "
                 "ask for fixed model ids (`harness/agents.py`, `ALIASES`, `model_for`). Over HTTP, a model id the "
                 "service refuses (an error naming the model) is replaced by the next of HARNESS_MODEL_FALLBACKS, then "
                 "Sonnet, Haiku, Opus (or the GPT pair), and `model_fallback` is logged; that was tested only against a "
@@ -518,7 +520,8 @@ def claims(root, led, gates):
                 "runs as `builder` like Claude Code), and only the run budgets (SIMHOURS_BUDGET_USD, "
                 "HARNESS_RUN_BUDGET_USD) limit its spend (`harness/agents.py`, `CodexHarness`).")
     gaps.append("Halden discovery's value patterns missed wordings in every graded Halden run, so values a person "
-                "stated are marked `default: true` (taken from the brief) in these molds: `molds/"
+                "stated are marked `default: true` (taken from the brief) in these molds (a mold-v2.json repeats its "
+                "mold-v1.json's `rules`, so it carries the same marks; table in `molds/README.md`): `molds/"
                 "halden-trail-refund-desk-360ca5c899/mold-v1.json` the one-year defect cover (Ivy, conversation line "
                 "9); `...-1220942ab0/` the one-year defect cover (Ivy, lines 9, 25) and the 15% incomplete-return "
                 "deduction (Ivy, line 27); `...-77bfcfe8c2/` the defect cover (lines 9, 25), the 15% (line 27) and "
@@ -589,21 +592,52 @@ def claims(root, led, gates):
                 "`HARNESS_RELEASE_OMISSIONS`, default on; DESIGN_DETAILS.md). Releases here that used it: "
                 + (", ".join(f"`{p}`" for p in omitted) if omitted else "none (`released_with_omissions` is empty in "
                    "every `runs/gate/*.json`)") + ".")
-    unj = []
-    for gp in sorted(glob.glob(os.path.join(root, "rehearsals", "**", "runs", "gate", "*.json"), recursive=True)) + \
-            sorted(glob.glob(os.path.join(root, "runs", "gate", "*.json"))):
+    # every gate record anywhere (final records and per-attempt records under gate/attempts/), one entry per
+    # released (product, version, commit)
+    unj, seen_unj = [], set()
+    paths = sorted(glob.glob(os.path.join(root, "rehearsals", "**", "*.json"), recursive=True)) + \
+        sorted(glob.glob(os.path.join(root, "runs", "gate", "**", "*.json"), recursive=True))
+    for gp in sorted(paths, key=lambda q: ("attempts" in q, q)):     # a final record before its attempt copies
+        rel = os.path.relpath(gp, root).replace(os.sep, "/")
+        if "/gate/" not in "/" + rel:
+            continue
         try:
             with open(gp, encoding="utf-8") as f:
                 g = json.load(f)
         except (OSError, ValueError):
             continue
-        if g.get("passed") and g.get("requirements_unjudged"):
-            unj.append(f"`{os.path.relpath(gp, root).replace(os.sep, '/')}` ({', '.join(g['requirements_unjudged'])})")
+        if not (isinstance(g, dict) and g.get("passed") and g.get("requirements_unjudged")):
+            continue
+        k = (g.get("product"), str(g.get("version")), g.get("commit"))
+        if k in seen_unj:
+            continue
+        seen_unj.add(k)
+        unj.append(f"`{rel}` ({', '.join(g['requirements_unjudged'])}; commit {str(g.get('commit'))[:7]})")
     if unj:
         gaps.append("A release can pass its gate with a requirement no check judged, when the arbiter set that "
                     "requirement's only check aside (`harness/agent_gate.py`, `requirements_unjudged`; DESIGN.md's "
                     "'a release needs every requirement covered' means covered by a written check, not that each "
                     "was judged). Released this way, in the root records and the rehearsals: " + "; ".join(unj) + ".")
+    # every Sim Hours run of this endpoint (as listed in the saved scores file) should have records somewhere here
+    scores_f = os.path.join(root, "rehearsals", "simhours_endpoint_runs_2026-12-19.json")
+    if os.path.exists(scores_f):
+        with open(scores_f, encoding="utf-8") as f:
+            sh_runs = json.load(f).get("runs", [])
+        texts = []
+        for q in glob.glob(os.path.join(root, "rehearsals", "**", "*.md"), recursive=True) + \
+                glob.glob(os.path.join(root, "rehearsals", "**", "*.txt"), recursive=True):
+            with open(q, encoding="utf-8", errors="replace") as f:
+                texts.append(f.read())
+        blob = "\n".join(texts)
+        have = {r.get("run_id") for r in led} | {os.path.basename(q)[:-6] for q in glob.glob(
+            os.path.join(root, "deliveries", "*.jsonl"))}
+        missing = [r for r in sh_runs if r.get("run_id") not in have and r.get("run_id", "")[:8] not in blob]
+        no_root = [r for r in sh_runs if r.get("run_id") not in have and r not in missing]
+        gaps.append("Sim Hours runs of this endpoint (`rehearsals/simhours_endpoint_runs_2026-12-19.json`) with no "
+                    "ledger rows or deliveries file at the root: " + (", ".join(
+                        f"{r['run_id'][:8]} ({r.get('scenario_id')}, {r.get('composite')})" for r in no_root) or "none")
+                    + "; each is described in a rehearsal folder instead. With no record anywhere: "
+                    + (", ".join(r["run_id"] for r in missing) or "none") + ".")
     gaps += FRIDAY_GAPS
     gaps.append("Versions run as modules inside one process (blue-green by a live pointer, old version kept loaded), "
                 "not as separate processes: a crash of the process stops every version (`harness/factory.py`, "
@@ -646,11 +680,16 @@ def claims(root, led, gates):
           "5. **The gaps above are real limits.** Decide whether each matters for your traffic before going "
           "live; the riskiest for money are the planted-bug survivors and the Codex fallback's weaker isolation.",
           "",
-          "Money is only ever moved by the released code under the policy in the mold, and amounts above the "
-          "approval limit wait for a person. In the Halden desk amounts are computed from the order and the "
-          "policy, never parsed from customer text (`product_template/refund_desk/policy.py`, checked by the "
-          "`X-inj*` holdout cases); in a coded app the same rests on the examiner's checks, so read the "
-          "planted-bug survivors above with that in mind."]
+          "What the records establish about money, and no more: in the harness only released code moves money "
+          "(`harness/factory.py`, `deliver`); the gate runs each money check twice, the first time followed by a "
+          "re-send that must move no money (`harness/agent_gate.py`, `run_gate`, `run_check`), and every release "
+          "passed its gate (`runs/gate/*.json`; per check for run 01a28de5 in "
+          "`rehearsals/larkspur-attempt3-2026-12-19/work/regate/`). That is evidence for the cases the checks "
+          "describe, not proof for every ticket: behaviour no check pins down (the planted-bug survivors above) "
+          "is untested, and the Sim Hours scores (`rehearsals/simhours_endpoint_runs_2026-12-19.json`) are the "
+          "only outside judgement of live decisions. In the Halden desk amounts are computed from the order and "
+          "the policy, never parsed from customer text (`product_template/refund_desk/policy.py`, checked by the "
+          "`X-inj*` holdout cases); in a coded app the same rests on the examiner's checks."]
     return "\n".join(L) + "\n"
 
 

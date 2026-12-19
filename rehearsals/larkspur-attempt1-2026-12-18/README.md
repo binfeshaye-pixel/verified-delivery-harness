@@ -13,3 +13,11 @@ Fixes after this attempt:
 - `8311ce1` record sampling retries an outage like any call and samples up to 20 read tools
 
 `work/data` (holds world tokens and webhook secrets) and `work/products` (git repos) are left out.
+
+## Its commits are not on GitHub
+
+The ledger (`ledger/larkspur-pantry-app-2626a26770.jsonl`) names four commits for version 1: `c12ed60392`
+(implement) and `bf3fefc043`, `5b022322ef`, `b6a5628a6e` (repairs 1 to 3). None is in the GitHub repository
+`larkspur-pantry-app`: the harness pushes only a commit that passed its gate (`harness/factory.py`, the two calls to
+`_push`), and this run's gate refused all four. The local product repository that held them was inside the container
+and was not kept, so they cannot be checked from this repository.

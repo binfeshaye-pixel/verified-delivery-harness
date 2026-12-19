@@ -583,9 +583,9 @@ def load_routing():
 
 
 def order_gateway_on():
-    """Whether the harness uses a `model_gateway` an order offers. Off by default: Sim Hours makes it optional, and its
-    small budget (about $3) is below one coded build's cost, so model calls go through the harness's own Claude Code
-    login instead. HARNESS_ORDER_GATEWAY=on turns it back on (then its stated budget also caps the run)."""
+    """Whether the harness uses a `model_gateway` an order offers. Off by default: Sim Hours makes it optional (and sent
+    none in the Week 2 runs), and one coded build costs more than a small metered budget, so model calls go through the
+    harness's own Claude Code login instead. HARNESS_ORDER_GATEWAY=on turns it back on (then its stated budget also caps the run)."""
     return os.environ.get("HARNESS_ORDER_GATEWAY", "off").strip().lower() in ("1", "on", "true", "yes")
 
 

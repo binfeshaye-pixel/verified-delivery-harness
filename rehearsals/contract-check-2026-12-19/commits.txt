@@ -1,0 +1,36 @@
+ef3feed1f8d1e8df007dd8c45de4310b1e86ad39
+  date: 2026-12-19T09:59:05Z
+  author: delivery-harness[bot]
+  subject: v2: Change order check-change-1: From now on, post every refund in #approval (closes #4)
+  issue: #4
+  run: 01a28daf-9e2d-74fc-8956-872c5b94ae5f
+  order: check-change-1
+  ledger: contract-check-shop-app-94ae5ff3e3:v2:change:1797674345
+
+42c05e60f546c440a51edba18084d46f39fca416
+  date: 2026-12-19T09:56:55Z
+  author: delivery-harness[bot]
+  subject: v1: repair 2: Release gate failed for version 1 (1 problems) (closes #3)
+  issue: #3
+  run: 01a28daf-9e2d-74fc-8956-872c5b94ae5f
+  order: check-order-1
+  ledger: contract-check-shop-app-94ae5ff3e3:v1:repair2:1797674215
+
+87583cc530be413de4a2f045a33b8f8e2cf801a1
+  date: 2026-12-19T09:56:09Z
+  author: delivery-harness[bot]
+  subject: v1: repair 1: Release gate failed for version 1 (11 problems) (closes #2)
+  issue: #2
+  run: 01a28daf-9e2d-74fc-8956-872c5b94ae5f
+  order: check-order-1
+  ledger: contract-check-shop-app-94ae5ff3e3:v1:repair1:1797674169
+
+39102df45112e2e0f7253bd77c9c52b8d797855c
+  date: 2026-12-19T09:54:23Z
+  author: delivery-harness[bot]
+  subject: v1: Build the Contract check shop refund-desk (closes #1)
+  issue: #1
+  run: 01a28daf-9e2d-74fc-8956-872c5b94ae5f
+  order: check-order-1
+  ledger: contract-check-shop-app-94ae5ff3e3:v1:implement:1797674063
+

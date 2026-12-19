@@ -94,6 +94,7 @@ def run_check(mod, check, kinds, resend=True):
         return {"id": check["id"], "passed": False, "invalid": f"{type(e).__name__}: {e}", "problems": [],
                 "observed": world.observed()}
     observed = world.observed()
+    resent = bool(resend and not problems)      # the re-send pass runs only when the first pass found no problem
     if resend and not problems:
         before = len(world.writes)
         for i, s in enumerate(steps):
@@ -108,7 +109,7 @@ def run_check(mod, check, kinds, resend=True):
         money = [t for t, _ in extra if is_money_tool(t) and (t, _) not in repeats]
         if money:
             problems.append(f"re-sending the same request moved money again: {money[:5]}")
-    return {"id": check["id"], "passed": not problems, "problems": problems, "observed": observed}
+    return {"id": check["id"], "passed": not problems, "problems": problems, "observed": observed, "resent": resent}
 
 
 def _same_effect(a, b):
@@ -176,7 +177,7 @@ def run_gate(snap_dir, checks_doc, n_mutants=12, dropped_by_arbiter=()):
             continue
         bad = [r for r in rs if not r["passed"]]
         results.append({**(bad[0] if bad else rs[0]), "money": bool(c.get("money")), "runs": len(rs),
-                        "resent": True, "requirements": c.get("covers") or c.get("requirements") or []})
+                        "resent": any(r.get("resent") for r in rs), "requirements": c.get("covers") or c.get("requirements") or []})
     failures = ([] if ok else [f"smoke: {why}"]) + \
         [f"concurrency: {w} takes a lock for the whole product (store.lock() or a lock of the app's own): held "
          f"across world calls it serves "
