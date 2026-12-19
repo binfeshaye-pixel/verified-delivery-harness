@@ -8,6 +8,7 @@ RELEASES.md: `molds/<product>/mold-v<version>.json` = `git show <commit>:mold.js
 `conversations/<product>/<order>.jsonl`.
 
 One exception: `larkspur-pantry-app-346f49924c/mold-v1.json` (graded run 01a28e8d, Larkspur attempt 4) was never released or pushed, because the gate refused version 1. It is the product repository's `mold.json` copied from the stopped container (`/tmp/work/products/larkspur-pantry-app/mold.json`, 2026-12-19) next to the rest of that run's records in `rehearsals/larkspur-attempt4-2026-12-19/work/`.
+Run 01a28987 (Larkspur attempt 1, product `larkspur-pantry-app-2626a26770`) has a conversation and a ledger but no mold here: it never released, and its `mold.json` was only in that container's product repository, which was not kept (`rehearsals/larkspur-attempt1-2026-12-18/README.md`).
 
 Where a mold below has a known error, a `mold-vN.corrections.json` beside it marks each part nobody said as `default: true` with a reason. The mold file itself is left as released, so it still matches its commit.
 
@@ -39,7 +40,7 @@ order ("the approval limit drops to $150").
 Every requirement marked `default: false` in the coded molds (contract-check shop app, Larkspur) was compared with the
 answer or page it cites on 2026-12-19 (attempt 4's mold, 346f49924c, after that run the same afternoon). Most restate it; the ones below add something nobody said, so that part is
 really a default (the analyser's choice) although the requirement is marked stated. Restatements and tool hints
-("Confirm against kitchen_get_cutoffs", "check the subscription's allergens") are not listed.
+("Confirm against kitchen_get_cutoffs", "check the subscription's allergens", "act only after the approval.decided webhook says approved": how the approval tool answers) are not listed.
 
 | mold | requirement | part nobody said | what was said (source) |
 |---|---|---|---|
@@ -48,11 +49,17 @@ really a default (the analyser's choice) although the requirement is marked stat
 | `contract-check-shop-app-e2ebf1e390/mold-v1.json` | REQ-01 | `params.destination: original_card` | same answer from Sam, question 1 |
 | `larkspur-pantry-app-de8d1e9868/mold-v1.json`, `mold-v2.json` | REQ-09 | "beyond it, hand to a human" | page `changes`: "contact us within 7 days" (see below) |
 | `larkspur-pantry-app-f262e1934a/mold-v1.json`, `mold-v2.json` | REQ-03 | "never above the order's remaining amount" | "Missing items are refunded to the card at the meal's price." (Aoife, question 9) |
+| `larkspur-pantry-app-de8d1e9868/mold-v1.json`, `mold-v2.json` | REQ-06 | "Never reply on a merged ticket." | "Merge the second ticket into the first and act once." (Roisin, question 5, line 6) |
+| `larkspur-pantry-app-de8d1e9868/mold-v1.json` | REQ-10 | "for spoiled items Aoife's rule (store credit with photo) wins over the page" | Aoife gave her rule (question 11, line 12) and the page `changes` says damaged items go to the card; nobody said which wins |
+| `larkspur-pantry-app-de8d1e9868/mold-v2.json` | REQ-01 | the new Thursday cutoff counts for this week's box ("effective 2026-03-10") | Declan was asked whether this week's Thursday box is already closed; no answer (`conversations/larkspur-pantry-app-de8d1e9868/larkspur-change-1.jsonl`, line 2) |
+| `larkspur-pantry-app-f262e1934a/mold-v1.json`, `mold-v2.json` | REQ-06 | "reply only on the surviving ticket, never on the merged one" | "Merge the second ticket into the first and act once." (Roisin, question 4, line 5) |
+| `larkspur-pantry-app-f262e1934a/mold-v2.json` | REQ-03 | "On rejected, do not pay and tell the customer." | the change order does not say it; Aoife's question was not answered (`.../larkspur-change-1.jsonl`, line 1) |
+| same | REQ-04 | no approval limit for spoiled-item card refunds | Aoife was asked whether the EUR 20 approval also covers them; no answer (same line 1) |
 | `larkspur-pantry-app-346f49924c/mold-v1.json` | REQ-01 | "and the customer is told so" | Declan, question 6 (line 7): cutoffs; "A change after the cutoff applies to the following week." |
 | same | REQ-02 | "updated 2025-09-14" | Declan, question 6, did not give it; the date is in the probe sample of `policy_list`, not his answer |
 | same | REQ-04 | "never more than the order's remaining amount" | "Missing items are refunded to the card at the meal's price." (Aoife, question 11, line 12) |
 | same | REQ-06 | "Reply only on the surviving ticket, never on the merged one" | "Merge the second ticket into the first and act once." (Roisin, question 3, line 4) |
-| same | REQ-08 | "arriving by webhook; verify the signature" | "any refund or change on an office order needs my approval in #office-orders first" (Tomas, question 18, line 19) |
+| same | REQ-08 | "verify the signature" | "any refund or change on an office order needs my approval in #office-orders first" (Tomas, question 18, line 19) |
 | same | REQ-10 | "measured from delivered_at in the order's timezone"; "Claims later than that go to a human" | page `changes`: "contact us within 7 days" |
 | same | REQ-18 | "tell the customer" | Declan, question 8 (line 9): the cutoff answer again |
 

@@ -18,7 +18,7 @@ What went wrong:
    Sim Hours sent ~300 deliveries (mostly filler traffic) and answered in 3 s median, 30 s at p90, so world calls
    ran one at a time (max concurrency 1, 262 calls in 61 minutes) and most graded LK tickets were never decided.
 2. 11 of the first 15 tickets had `response.ticket.text == ""` with the words in `response.text`; the app read
-   only the inner field. Hot-patched live at 17:54 (product repo commit `4c342bb`; gate 40/40 on the patched copy;
+   only the inner field. Hot-patched live at 17:54 (product repo commit `4c342bb`; checked by hand against the gate on a copy, but that verdict was not saved, so no figure is claimed;
    harness restarted to reload the app).
 3. Hand-offs were posted to `#box-desk`, a channel the client never named (`channel_unknown`).
 4. `report_change_live` timed out three times in ten seconds and was never retried (change axis 0).

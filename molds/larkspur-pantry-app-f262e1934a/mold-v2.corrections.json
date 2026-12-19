@@ -8,6 +8,24 @@
    "part": "never above the order's remaining amount",
    "default": true,
    "reason": "Aoife (question 9) said only \"Missing items are refunded to the card at the meal's price.\""
+  },
+  {
+   "requirement": "REQ-06",
+   "part": "reply only on the surviving ticket, never on the merged one",
+   "default": true,
+   "reason": "Roisin (question 4) said only \"Merge the second ticket into the first and act once.\""
+  },
+  {
+   "requirement": "REQ-03",
+   "part": "On rejected, do not pay and tell the customer.",
+   "default": true,
+   "reason": "the change order does not say it, and Aoife's clarification got no answer"
+  },
+  {
+   "requirement": "REQ-04",
+   "part": "no approval limit for spoiled-item card refunds",
+   "default": true,
+   "reason": "Aoife was asked whether the EUR 20 approval also covers spoiled-item refunds; no answer"
   }
  ]
 }

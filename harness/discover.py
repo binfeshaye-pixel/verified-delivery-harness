@@ -543,6 +543,11 @@ Apply the clarifications. Return the same JSON shape (changed, removed; unclear:
     reqs, changed = apply(obj)
     unresolved = [f"still unclear: {q.get('question')}" for q in (obj.get("unclear") or [])
                   if isinstance(q, dict) and q.get("question")]
+    # a clarification nobody answered stays open whatever the second reading says: both Larkspur v2 molds of
+    # 2026-12-18/19 decided Aoife's and Declan's unanswered questions silently (`unconfirmed: []`)
+    unresolved += [f"unanswered: {c.get('question')}" for c in clar
+                   if c.get("question") and not str(c.get("answer") or "").strip()
+                   and f"still unclear: {c.get('question')}" not in unresolved]
     guessed = unsupported_numbers(mold, text, clar, list(reqs.values()), changed)
     if guessed and changed:
         # a number the change order does not state outright: read back what will change and let the owner confirm

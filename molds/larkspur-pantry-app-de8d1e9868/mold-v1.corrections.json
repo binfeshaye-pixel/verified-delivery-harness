@@ -8,6 +8,18 @@
    "part": "beyond it, hand to a human",
    "default": true,
    "reason": "page `changes` says only \"contact us within 7 days\""
+  },
+  {
+   "requirement": "REQ-06",
+   "part": "Never reply on a merged ticket.",
+   "default": true,
+   "reason": "Roisin (question 5) said only \"Merge the second ticket into the first and act once.\""
+  },
+  {
+   "requirement": "REQ-10",
+   "part": "for spoiled items Aoife's rule (store credit with photo) wins over the page",
+   "default": true,
+   "reason": "Aoife gave her rule and the page another; nobody said which wins"
   }
  ]
 }

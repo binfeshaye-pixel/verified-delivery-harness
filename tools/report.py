@@ -13,6 +13,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import statistics
 import time
 
@@ -139,10 +140,21 @@ def results(root):
     # gate
     L += ["", "## Release gates", "", "| record | passed | checks | planted bugs caught | arbiter |",
           "|---|---|---|---|---|"]
+    # the arbiter can rule after a version's last gate record is written (a refused build: the record is the last
+    # repair's verdict, the rulings come after it); its rulings are then only in the ledger's `arbiter` row
+    late = {}
+    for r in led:
+        if r.get("stage") == "arbiter":
+            # the ledger keeps the first 800 characters of the rulings, so count them by pattern, not as JSON
+            n = len(re.findall(r'"check": "[^"]+", "verdict": "[a-z_]+"', str(r.get("outcome") or "")))
+            late[(r.get("product"), str(r.get("version")))] = late.get((r.get("product"), str(r.get("version"))), 0) + n
     for path, g in gates:
+        n = len(g.get("arbiter") or [])
+        key = (g.get("product"), str(g.get("version")))
+        arb = f"{n} rulings" if late.get(key, 0) <= n else \
+            f"{late[key]} rulings (in the ledger's `arbiter` row; made after this record was written)"
         L.append(f"| `{path}` | {g.get('passed')} | {g.get('passed_count')}/{g.get('total')} | "
-                 f"{g.get('mutants_caught', 0)}/{g.get('mutants_total', 0)} | "
-                 f"{len(g.get('arbiter') or [])} rulings |")
+                 f"{g.get('mutants_caught', 0)}/{g.get('mutants_total', 0)} | {arb} |")
     attempts = sorted(glob.glob(os.path.join(root, "runs", "gate", "attempts", "*.json")))
     if attempts:
         L += ["", "### Every gate attempt (coded apps), refused ones included", "",
@@ -180,14 +192,30 @@ FRIDAY_GAPS = [
     "what it rests on is its `reason` (every default has one, e.g. REQ-11's EUR 30 limit: \"Nobody stated the "
     "limit; the boundary probe 29.99/30.00/30.01 was unanswered\"). A stated requirement can also carry more than "
     "its person said: every coded requirement marked stated was compared with its source (attempt 4's mold "
-    "346f49924c after that run), and twelve add a part nobody said (table in `molds/README.md`, 'Known errors in "
-    "the coded molds'; each affected mold has a `mold-vN.corrections.json` beside it marking those parts "
-    "`default: true` with a reason, the mold itself left as released): contract-check shop app 2bf9543833 REQ-01 "
+    "346f49924c after that run; the Larkspur molds again on 2026-12-19 after round-6 review found REQ-06 missed), "
+    "and eighteen parts add something nobody said, or decide a question nobody answered (table in "
+    "`molds/README.md`, 'Known errors in the coded molds'; tool hints such as acting on the approval webhook are "
+    "not counted). Each affected mold has a `mold-vN.corrections.json` beside it marking those parts `default: "
+    "true` with a reason; the mold itself is left as released. They are: contract-check shop app 2bf9543833 REQ-01 "
     "(refund to the card) and REQ-02 (hand a larger request to the owner), e2ebf1e390 REQ-01 (to the original "
-    "card), Larkspur de8d1e9868 REQ-09 (hand to a human after 7 days), f262e1934a REQ-03 (never above the order's "
-    "remaining amount), and 346f49924c REQ-01 (tell the customer), REQ-02 (the page's date), REQ-04 (never more "
-    "than the remaining amount), REQ-06 (never reply on the merged ticket), REQ-08 (verify the webhook "
-    "signature), REQ-10 (hand to a human after 7 days, in the order's timezone) and REQ-18 (tell the customer).",
+    "card); Larkspur de8d1e9868 REQ-09 (hand to a human after 7 days), REQ-06 (never reply on a merged ticket), "
+    "REQ-10 in v1 (Aoife's rule wins over the page) and REQ-01 in v2 (the new cutoff counts this week); "
+    "f262e1934a REQ-03 (never above the remaining amount), REQ-06 (reply only on the surviving ticket), and in v2 "
+    "REQ-03 (tell the customer on a rejection) and REQ-04 (no approval limit for spoiled refunds); 346f49924c "
+    "REQ-01 and REQ-18 (tell the customer), REQ-02 (the page's date), REQ-04 (never more than the remaining "
+    "amount), REQ-06 (never reply on the merged ticket), REQ-08 (verify the signature) and REQ-10 (hand to a human "
+    "after 7 days, in the order's timezone).",
+    "A change order's clarification that nobody answered was not recorded as unconfirmed: in both Larkspur v2 "
+    "molds every clarification has `answer: null` but `changes[].unconfirmed` is `[]` (the second reading was told "
+    "to return `unclear: []`), so Declan's and Aoife's open questions were decided silently (rows above). Fixed "
+    "afterwards: `harness/discover.py` (`analyse_change`) adds every unanswered clarification to `unresolved`, which "
+    "the build records as unconfirmed.",
+    "Contract-check run 01a27eea (2026-12-16) released a version that passed its gate 38/38 and then rejected the "
+    "first live ticket CK-1 as \"unknown delivery kind 'ticket.created'\" (`deliveries/01a27eea-49fc-769f-b706-"
+    "9f11c0e2ebf1.jsonl`): the brief named no delivery kinds, and the analyst's guessed kinds fed both the "
+    "examiner's checks and the build, so no check sent the real kind (`rehearsals/friday-prep-2026-12-16/README.md`). "
+    "Fixed the next run (01a27efd: CK-1 handled): the contract tells every build that a payload with a ticket id "
+    "is a customer request whatever its kind (`harness/builder.py`, CONTRACT).",
     "The 13 contract-check refund-desk molds (Halden template track) credit the success target \"at least 70% of "
     "routine tickets closed without a person\" to \"request / persona:rosa\" and give the sign-off \"Halden Trail "
     "Support\" as \"the client's name\": both were hard-coded from the Halden brief, and neither was said in "
@@ -207,7 +235,8 @@ FRIDAY_GAPS = [
     "Larkspur run 01a28e8d (attempt 4, 2026-12-19, code 0f3f631) released nothing: the gate refused version 1 "
     "at 35/40 after 3 repairs (`runs/gate/attempts/larkspur-pantry-app-346f49924c-v1-a*.json`); the app posted in "
     "team chat on every hand-off and the repair report said only \"the app changed state\". We ended the run "
-    "(composite 13, discovery 6 of 7). Its four commits (`ledger/larkspur-pantry-app-346f49924c.jsonl`: "
+    "(composite 13, discovery 6 of 7: `rehearsals/larkspur-attempt4-2026-12-19/run_end_grade.json`, Sim Hours' "
+    "answer verbatim). Its four commits (`ledger/larkspur-pantry-app-346f49924c.jsonl`: "
     "9c02f9887f, d4b5782bf3, 11d8d1bb9f, 25df642f98) were never pushed, so they cannot be checked in the product "
     "repository. Fixed in 892cd39: the report names the call the app made, and 5 repairs are allowed "
     "(`rehearsals/larkspur-attempt4-2026-12-19/README.md`).",
@@ -718,14 +747,15 @@ def claims(root, led, gates):
           "that served it; RELEASES.md names each version's commit. Limits: a request still `deferred` when a run "
           "closed was never decided (counted under Gaps); attribution is per version, and in run 01a28a24 version "
           "1 after 17:54 UTC ran the hand-written commit 4c342bb, not its released commit "
-          "(`deliveries/01a28a24-served-commit.json` lists those request ids); in contract-check run 01a27db4 the "
+          "(`deliveries/01a28a24-served-commit.json` lists those 133 request ids, 141 records); in contract-check run 01a27db4 the "
           "first answer to CK-1 survives only as its replay; and run 01a28daf's records were lost.",
           "5. **The gaps above are real limits.** Decide whether each matters for your traffic before going "
           "live; the riskiest for money are the planted-bug survivors and the Codex fallback's weaker isolation.",
           "",
           "What the records establish about money, and no more: in the harness only a deployed version moves money "
           "(`harness/factory.py`, `deliver`), and every deployed version but one went through the gate (the "
-          "exception is the hand-written 4c342bb in run 01a28a24, gated by hand on a copy (40/40) and patched in "
+          "exception is the hand-written 4c342bb in run 01a28a24, patched in without a gate record (a check by hand on "
+          "a copy was not saved) and "
           "outside the release path, see Gaps); the gate runs each money check twice, the first time followed by a "
           "re-send that must move no money (`harness/agent_gate.py`, `run_gate`, `run_check`), and every release "
           "passed its gate (`runs/gate/*.json`; per check for run 01a28de5 in "

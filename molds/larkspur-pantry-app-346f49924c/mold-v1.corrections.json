@@ -29,7 +29,7 @@
   },
   {
    "requirement": "REQ-08",
-   "part": "arriving by webhook; verify the signature",
+   "part": "verify the signature",
    "default": true,
    "reason": "Tomas (question 18) said only that office refunds or changes need his approval in #office-orders first"
   },

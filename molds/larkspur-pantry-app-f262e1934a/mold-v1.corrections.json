@@ -8,6 +8,12 @@
    "part": "never above the order's remaining amount",
    "default": true,
    "reason": "Aoife (question 9) said only \"Missing items are refunded to the card at the meal's price.\""
+  },
+  {
+   "requirement": "REQ-06",
+   "part": "reply only on the surviving ticket, never on the merged one",
+   "default": true,
+   "reason": "Roisin (question 4) said only \"Merge the second ticket into the first and act once.\""
   }
  ]
 }

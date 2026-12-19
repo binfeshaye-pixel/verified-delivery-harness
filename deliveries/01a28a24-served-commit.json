@@ -1,5 +1,5 @@
 {
- "_note": "Run 01a28a24 (Larkspur attempt 2): from the hand-written hotfix (ledger/larkspur-pantry-app-f262e1934a.jsonl, stage manual-hotfix, ts 1797616435 = 2026-12-18 17:53:55 UTC) the harness was restarted and version 1 ran product-repo commit 4c342bb (gated by hand on a copy, 40/40), not its released commit 23f5631. These are the request ids whose records in deliveries/01a28a24-1ca2-762c-846c-3b950df262e1.jsonl say served_by_version 1 at or after that time. Generated from those two files.",
+ "_note": "Run 01a28a24 (Larkspur attempt 2): from the hand-written hotfix (ledger/larkspur-pantry-app-f262e1934a.jsonl, stage manual-hotfix, ts 1797616435 = 2026-12-18 17:53:55 UTC) the harness was restarted and version 1 ran product-repo commit 4c342bb (no saved gate verdict), not its released commit 23f5631. These are the request ids whose records in deliveries/01a28a24-1ca2-762c-846c-3b950df262e1.jsonl say served_by_version 1 at or after that time. Generated from those two files.",
  "run_id": "01a28a24-1ca2-762c-846c-3b950df262e1",
  "version": "1",
  "released_commit": "23f5631",
