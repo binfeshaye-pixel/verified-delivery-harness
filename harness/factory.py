@@ -1847,7 +1847,7 @@ class Factory:
         """Folder under examiner/ for a product instance's checks and gate records: the full instance id, so a later
         run of the same client never overwrites an earlier run's checks (Final 3 review, 2026-12-20: every Larkspur
         run wrote to examiner/larkspur-pantry-app/, and the ledger's `checks_file` of the run of record pointed at
-        a later run's checks)."""
+        an earlier run's checks, 01a28de5's)."""
         return pid
 
     def _base(self, pid):

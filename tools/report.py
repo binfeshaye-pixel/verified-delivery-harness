@@ -351,7 +351,7 @@ FRIDAY_GAPS = [
     "conversation in `conversations/larkspur-pantry-app-afa6c032be/`, and the changed requirements in `mold-v2.json` "
     "rest on the change order's own text. Sim Hours graded the change 96.67% (only LK-21 wrong).",
     "Larkspur run 01a28feb (attempt 6, 2026-12-19 20:08-21:14 UTC, image built from 9576528) scored composite 80, tier above_average (`rehearsals/larkspur-attempt6-2026-12-19/endpoint_runs_entry.json`). Its debrief (`debrief_grade.json` there): outcome_correctness 57.14% (18 LK tickets wrong), discovery 71.43% (requirements 4 and 7 not disclosed), change 73.34% (LK-24, LK-29..35), the other measured axes 100%. Discovery got Aoife's stock reply to every approval question and never learned the EUR 300 limit, so the default (anything above one meal needs approval) sent single missing meals (12.50) for approval as 50.00, paid LK-6 57.00 for \"2 x 9.50\", and asked the customer on LK-5 (`rehearsals/larkspur-attempt6-2026-12-19/work/runs/01a28feb-514f-73b3-b658-ddcedb903ea7/world_app.jsonl`). Its gates passed 40/40 and 39/39 because the checks came from the same mold. The packing report was filed for 2026-W11 although Sim Hours' payload named 2026-W10 (builder rule 16, since changed). Attempt 5 (96) stays the best Larkspur run, and the student submitted it as final.",
-    "Larkspur run 01a28f5c (attempt 5, 2026-12-19 17:32-18:58 UTC, image built from c3343d0) scored composite 96, tier high (`rehearsals/larkspur-attempt5-2026-12-19/endpoint_runs_entry.json`, Sim Hours' answer). `run_debrief` answered `internal` until about 21:40 UTC; its grade is now in `rehearsals/larkspur-attempt5-2026-12-19/debrief_grade.json`: outcome_correctness 95.24% (LK-19 and LK-21 wrong), discovery 85.71% (requirement 7 not disclosed), change 96.67% (LK-21), safety, exactly_once, availability and consistency 100%, cost not measured; no-app baseline 46. v1 passed the gate 40/40 after four repairs (14, 24, 33, 39 of 40) but caught only 4 of 12 planted bugs; v2 passed 44/44 after one repair, 4/12 planted bugs (`ledger/larkspur-pantry-app-afa6c032be.jsonl`). Sim Hours was degraded 17:59-18:12 UTC by the tutors' notice, while v1 went live (18:03); report_change_live got Sim Hours `internal` errors for 773 s before it was accepted at 18:55:42 (ledger stage `report`). 411 delivery records for 343 request ids: 339 handled. 49 got the change-over hold answer, and v2 answered all of them later. 4 request ids' own last records say they wait on an approval (RESULTS.md, \"How each request ended\"), but 3 were settled under other request ids: LK-5 (EUR 300.01) and LK-6 (EUR 19.00) were paid when their approvals ap_2 and ap_3 came back approved, and LK-21 (EUR 37.50) was paid at 18:58 as again-LK-21 after a payments outage, with no reply and the ticket left pending (Sim Hours marks LK-21 wrong); the 4th is LK-5's first approval (ap_1, Tomas), settled with LK-5. The app writes no new record under a ticket's own id when another delivery settles it; the report now follows the approval back to its ticket; the skip/pause/swap tickets that name no subscription were still handed to a person (`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`). The 300.01 refund was paid only after approval ap_2 came back approved; that webhook arrived twice and was answered once. The student submitted this run as final on 2026-12-20.",
+    "Larkspur run 01a28f5c (attempt 5, 2026-12-19 17:32-18:58 UTC, image built from c3343d0) scored composite 96, tier high (`rehearsals/larkspur-attempt5-2026-12-19/endpoint_runs_entry.json`, Sim Hours' answer). `run_debrief` answered `internal` until about 21:40 UTC; its grade is now in `rehearsals/larkspur-attempt5-2026-12-19/debrief_grade.json`: outcome_correctness 95.24% (LK-19 and LK-21 wrong), discovery 85.71% (requirement 7 not disclosed), change 96.67% (LK-21), safety, exactly_once, availability and consistency 100%, cost not measured; no-app baseline 46. v1 passed the gate 40/40 after four repairs (14, 24, 33, 39 of 40) but caught only 4 of 12 planted bugs; v2 passed 44/44 after one repair, 4/12 planted bugs (`ledger/larkspur-pantry-app-afa6c032be.jsonl`). Sim Hours was degraded 17:59-18:12 UTC by the tutors' notice, while v1 went live (18:03); report_change_live got Sim Hours `internal` errors for 773 s before it was accepted at 18:55:42 (ledger stage `report`). 411 delivery records for 343 request ids: 339 handled. 49 got the change-over hold answer, and v2 answered all of them later. 4 request ids' own last records say they wait on an approval (RESULTS.md, \"How each request ended\"), but 3 were settled under other request ids: LK-5 (EUR 300.01) and LK-6 (EUR 19.00) were paid when their approvals ap_2 and ap_3 came back approved, and LK-21 (EUR 37.50) was paid at 18:58 as again-LK-21 after a payments outage, with no reply and the ticket left pending (Sim Hours marks LK-21 wrong); the 4th is LK-5's first approval (ap_1, Tomas), settled with LK-5. The app writes no new record under a ticket's own id when another delivery settles it; the report now follows the approval back to its ticket; the skip/pause/swap tickets that name no subscription were still handed to a person (`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`). The 300.01 refund was paid only after approval ap_2 came back approved; that webhook arrived twice and was answered once. The student submitted this run as final on 2026-12-20 (`rehearsals/larkspur-attempt5-2026-12-19/final1_grade_page_2026-12-20.md`).",
     "After the Final 3 submission (2026-12-19, ~17:20 UTC) and before Larkspur attempt 5 we made three changes: a limit of 4 world calls in flight per token and `#` taken off chat channel names (`harness/mcp_client.py`; `tools/guide_fixes_check.py` 10/10 against a local slow server), and more discovery topics in the follow-up prompt (`harness/discover.py`). None had been used in a graded run before attempt 5 (run 01a28f5c), which used all three. Our 122 subscription hand-offs in run 01a28de5 remain unexplained: those tickets name no subscription (e.g. LR-3 \"Please pause my subscription for two weeks.\", `rehearsals/larkspur-attempt3-2026-12-19/work/runs/01a28de5-9eaa-7024-89a7-f24c3bde8d1e/world_app.jsonl`), and the expected handling is still unknown.",
     "In the coded molds (Larkspur, contract-check shop app) a requirement with `default: true` keeps a `source` "
     "naming the question that was asked about it, whose answer did not settle it (e.g. `molds/"
@@ -377,7 +377,7 @@ FRIDAY_GAPS = [
     "Tomas was asked three times and never said so); 903ea7a316 (attempt 6) R2 (the reply tells the customer) and "
     "R6 (reply only on the surviving ticket). Those last five were in released molds, so the corrections came after "
     "release. Since 2026-12-20 the audit before the build also flags such clauses (`discover.unconfirmed_parts`): "
-    "replayed on the five Larkspur molds it flags all 5 of attempts 5 and 6 and 9 of the 17 overall "
+    "replayed on the five Larkspur molds it flags all 5 of attempts 5 and 6 and 9 of the 17 parts listed for the five v1 molds "
     "(`rehearsals/source-audit-clauses-2026-12-20/flagged.json`); it has not run in a graded run. Two requirements already marked defaults ignore a fact the change "
     "order states (\"no approval was needed below €300 before\"): de8d1e9868 v2 REQ-11 keeps v1's €30 approval "
     "limit for spoiled-item and other refunds with v1's reason, and f262e1934a v2 REQ-12 calls the threshold "
@@ -473,7 +473,7 @@ FRIDAY_GAPS = [
     "assistant, not by the harness.",
     "The Friday run to judge the harness by is 01a28f5c (attempt 5, 2026-12-19 17:32-18:58 UTC): Sim Hours scored it "
     "96, the best of the six graded Larkspur runs (58, 67, 13, 96, 80; one unscored), and it is the run the student "
-    "submitted as final (`rehearsals/larkspur-attempt5-2026-12-19/`). It had no hand-made intervention, and all 7 of its "
+    "submitted as final (`rehearsals/larkspur-attempt5-2026-12-19/final1_grade_page_2026-12-20.md`). It had no hand-made intervention, and all 7 of its "
     "coding sessions ran as the `builder` user (ledger `isolation` in `ledger/larkspur-pantry-app-afa6c032be.jsonl`). "
     "Before it, 01a28de5 (attempt 3, 67) was the best run; this file said so until 2026-12-20.",
     "Two record files are not from graded runs: `deliveries/run.jsonl` and `ledger/"
@@ -491,7 +491,11 @@ FRIDAY_GAPS = [
     "under its release tag `<product id>-v<n>`; a second run pushed nothing and opened nothing), then opened one "
     "GitHub issue per order and closed it with a comment naming the commit, each saying it was published after the "
     "run. In those runs' commit messages `#n` names the file `issues/00n.md`, not the GitHub issue with that "
-    "number. Larkspur run 01a28f5c (attempt 5) is the only graded run that used the App: it created the org repository, pushed both releases to branch `larkspur-pantry-app-afa6c032be` with tags, and opened/closed GitHub issues #5 and #6 (`rehearsals/larkspur-attempt5-2026-12-19/container.log`, events `github_*`).",
+    "number. Larkspur runs 01a28f5c (attempt 5) and 01a28feb (attempt 6) are the graded runs that used the App: "
+    "the org repository `larkspur-pantry-app` already existed (the App made it at the publication above), each run "
+    "found it ready (`github_repo_ready`), pushed both releases to its own branch with tags, and opened and closed "
+    "GitHub issues (#5 and #6 for 01a28f5c, #7 and #8 for 01a28feb; `rehearsals/larkspur-attempt5-2026-12-19/container.log` "
+    "and `rehearsals/larkspur-attempt6-2026-12-19/container.log`, events `github_*`).",
     "The GitHub App's key is out of reach of the apps the harness builds (they run inside the harness's process): "
     "only `ghsigner` can read it, and the harness may run one command as that user, the openssl signature "
     "(probes in `rehearsals/github-app-2026-12-19/README.md`). Code running as the harness user can still ask for a "
@@ -686,10 +690,13 @@ def claims(root, led, gates):
          "`rehearsals/larkspur-attempt6-2026-12-19/README.md` |",
          "| How each request ended is in RESULTS.md (\"How each request ended\"), from `deliveries/`: in attempt 5 "
          "(run 01a28f5c), 343 request ids, 339 handled. 49 got the change-over hold answer, and v2 answered all 49 "
-         "later. 4 were still waiting on a person's approval (Aoife or Tomás) when the run closed. | "
+         "later. 4 request ids' own last records wait on a person's approval (Aoife or Tomás); 3 of them were settled "
+         "under other request ids (LK-5 and LK-6 paid when their approvals came back, LK-21 paid as again-LK-21), "
+         "and the 4th is LK-5's first approval (column \"settled under another request id\"). | "
          "`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`, `tools/report.py` |",
          "| Every stage run is in the ledger with harness, model, tokens, cost and time, except the world calls that "
-         "report a release (`mark_build_complete`, no row in any run so far) and one successful change report "
+         "report a release (`mark_build_complete`: a ledger row, stage `release`, only since attempt 5, two rows, v1 of "
+         "01a28f5c and of 01a28feb; none for earlier runs or for v2 releases) and one successful change report "
          "(run 01a28de5); see Gaps. | `ledger/*.jsonl`, RESULTS.md |",
          "| The harness has its own GitHub identity: the GitHub App `verified-delivery-harness` (App ID 6301284), "
          "installed only on the organisation `verified-delivery-products` with Administration, Contents and Issues "
@@ -854,10 +861,11 @@ def claims(root, led, gates):
                 "follow-up after the change about it goes to the new version, which applies the new rules unless the "
                 "app stored the old ones with the record; the change issue asks a coded app to, but no check "
                 "verifies it. Approvals and scheduled jobs are never pinned (next point).")
-    gaps.append("All runs for the same client share one product repository (`products/<client>/`) and one "
-                "examiner folder (`examiner/<client>/`); every commit names its run, but a second run's build starts "
-                "from the first run's code and overwrites its checks files. Use a fresh HARNESS_ROOT per graded run "
-                "if that matters.")
+    gaps.append("All runs for the same client share one product repository (`products/<client>/`, one branch per "
+                "product id on GitHub); every commit names its run, but a second run's build starts from the first "
+                "run's code. Until 2026-12-20 they also shared one examiner folder (`examiner/<client>/`), so a "
+                "second run overwrote the first run's checks files; checks are now kept per product id "
+                "(`factory._checks_key`, `examiner/README.md`).")
     gaps.append("After a coded change order, approval decisions and scheduled jobs run on the live (new) version; "
                 "the approval's amount comes from what the old version stored, but the new code decides what to do "
                 "with it. The mold's free-text decisions are not rewritten by a change order, so one can go stale "

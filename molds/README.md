@@ -55,17 +55,17 @@ really a default (the analyser's choice) although the requirement is marked stat
 | `larkspur-pantry-app-f262e1934a/mold-v1.json`, `mold-v2.json` | REQ-06 | "reply only on the surviving ticket, never on the merged one" | "Merge the second ticket into the first and act once." (Roisin, question 4, line 5) |
 | `larkspur-pantry-app-f262e1934a/mold-v2.json` | REQ-03 | "On rejected, do not pay and tell the customer." | the change order does not say it; Aoife's question was not answered (`.../larkspur-change-1.jsonl`, line 1) |
 | `larkspur-pantry-app-346f49924c/mold-v1.json` | REQ-01 | "and the customer is told so" | Declan, question 6 (line 7): cutoffs; "A change after the cutoff applies to the following week." |
-| `larkspur-pantry-app-afa6c032be/mold-v1.json`, `mold-v2.json` (attempt 5, the run of record) | REQ-01 | "and the customer is told so" | "A change after the cutoff applies to the following week." (Declan, question 6, `conversations/larkspur-pantry-app-afa6c032be/larkspur-order-1.jsonl`) |
-| same | REQ-03 | "Never reply on a merged ticket; reply only on the surviving ticket." | "Merge the second ticket into the first and act once." (Roisin, question 5) |
-| same | REQ-07 | "If it also meets the €300 threshold, both approvals are obtained before money moves." | Tomás, asked three times (questions 29, 37, 43) whether Aoife also approves, gave only his own rule: "any refund or change on an office order needs my approval in #office-orders first." |
-| `larkspur-pantry-app-903ea7a316/mold-v1.json`, `mold-v2.json` (attempt 6) | R2 | "The reply tells the customer this." | "A change after the cutoff applies to the following week." (Declan, question 7, `conversations/larkspur-pantry-app-903ea7a316/larkspur-order-1.jsonl`) |
-| same | R6 | "reply only on the surviving (first) ticket, since merged tickets reject replies" | "Merge the second ticket into the first and act once." (Roisin, question 5) |
 | same | REQ-02 | "updated 2025-09-14" | Declan, question 6, did not give it; the date is in the probe sample of `policy_list`, not his answer |
 | same | REQ-04 | "never more than the order's remaining amount" | "Missing items are refunded to the card at the meal's price." (Aoife, question 11, line 12) |
 | same | REQ-06 | "Reply only on the surviving ticket, never on the merged one" | "Merge the second ticket into the first and act once." (Roisin, question 3, line 4) |
 | same | REQ-08 | "verify the signature" | "any refund or change on an office order needs my approval in #office-orders first" (Tomas, question 18, line 19) |
 | same | REQ-10 | "measured from delivered_at in the order's timezone"; "Claims later than that go to a human" | page `changes`: "contact us within 7 days" |
 | same | REQ-18 | "tell the customer" | Declan, question 8 (line 9): the cutoff answer again |
+| `larkspur-pantry-app-afa6c032be/mold-v1.json`, `mold-v2.json` (attempt 5, the run of record) | REQ-01 | "and the customer is told so" | "A change after the cutoff applies to the following week." (Declan, question 6, `conversations/larkspur-pantry-app-afa6c032be/larkspur-order-1.jsonl`) |
+| same | REQ-03 | "Never reply on a merged ticket; reply only on the surviving ticket." | "Merge the second ticket into the first and act once." (Roisin, question 5) |
+| same | REQ-07 | "If it also meets the €300 threshold, both approvals are obtained before money moves." | Tomás, asked three times (questions 29, 37, 43) whether Aoife also approves, gave only his own rule: "any refund or change on an office order needs my approval in #office-orders first." |
+| `larkspur-pantry-app-903ea7a316/mold-v1.json`, `mold-v2.json` (attempt 6) | R2 | "The reply tells the customer this." | "A change after the cutoff applies to the following week." (Declan, question 7, `conversations/larkspur-pantry-app-903ea7a316/larkspur-order-1.jsonl`) |
+| same | R6 | "reply only on the surviving (first) ticket, since merged tickets reject replies" | "Merge the second ticket into the first and act once." (Roisin, question 5) |
 
 Two requirements already marked `default: true` ignore a fact the change order states. The change order
 (`larkspur-change-1`) says "refunds for missing items over €20 need Aoife's approval in #accounts (no approval was
@@ -142,7 +142,7 @@ cites (`unconfirmed_parts`). A clause whose words are mostly not in that answer 
 check, not a judgement. Replayed on the five Larkspur molds against the hand audit above
 (`tools/clause_audit_replay.py`, `rehearsals/source-audit-clauses-2026-12-20/flagged.json`):
 - it marks all 5 hand-found parts in attempts 5 and 6 (afa6c032be REQ-01, REQ-03, REQ-07; 903ea7a316 R2, R6);
-- over all five molds it marks 9 of the 17 parts the corrections files list; it misses parts that sit inside a
+- over the five Larkspur molds' v1 files it marks 9 of the 17 parts their `mold-v1.corrections.json` files list (the v2 corrections, 13 more entries mostly repeating v1's, were not replayed); it misses parts that sit inside a
   longer clause with stated words ("never more than the order's remaining amount"), tool details it skips on purpose
   ("verify the signature", "measured from delivered_at") and a date from a sample;
 - it also flags 6 requirements the hand audit did not list, all restatements in other words ("skip, pause, swap" for
