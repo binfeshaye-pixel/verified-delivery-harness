@@ -107,7 +107,12 @@ Useful settings:
 | `HARNESS_REPAIRS` | 3 | Repair sessions allowed after a failed gate |
 | `HARNESS_RELEASE_OMISSIONS` | 1 | `0` refuses a version whose only failing checks are required actions it never takes (see DESIGN_DETAILS.md, "Release with known omissions") |
 | `HARNESS_MUTANTS` | 12 | Planted bugs per gate run |
-| `HARNESS_FOLLOWUPS` | 40 | Follow-up questions during discovery (60 questions in all at most) |
+| `HARNESS_FOLLOWUPS` | 40 | Follow-up questions during discovery (discovery stops at 56 of the world's 60 questions) |
+| `HARNESS_QUESTION_RESERVE` | 4 | Questions kept back from discovery for a change order's clarifications |
+| `HARNESS_OUTAGE_WAIT_S` | 14400 | How long a ticket keeps waiting (without using its retries) while the world does not answer the app's token |
+| `HARNESS_OUTAGE_POLL_S` | 30 | How often a waiting ticket is tried again during such an outage |
+| `HARNESS_REPORT_WAIT_S` | 7200 | How long `mark_build_complete` and `report_change_live` keep retrying through an outage |
+| `HARNESS_LIVE_WAIT_S` | 7200 | How long a delivery or approval that arrived before the first version went live waits for it |
 
 ## Layout
 

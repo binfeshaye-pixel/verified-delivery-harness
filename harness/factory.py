@@ -1329,15 +1329,23 @@ class Factory:
 
     def _report_change_live(self, ctx, o, release):
         """Tell the world the change is live. By now the new version is serving, so a refusal must not fail the
-        order (that would roll back a version that is live): keep trying for about ten minutes, then record it and
-        carry on."""
+        order (that would roll back a version that is live): keep trying (quickly for ten minutes, then once a minute
+        up to HARNESS_REPORT_WAIT_S), then record it and carry on."""
         args = {"order_id": o["order_id"], "version": release["version"], "commit_sha": release["commit_sha"]}
         if release.get("endpoints"):
             args["endpoints"] = release["endpoints"]
         err = None
         # a slow Sim Hours (Larkspur attempt 2, 2026-12-18: three timeouts within ten seconds, the change never
-        # reported and the change axis scored 0) gets about ten minutes, like mark_build_complete
-        for wait in (0, 5, 10, 20, 30, 45, 60, 60, 60, 60):
+        # reported and the change axis scored 0) is waited out, like mark_build_complete
+        limit = float(os.environ.get("HARNESS_REPORT_WAIT_S", "7200"))
+        t_start = _now()
+        waits = iter((0, 5, 10, 20, 30, 45))
+        while True:
+            # about ten minutes of quick tries, then once a minute until HARNESS_REPORT_WAIT_S (default 2 h): Sim Hours
+            # stopped answering for over an hour on 2026-12-18, and a change never reported scores 0
+            wait = next(waits, 60)
+            if wait and _now() + wait - t_start > limit:
+                break
             time.sleep(wait)
             try:
                 _check_ok(ctx["factory"].call("report_change_live", args), "report_change_live")
@@ -1347,11 +1355,11 @@ class Factory:
                 if "unknown" in str(e).lower() and "order" in str(e).lower():
                     break           # the world does not know this order: asking again changes nothing
         self.log("report_change_live_failed", order_id=o["order_id"], product_id=o.get("product_id"),
-                 version=release["version"], error=repr(err))
+                 version=release["version"], error=repr(err), seconds=round(_now() - t_start))
         self.ledger(o.get("product_id"), order_id=o["order_id"], run_id=o.get("run_id"), stage="report",
                     harness="factory", model="none", tokens_in=0, tokens_out=0, cost_usd=0, seconds=0,
                     version=release["version"], commit=release["commit_sha"],
-                    outcome=f"report_change_live refused after about ten minutes ({type(err).__name__}: {str(err)[:200]}); "
+                    outcome=f"report_change_live refused after retrying ({type(err).__name__}: {str(err)[:200]}); "
                             "the version stays live")
         return f"; report_change_live refused ({type(err).__name__}), version kept live"
 
@@ -1597,10 +1605,16 @@ class Factory:
         # never reports; contract-check run 4, 2026-12-16, PermissionError 13 opening the connection). The whole
         # sequence is tried again after a pause, for about ten minutes, before the order fails (Sim Hours'
         # /api/mcp answered 502 and timed out for a while on 2026-12-18; the first round alone took ~80 s).
-        for round_ in range(8):
+        t_start, round_ = _now(), -1
+        limit = float(os.environ.get("HARNESS_REPORT_WAIT_S", "7200"))
+        while True:
+            # quick rounds first, then once a minute through a long outage (up to HARNESS_REPORT_WAIT_S, 2 h)
+            round_ += 1
             if round_:
+                if _now() - t_start > limit:
+                    break
                 self.log("mark_complete_retry", order_id=oid, round=round_, error=str(last)[:300])
-                time.sleep(min(10 * round_, 30))
+                time.sleep(min(10 * round_, 60))
             for i, r in enumerate(tries):
                 if i and r == tries[i - 1]:
                     continue
@@ -1828,6 +1842,22 @@ class Factory:
         self._record_delivery(pid, args, first, _now() - t_in, replay=joined)
         return first
 
+    def _world_down(self, pid):
+        """Is the run's world not answering the app's token? (cached for 20 s: many tickets ask at once)"""
+        ctx = self.worlds.get(pid) or {}
+        client = ctx.get("app")
+        if client is None or not hasattr(client, "reachable"):
+            return False
+        cache = self.__dict__.setdefault("_down_cache", {})
+        hit = cache.get(pid)
+        if hit and _now() - hit[0] < 20:
+            return hit[1]
+        down = not client.reachable()
+        cache[pid] = (_now(), down)
+        if down:
+            self.log("world_unreachable", product_id=pid)
+        return down
+
     def _building(self, pid):
         """Is an order for this product still running (not live, not failed)?"""
         return any(o.get("product_id") == pid and o.get("state") not in ("live", "failed")
@@ -1917,6 +1947,7 @@ class Factory:
             try:
                 delays = list(self.RETRY_DELAYS)
                 i = 0
+                outage = False
                 while i < len(delays):
                     k = str(args.get("kind") or "").lower()
                     coded = (self.store.get("live", pid) or {}).get("track") == "agent"
@@ -1924,7 +1955,7 @@ class Factory:
                             self._holding_change(pid, args) and not self._pinned(pid, args)) or pid not in self.live
                     # waiting for a change: look again every 2 s, so it is served as soon as the new version takes
                     # over (Larkspur attempt 2: held tickets slept 10-160 s after v2 was already live)
-                    time.sleep(2 if held else delays[i])
+                    time.sleep(2 if held else (float(os.environ.get("HARNESS_OUTAGE_POLL_S", "30")) if outage else delays[i]))
                     if self.store.get("delivery", key):
                         return                     # a re-send already finished it
                     if pid not in self.live:
@@ -1958,6 +1989,16 @@ class Factory:
                     except Exception as e:
                         res = {"status": "deferred", "retry": True, "summary": str(e)[:300]}
                     self.log("delivery_retry", key=key, attempt=i, version=version, result=res)
+                    outage = False
+                    if res.get("retry") and self._world_down(pid) and \
+                            _now() - started < float(os.environ.get("HARNESS_OUTAGE_WAIT_S", "14400")):
+                        # the world itself is not answering (not this ticket's problem): the attempt does not count,
+                        # and no ticket is handed to a person because of an outage. Tried again every 30 s until it
+                        # answers (up to HARNESS_OUTAGE_WAIT_S, default 4 h), so the ticket is done once it is back
+                        outage = True
+                        i -= 1
+                        self.log("world_outage_wait", key=key, product_id=pid)
+                        continue
                     if not res.get("retry"):
                         out = {"request_id": str(args.get("request_id")), "status": res.get("status", "handled"),
                                "served_by_version": version, "summary": res.get("summary", "")[:500]}

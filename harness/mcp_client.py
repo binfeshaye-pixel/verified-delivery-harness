@@ -259,6 +259,27 @@ class MCPClient:
             raise ToolError("transport", f"no response for id {msg['id']} in SSE stream")
         return json.loads(raw) if raw.strip() else None
 
+    def reachable(self, timeout=20):
+        """Does the world answer this client's token at all? A JSON-RPC ping with a short timeout: any answer below
+        500 (even "method not found") means it is up; a hang, a refused connection or a 5xx means it is down.
+        Sim Hours 2026-12-18 from 17:57 UTC: app-token calls hung for an hour while the factory token answered."""
+        msg = {"jsonrpc": "2.0", "id": self._next_id(), "method": "ping"}
+        headers = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream",
+                   "MCP-Protocol-Version": PROTOCOL_VERSION}
+        if self.token:
+            headers["Authorization"] = f"Bearer {self.token}"
+        if self.session_id:
+            headers["Mcp-Session-Id"] = self.session_id
+        req = urllib.request.Request(self.url, data=json.dumps(msg).encode(), headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                resp.read(2048)
+                return resp.status < 500
+        except urllib.error.HTTPError as e:
+            return e.code < 500 and e.code not in (408, 429)
+        except Exception:  # noqa: BLE001 - timeouts, refused connections: down
+            return False
+
     def _rpc(self, method, params=None):
         msg = {"jsonrpc": "2.0", "id": self._next_id(), "method": method}
         if params is not None:

@@ -1340,6 +1340,9 @@ class RefundDesk:
                # the bonus the ASKING version's policy put on a late credit (a v1 plan carries none, even if v2 pays)
                "credit_bonus_pct": str(self.policy.credit_bonus_pct if "R2" in (plan.rules or []) else 0),
                "order": _order_dict(order), "plan": plan.to_dict(), "requester": requester, "state": "pending",
+               # the ASKING version's rules: a decision that arrives after a change is checked against them
+               # (2026-12-19 blind test: a v1 refund approved after the switch was held by v2's returns limit)
+               "policy": self.policy.to_dict(),
                "version": self.version, "idempotency_key": idem}
         self.store.put("approval", aid, rec)
         with self.store.lock():          # the approvals still waiting, for the teamchat_get_approval fallback
@@ -1503,12 +1506,13 @@ class RefundDesk:
                                                   "your return and will be in touch shortly.", ["R11"])})
                     self._status(tid, "with_person", "dispute_opened" if cur is not None else "order_unreadable")
                 return self._held_approval(aid, rec, decision, event_id)
+            asked = Policy.from_dict(rec["policy"]) if rec.get("policy") else self.policy
             n_returns = 0
             if not rec.get("started"):
                 # R11 again at payment time: the customer's returns may have passed the limit while this waited
                 try:
                     n_returns = self._returns_count(cur, rec.get("requester"), now or self._virtual_today(None),
-                                                    self.policy, requester_id=self._recall(
+                                                    asked, requester_id=self._recall(
                                                         "ticket_customer", str(rec.get("ticket_id") or "")))
                 except Exception as e:
                     if _transient(str(e)):
@@ -1517,7 +1521,7 @@ class RefundDesk:
                         raise
                     self.log("approval_returns_unreadable", approval_id=aid, error=repr(e)[:300])
                     n_returns = None
-            if n_returns is None or n_returns > self.policy.max_returns_90d:
+            if n_returns is None or n_returns > asked.max_returns_90d:
                 with self.store.lock():
                     r = self.store.get("approval", aid)
                     r["hold"], r["state"] = "returns", "holding"

@@ -116,8 +116,13 @@ def parse_change(text, llm=None):
             evidence["window_days"] = m2.group(0)
     elif not re.search(r"holiday|season|between|deliver(?:ed|ies) (?:from|in|during)|orders? (?:from|placed)", t, re.I):
         # a single new window only when the text does not talk about a date-limited window we failed to read
+        # 2026-12-19 blind test: "a 45-day window for full refunds", "refunds are allowed within 45 days" and
+        # "change the refund window to 45 days" were not read, and the change went live without its new window
         m = re.search(r"(\d+)\s*(?:-\s*)?days?\s+(?:for (?:a )?full refund|(?:full[- ])?refund window|to return)", t, re.I) \
-            or re.search(r"(?:full[- ]refund|return) window[^.;]{0,40}?(\d+)\s*days?", t, re.I)
+            or re.search(r"(?:full[- ]refund|refund|return) window[^.;]{0,40}?(\d+)\s*(?:-\s*)?days?", t, re.I) \
+            or re.search(r"(\d+)\s*(?:-\s*)?days?\s+(?:return |refund |full[- ]refund )?window"
+                         r"(?:[^.;]{0,20}?(?:full )?refunds?|[^.;]{0,20}?returns?)", t, re.I) \
+            or re.search(r"(?:full refunds?|refunds?|returns?)[^.;]{0,30}?\bwithin (\d+)\s*days?", t, re.I)
         if m:
             patch["window_days"] = int(m.group(1))
             evidence["window_days"] = m.group(0)
@@ -157,9 +162,10 @@ def parse_change(text, llm=None):
     if m:
         patch["incomplete_pct"] = m.group(1) or m.group(2)
         evidence["incomplete_pct"] = m.group(0)
-    m = re.search(r"(?:late|store credit|exchange)[^.;]{0,60}?(?:up to|until|through|to) day (\d+)|day \d+ to day (\d+)", t, re.I)
+    m = re.search(r"(?:late|store credit|exchange)[^.;]{0,60}?(?:up to|until|through|to) day (\d+)|day \d+ to day (\d+)|"
+                  r"late returns?[^.;]{0,30}?(?:up to|until|within) (\d+) days?", t, re.I)
     if m:
-        patch["late_window_end"] = int(m.group(1) or m.group(2))
+        patch["late_window_end"] = int(m.group(1) or m.group(2) or m.group(3))
         evidence["late_window_end"] = m.group(0)
     m = re.search(r"more than (\d+) returns|(\d+) or more returns", t, re.I)
     if m:
