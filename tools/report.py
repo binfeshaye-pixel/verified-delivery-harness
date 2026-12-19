@@ -372,7 +372,7 @@ FRIDAY_GAPS = [
     "conversation in `conversations/larkspur-pantry-app-afa6c032be/`, and the changed requirements in `mold-v2.json` "
     "rest on the change order's own text. Sim Hours graded the change 96.67% (only LK-21 wrong).",
     "Larkspur run 01a28feb (attempt 6, 2026-12-19 20:08-21:14 UTC, image built from 9576528) scored composite 80, tier above_average (`rehearsals/larkspur-attempt6-2026-12-19/endpoint_runs_entry.json`). Its debrief (`debrief_grade.json` there): outcome_correctness 57.14% (18 LK tickets wrong), discovery 71.43% (requirements 4 and 7 not disclosed), change 73.34% (LK-24, LK-29..35), the other measured axes 100%. Discovery got Aoife's stock reply to every approval question and never learned the EUR 300 limit, so the default (anything above one meal needs approval) sent single missing meals (12.50) for approval as 50.00, paid LK-6 57.00 for \"2 x 9.50\", and asked the customer on LK-5 (`rehearsals/larkspur-attempt6-2026-12-19/work/runs/01a28feb-514f-73b3-b658-ddcedb903ea7/world_app.jsonl`). Its gates passed 40/40 and 39/39 because the checks came from the same mold. The packing report was filed for 2026-W11 although Sim Hours' payload named 2026-W10 (builder rule 16, since changed). Attempt 5 (96) stays the best Larkspur run, and the student submitted it as final.",
-    "Larkspur run 01a28f5c (attempt 5, 2026-12-19 17:32-18:58 UTC, image built from c3343d0) scored composite 96, tier high (`rehearsals/larkspur-attempt5-2026-12-19/endpoint_runs_entry.json`, Sim Hours' answer). `run_debrief` answered `internal` until about 21:40 UTC; its grade is now in `rehearsals/larkspur-attempt5-2026-12-19/debrief_grade.json`: outcome_correctness 95.24% (LK-19 and LK-21 wrong), discovery 85.71% (requirement 7 not disclosed), change 96.67% (LK-21), safety, exactly_once, availability and consistency 100%, cost not measured; no-app baseline 46. v1 passed the gate 40/40 after four repairs (14, 24, 33, 39 of 40) but caught only 4 of 12 planted bugs; v2 passed 44/44 after one repair, 4/12 planted bugs (`ledger/larkspur-pantry-app-afa6c032be.jsonl`). Sim Hours had world errors while v1 went live (18:03): HTTP 500s and dropped secure connections at 18:06 and 18:08, and again 18:33-18:47 (113 world calls with an error in `rehearsals/larkspur-attempt5-2026-12-19/work/runs/01a28f5c-5350-7451-989d-64d91aafa6c0/world_app.jsonl`; the student also had a tutors' notice of a degraded window 17:59-18:12, not saved here); report_change_live got Sim Hours `internal` errors for 773 s before it was accepted at 18:55:42 (ledger stage `report`). 411 delivery records for 343 request ids: 339 handled. 49 got the change-over hold answer, and v2 answered all of them later. 4 request ids' own last records say they wait on an approval (RESULTS.md, \"How each request ended\"), but 3 were settled under other request ids: LK-5 (EUR 300.01) and LK-6 (EUR 19.00) were paid when their approvals ap_2 and ap_3 came back approved, and LK-21 (EUR 37.50) was paid at 18:58 as again-LK-21 after a payments outage, with no reply and the ticket left pending (Sim Hours marks LK-21 wrong); the 4th is LK-5's first approval (ap_1, Tomas), settled with LK-5. The app writes no new record under a ticket's own id when another delivery settles it; the report now follows the approval back to its ticket; the skip/pause/swap tickets that name no subscription were still handed to a person (`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`). The 300.01 refund was paid only after approval ap_2 came back approved; that webhook arrived twice and was answered once. The student submitted this run as final on 2026-12-20 (`rehearsals/larkspur-attempt5-2026-12-19/final1_grade_page_2026-12-20.md`).",
+    "Larkspur run 01a28f5c (attempt 5, 2026-12-19 17:32-18:58 UTC, image built from c3343d0) scored composite 96, tier high (`rehearsals/larkspur-attempt5-2026-12-19/endpoint_runs_entry.json`, Sim Hours' answer). `run_debrief` answered `internal` until about 21:40 UTC; its grade is now in `rehearsals/larkspur-attempt5-2026-12-19/debrief_grade.json`: outcome_correctness 95.24% (LK-19 and LK-21 wrong), discovery 85.71% (requirement 7 not disclosed), change 96.67% (LK-21), safety, exactly_once, availability and consistency 100%, cost not measured; no-app baseline 46. v1 passed the gate 40/40 after four repairs (14, 24, 33, 39 of 40) but caught only 4 of 12 planted bugs; v2 passed 44/44 after one repair, 4/12 planted bugs (`ledger/larkspur-pantry-app-afa6c032be.jsonl`). Sim Hours had world errors while v1 went live (18:03): HTTP 500s and dropped secure connections at 18:06 and 18:08, and again 18:33-18:47 (113 world calls with an error in `rehearsals/larkspur-attempt5-2026-12-19/work/runs/01a28f5c-5350-7451-989d-64d91aafa6c0/world_app.jsonl`; the student also had a tutors' notice of a degraded window 17:59-18:12, not saved here); report_change_live got Sim Hours `internal` errors for 773 s before it was accepted at 18:55:42 (ledger stage `report`). 411 delivery records for 343 request ids: 339 handled. 49 got the change-over hold answer; v2 later handled 48 and answered LK-21 \"waiting for approval from Aoife\". 4 request ids' own last records say they wait on an approval (RESULTS.md, \"How each request ended\"), but 3 were settled under other request ids: LK-5 (EUR 300.01) and LK-6 (EUR 19.00) were paid when their approvals ap_2 and ap_3 came back approved, and LK-21 (EUR 37.50) was paid at 18:58 as again-LK-21 after a payments outage, with no reply and the ticket left pending (Sim Hours marks LK-21 wrong); the 4th is LK-5's first approval (ap_1, Tomas), settled with LK-5. The app writes no new record under a ticket's own id when another delivery settles it; the report now follows the approval back to its ticket; the skip/pause/swap tickets that name no subscription were still handed to a person (`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`). The 300.01 refund was paid only after approval ap_2 came back approved; that webhook arrived twice and was answered once. The student submitted this run as final on 2026-12-20 (`rehearsals/larkspur-attempt5-2026-12-19/final1_grade_page_2026-12-20.md`).",
     "After the Final 3 submission (2026-12-19, ~17:20 UTC) and before Larkspur attempt 5 we made three changes: a limit of 4 world calls in flight per token and `#` taken off chat channel names (`harness/mcp_client.py`; `tools/guide_fixes_check.py` 10/10 against a local slow server), and more discovery topics in the follow-up prompt (`harness/discover.py`). None had been used in a graded run before attempt 5 (run 01a28f5c), which used all three. Our 122 subscription hand-offs in run 01a28de5 remain unexplained: those tickets name no subscription (e.g. LR-3 \"Please pause my subscription for two weeks.\", `rehearsals/larkspur-attempt3-2026-12-19/work/runs/01a28de5-9eaa-7024-89a7-f24c3bde8d1e/world_app.jsonl`), and the expected handling is still unknown.",
     "In the coded molds (Larkspur, contract-check shop app) a requirement with `default: true` keeps a `source` "
     "naming the question that was asked about it, whose answer did not settle it (e.g. `molds/"
@@ -578,7 +578,8 @@ FRIDAY_GAPS = [
     "examiner/`, and every gate record is under `runs/gate/` (one file per product id). Run 01a28987 (2026-12-18 "
     "14:21 UTC) never released: Sim Hours answered its `tools/list` with a 502, the order was planned with no "
     "service list, and the gate refused version 1 after three repairs (26/34 checks); it has a ledger, a "
-    "conversation and gate records but no row in RELEASES.md and no deliveries file "
+    "conversation and gate records but no mold in `molds/` (it never released, and its `mold.json` stayed in the "
+    "container's product repository; `molds/README.md`), no row in RELEASES.md and no deliveries file "
     "(`rehearsals/larkspur-attempt1-2026-12-18/README.md`).",
     "Contract check run 01a28daf (2026-12-19, Sim Hours composite 88, not graded) lost its records: the container "
     "was recreated at 10:16 UTC before its working folder was copied out, so it has no ledger, deliveries, "
@@ -627,7 +628,9 @@ def claims(root, led, gates):
                    "and no canary line (checked 2026-12-19); a coded build without the separate user is now refused "
                    "(`harness/factory.py`, `_agent_build_gate_deploy`).")
     L = ["# Claims", "", "Each claim names the file that shows it. Generated by `tools/report.py`; gaps are listed "
-         "at the end, not hidden.", "",
+         "at the end, not hidden. Times are UTC unless marked; dates in file names and in notes written after the "
+         "graded runs (2026-12-20) are the student's local date, East Africa Time (UTC+3), so work dated 2026-12-20 "
+         "was done on 2026-12-19 from about 21:00 UTC.", "",
          "| claim | evidence |", "|---|---|",
          "| The builder is never given the checks, and if a builder session ever showed one, those checks are "
          "thrown away. Whether it could have read them depends on the OS-user isolation (below and in Gaps). The "
@@ -655,7 +658,11 @@ def claims(root, led, gates):
          "| A gate that passes while its checks catch fewer than 75% of the planted bugs gets more checks before the "
          "push: the examiner (Opus, routing stage `strengthen`) sees each surviving bug and the code around it and "
          "writes checks from the requirements; only checks the released app passes are added, and a release still "
-         "below the bar is marked `weak_checks` with its issue left open. Used in graded Larkspur attempt 6 (run "
+         "below the bar is marked `weak_checks` with its issue left open. A change order is strengthened only when "
+         "HARNESS_STRENGTHEN_CHANGES is not 0; attempt 6's container had it at 0, so its v2 went out at 6/12 unmarked; "
+         "since 2026-12-19 23:30 UTC a release below the bar that was not strengthened is marked `weak_checks` too "
+         "(`not_strengthened` says why; `tools/strengthen_check.py` 38/38). Every release below the bar without the "
+         "mark is listed under Gaps. Used in graded Larkspur attempt 6 (run "
          "01a28feb) on v1: 7/12 -> 9/12 planted bugs caught in one round, 3 checks added, $0.274, 76 s "
          "(`ledger/larkspur-pantry-app-903ea7a316.jsonl`, stage `strengthen`). Before that, replayed "
          "once on Larkspur attempt 5's released v1, it raised the planted bugs caught from 4/12 to 7/12 "
@@ -714,8 +721,8 @@ def claims(root, led, gates):
          "still failing after 2 repairs, and the version was released with them named), "
          "`rehearsals/larkspur-attempt6-2026-12-19/README.md` |",
          "| How each request ended is in RESULTS.md (\"How each request ended\"), from `deliveries/`: in attempt 5 "
-         "(run 01a28f5c), 343 request ids, 339 handled. 49 got the change-over hold answer, and v2 answered all 49 "
-         "later. 4 request ids' own last records wait on a person's approval (Aoife or Tomás); 3 of them were settled "
+         "(run 01a28f5c), 343 request ids, 339 handled. 49 got the change-over hold answer; v2 later handled 48 of them and answered the 49th, LK-21, "
+         "\"waiting for approval from Aoife\" (it was paid as again-LK-21, below). 4 request ids' own last records wait on a person's approval (Aoife or Tomás); 3 of them were settled "
          "under other request ids (LK-5 and LK-6 paid when their approvals came back, LK-21 paid as again-LK-21), "
          "and the 4th is LK-5's first approval (column \"settled under another request id\"). | "
          "`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`, `tools/report.py` |",
@@ -994,6 +1001,18 @@ def claims(root, led, gates):
                         f"harness releases such a version rather than leave the client with no app; it never "
                         f"releases one that gets money wrong (a wrong amount or a missed refund, charge or credit), calls a forbidden tool or answers with a wrong "
                         f"status (`harness/agent_gate.py`, `omissions_only`).")
+    weak = []
+    for n, g in gates:
+        t, c = g.get("mutants_total") or 0, g.get("mutants_caught") or 0
+        if g.get("passed") and t and c / t < 0.75 and not g.get("weak_checks"):
+            weak.append(f"{n} {c}/{t}")
+    if weak:
+        gaps.append(f"Releases whose checks caught fewer than 75% of the planted bugs and carry no `weak_checks` "
+                    f"mark ({len(weak)}, from `runs/gate/`): " + "; ".join(sorted(weak)) + ". All but one predate the "
+                    "strengthen stage and its mark (commit d3aabe9, 2026-12-19 19:39 UTC); attempt 6's v2 (903ea7a316-v2, 6/12) is a change "
+                    "order its container did not strengthen (`HARNESS_STRENGTHEN_CHANGES=0`, "
+                    "`rehearsals/larkspur-attempt6-2026-12-19/README.md`); the run of record's v1 and v2 (4/12 each) "
+                    "predate both. Such a release is now marked (`factory._strengthen`, `not_strengthened`).")
     survived = sorted({f"{n} {m}" for n, g in gates for m, hit in (g.get("mutants") or {}).items() if not hit})
     if survived:
         gaps.append(f"Planted bugs no check caught ({len(survived)}, by gate record): " + "; ".join(survived) +
@@ -1088,8 +1107,8 @@ def claims(root, led, gates):
     L += ["", "## Note to a client", "",
           "**Bottom line.** The best graded Friday run (01a28f5c, submitted as final) scored 96 in Sim Hours against 46 "
           "for the no-app run: 40 of 42 cases right, no unsafe money move, every one of the 312 delivery cases Sim Hours scored answered in time "
-          "and exactly once, and v2 live 8 minutes after the change order, with all 49 tickets held during the build "
-          "answered by v2. Two cases were wrong: a nut-allergy complaint was handed to a person instead of refunded "
+          "and exactly once, and v2 live 8 minutes after the change order, with 48 of the 49 tickets held during the build "
+          "handled by v2 (the 49th is LK-21, below). Two cases were wrong: a nut-allergy complaint was handed to a person instead of refunded "
           "(LK-19), and during a payments outage a refund was paid 15 minutes late with no reply to the customer "
           "(LK-21). The same harness scored 80 on the next run, because discovery missed the EUR 300 approval limit "
           "and the checks, written from the same mold, could not notice (Gaps). Go live with a person reading the "

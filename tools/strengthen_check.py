@@ -109,10 +109,14 @@ def main():
     os.environ["HARNESS_STRENGTHEN"] = "0"
     v, _ = run(f, verdict(4))
     check("4 HARNESS_STRENGTHEN=0: skipped", CALLS["examiner"] == 0 and "strengthened" not in v)
+    check("4 ... but a release below the bar is still marked weak_checks, with why it was not strengthened",
+          (v.get("weak_checks") or {}).get("not_strengthened") == "HARNESS_STRENGTHEN=0", str(v.get("weak_checks")))
     os.environ.pop("HARNESS_STRENGTHEN")
     os.environ["HARNESS_STRENGTHEN_CHANGES"] = "0"
     v, _ = run(f, verdict(4), kind="change")
     check("4 HARNESS_STRENGTHEN_CHANGES=0: a change order is skipped", CALLS["examiner"] == 0)
+    check("4 ... and marked weak_checks when below the bar (attempt 6's v2, 6/12, had no mark)",
+          "change order" in str((v.get("weak_checks") or {}).get("not_strengthened")), str(v.get("weak_checks")))
     v, _ = run(f, verdict(4), kind="new")
     check("4 HARNESS_STRENGTHEN_CHANGES=0: a new order is still strengthened", CALLS["examiner"] == 1)
     os.environ.pop("HARNESS_STRENGTHEN_CHANGES")

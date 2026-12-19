@@ -145,7 +145,7 @@ This spends real model usage: a full build plus a change order.
 **Last result (2026-12-15).** Every record is in `rehearsals/pine-valley-2026-12-15/`.
 
 - The client had never been seen by the harness.
-- Version 1 was live 546 s after the order (the mock client's clock in `client.log`; `RESULTS.md` gives 543.1 s from the harness ledger), on the first build: the gate passed 38/38 examiner checks and caught 10 of 12 planted bugs.
+- Version 1 was live 546 s after the order (the mock client's clock in `client.log`; `rehearsals/pine-valley-2026-12-15/RESULTS.md` gives 543.1 s from the harness ledger), on the first build: the gate passed 38/38 examiner checks and caught 10 of 12 planted bugs.
 - The change order was live after 665 s (11.1 min; 662.2 s by the ledger); the examiner wrote the change's 72 checks while Claude Code built it. Three repairs and one arbiter ruling: two repairs went on a check the gate's judge counted wrongly (fixed since; the re-gate passes 72/72, `rehearsals/regate_final_code.txt`). The gate passed 71/71 and caught 11 of 12 planted bugs.
 - **15/15 rentals** were settled to the right amounts, and the nightly job was correct. That score does not check the retry rule: one rental was paid on a third attempt where REQ-13 allows one retry (the world client retried underneath the app; fixed since, not re-run).
 - Re-sends moved no money.

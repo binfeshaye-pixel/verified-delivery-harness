@@ -978,8 +978,15 @@ class Factory:
         the switch by the examiner calls)."""
         bar = float(os.environ.get("HARNESS_MUTANT_MIN", "0.75"))
         score = agent_gate.mutant_score(verdict)
-        if score is None or score >= bar or os.environ.get("HARNESS_STRENGTHEN", "1") == "0" or \
-                (kind == "change" and os.environ.get("HARNESS_STRENGTHEN_CHANGES", "1") == "0"):
+        if score is None or score >= bar:
+            return verdict
+        skip = ("HARNESS_STRENGTHEN=0" if os.environ.get("HARNESS_STRENGTHEN", "1") == "0" else
+                "a change order with HARNESS_STRENGTHEN_CHANGES=0"
+                if kind == "change" and os.environ.get("HARNESS_STRENGTHEN_CHANGES", "1") == "0" else None)
+        if skip:
+            # not strengthened, still below the bar: say so on the release (review 2026-12-19: attempt 6's v2
+            # went out at 6/12 with strengthening off for change orders and no weak_checks mark)
+            verdict["weak_checks"] = {"bar": bar, "not_strengthened": skip}
             return verdict
         oid, run = o["order_id"], o.get("run_id")
         t0 = _now()

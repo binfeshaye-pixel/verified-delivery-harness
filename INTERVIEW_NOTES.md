@@ -89,7 +89,7 @@ covers REQ-15 (pauses) and REQ-01 (cutoffs).
 - A ticket dated before the change goes to the old version (`_pinned`).
 
 **In attempt 5:**
-- 49 request ids got the hold answer, and v2 answered all 49 later (RESULTS.md, "How each request ended").
+- 49 request ids got the hold answer. Later, v2 handled 48 of them. The 49th, LK-21, got the answer "waiting for approval from Aoife" (RESULTS.md, "How each request ended").
 - Per-ticket locks are in the shared store, so both versions use the same locks.
 
 ## 6. One routing choice and what the ledger shows
