@@ -2,8 +2,8 @@
 
 - Run `01a28f5c-5350-7451-989d-64d91aafa6c0`, started 17:32:02 UTC, closed 18:58:44 UTC. Harness image built from
   commit c3343d0 with the GitHub App signer (container `friday-harness`, isolation on). Score: **96 (high)**
-  (`endpoint_runs_entry.json`). Not marked final. `run_debrief` answered `internal` after the run, so the per-axis
-  breakdown is not here.
+  (`endpoint_runs_entry.json`). Not marked final. `run_debrief` answered `internal` until about 21:40 UTC; the grade is now in
+  `debrief_grade.json`: only LK-19 and LK-21 were wrong, and discovery requirement 7 was not disclosed.
 - Discovery 56 questions (`work/conversations/`). v1: gate 14 -> 24 -> 33 -> 39 -> 40/40 (4 repairs), live 18:03 UTC,
   4/12 planted bugs caught. Change `larkspur-change-1` arrived 18:34 UTC; v2 gate 42/44 -> 44/44, live 18:42 UTC;
   `report_change_live` accepted 18:55:42 after 773 s of Sim Hours `internal` errors.

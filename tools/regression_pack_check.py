@@ -54,7 +54,10 @@ def selection():
     ids = [c["id"] for c in doc["checks"]]
     check("1 pack ids are unique and cannot collide with the examiner's (REG- prefix)",
           len(ids) == len(set(ids)) and all(i.startswith("REG-") for i in ids))
-    check("1 the doubtful tickets are left out", not {"REG-LK-8", "REG-LK-19"} & set(ids), doc.get("skipped"))
+    # attempt 5's debrief marks LK-19 and LK-21 wrong; LK-21 failed on a payment outage, and its check expects
+    # what attempt 6 did with it (graded right)
+    check("1 the ticket graded wrong in the source run is left out (LK-19); LK-8, graded right, is in",
+          "REG-LK-19" not in ids and "REG-LK-8" in ids, doc.get("skipped"))
 
 
 def write_checks():

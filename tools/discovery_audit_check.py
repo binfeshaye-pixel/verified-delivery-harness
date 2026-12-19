@@ -104,9 +104,13 @@ def main():
     check("plain question: one already asked in the same words is not asked again, and a second pass asks nothing",
           asked.count(("aoife", "What amount needs approval, and who is the approver?")) == 1 and
           ("aoife", "Which refunds can the desk pay without asking anyone?") not in asked, asked)
-    check("plain question: kitchen gets the packing-report question; customer care gets none",
-          ("declan", "What must the weekly packing report contain?") in asked and
+    check("plain question: kitchen gets the report and delivery-days questions; customer care gets none",
+          ("declan", "Which report must we file each week, and what goes in it?") in asked and
+          ("declan", "On which days of the week do you deliver?") in asked and
           not any(p == "roisin" for p, _ in asked), asked)
+    check("plain question: the kitchen's questions avoid the words that drew the cutoff answer",
+          not any(w in q.lower() for keys, qs in discover.PLAIN_QUESTIONS if "kitchen" in keys for q in qs
+                  for w in ("packing", "cutoff", "box")))
 
     print(f"\n{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

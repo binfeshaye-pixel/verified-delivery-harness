@@ -216,14 +216,18 @@ def _ask(fw, conv, oid, persona, q, rnd, why, qa, log):
 # Plain questions asked word for word (no model) to the person whose role matches, once each, after round 1. A
 # person can keep a rule back from every other wording: in Larkspur attempt 5 Aoife gave the EUR 300 approval limit
 # to "What amount needs approval, and who is the approver?"; in attempt 6 the model's own wordings (with made-up
-# amounts) got only her stock reply 20 times, and the app shipped without the limit.
+# amounts) got only her stock reply 20 times, and the app shipped without the limit. People seem to answer by the
+# words in the question: every question to Declan with "packing" in it (12 in attempts 5 and 6) got the
+# packing-cutoff answer, and his weekly-report rule came out once, in attempt 4, to a question with "report" and
+# without "packing". So the kitchen questions leave out "packing", "cutoff" and "box".
 PLAIN_QUESTIONS = [
     (("account", "finance", "billing", "payment", "controller", "cfo"), [
         "What amount needs approval, and who is the approver?",
         "Which refunds can the desk pay without asking anyone?",
     ]),
     (("kitchen", "operations", "packing", "warehouse", "fulfil"), [
-        "What must the weekly packing report contain?",
+        "Which report must we file each week, and what goes in it?",
+        "On which days of the week do you deliver?",
     ]),
 ]
 
@@ -319,7 +323,10 @@ about a specific one", a list of the things they know), ask them about each of t
 in their own words. If nobody has said where a request handed to a person goes (which team chat channel, or which
 person), ask the lead once; never assume a channel name. A person who keeps giving the same short answer has
 told you that topic: "stock_replies" lists each person's repeated answers; ask them about something different,
-or ask someone else. Each question asks ONE thing in under 20 words. Make sure these were asked directly, each to
+or ask someone else. People answer by the words in a question: when someone gives a repeated answer to a new
+topic, your question shared words with that answer, so ask again WITHOUT those words (Larkspur: every question
+with "packing" got the packing-cutoff answer; the weekly-report rule came only to a question with "report" and
+without "packing"). Each question asks ONE thing in under 20 words. Make sure these were asked directly, each to
 the person most likely to know, unless already answered: the amount above which a refund or credit needs approval
 and who approves it (ask plainly first, in words like "What amount needs approval, and who is the approver?";
 only after a person has named an amount, ask about just under, at and just over THAT amount; never make up an amount

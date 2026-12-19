@@ -2,8 +2,9 @@
 
 - Run `01a28feb-514f-73b3-b658-ddcedb903ea7`, started 20:08:13 UTC, closed 21:14:58 UTC. Harness image built from
   commit 9576528 (container `friday-harness`, isolation on, `HARNESS_STRENGTHEN_CHANGES=0`). Score: **80
-  (above_average)** (`endpoint_runs_entry.json`), below attempt 5's 96. Not marked final. `run_debrief` answered
-  `internal`, so the per-axis breakdown is not here.
+  (above_average)** (`endpoint_runs_entry.json`), below attempt 5's 96. Not marked final. The official grade is in `debrief_grade.json`:
+  outcome_correctness 24 of 42 (18 LK tickets wrong), discovery 5 of 7 (requirements 4 and 7 not disclosed), change
+  73%, safety, exactly_once, availability and consistency 100%.
 - Discovery: 56 questions, 16 requirements, 8 defaults, none from the source audit (`work/conversations/`,
   `work/molds/`). The accounts person gave stock replies to the boundary questions (49.99 / 50.00 / 50.01), so the
   EUR 300 approval limit was never stated. The default R10 sent anything above one meal for approval.
@@ -15,8 +16,8 @@
   never arrived) asked the customer, and LK-16 was not merged. The gate passed all of it, because its checks came
   from the same mold.
 - The fix: `checks/packs/larkspur-pantry.json`, made by `tools/make_replay_pack.py` from attempt 5's world log.
-  Played against this run's apps (`tools/regression_pack_check.py`), v1 fails 12 of 45 checks and v2 fails 9 of 32.
-  Attempt 5's apps pass all 77.
+  Played against this run's apps (`tools/regression_pack_check.py`), v1 fails 12 of 46 checks and v2 fails 9 of 32.
+  Attempt 5's apps pass all 78.
 - The packing report: Sim Hours sent `{"job": "packing_report", "week": "2026-W10"}`, and this run's app filed
   W11 (builder rule 16 at 9576528). The rule now files the week the payload names.
 - GitHub App: branch `larkspur-pantry-app-903ea7a316`, tags `-v1`/`-v2`, issues #7 and #8 (`container.log`).
