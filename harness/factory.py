@@ -1141,6 +1141,10 @@ class Factory:
             if notes["saw_checks"]:
                 # the checks reached the session: nothing it wrote can be trusted against them
                 self.log("checks_burned", product_id=pid, version=version, canaries=notes["saw_checks"])
+                self.ledger(pid, order_id=oid, run_id=run, stage="tripwire", harness="canary-scan", model="none",
+                            tokens_in=0, tokens_out=0, cost_usd=0, seconds=0, version=version, commit=c2,
+                            outcome=f"strengthen repair session saw checks {notes['saw_checks']}; its commit is "
+                                    "rewound and the release keeps the gated commit")
                 break
             snap2 = os.path.join(self.root, "deployments", pid, f".v{version}-strengthen{attempt}")
             shutil.rmtree(snap2, ignore_errors=True)
@@ -2390,14 +2394,18 @@ class Factory:
 
     RETRY_DELAYS = (10, 20, 40, 80, 160)
 
-    def _retry_later(self, pid, key, args):
-        """Finish a delivery that hit a service outage. The last attempt hands the ticket to a person."""
+    def _retry_later(self, pid, key, args, started=None):
+        """Finish a delivery that hit a service outage. The last attempt hands the ticket to a person. `started`
+        is when the delivery was first held (a restart passes the stored time, so the hold limit is not reset)."""
         with self.lock:
             if key in self.retrying:
                 return
             self.retrying.add(key)
 
-        started = _now()
+        try:
+            started = float(started) if started else _now()
+        except (TypeError, ValueError):
+            started = _now()
 
         def run():
             try:
@@ -2549,7 +2557,8 @@ class Factory:
                     self.store.delete("unfinished", key)
                     continue
                 self.log("resumed_delivery", key=key)
-                self._retry_later(rec["pid"], key, rec.get("args") or {})
+                # the time it was first held: HARNESS_CHANGE_HOLD_S counts from then, not from the restart
+                self._retry_later(rec["pid"], key, rec.get("args") or {}, started=rec.get("at"))
             except Exception as e:  # noqa: BLE001 - one bad record must not stop the others
                 self.log("resume_failed", key=key, error=str(e)[:300])
 

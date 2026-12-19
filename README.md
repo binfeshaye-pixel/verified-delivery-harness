@@ -31,9 +31,13 @@ Pushing releases to GitHub: `.\start.ps1 -Builder auto -Secret <whsec> -GitRemot
 
 ## Run it for Friday (Docker, the way the Larkspur runs were served)
 
-The Friday runs used the Linux image, so every coding session runs as the separate `builder` user (isolation on).
+The Friday runs used the Linux image, so coding sessions run as the separate `builder` user (isolation on); the
+exceptions are run 01a28a24's change and its repair (2 sessions, ledger `isolation: off` in
+`ledger/larkspur-pantry-app-f262e1934a.jsonl`; see CLAIMS.md).
 Model calls use a Claude Code login token (the order's `model_gateway` is ignored, see `HARNESS_ORDER_GATEWAY`);
-releases are pushed to one GitHub repository per client under the harness's bot account.
+releases are pushed to one GitHub repository per client: since Larkspur attempt 5 by the harness's GitHub App
+(`verified-delivery-harness`, organisation `verified-delivery-products`), before that under the student's bot
+account token (CLAIMS.md).
 
 ```bash
 docker build --platform linux/amd64 -t verified-delivery-harness .

@@ -737,7 +737,7 @@ Apply the clarifications. Return the same JSON shape (changed, removed; unclear:
             if ans:             # a correction: apply it, then check the numbers again against everything said
                 obj3, us = complete_json(backend, CHANGE_SYSTEM, json.dumps(
                     {"requirements": mold["requirements"], "change_order": text, "first_reading": obj,
-                     "clarifications": clar}, default=str) + """
+                     "clarifications": clar, "virtual_now": virtual_now}, default=str) + """
 
 Apply the clarifications; the last one corrects the numbers. Return the same JSON shape (changed, removed; unclear: []).""",
                     max_tokens=6000)

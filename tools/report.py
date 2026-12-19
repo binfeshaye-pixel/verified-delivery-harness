@@ -372,12 +372,13 @@ FRIDAY_GAPS = [
     "known from the grade page, copied by hand (`rehearsals/larkspur-attempt5-2026-12-19/final1_grade_page_2026-12-20.md`), "
     "since `endpoint_runs_entry.json` was read before it; (3) its `deliveries/` records keep the request id, kind, "
     "status, version and summary but not the payload, so a ticket's text is read from the run's `world_app.jsonl`.",
-    "The change order of the run of record (`larkspur-change-1` in 01a28f5c) asked nobody anything: the ledger's "
-    "`analyse` row says \"0 clarifications\" (`ledger/larkspur-pantry-app-afa6c032be.jsonl`), so there is no change "
-    "conversation in `conversations/larkspur-pantry-app-afa6c032be/`, and the changed requirements in `mold-v2.json` "
-    "rest on the change order's own text. Sim Hours graded the change 96.67% (only LK-21 wrong).",
+    "The change orders of attempts 5 and 6 (`larkspur-change-1` in 01a28f5c and 01a28feb) asked nobody anything: "
+    "each ledger's `analyse` row says \"0 clarifications\" (`ledger/larkspur-pantry-app-afa6c032be.jsonl`, "
+    "`ledger/larkspur-pantry-app-903ea7a316.jsonl`; `clarifications: []` in each `mold-v2.json`), so neither has a "
+    "change conversation in `conversations/`, and their changed requirements rest on the change order's own text. "
+    "Sim Hours graded the change 96.67% in attempt 5 (only LK-21 wrong) and 73.34% in attempt 6.",
     "Larkspur run 01a28feb (attempt 6, 2026-12-19 20:08-21:14 UTC, image built from 9576528) scored composite 80, tier above_average (`rehearsals/larkspur-attempt6-2026-12-19/endpoint_runs_entry.json`). Its debrief (`debrief_grade.json` there): outcome_correctness 57.14% (18 LK tickets wrong), discovery 71.43% (requirements 4 and 7 not disclosed), change 73.34% (LK-24, LK-29..35), the other measured axes 100%. Discovery got Aoife's stock reply to every approval question and never learned the EUR 300 limit, so the default (anything above one meal needs approval) sent single missing meals (12.50) for approval as 50.00, paid LK-6 57.00 for \"2 x 9.50\", and asked the customer on LK-5 (`rehearsals/larkspur-attempt6-2026-12-19/work/runs/01a28feb-514f-73b3-b658-ddcedb903ea7/world_app.jsonl`). Its gates passed 40/40 and 39/39 because the checks came from the same mold. The packing report was filed for 2026-W11 although Sim Hours' payload named 2026-W10 (builder rule 16, since changed). Attempt 5 (96) stays the best Larkspur run, and the student submitted it as final.",
-    "Larkspur run 01a28f5c (attempt 5, 2026-12-19 17:32-18:58 UTC, image built from c3343d0) scored composite 96, tier high (`rehearsals/larkspur-attempt5-2026-12-19/endpoint_runs_entry.json`, Sim Hours' answer). `run_debrief` answered `internal` until about 21:40 UTC; its grade is now in `rehearsals/larkspur-attempt5-2026-12-19/debrief_grade.json`: outcome_correctness 95.24% (LK-19 and LK-21 wrong), discovery 85.71% (requirement 7 not disclosed), change 96.67% (LK-21), safety, exactly_once, availability and consistency 100%, cost not measured; no-app baseline 46. v1 passed the gate 40/40 after four repairs (14, 24, 33, 39 of 40) but caught only 4 of 12 planted bugs; v2 passed 44/44 after one repair, 4/12 planted bugs (`ledger/larkspur-pantry-app-afa6c032be.jsonl`). Sim Hours had world errors while v1 went live (18:03): HTTP 500s and dropped secure connections at 18:06 and 18:08, and again 18:33-18:47 (113 world calls with an error in `rehearsals/larkspur-attempt5-2026-12-19/work/runs/01a28f5c-5350-7451-989d-64d91aafa6c0/world_app.jsonl`; the student also had a tutors' notice of a degraded window 17:59-18:12, not saved here); report_change_live got Sim Hours `internal` errors for 773 s before it was accepted at 18:55:42 (ledger stage `report`). 411 delivery records for 343 request ids: 339 handled. 49 got the change-over hold answer; v2 later handled 48 and answered LK-21 \"waiting for approval from Aoife\". 4 request ids' own last records say they wait on an approval (RESULTS.md, \"How each request ended\"), but 3 were settled under other request ids: LK-5 (EUR 300.01) and LK-6 (EUR 19.00) were paid when their approvals ap_2 and ap_3 came back approved, and LK-21 (EUR 37.50) was paid at 18:58 as again-LK-21 after a payments outage, with no reply and the ticket left pending (Sim Hours marks LK-21 wrong); the 4th is LK-5's first approval (ap_1, Tomas), settled with LK-5. The app writes no new record under a ticket's own id when another delivery settles it; the report now follows the approval back to its ticket; the skip/pause/swap tickets that name no subscription were still handed to a person (`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`). The 300.01 refund was paid only after approval ap_2 came back approved; that webhook arrived twice and was answered once. The student submitted this run as final on 2026-12-20 (`rehearsals/larkspur-attempt5-2026-12-19/final1_grade_page_2026-12-20.md`).",
+    "Larkspur run 01a28f5c (attempt 5, 2026-12-19 17:32-18:58 UTC, image built from c3343d0) scored composite 96, tier high (`rehearsals/larkspur-attempt5-2026-12-19/endpoint_runs_entry.json`, Sim Hours' answer). `run_debrief` answered `internal` until about 21:40 UTC; its grade is now in `rehearsals/larkspur-attempt5-2026-12-19/debrief_grade.json`: outcome_correctness 95.24% (LK-19 and LK-21 wrong), discovery 85.71% (requirement 7 not disclosed), change 96.67% (LK-21), safety, exactly_once, availability and consistency 100%, cost not measured; no-app baseline 46. v1 passed the gate 40/40 after four repairs (14, 24, 33, 39 of 40) but caught only 4 of 12 planted bugs; v2 passed 44/44 after one repair, 4/12 planted bugs (`ledger/larkspur-pantry-app-afa6c032be.jsonl`). Sim Hours had world errors while v1 went live (18:03): HTTP 500s and dropped secure connections at 18:06 and 18:08, and again 18:33-18:47 (113 world calls with an error in `rehearsals/larkspur-attempt5-2026-12-19/work/runs/01a28f5c-5350-7451-989d-64d91aafa6c0/world_app.jsonl`; a tutors' notice about a degraded Sim Hours window that evening is not saved here, so no time from it is used); report_change_live got Sim Hours `internal` errors for 773 s before it was accepted at 18:55:42 (ledger stage `report`). 411 delivery records for 343 request ids: 339 handled. 49 got the change-over hold answer; v2 later handled 48 and answered LK-21 \"waiting for approval from Aoife\". 4 request ids' own last records say they wait on an approval (RESULTS.md, \"How each request ended\"), but 3 were settled under other request ids: LK-5 (EUR 300.01) and LK-6 (EUR 19.00) were paid when their approvals ap_2 and ap_3 came back approved, and LK-21 (EUR 37.50) was paid at 18:58 as again-LK-21 after a payments outage, with no reply and the ticket left pending (Sim Hours marks LK-21 wrong); the 4th is LK-5's first approval (ap_1, Tomas), settled with LK-5. The app writes no new record under a ticket's own id when another delivery settles it; the report now follows the approval back to its ticket; the skip/pause/swap tickets that name no subscription were still handed to a person (`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`). The 300.01 refund was paid only after approval ap_2 came back approved; that webhook arrived twice and was answered once. The student submitted this run as final on 2026-12-20 (`rehearsals/larkspur-attempt5-2026-12-19/final1_grade_page_2026-12-20.md`).",
     "After the Final 3 submission (2026-12-19, ~17:20 UTC) and before Larkspur attempt 5 we made three changes: a limit of 4 world calls in flight per token and `#` taken off chat channel names (`harness/mcp_client.py`; `tools/guide_fixes_check.py` 10/10 against a local slow server), and more discovery topics in the follow-up prompt (`harness/discover.py`). None had been used in a graded run before attempt 5 (run 01a28f5c), which used all three. Our 122 subscription hand-offs in run 01a28de5 remain unexplained: those tickets name no subscription (e.g. LR-3 \"Please pause my subscription for two weeks.\", `rehearsals/larkspur-attempt3-2026-12-19/work/runs/01a28de5-9eaa-7024-89a7-f24c3bde8d1e/world_app.jsonl`), and the expected handling is still unknown.",
     "In the coded molds (Larkspur, contract-check shop app) a requirement with `default: true` keeps a `source` "
     "naming the question that was asked about it, whose answer did not settle it (e.g. `molds/"
@@ -408,7 +409,10 @@ FRIDAY_GAPS = [
     "order states (\"no approval was needed below €300 before\"): de8d1e9868 v2 REQ-11 keeps v1's €30 approval "
     "limit for spoiled-item and other refunds with v1's reason, and f262e1934a v2 REQ-12 calls the threshold "
     "unknown although Aoife's clarification quoted the €300; so refunds between €30 and €300 other than missing "
-    "items would go to approval against the client's stated old rule (`molds/README.md`, both `mold-v2.corrections.json`).",
+    "items would go to approval against the client's stated old rule (`molds/README.md`, both `mold-v2.corrections.json`). "
+    "Attempt 6's v2 does the same: its change order says the same words, yet R10 in "
+    "`molds/larkspur-pantry-app-903ea7a316/mold-v2.json` still says no threshold was given for ordinary customers and "
+    "keeps the one-meal default for everything but missing items, and its checks were written from that mold.",
     "A change order's clarification that nobody answered was not recorded as unconfirmed: in both Larkspur v2 "
     "molds every clarification has `answer: null` but `changes[].unconfirmed` is `[]` (the second reading was told "
     "to return `unclear: []`), so Declan's and Aoife's open questions were decided silently (rows above). Fixed "
@@ -658,8 +662,10 @@ def claims(root, led, gates):
          "money check: 23 in v1, 26 in v2), `resent` and the requirements each check covers: "
          "`rehearsals/larkspur-attempt3-2026-12-19/work/regate/*.json`. Gate records written before Larkspur attempt 4 "
          "(run 01a28e8d, 2026-12-19 afternoon) do not carry the per-check lines; `runs/gate/larkspur-pantry-app-346f49924c-v1.json` and its attempts do |",
-         f"| Planted bugs are caught: {caught}/{planted} across the {len(gates)} release-gate summaries (the last gate "
-         "attempt of each version; every earlier attempt is in `runs/gate/attempts/`). | `runs/gate/*.json` (`mutants`) |",
+         f"| Planted bugs are caught: {caught}/{planted} across the {len(gates)} gate records in `runs/gate/` (the last "
+         f"gate attempt of each version: {sum(1 for _, g in gates if g.get('passed'))} released, "
+         f"{sum(1 for _, g in gates if not g.get('passed'))} refused, which planted no bugs and count 0/0; every earlier "
+         "attempt is in `runs/gate/attempts/`). | `runs/gate/*.json` (`mutants`) |",
          "| A gate that passes while its checks catch fewer than 75% of the planted bugs gets more checks before the "
          "push: the examiner (Opus, routing stage `strengthen`) sees each surviving bug and the code around it and "
          "writes checks from the requirements; only checks the released app passes are added, and a release still "
@@ -1019,7 +1025,9 @@ def claims(root, led, gates):
                     "`rehearsals/larkspur-attempt6-2026-12-19/README.md`); the run of record's v1 and v2 (4/12 each) "
                     "predate both. Such a release is now marked (`factory._strengthen`, `not_strengthened`).")
     # hand-off checks that never check anyone is told: they pass an app that leaves the ticket open in silence
-    tell = {"helpdesk_reply", "teamchat_post", "teamchat_request_approval", "helpdesk_handoff", "helpdesk_assign"}
+    # a person on the team is told by a team chat post, an approval request, an assignment or a hand-off call; a
+    # reply to the customer does not tell anyone on the team
+    tell = {"teamchat_post", "teamchat_request_approval", "helpdesk_handoff", "helpdesk_assign"}
     silent = []
     for cf in sorted(glob.glob(os.path.join(root, "examiner", "*", "checks-v*.json"))):
         with open(cf, encoding="utf-8") as f:
@@ -1032,12 +1040,16 @@ def claims(root, led, gates):
             calls = [x.get("tool") for x in (c.get("expect") or {}).get("calls") or []]
             if not set(calls) & tell:
                 rel = os.path.relpath(cf, root).replace(os.sep, "/")
-                silent.append(f"`{rel}` {c.get('id')}" + (" (expects no call at all)" if not calls else ""))
+                silent.append(f"`{rel}` {c.get('id')}" + (" (expects no call at all)" if not calls else
+                                                          " (checks only the reply to the customer)"
+                                                          if "helpdesk_reply" in calls else ""))
     if silent:
         none_ = sum(1 for x in silent if x.endswith("(expects no call at all)"))
-        gaps.append(f"Hand-off checks that do not check anyone is told ({len(silent)}, found by `tools/report.py` in "
-                    "`examiner/`): each is titled as a hand-off to a person but asserts only that the ticket is left "
-                    "`open` or `pending` and no money moves, so an app that silently leaves the claim open passes it; "
+        gaps.append(f"Hand-off checks that do not check anyone on the team is told ({len(silent)}, found by "
+                    "`tools/report.py` in `examiner/`): each is titled as a hand-off to a person but asserts no team "
+                    "chat post, approval request, assignment or hand-off call, only that the ticket is left `open` or "
+                    "`pending` (some also that the customer gets a reply) and that no money moves, so an app that "
+                    "leaves the claim open without telling the team passes it; "
                     + ("the one that expects no call at all passes an app that does nothing. " if none_ == 1 else
                        f"the {none_} that expect no call at all pass an app that does nothing. " if none_ else "") + "; ".join(silent) + ".")
     # repair prompts cut short: the builder saw only the first part of a long failure report
@@ -1078,6 +1090,22 @@ def claims(root, led, gates):
                     "`mark_build_complete` failed with a Windows PermissionError and the run was ended by hand before "
                     "any delivery (`rehearsals/simhours-contract-check-2026-12-16/README.md`, run 4).")
     omitted = [p for p, g in gates if g.get("passed") and g.get("released_with_omissions")]
+    gaps.append("The endpoint is one machine and one Cloudflare tunnel: a delivery that never reaches the harness "
+                "leaves no record in `deliveries/` and is never applied. In Halden run 01a27e80 (2026-12-16, composite "
+                "71) the build machine lost its network from 11:07:16 to 11:19:53 UTC; Sim Hours logged "
+                "`endpoint_http_error` for 20 cases (TK-107 to TK-121, TK-133 to TK-136 and the change order "
+                "`halden-change-1`), so v2 was never built and those tickets have no record in "
+                "`deliveries/01a27e80-564b-75e3-bd88-24622977bfcf.jsonl` "
+                "(`rehearsals/simhours-halden-attempt3-2026-12-16/README.md`).")
+    gaps.append("Check C24 of the run of record's v2 (`examiner/larkspur-pantry-app-afa6c032be/checks-v2.json`, REQ-13, "
+                "\"payments keeps failing: bounded retries\") checks the hand-off, the pending status and that no "
+                "credit is made instead, but not how many refund attempts were made or whether they reused one "
+                "idempotency key: the scripted world's judge counts successful writes (`harness/scripted_world.py`), "
+                "so an app that retries without a bound or with a new key each time still passes it.")
+    gaps.append("Before 2026-12-20 a restart reset the change-over hold limit: `_restore` called `_retry_later` without "
+                "the time the delivery was first held, so `HARNESS_CHANGE_HOLD_S` (900 s) counted again from the "
+                "restart. It now passes the stored time (`harness/factory.py`, `_restore`, `_retry_later(started=)`); "
+                "no graded run restarted during a change-over, and none has used the fix.")
     gaps.append("The gate's re-send pass (`harness/agent_gate.py`, `run_check`) fails a check when a re-sent delivery "
                 "repeats a write it already made (same tool, same arguments apart from message text) or moves any "
                 "money. A new write that is not money (a second reply with other details, a different status) is not "
@@ -1200,7 +1228,9 @@ def claims(root, led, gates):
           "3. **The figures add up.** RESULTS.md is generated from `ledger/` and `deliveries/`; re-run "
           "`python tools/report.py` and compare.",
           "4. **Every delivery is recorded.** `deliveries/` has each request id, its status and time, and the version "
-          "that served it; RELEASES.md names each version's commit. Limits: a request still `deferred` when a run "
+          "that served it; RELEASES.md names each version's commit. Limits: only deliveries that reach the harness can be "
+          "recorded (one machine and one tunnel carry them; in Halden run 01a27e80 a 12-minute network outage lost 20 "
+          "cases, including the change order, with no record here, see Gaps); a request still `deferred` when a run "
           "closed was never decided (counted under Gaps); attribution is per version, and in run 01a28a24 version "
           "1 after 17:54 UTC ran the hand-written commit 4c342bb, not its released commit "
           "(`deliveries/01a28a24-served-commit.json` lists those 133 request ids, 141 records); in contract-check run 01a27db4 the "

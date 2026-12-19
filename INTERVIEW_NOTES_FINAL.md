@@ -26,17 +26,20 @@ Two interviews. Final 1 is about Friday's run, so parts of it can only be filled
 
 ## Final 3: one commit, one routing choice, one check and its rule, the change-over code
 
-### One commit: Halden version two from the submitted run
-- Commit `71f2a23d4a95596e61e4ddee53190d3cbdf47b57` in `halden-trail-refund-desk`, message "v2: Change order halden-change-1 … (closes #7)". RELEASES.md: version 2, 2026-12-16 11:58:12, run `01a27eac-cb7f-77ae-9e1c-4c1f95ee78c1`, order halden-change-1.
-- **Spoken:** "This is version two of the Halden desk, made by the harness during my submitted run. The change order lowered the approval limit from two hundred fifty to one hundred fifty dollars, set a holiday return window from November fifteenth to December thirty-first, forty-five days, and added a ten percent store-credit bonus. The commit changes `policy.json` and the mold, adds issue seven with the change order's text, and its message names the issue and the run. Before it was released it passed all two hundred twenty-six checks and caught all eleven planted bugs. It went live twelve seconds after the change order arrived."
+### One commit: Larkspur version one from the run of record (dffc6a9)
+- Commit `dffc6a9dd0836a535f0c787f82ab975a2f29cb7f` of `larkspur-pantry-app-afa6c032be`. RELEASES.md: version 1, 2026-12-19 18:02:53 UTC, run `01a28f5c`, order `larkspur-order-1` (after the Friday opening, 2026-12-18 06:00 UTC).
+- **Issue:** GitHub issue number five in `verified-delivery-products/larkspur-pantry-app`, opened when the order was planned and closed with a comment naming the commit (`rehearsals/larkspur-attempt5-2026-12-19/container.log`). The ledger's "issue #n" is the harness's own local issue file.
+- **Stage and routing choice:** the fourth `repair` row of `ledger/larkspur-pantry-app-afa6c032be.jsonl`: Claude Code with Sonnet, about twenty-nine cents, ninety seconds. `harness/routing.json`: repair uses the same coder as implement and sees only the failure report, never the checks.
+- **Identity:** the harness's GitHub App `verified-delivery-harness` (App ID 6301284) in the organisation `verified-delivery-products`. The App created the repository earlier that day, when the earlier products were published (`tools/publish_github.py`); during the run it found the repository ready, opened and closed issues five and six, and pushed the commits and tags.
+- **Spoken:** "Commit d f f c 6 a 9 is version one of Larkspur in my run of record, the one that scored ninety-six. RELEASES.md shows it went live at eighteen oh two UTC on December nineteenth, after Friday opened. The ledger shows it came from the fourth repair stage, which runs Claude Code on Sonnet and only sees the failure report, not the checks. It closed GitHub issue five, and the repository and the issue were made by the harness's GitHub App, not by my own account. The ledger's deploy row has the same commit at the same second as RELEASES.md, and the report checks that for every release."
 
-### One routing choice: the examiner runs on Opus
-- `harness/routing.json`, stage `examine`; the measurement in `rehearsals/tool-library-2026-12-15/routing_measurement/` and the `history` entry.
-- **Spoken:** "The examiner writes the checks that decide whether a release can go live, so it runs on Opus, a different model from the Sonnet builder, so the checks don't share the builder's blind spots. I measured Sonnet for one examiner pass. It cost about half as much, but one of its checks failed on a version the run had accepted. The record does not say whether that check or the app was wrong, so I could not show Sonnet's checks were as good, and the examiner stays on Opus. The measurement and that open question are in the routing history."
+### One routing choice: the strengthen stage runs on Opus
+- `harness/routing.json`, stage `strengthen`; the ledger row in `ledger/larkspur-pantry-app-903ea7a316.jsonl` (attempt 6, version one).
+- **Spoken:** "When a gate passes but its checks catch fewer than seventy-five percent of the planted bugs, the harness asks the examiner, on Opus, for more checks before the push. Opus, because it is the examiner's model and not the builder's, so the new checks do not share the builder's blind spots. In attempt six the ledger shows it raised version one from seven of twelve planted bugs caught to nine of twelve, with three new checks, for about twenty-seven cents and seventy-six seconds. One limit: I have no Sonnet run of this stage to compare with."
 
-### One check and the rule it covers: X-cap (rule R6, the refund cap)
-- `checks/halden_holdout.py`, case `X-cap`; the rule is applied in `product_template/refund_desk/policy.py`, `_allocate`.
-- **Spoken:** "Rule R6 says a refund can never be more than what is left unrefunded on the order. In this check the customer paid one hundred eighty dollars and one hundred was already refunded, so eighty is left. The harness applies the cap first, then takes the eight-dollar label fee, so the refund is seventy-two dollars. The check expects seventy-two under both policy versions and runs twice, because it moves money. I learned this order from the graded run: in attempt two the fee came off before the cap, and Sim Hours marked that ticket wrong."
+### One check, the rule it covers, and what it misses: C09 (rule REQ-06, the 300 euro approval)
+- `examiner/larkspur-pantry-app-afa6c032be/checks-v1.json`, check `C09`. Rule REQ-06 in `molds/larkspur-pantry-app-afa6c032be/mold-v1.json`, from Aoife's answer to question thirteen.
+- **Spoken:** "Rule REQ-06 says a refund of three hundred euros or more needs Aoife's approval in the accounts channel before any money moves. Check C09 sends a whole-box claim of exactly three hundred euros, then an approved decision, then the same decision again. It expects one approval request in accounts, one refund of three hundred euros only after the approval, a reply naming the amount, the ticket solved, and nothing new on the duplicate decision. What it misses: it never sends a rejected decision, so on its own it would not catch an app that pays after a rejection; and it does not cover an office order, which also needs Tomás's approval."
 
 ### The change-over code
 - `harness/factory.py`:
@@ -47,4 +50,4 @@ Two interviews. Final 1 is about Friday's run, so parts of it can only be filled
 
 ### Where this stops holding (say this if asked)
 - Versions run inside one process, so a crash stops all of them.
-- During a coded change, new deliveries wait as 'deferred' until the new version is live. If the run closes first, they are never decided. This happened in both contract-check rehearsals on 2026-12-16; since then the change-over is down to one hundred seventy-six seconds in the local rehearsal.
+- During a coded change, new deliveries wait as 'deferred' until the new version is live. If the run closes first, they are never decided. This happened in both contract-check rehearsals on 2026-12-16. In the Friday Larkspur runs, from change order to switch took three hundred seventy-six to five hundred fifty-three seconds (five hundred twelve in the run of record).
