@@ -855,7 +855,8 @@ class Factory:
 
     def _deny_dirs(self):
         """What the coding harness may never read: the examiner's checks and every harness record."""
-        dirs = [os.path.join(self.root, d) for d in ("examiner", "data", "runs", "ledger", "deployments")]
+        dirs = [os.path.join(self.root, d) for d in ("examiner", "data", "runs", "ledger", "deployments", "deliveries",
+                                                    "conversations")]
         # the Halden holdout checks, the mock worlds, the mock clients (with their expected results) and the
         # rehearsal records ship with the harness
         key = github_app.config()["key"]
@@ -1470,6 +1471,10 @@ class Factory:
         self._set(oid, state="deploying", stage="deploy", note=f"starting version {version}")
         t0 = _now()
         self.deploy_app(pid, version, snap, ctx, switch_vnow=o.get("virtual_now") if kind == "change" else None)
+        if kind == "change":
+            # the hold ends the moment the pointer moves, not after the release record and the GitHub issue (which
+            # may wait on GitHub): until 2026-12-20 new tickets got "deferred" for those few seconds
+            self._release_change_hold(pid, oid)
         self.ledger(pid, order_id=oid, run_id=run, stage="deploy", harness="in-process blue-green", model="none",
                     tokens_in=0, tokens_out=0, cost_usd=0, seconds=round(_now() - t0, 2), outcome="live",
                     commit=commit, version=version)

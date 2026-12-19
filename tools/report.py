@@ -130,7 +130,11 @@ def _settled_later(root, run, open_ids, last):
     for rid, d in last.items():
         m = re.match(r"webhook-approval\.decided-(.+?)-(approved|rejected)$", rid)
         t = ap_ticket.get(m.group(1)) if m else (rid[len("again-"):] if rid.startswith("again-") else None)
-        if t and d.get("status") == "handled" and re.search(r"\b(paid|credited|refund)", d.get("summary") or ""):
+        s = d.get("summary") or ""
+        # money that moved, not an approval that is still awaited (a repeat that quotes "waiting for approval ap_1;
+        # since then approval ap_1 was approved" says the approval came, not that the refund was made)
+        if t and d.get("status") == "handled" and "waiting for approval" not in s and re.search(
+                r"\b(paid|credited|executed|settled)\b|^(refund|credit) [€$]?\d", s):
             by_ticket.setdefault(t, []).append((d.get("ts") or 0, rid, d.get("summary") or ""))
     for rid in open_ids:
         m = re.match(r"webhook-approval\.decided-(.+?)-(approved|rejected)$", rid)
@@ -231,7 +235,8 @@ def results(root):
         ended = []
         for run, last in by_run.items():
             recs = [d for d in dels if d.get("run_id") == run and not d.get("replay")]
-            held = {d["request_id"] for d in recs if not d.get("served_by_version")}
+            held = {d["request_id"] for d in recs if not d.get("served_by_version")
+                    and (d.get("summary") or "").startswith("a change order is being applied")}
             if not held and all(d["status"] == "handled" for d in last.values()):
                 continue
             later = {}
@@ -472,9 +477,6 @@ FRIDAY_GAPS = [
     "`examiner/contract-check-shop-app/checks-v1.json`; only 01a27eea's last gate verdict survives "
     "(`examiner/contract-check-shop-app/gate-v1-a2.json`: 38/38 by check id, no requirement ids). The "
     "coverage figures for that file are 2bf9543833's.",
-    "Check C24 (`examiner/larkspur-pantry-app-de8d1e9868/checks-v2.json`, run 01a28de5, REQ-09) is titled \"outside the window: hand to a "
-    "human, no money\" but asserts only that the ticket is left `open` or `pending` and that no refund is made; "
-    "it does not check that anyone is told, so an app that silently leaves a late claim open passes it.",
     "Run 01a28a24 (Larkspur, 2026-12-18) ended with 277 of its 307 request ids still `deferred` "
     "(`deliveries/01a28a24-1ca2-762c-846c-3b950df262e1.jsonl`, last record per id): 206 answered \"still "
     "working; will finish in the background\" were never finished, because the app held one lock for the whole "
@@ -642,7 +644,9 @@ def claims(root, led, gates):
          f"Tripwire hits recorded: {sum(1 for r in led if r.get('stage') == 'tripwire')}. " + iso_txt +
          " | `harness/examiner.py` (`save`, canary), `harness/builder.py` (`_session`), `harness/agents.py` "
          "(`ClaudeCodeHarness`), `harness/osuser.py`, `harness/agent_gate.py` (`failure_report`), "
-         "`runs/*/builder/*.jsonl` (transcripts), `ledger/*.jsonl` (`isolation`) |",
+         "`runs/*/builder/*.jsonl` (transcripts; attempt 6's six were copied on 2026-12-20 from "
+         "`rehearsals/larkspur-attempt6-2026-12-19/work/runs/01a28feb-514f-73b3-b658-ddcedb903ea7/builder/`, same sha256), "
+         "`ledger/*.jsonl` (`isolation`) |",
          "| The examiner runs on a different model from the builder when an Anthropic endpoint is available "
          "(see Gaps for the OpenAI-only case). | `harness/routing.json` (examine: opus; implement: claude-code "
          "sonnet), ledger columns `model` for stage `examine` vs `implement` |",
@@ -654,7 +658,8 @@ def claims(root, led, gates):
          "money check: 23 in v1, 26 in v2), `resent` and the requirements each check covers: "
          "`rehearsals/larkspur-attempt3-2026-12-19/work/regate/*.json`. Gate records written before Larkspur attempt 4 "
          "(run 01a28e8d, 2026-12-19 afternoon) do not carry the per-check lines; `runs/gate/larkspur-pantry-app-346f49924c-v1.json` and its attempts do |",
-         f"| Planted bugs are caught: {caught}/{planted} across all gate runs. | `runs/gate/*.json` (`mutants`) |",
+         f"| Planted bugs are caught: {caught}/{planted} across the {len(gates)} release-gate summaries (the last gate "
+         "attempt of each version; every earlier attempt is in `runs/gate/attempts/`). | `runs/gate/*.json` (`mutants`) |",
          "| A gate that passes while its checks catch fewer than 75% of the planted bugs gets more checks before the "
          "push: the examiner (Opus, routing stage `strengthen`) sees each surviving bug and the code around it and "
          "writes checks from the requirements; only checks the released app passes are added, and a release still "
@@ -671,7 +676,7 @@ def claims(root, led, gates):
          "the released app because the app was wrong: a skip for a named week skipped the next box. Such checks "
          "are now saved whole and named in the issue. | `harness/factory.py` "
          "(`_strengthen`), `harness/agent_gate.py` (`survivors`), `harness/examiner.py` (`write_checks(survivors=)`), "
-         "`tools/strengthen_check.py` (36/36, stubbed examiner), `rehearsals/larkspur-attempt5-2026-12-19/strengthen/` "
+         "`tools/strengthen_check.py` (38/38, stubbed examiner), `rehearsals/larkspur-attempt5-2026-12-19/strengthen/` "
          "(ledger rows, gate records, the 44 and 46 checks, the failing check in `round2/examiner/`) |",
          "| Before anything is built, every requirement marked stated is checked against what it cites, and the "
          "mold is saved to `molds/` at that moment. A missing or empty cited answer, an answer from another "
@@ -1013,6 +1018,49 @@ def claims(root, led, gates):
                     "order its container did not strengthen (`HARNESS_STRENGTHEN_CHANGES=0`, "
                     "`rehearsals/larkspur-attempt6-2026-12-19/README.md`); the run of record's v1 and v2 (4/12 each) "
                     "predate both. Such a release is now marked (`factory._strengthen`, `not_strengthened`).")
+    # hand-off checks that never check anyone is told: they pass an app that leaves the ticket open in silence
+    tell = {"helpdesk_reply", "teamchat_post", "teamchat_request_approval", "helpdesk_handoff", "helpdesk_assign"}
+    silent = []
+    for cf in sorted(glob.glob(os.path.join(root, "examiner", "*", "checks-v*.json"))):
+        with open(cf, encoding="utf-8") as f:
+            doc = json.load(f)
+        for c in (doc if isinstance(doc, list) else doc.get("checks") or []):
+            title = c.get("title") or ""
+            if not re.search(r"(to a human|to a person|hand(ed)? to|hand-off only|approval or hand-off)", title, re.I) \
+                    or re.search(r"no hand-off", title, re.I):
+                continue
+            calls = [x.get("tool") for x in (c.get("expect") or {}).get("calls") or []]
+            if not set(calls) & tell:
+                rel = os.path.relpath(cf, root).replace(os.sep, "/")
+                silent.append(f"`{rel}` {c.get('id')}" + (" (expects no call at all)" if not calls else ""))
+    if silent:
+        none_ = sum(1 for x in silent if x.endswith("(expects no call at all)"))
+        gaps.append(f"Hand-off checks that do not check anyone is told ({len(silent)}, found by `tools/report.py` in "
+                    "`examiner/`): each is titled as a hand-off to a person but asserts only that the ticket is left "
+                    "`open` or `pending` and no money moves, so an app that silently leaves the claim open passes it; "
+                    + ("the one that expects no call at all passes an app that does nothing. " if none_ == 1 else
+                       f"the {none_} that expect no call at all pass an app that does nothing. " if none_ else "") + "; ".join(silent) + ".")
+    # repair prompts cut short: the builder saw only the first part of a long failure report
+    clips = []
+    for lf in sorted(glob.glob(os.path.join(root, "rehearsals", "*", "container.log"))):
+        with open(lf, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                if '"prompt_clipped"' in line:
+                    try:
+                        e = json.loads(line)
+                    except ValueError:
+                        continue
+                    clips.append((os.path.relpath(lf, root).replace(os.sep, "/"), e.get("chars"), e.get("limit")))
+    if clips:
+        per = {}
+        for p, n, lim in clips:
+            per.setdefault(p, []).append(f"{n:,} to {lim:,}")
+        gaps.append(f"Repair failure reports were cut short {len(clips)} times in the Friday runs (`prompt_clipped` "
+                    "in each run's `container.log`): the builder saw only the first characters of the report of "
+                    "failing checks. " + "; ".join(f"`{p}`: {', '.join(v)}" for p, v in per.items()) +
+                    " characters. The limit was 30,000 then; it is 60,000 since commit 5c392a4 (2026-12-19 21:38 UTC; "
+                    "`harness/factory.py`, `REPORT_CHARS`, `HARNESS_REPAIR_REPORT_CHARS`), and no graded run has "
+                    "used the new limit.")
     survived = sorted({f"{n} {m}" for n, g in gates for m, hit in (g.get("mutants") or {}).items() if not hit})
     if survived:
         gaps.append(f"Planted bugs no check caught ({len(survived)}, by gate record): " + "; ".join(survived) +
@@ -1030,8 +1078,31 @@ def claims(root, led, gates):
                     "`mark_build_complete` failed with a Windows PermissionError and the run was ended by hand before "
                     "any delivery (`rehearsals/simhours-contract-check-2026-12-16/README.md`, run 4).")
     omitted = [p for p, g in gates if g.get("passed") and g.get("released_with_omissions")]
+    gaps.append("The gate's re-send pass (`harness/agent_gate.py`, `run_check`) fails a check when a re-sent delivery "
+                "repeats a write it already made (same tool, same arguments apart from message text) or moves any "
+                "money. A new write that is not money (a second reply with other details, a different status) is not "
+                "caught by it.")
+    gaps.append("The change-over hold used to end a few seconds after the switch: `_release_change_hold` ran after the "
+                "release record and the GitHub issue (which waits on GitHub, up to its timeout), so a new ticket in "
+                "those seconds was answered `deferred` and retried on the new version. Since 2026-12-20 it runs "
+                "right after the pointer moves (`harness/factory.py`, after `deploy_app` in "
+                "`_agent_build_gate_deploy`); no graded run has used this.")
+    gaps.append("The source audit before the build checks that a requirement's cited question was asked and answered "
+                "by that person (`harness/discover.py`, `audit_sources`), but not that a cited policy page "
+                "(`{\"page\": ...}`) was read; for those the page text is in the mold and the run's world log "
+                "(`molds/README.md`).")
+    gaps.append("Two contract-check change orders have a conversation in `conversations/` but no `mold-v2.json` in "
+                "`molds/`, because a mold is saved here only when a version is released and neither change was "
+                "(runs 01a27efd and 01a27eea; `molds/README.md`, \"Change orders with a conversation but no mold\").")
+    gaps.append("Before 2026-12-20 the builder's deny rules did not name `deliveries/` or `conversations/`. In the "
+                "sessions with OS-user isolation on, the builder user could not reach them anyway (everything under the "
+                "harness root but `products/` is closed to it, `harness/osuser.py`); in the 10 sessions with "
+                "isolation off only the deny rules stood in the way. They are named now "
+                "(`harness/factory.py`, `_deny_dirs`).")
     gaps.append("The coded gate can release a version whose only failing checks are actions it never takes, up to "
                 "about 10% of its checks, when none of them moves money (`harness/agent_gate.py`, `omissions_only`; "
+                "a check labelled money qualifies too when its only problems are missing internal notes, i.e. every "
+                "amount, approval and forbidden payment in it was right; "
                 "`HARNESS_RELEASE_OMISSIONS`, default on; DESIGN_DETAILS.md). Releases here that used it: "
                 + (", ".join(f"`{p}`" for p in omitted) if omitted else "none (`released_with_omissions` is empty in "
                    "every `runs/gate/*.json`)") + ".")

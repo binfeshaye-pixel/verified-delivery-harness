@@ -86,7 +86,9 @@ covers REQ-15 (pauses) and REQ-01 (cutoffs).
 - While a change order is being built, `deliver` → `_holding_change` holds new tickets.
 - They are answered `deferred` with "a change order is being applied; this request will be handled under it".
 - They are saved as `unfinished`, and `_retry_later` serves them with the new version once it is live.
-- A ticket dated before the change goes to the old version (`_pinned`).
+- A new ticket whose virtual time is before the change's goes to the old version (`_version_for`, from the switch history).
+- A ticket a version already decided stays with that version, even if it is sent again later (`_pinned`).
+- Since 2026-12-20 the hold ends the moment the pointer moves; before that, it ended a few seconds later, after the release record and the GitHub issue.
 
 **In attempt 5:**
 - 49 request ids got the hold answer. Later, v2 handled 48 of them. The 49th, LK-21, got the answer "waiting for approval from Aoife" (RESULTS.md, "How each request ended").

@@ -84,7 +84,7 @@ python tools/publish_github.py --products [--public] --report rehearsals/github-
 python tools/publish_github.py --checks --runs-ended          # examiner/ and runs/gate/ to <org>/delivery-checks
 ```
 
-Tests: `python -B tools/github_app_check.py` (a fake GitHub API and local repositories; GitHub down, slow and
+Tests: `python -B tools/github_app_check.py` (needs `openssl` on PATH, as in Git Bash or the Linux image; a fake GitHub API and local repositories; GitHub down, slow and
 hanging included).
 
 ## Rehearse locally (no Sim Hours needed)

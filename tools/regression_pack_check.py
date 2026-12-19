@@ -175,6 +175,7 @@ def gate_loop(seq, kind="new", repairs=5):
     f._gh_release_issue = lambda *a, **k: None
     f._push = lambda *a, **k: False
     f.deploy_app = lambda *a, **k: None
+    f.pending_change = {}     # a change order releases its hold right after deploy_app
     f._record_release = lambda *a, **k: None
     f._release_links = lambda pid: {}
     f._repo_url = lambda pid, repo: "local"
