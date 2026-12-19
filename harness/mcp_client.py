@@ -461,6 +461,15 @@ class MCPClient:
                 return res if raw else parsed
             except _Retry:
                 pass
+            except ToolError as e:
+                # a JSON-RPC error from the server itself (not the tool's answer). Seen live 2026-12-19 during the
+                # Sim Hours slow stretch: {"code": 0, "message": ""} on helpdesk_get_ticket, which the desk read as
+                # "ticket not found" and rejected 26 tickets. Only bad-method / bad-params codes are real answers;
+                # anything else (empty, code 0, internal -32603, server -32000..-32099) is retried like an outage.
+                if not self._rpc_transient(e):
+                    self._trace(tool, args, None, str(e), attempt, t0)
+                    raise
+                err = f"server error: {e}"
             except urllib.error.HTTPError as e:
                 body = ""
                 try:
@@ -479,7 +488,8 @@ class MCPClient:
                 err = f"{type(e).__name__}: {e}"
             if not retry or time.time() + delay >= deadline:
                 self._trace(tool, args, None, err, attempt, t0)
-                raise ToolError(tool, f"gave up after {attempt} attempts: {err}")
+                # "503 temporarily unavailable" so every desk reads it as an outage and the harness re-sends later
+                raise ToolError(tool, f"503 temporarily unavailable, gave up after {attempt} attempts: {err}")
             self._trace(tool, args, None, f"retrying: {err}", attempt, t0)
             time.sleep(delay)
             delay = min(delay * 2, 8)
@@ -503,6 +513,16 @@ class MCPClient:
             return False
         t = json.dumps(parsed).lower()
         return not any(w in t for w in ("stock", "inventory", "backorder", "sold out", "discontinued"))
+
+    @staticmethod
+    def _rpc_transient(e):
+        """A JSON-RPC level error worth retrying: everything except method-not-found (-32601) and invalid params
+        (-32602) / invalid request (-32600) / parse error (-32700), which a retry cannot change."""
+        info = e.payload if isinstance(e.payload, dict) else None
+        if info is None:
+            return True  # "empty response" and the like
+        code = info.get("code")
+        return code not in (-32700, -32600, -32601, -32602)
 
     @staticmethod
     def _transient(text):

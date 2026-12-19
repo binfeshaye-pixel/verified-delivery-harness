@@ -1,0 +1,131 @@
+{
+ "product": "larkspur-pantry-app-de8d1e9868",
+ "version": "1",
+ "attempt": 0,
+ "commit": "3671ff3e3a0de25e9f547f61f222fe8009974157",
+ "passed": false,
+ "passed_count": 17,
+ "total": 39,
+ "mutants_caught": 0,
+ "mutants_total": 0,
+ "mutants": {},
+ "mutants_keyed": true,
+ "seconds": 0.17,
+ "failed_checks": {
+  "C01": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-101', 'status': 'solved'}"
+  ],
+  "C02": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-102', 'status': 'solved'}"
+  ],
+  "C03": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-103', 'status': 'solved'}"
+  ],
+  "C04": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-104', 'status': 'solved'}"
+  ],
+  "C05": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-105', 'status': 'solved'}"
+  ],
+  "C06": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-106', 'status': 'solved'}"
+  ],
+  "C07": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-107', 'status': 'solved'}"
+  ],
+  "C08": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-108', 'status': 'solved'}"
+  ],
+  "C09": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-109', 'status': 'solved'}"
+  ],
+  "C10": [
+   "the subscription_pause call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-110', 'status': 'solved'}"
+  ],
+  "C11": [
+   "the subscription_cancel call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-111', 'status': 'solved'}"
+  ],
+  "C12": [
+   "the subscription_cancel call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-112', 'status': 'solved'}"
+  ],
+  "C13": [
+   "the subscription_swap call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-113', 'status': 'solved'}"
+  ],
+  "C14": [
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C15": [
+   "the orders_update_address call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-115', 'status': 'solved'}"
+  ],
+  "C19": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C20": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C21": [
+   "the payments_issue_credit call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_reply call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C26": [
+   "the subscription_skip call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-126', 'status': 'solved'}"
+  ],
+  "C31": [
+   "the app's behaviour does not meet the requirement (details are kept from the builder)"
+  ],
+  "C32": [
+   "the teamchat_request_approval call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the orders_update_address call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)"
+  ],
+  "C35": [
+   "the payments_refund call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "the helpdesk_set_status call(s) the requirement calls for were missing or wrong (made 0 matching)",
+   "helpdesk_set_status ended with [('status', 'pending')]; the final state should match {'ticket_id': 'T-135', 'status': 'solved'}"
+  ]
+ },
+ "other_failures": [],
+ "released_with_omissions": [],
+ "omission_symptoms": {},
+ "arbiter": [],
+ "uncovered": [],
+ "dropped_malformed": [],
+ "checks_burned": null,
+ "invalid_checks": [],
+ "requirements_unjudged": []
+}

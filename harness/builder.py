@@ -57,7 +57,9 @@ ticket off as "unknown".
   propagate (re-raise): the harness re-sends the same delivery later. Because of that, **every write call must
   carry an idempotency key built from business identifiers** (ticket/order/record ids + action), never from
   request_id or time, so a re-run repeats nothing.
-- "Not found" and business refusals (e.g. out of stock) are answers, not outages: handle them.
+- "Not found" and business refusals (e.g. out of stock) are answers, not outages: handle them. Only an answer
+  that says so is "not found": an error with an empty message, a JSON-RPC `"code": 0` or "gave up after" is an
+  outage (seen live: a server hiccup read as "ticket not found" rejected 26 tickets), so re-raise it.
 
 `store` is a persistent key/value store shared by every version of this app (it survives restarts and the
 switch to a new version): `get(ns, key, default=None)`, `put(ns, key, value)`,
