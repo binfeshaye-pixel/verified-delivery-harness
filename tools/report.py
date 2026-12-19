@@ -121,8 +121,9 @@ def results(root):
                      f" | {sum(not d.get('served_by_version') for d in rows)}"
                      f" | {statistics.median(secs):.3f} | {p95:.3f} | {secs[-1]:.3f} | {_money(build / n if n else 0)} |")
         L += ["", "Status and version are each request id's last record (a held or deferred request is recorded again "
-                  "when it is finally served); latency is its first record's. `deferred` here means the run closed "
-                  "before a final answer was recorded; `no serving version` counts requests whose last record names "
+                  "when it is finally served); latency is its first record's (time to the first answer). `deferred` here "
+                  "means no final answer was recorded before the run closed: still working, held for a change order, or "
+                  "(Halden) waiting on a person's approval; `no serving version` counts requests whose last record names "
                   "no version (held for a change order, or answered without a world)."]
         if lost_first:
             L += ["", "Request ids whose only record is a replay (counted above, without a latency): "
@@ -205,7 +206,7 @@ FRIDAY_GAPS = [
     "assistant, not by the harness.",
     "Of the three graded Larkspur runs, 01a28de5 (2026-12-19) scored best and had no hand-made intervention, and "
     "all 7 of its coding sessions ran as the `builder` user (ledger `isolation: os-user`); Sim Hours scored it 67 "
-    "against 58 for 01a28a24 (`rehearsals/larkspur-attempt3-2026-12-19/README.md`), so it is the Friday run to "
+    "against 58 for 01a28a24 (`rehearsals/simhours_endpoint_runs_2026-12-19.json`; `rehearsals/larkspur-attempt3-2026-12-19/README.md`), so it is the Friday run to "
     "judge the harness by.",
     "Two record files are not from graded runs: `deliveries/run.jsonl` and `ledger/"
     "check-client-name-refund-desk-krunidc5a5.jsonl` come from Sim Hours' synthetic Check contract button (run id "
@@ -220,7 +221,9 @@ FRIDAY_GAPS = [
     "Larkspur run 01a28a24 (2026-12-18) had hand-made interventions; run 01a28de5 (2026-12-19) had none. "
     "(1) Commit `4c342bb` on `main` of `larkspur-pantry-app` (17:53 UTC, \"v1 hotfix: read the customer text from "
     "the helpdesk response...\") was written by hand during the run, not by a coding harness, and committed with "
-    "the harness's git identity; it matches no ledger entry and is not in RELEASES.md. The running v1 was patched "
+    "the harness's git identity; it is not a release, so it is not in RELEASES.md's table (a note under it says what "
+    "it is), and its only ledger row (`stage: manual-hotfix`, `harness: person`) was added by hand on 2026-12-19 "
+    "for traceability; its message names no issue and no run. The running v1 was patched "
     "to it and the harness restarted, so the deliveries `deliveries/01a28a24-1ca2-762c-846c-3b950df262e1.jsonl` "
     "attributes to version 1 after 17:54 UTC ran 4c342bb, not the released 23f5631, and the change order (v2, "
     "448344d) was built on top of it (`rehearsals/larkspur-attempt2-2026-12-18/README.md`). (2) After that restart "
@@ -254,6 +257,14 @@ FRIDAY_GAPS = [
     "service list, and the gate refused version 1 after three repairs (26/34 checks); it has a ledger, a "
     "conversation and gate records but no row in RELEASES.md and no deliveries file "
     "(`rehearsals/larkspur-attempt1-2026-12-18/README.md`).",
+    "The Halden runs' delivery cost of $0 assumes the optional ticket reader was off: HARNESS_TICKET_LLM defaults to "
+    "off (`harness/factory.py`), `start.ps1` and the Docker run command do not set it, and no Halden run folder "
+    "records it; the setting itself was not saved per run, and its calls would not be in the ledger.",
+    "The Sim Hours scores quoted here (Larkspur 67 for 01a28de5, 58 for 01a28a24, none for 01a28987; Halden 99 "
+    "final, 98, 71, 60; the contract checks) are copied from Sim Hours' `endpoint_runs` list as read on "
+    "2026-12-19 about 13:55 UTC into `rehearsals/simhours_endpoint_runs_2026-12-19.json`; the harness does not "
+    "compute them, and `run_debrief` for 01a28de5 returned an internal error, so no per-axis breakdown is saved "
+    "for that run.",
 ]
 
 
@@ -301,7 +312,12 @@ def claims(root, led, gates):
          "sonnet), ledger columns `model` for stage `examine` vs `implement` |",
          f"| Every requirement has a check, or the gap is recorded. | {'; '.join(cov_lines) or 'no coded build yet'} |",
          "| Money checks run more than once (pass^2) and every check is re-sent under new request ids. | "
-         "`harness/agent_gate.py` (`run_gate`, `run_check`), `checks/halden_holdout.py` (repeats=2) |",
+         "`harness/agent_gate.py` (`run_gate`, `run_check`), `checks/halden_holdout.py` (repeats=2); per check, "
+         "the re-gate of run 01a28de5's two releases on 2026-12-19 (`tools/regate_rehearsals.py --save`, same "
+         "verdicts as at release: 39/39 and 42/42, 8/12 and 6/12 planted bugs) records `money`, `runs` (2 for each "
+         "money check: 23 in v1, 26 in v2), `resent` and the requirements each check covers: "
+         "`rehearsals/larkspur-attempt3-2026-12-19/work/regate/*.json`. Gate records written before 2026-12-19 do "
+         "not carry the per-check lines |",
          f"| Planted bugs are caught: {caught}/{planted} across all gate runs. | `runs/gate/*.json` (`mutants`) |",
          "| Every stage run is in the ledger with harness, model, tokens, cost and time. | `ledger/*.jsonl`, "
          "RESULTS.md |",
@@ -405,7 +421,9 @@ def claims(root, led, gates):
                 "every local rehearsal sets that variable, so the local runs do not exercise that switch.")
     gaps.append("When every background retry of a deferred delivery fails (5 tries over about 5 minutes; coded "
                 "apps only), the harness logs `delivery_gave_up` in `runs/harness.log.jsonl` but tells nobody in "
-                "the world (`harness/factory.py`, `_retry_later`).")
+                "the world (`harness/factory.py`, `_retry_later`). Until 2026-12-19 that record's `served_by_version` "
+                "named the live version, not the one that made the last attempt (now `tried`); no delivery record "
+                "in `deliveries/` reads \"gave up after retries\", so no saved figure is affected.")
     gaps.append("The discovery probe calls the world's list tools first and fills the get tools' ids from what they "
                 "return; a get tool whose id no list or `view` names is still skipped, so the builder then sees that "
                 "tool's shape only from its schema (`harness/discover.py`, `probe`).")
@@ -565,6 +583,27 @@ def claims(root, led, gates):
                     "them): " + ", ".join(no_file) + ". Run 01a27dce (2026-12-16 contract check) went live, then "
                     "`mark_build_complete` failed with a Windows PermissionError and the run was ended by hand before "
                     "any delivery (`rehearsals/simhours-contract-check-2026-12-16/README.md`, run 4).")
+    omitted = [p for p, g in gates if g.get("passed") and g.get("released_with_omissions")]
+    gaps.append("The coded gate can release a version whose only failing checks are actions it never takes, up to "
+                "about 10% of its checks, when none of them moves money (`harness/agent_gate.py`, `omissions_only`; "
+                "`HARNESS_RELEASE_OMISSIONS`, default on; DESIGN_DETAILS.md). Releases here that used it: "
+                + (", ".join(f"`{p}`" for p in omitted) if omitted else "none (`released_with_omissions` is empty in "
+                   "every `runs/gate/*.json`)") + ".")
+    unj = []
+    for gp in sorted(glob.glob(os.path.join(root, "rehearsals", "**", "runs", "gate", "*.json"), recursive=True)) + \
+            sorted(glob.glob(os.path.join(root, "runs", "gate", "*.json"))):
+        try:
+            with open(gp, encoding="utf-8") as f:
+                g = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if g.get("passed") and g.get("requirements_unjudged"):
+            unj.append(f"`{os.path.relpath(gp, root).replace(os.sep, '/')}` ({', '.join(g['requirements_unjudged'])})")
+    if unj:
+        gaps.append("A release can pass its gate with a requirement no check judged, when the arbiter set that "
+                    "requirement's only check aside (`harness/agent_gate.py`, `requirements_unjudged`; DESIGN.md's "
+                    "'a release needs every requirement covered' means covered by a written check, not that each "
+                    "was judged). Released this way, in the root records and the rehearsals: " + "; ".join(unj) + ".")
     gaps += FRIDAY_GAPS
     gaps.append("Versions run as modules inside one process (blue-green by a live pointer, old version kept loaded), "
                 "not as separate processes: a crash of the process stops every version (`harness/factory.py`, "
@@ -597,8 +636,8 @@ def claims(root, led, gates):
           "against `checks/` (see Gaps).",
           "2. **Every release passed its gate.** `runs/gate/*.json` shows, per release, how many checks passed out "
           "of how many, which failed (by id) on each refused attempt (`runs/gate/attempts/`), and which planted bugs "
-          "were caught; that money checks run twice and every check is re-sent is in the code "
-          "(`harness/agent_gate.py`, `run_check`), not recorded per check. The planted bugs no check caught are listed under Gaps: "
+          "were caught; per check (money, runs, re-sent, requirements covered) for run 01a28de5 in "
+          "`rehearsals/larkspur-attempt3-2026-12-19/work/regate/`, and in every gate record from now on. The planted bugs no check caught are listed under Gaps: "
           "those behaviours are not pinned down.",
           "3. **The figures add up.** RESULTS.md is generated from `ledger/` and `deliveries/`; re-run "
           "`python tools/report.py` and compare.",

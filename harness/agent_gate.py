@@ -175,7 +175,8 @@ def run_gate(snap_dir, checks_doc, n_mutants=12, dropped_by_arbiter=()):
             invalid.append({"id": c["id"], "reason": next(r["invalid"] for r in rs if r.get("invalid"))})
             continue
         bad = [r for r in rs if not r["passed"]]
-        results.append({**(bad[0] if bad else rs[0]), "money": bool(c.get("money"))})
+        results.append({**(bad[0] if bad else rs[0]), "money": bool(c.get("money")), "runs": len(rs),
+                        "resent": True, "requirements": c.get("covers") or c.get("requirements") or []})
     failures = ([] if ok else [f"smoke: {why}"]) + \
         [f"concurrency: {w} takes a lock for the whole product (store.lock() or a lock of the app's own): held "
          f"across world calls it serves "
@@ -312,6 +313,10 @@ def public_summary(verdict):
                           for r in verdict.get("results", []) if not r["passed"]},
         "other_failures": [f for f in verdict.get("failures", []) if f.startswith(("smoke", "import", "no planted",
                                                                                     "concurrency"))],
+        # one line per check, without its expectations: how often it ran (money checks twice) and that its first
+        # run was re-sent under a new request id, so the record shows pass^2 and the re-send for every check
+        "checks": [{"id": r["id"], "money": r.get("money"), "runs": r.get("runs"), "resent": r.get("resent"),
+                    "passed": r["passed"], "requirements": r.get("requirements")} for r in verdict.get("results", [])],
         "released_with_omissions": verdict.get("released_with_omissions") or [],
         "omission_symptoms": verdict.get("omission_symptoms") or {},
         **{k: verdict[k] for k in ("attempt", "arbiter", "uncovered", "dropped_malformed", "checks_burned",

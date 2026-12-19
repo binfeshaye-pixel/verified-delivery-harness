@@ -1957,6 +1957,7 @@ class Factory:
                 delays = list(self.RETRY_DELAYS)
                 i = 0
                 outage = False
+                tried = None
                 while i < len(delays):
                     k = str(args.get("kind") or "").lower()
                     coded = (self.store.get("live", pid) or {}).get("track") == "agent"
@@ -1993,6 +1994,7 @@ class Factory:
                     if desk is None:
                         continue
                     a = dict(args, _final_attempt=(i == len(delays)))
+                    tried = version                # the version that made the last attempt (for a give-up record)
                     try:
                         res = self._serve(desk, version, a)
                     except Exception as e:
@@ -2019,7 +2021,7 @@ class Factory:
                 # on its final attempt). Keep the failure visible instead of dropping the request silently.
                 self.log("delivery_gave_up", key=key, attempts=len(delays))
                 self._record_delivery(pid, args, {"request_id": str(args.get("request_id")), "status": "deferred",
-                                                  "served_by_version": self.live.get(pid),
+                                                  "served_by_version": tried or self.live.get(pid),
                                                   "summary": "gave up after retries; see harness log"}, 0)
             finally:
                 with self.lock:

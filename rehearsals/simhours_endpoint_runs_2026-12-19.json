@@ -1,0 +1,239 @@
+{
+ "source": "Sim Hours `endpoint_runs` for endpoint agent dee86433-e38c-46c9-8009-41a090a32361, read 2026-12-19 about 13:55 UTC; fields kept: run_id, scenario_id, started_at, closed_at (to the second), composite, tier, is_final (assignment runs only). The scoring label for Larkspur was \"Best of 9 runs (pass@9)\", for Halden \"Best of 5 runs (pass@5)\".",
+ "runs": [
+  {
+   "run_id": "01a28de5-9eaa-7024-89a7-f24c3bde8d1e",
+   "scenario_id": "larkspur-pantry",
+   "started_at": "2026-12-19T10:42:45Z",
+   "closed_at": "2026-12-19T12:02:08Z",
+   "composite": 67,
+   "tier": "average",
+   "is_final": false
+  },
+  {
+   "run_id": "01a28daf-9e2d-74fc-8956-872c5b94ae5f",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-19T09:43:46Z",
+   "closed_at": "2026-12-19T09:58:44Z",
+   "composite": 88,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a28a24-1ca2-762c-846c-3b950df262e1",
+   "scenario_id": "larkspur-pantry",
+   "started_at": "2026-12-18T17:12:32Z",
+   "closed_at": "2026-12-18T18:38:06Z",
+   "composite": 58,
+   "tier": "average",
+   "is_final": false
+  },
+  {
+   "run_id": "01a28987-3e58-771d-a171-3985212626a2",
+   "scenario_id": "larkspur-pantry",
+   "started_at": "2026-12-18T14:21:11Z",
+   "closed_at": "2026-12-18T16:28:11Z",
+   "composite": null,
+   "tier": null,
+   "is_final": false
+  },
+  {
+   "run_id": "01a28886-ceb0-7331-a8ea-887fa175796d",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-18T09:41:06Z",
+   "closed_at": "2026-12-18T10:00:43Z",
+   "composite": 88,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a2886e-2a0c-71c7-9a1d-507be539e3e1",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-18T09:14:11Z",
+   "closed_at": "2026-12-18T09:28:17Z",
+   "composite": 100,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27efd-9747-707b-a38a-1585e72bf954",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T13:14:43Z",
+   "closed_at": "2026-12-16T13:26:50Z",
+   "composite": 88,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27eea-49fc-769f-b706-9f11c0e2ebf1",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T12:53:48Z",
+   "closed_at": "2026-12-16T13:07:47Z",
+   "composite": 85,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27eac-cb7f-77ae-9e1c-4c1f95ee78c1",
+   "scenario_id": "halden-trail",
+   "started_at": "2026-12-16T11:46:32Z",
+   "closed_at": "2026-12-16T12:14:52Z",
+   "composite": 99,
+   "tier": "high",
+   "is_final": true
+  },
+  {
+   "run_id": "01a27e80-564b-75e3-bd88-24622977bfcf",
+   "scenario_id": "halden-trail",
+   "started_at": "2026-12-16T10:57:50Z",
+   "closed_at": "2026-12-16T11:27:11Z",
+   "composite": 71,
+   "tier": "above_average",
+   "is_final": false
+  },
+  {
+   "run_id": "01a27e5b-324e-7582-82b7-ba1a1e122094",
+   "scenario_id": "halden-trail",
+   "started_at": "2026-12-16T10:17:18Z",
+   "closed_at": "2026-12-16T10:42:37Z",
+   "composite": 98,
+   "tier": "high",
+   "is_final": false
+  },
+  {
+   "run_id": "01a27e27-97a5-7572-9d3e-ecbcd5360ca5",
+   "scenario_id": "halden-trail",
+   "started_at": "2026-12-16T09:20:54Z",
+   "closed_at": "2026-12-16T09:43:45Z",
+   "composite": 60,
+   "tier": "average",
+   "is_final": false
+  },
+  {
+   "run_id": "01a27e25-c36e-70ec-814b-d4ea25863d90",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T09:18:55Z",
+   "closed_at": "2026-12-16T09:20:25Z",
+   "composite": 100,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27e24-37a2-714b-b2b7-98582a1c9289",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T09:17:15Z",
+   "closed_at": "2026-12-16T09:18:35Z",
+   "composite": 100,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27e22-20db-77a0-b250-a0cc1453c26f",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T09:14:56Z",
+   "closed_at": "2026-12-16T09:16:30Z",
+   "composite": 100,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27ded-2a26-7210-8650-5ee56c6609b8",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T08:17:04Z",
+   "closed_at": "2026-12-16T08:17:45Z",
+   "composite": 100,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27de6-0139-75c2-8b75-9d3a641cd99c",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T08:09:15Z",
+   "closed_at": "2026-12-16T08:10:51Z",
+   "composite": 100,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27de4-162b-7056-bf40-a64e4318162c",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T08:07:10Z",
+   "closed_at": "2026-12-16T08:08:56Z",
+   "composite": 100,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27de2-0793-716b-bb42-24a9c5baee9e",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T08:04:55Z",
+   "closed_at": "2026-12-16T08:06:06Z",
+   "composite": 100,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27ddc-6432-7359-af61-02ec304bf529",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T07:58:45Z",
+   "closed_at": "2026-12-16T08:00:12Z",
+   "composite": 100,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27dd8-0e22-77fa-9dd2-341fbc56b54c",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T07:54:01Z",
+   "closed_at": "2026-12-16T07:56:43Z",
+   "composite": 100,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27dd6-d7dd-718f-9429-a98f36acb6c0",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T07:52:43Z",
+   "closed_at": "2026-12-16T07:53:42Z",
+   "composite": 100,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27dce-51c6-7776-b2fb-f46b088adac8",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T07:43:23Z",
+   "closed_at": "2026-12-16T07:51:29Z",
+   "composite": 0,
+   "tier": "non_existent",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27dbc-051e-7112-9a3f-d4ae10540c3a",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T07:23:24Z",
+   "closed_at": "2026-12-16T07:24:39Z",
+   "composite": 100,
+   "tier": "high",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27db8-bc23-7603-b880-47c2f0af0da6",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T07:19:48Z",
+   "closed_at": "2026-12-16T07:22:58Z",
+   "composite": 0,
+   "tier": "non_existent",
+   "is_final": null
+  },
+  {
+   "run_id": "01a27db4-115d-7690-a73a-1cb42b710694",
+   "scenario_id": "factory-contract-check",
+   "started_at": "2026-12-16T07:14:42Z",
+   "closed_at": "2026-12-16T07:16:30Z",
+   "composite": 100,
+   "tier": "high",
+   "is_final": null
+  }
+ ]
+}

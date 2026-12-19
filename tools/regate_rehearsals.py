@@ -5,7 +5,9 @@ gated with the checks the examiner wrote for it (examiner/<product>/checks-v<N>.
 any the arbiter ruled wrong in that release (runs/gate/<product>-v<N>.json, `arbiter`). This is
 how the rehearsal READMEs' "the gate gives the same verdicts on the final code" is checked. No model is called.
 
-    python tools/regate_rehearsals.py [rehearsals/pine-valley-2026-12-15 ...]
+    python tools/regate_rehearsals.py [--save] [rehearsals/pine-valley-2026-12-15 ...]
+
+--save writes each verdict's public summary (per check: money, runs, re-sent, passed) to <rehearsal>/regate/.
 """
 import glob
 import json
@@ -31,7 +33,7 @@ def releases(root):
     return rows
 
 
-def main(roots, rejudge=False):
+def main(roots, rejudge=False, save=False):
     ok = True
     for root in roots:
         bundles = glob.glob(os.path.join(root, "products", "*.bundle"))
@@ -60,6 +62,11 @@ def main(roots, rejudge=False):
                     if rejudge:     # --rejudge: run the arbiter-dropped checks too, under today's judge
                         dropped = []
                     v = agent_gate.run_gate(snap, doc, n_mutants=12, dropped_by_arbiter=dropped)
+                    if save:        # --save: keep the verdict (no expected values) beside the rehearsal
+                        os.makedirs(os.path.join(root, "regate"), exist_ok=True)
+                        with open(os.path.join(root, "regate", f"{pid}-v{version}.json"), "w", encoding="utf-8") as f:
+                            json.dump({"product": pid, "version": version, "commit": sha,
+                                       **agent_gate.public_summary(v)}, f, indent=1, default=str)
                     ok &= bool(v["passed"])
                     print(f"{os.path.basename(root)} {base} v{version} {sha[:8]}: "
                           f"{'pass' if v['passed'] else 'FAIL'} {v['passed_count']}/{v['total']} checks, "
@@ -71,6 +78,6 @@ def main(roots, rejudge=False):
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--rejudge"]
+    args = [a for a in sys.argv[1:] if a not in ("--rejudge", "--save")]
     roots = args or sorted(glob.glob(os.path.join(HERE, "rehearsals", "*")))
-    sys.exit(0 if main(roots, rejudge="--rejudge" in sys.argv[1:]) else 1)
+    sys.exit(0 if main(roots, rejudge="--rejudge" in sys.argv[1:], save="--save" in sys.argv[1:]) else 1)

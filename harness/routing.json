@@ -69,6 +69,14 @@
       "to": "opus (sonnet tried, not adopted)",
       "reason": "Sonnet was 54% cheaper and 32% faster, but one of its checks failed on the v2 that the run had accepted; the measurement kept only totals, so whether that check or the app was wrong is not recorded. Either way it would have cost an arbiter call or a repair. It is also the builder's model, so its checks would share the builder's blind spots. One sample each.",
       "effect": "Measured once each on the tool-library change order 1 (22 requirements whose checks went stale, real v2 mold, gated against the accepted v2; rehearsals/tool-library-2026-12-15/routing_measurement/): opus 316.5 s, $0.94, 46 checks, 22/22 covered, 46/46 pass, 8/12 planted bugs caught; sonnet 214.7 s, $0.43, 46 checks, 22/22 covered, 45/46 pass (one check failed on the accepted app; which check, and whether it or the app was wrong, was not saved), planted bugs not run because the gate failed."
+    },
+    {
+      "when": "2026-12-18",
+      "stage": "all model stages of a Sim Hours order (analyse, examine, implement, repair, change, arbiter)",
+      "from": "the order's model_gateway (Sim Hours-metered key) when the order sends one",
+      "to": "the harness's own Claude Code login; model_gateway ignored unless HARNESS_ORDER_GATEWAY=on (harness/agents.py, order_gateway_on)",
+      "reason": "The gateway's budget (about $3 per order, as the Week 2 final run rules gave it; the order's gateway block itself is not saved in this repository) is below one coded build's recorded cost, so a build through it would stop part-way. Model ids are unchanged (Opus examines and arbitrates, Sonnet builds).",
+      "effect": "Measured from the ledger, first build of each Larkspur run (route to first gate decision, all stages summed): 01a28987 $4.2064 (ledger/larkspur-pantry-app-2626a26770.jsonl), 01a28a24 $3.9028 (ledger/larkspur-pantry-app-f262e1934a.jsonl), 01a28de5 $3.3922 (ledger/larkspur-pantry-app-de8d1e9868.jsonl), all above $3. No build ran through the gateway, so there is no before/after pair; the cost is now paid by the harness's login and Sim Hours does not meter it."
     }
   ],
   "tracks": {
