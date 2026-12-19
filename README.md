@@ -165,6 +165,7 @@ Useful settings:
 | `HARNESS_REPAIRS` | 5 | Repair sessions allowed after a failed gate |
 | `HARNESS_GITHUB_APP_ID`, `HARNESS_GITHUB_ORG`, `HARNESS_GITHUB_APP_KEY` | unset (key: `/opt/ghapp/key.pem` in the image) | The GitHub App the harness works as (all three set = on; see above) |
 | `HARNESS_GITHUB_APP_SIGNER` | `ghsigner` in the image | The OS user that alone reads the App key; empty signs as the harness user (local tests only) |
+| `HARNESS_WORLD_MAX_CALLS` | 4 | World calls in flight at once per token; the rest wait for a free slot (up to 30 s) |
 | `HARNESS_GITHUB_TIMEOUT_S`, `HARNESS_GITHUB_DOWN_S` | 6, 120 | Time limit of one GitHub API call; how long GitHub is skipped after a failure |
 | `HARNESS_GIT_TIMEOUT_S`, `HARNESS_PUSH_DEADLINE_S` | 30, 60 | Time limit of one network git command; of the whole push of a release |
 | `HARNESS_GITHUB_VISIBILITY` | public with the App | `private` makes the App's product repositories private |
@@ -206,3 +207,5 @@ Useful settings:
 ## Credits
 
 All code here was written for this assignment (with an AI coding assistant); every file under `harness/`, `product_template/`, `checks/`, `testkit/` and `tools/` is our own. No third-party code is copied in. The image installs two third-party coding harnesses as tools, not as code in this repository: Claude Code (`@anthropic-ai/claude-code`) and Codex (`@openai/codex`); the apps in the product repositories are written by them inside the harness. The MCP wire format follows the public MCP specification, and HMAC uses Python's `hmac` (RFC 2104). The GitHub App steps follow GitHub's documentation, not copied code: "Generating a JSON Web Token (JWT) for a GitHub App" (RS256 JWT, `iat` 60 s in the past, at most 10 minutes) and "Authenticating as a GitHub App installation" (`GET /orgs/{org}/installation`, `POST /app/installations/{id}/access_tokens`); the token is given to git as an `http.extraheader` in `GIT_CONFIG_*` variables, the pattern GitHub's `actions/checkout` uses. The signature is made by the `openssl` command-line tool.
+
+On 2026-12-19, after the Final 3 submission and after Larkspur attempt 4, we read another trainee's guide, "Guide: a better Friday run with your own delivery harness" (shared with us by a classmate). Two changes come from it, written by us: at most 4 world calls in flight per token, waiting for a slot instead of piling onto a slow world (`harness/mcp_client.py`, `_slots`, `HARNESS_WORLD_MAX_CALLS`), and chat channel names sent without `#`. Both are tested by `tools/guide_fixes_check.py` (10/10) against a local slow server; neither has been used in a graded run. Its Larkspur rules were not copied into the harness: discovery still has to ask for them.

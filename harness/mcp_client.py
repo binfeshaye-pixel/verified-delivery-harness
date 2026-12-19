@@ -203,6 +203,23 @@ def _jsonable(o):
 _ENDED = re.compile(r"run_ended|run has ended|run is over|run is closed|token_expired|token has expired", re.I)
 
 
+# At most this many world calls in flight per token at once (the app's token and the factory's token each get their
+# own slots). Without a limit, a slow stretch let every waiting ticket call at once; calls timed out at 30 s and were
+# sent again, which kept the service busy (Larkspur run 01a28de5: 503 "server is busy" and 30 s timeouts). Advice
+# from another trainee's guide, credited in README.md: at most 4 calls at once, and wait rather than resend.
+_SLOTS_GUARD = threading.Lock()
+_SLOTS = {}
+
+
+def _slots(token):
+    with _SLOTS_GUARD:
+        sem = _SLOTS.get(token)
+        if sem is None:
+            n = max(1, int(os.environ.get("HARNESS_WORLD_MAX_CALLS", "4") or 4))
+            sem = _SLOTS[token] = threading.BoundedSemaphore(n)
+        return sem
+
+
 def run_ended_text(text):
     """Does this error say the run itself is over (not a passing outage)? Sim Hours answers e.g.
     {"error": {"code": "run_ended", "message": "the run has ended"}} once a run closes."""
@@ -248,12 +265,19 @@ class MCPClient:
         if self.session_id:
             headers["Mcp-Session-Id"] = self.session_id
         req = urllib.request.Request(self.url, data=data, headers=headers, method="POST")
-        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-            sid = resp.headers.get("Mcp-Session-Id")
-            if sid:
-                self.session_id = sid
-            ctype = resp.headers.get("Content-Type", "")
-            raw = resp.read().decode("utf-8", "replace")
+        sem = _slots(self.token)
+        if not sem.acquire(timeout=max(self.timeout, 30)):
+            # every slot stayed busy: the world is slow; the caller's retry loop treats this like a dropped connection
+            raise ConnectionError("503 world busy: no free call slot")
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                sid = resp.headers.get("Mcp-Session-Id")
+                if sid:
+                    self.session_id = sid
+                ctype = resp.headers.get("Content-Type", "")
+                raw = resp.read().decode("utf-8", "replace")
+        finally:
+            sem.release()
         if "id" not in msg:  # notification
             return None
         if "text/event-stream" in ctype:
@@ -424,6 +448,9 @@ class MCPClient:
             if target is None:
                 continue
             ps = props.get(target) or {}
+            if target in ("channel", "channel_id", "room") and isinstance(v, str):
+                # chat channels are named without '#' (contract guide); the molds quote people's "#office-orders"
+                v = v.strip().lstrip("#").strip() or v
             # a money argument the world takes in cents: its own description says so, or the tool's does and the
             # argument is money-like (amount, price, credit, refund, total, fee)
             cents = bool(re.search(r"\bcents?\b", str(ps.get("description") or ""), re.I)) or (
