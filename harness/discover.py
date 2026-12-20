@@ -4,7 +4,7 @@
   round 2+   the analyst model reads every answer so far, lists what is still unknown or contradictory and
              who would know, and asks follow-ups (at most HARNESS_FOLLOWUPS, default 40, at most 10 a round, over up
              to eight rounds; stops when the analyst lists nothing more, or after two rounds in a row with no new
-             question; 60 questions in all)
+             question; 56 questions in all: 60 minus HARNESS_QUESTION_RESERVE, kept for a change order)
   probe      read-only tools are called on the practice copy to learn the real shape of the records
   mold       requirements, each with the answer it came from (persona + question); anything nobody said is a
              default, marked `default: true` with the reason it was chosen; decisions with their reasons

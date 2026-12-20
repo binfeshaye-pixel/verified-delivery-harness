@@ -1,6 +1,6 @@
 # Design details
 
-The appendix to [DESIGN.md](DESIGN.md), which is the two-page summary. This file has the full detail: how Halden tickets are read, every edge case the checks cover, and the rehearsal figures.
+The appendix to [DESIGN.md](DESIGN.md), which is the short summary. The Friday additions (strengthening pass, regression packs, source audit, known questions, GitHub App) are described in DESIGN.md and README.md. This file has the full detail of the rest: how Halden tickets are read, every edge case the checks cover, and the rehearsal figures.
 
 ## Front door
 An MCP server (`harness/server.py`) over HTTP with JSON-RPC.
@@ -169,7 +169,7 @@ These checks are what covers a change order the worked example never described. 
 **Exactly once in the app.** Idempotency keys come from ticket, order, line and action, never from request ids. Decisions are stored per ticket and per content fingerprint. Approval events are de-duplicated on `event_id` and on approval state. Only a finished decision is remembered for an `event_id`, so a duplicate that arrives while the first is still paying cannot stop that first delivery's retry.
 
 ## How a change goes live
-1. `submit_order(kind=change)` arrives. From this moment, new tickets wait (up to 30 s, within the delivery deadline) for the new version, because "tickets opened after the change follow it". A ticket still waiting after that is answered `deferred` and served by the new version once it is live (the Halden switch takes seconds; the cap `HARNESS_CHANGE_HOLD_S`, 900 s, only matters for a coded build). A ticket whose virtual time is before the change order's is served at once. Change orders for one product are queued and built one at a time; the earliest still pending decides which tickets wait.
+1. `submit_order(kind=change)` arrives. From this moment, new tickets wait (template track only: up to 30 s, within the delivery deadline; a coded build answers `deferred` at once) for the new version, because "tickets opened after the change follow it". A ticket still waiting after that is answered `deferred` and served by the new version once it is live (the Halden switch takes seconds; the cap `HARNESS_CHANGE_HOLD_S`, 900 s, only matters for a coded build). A ticket whose virtual time is before the change order's is served at once. Change orders for one product are queued and built one at a time; the earliest still pending decides which tickets wait.
 2. The change text is parsed into a patch: number words, "(was $250)", "from $250 to $150" and m/d dates are all understood.
    - Every number in the text must be explained by the patch or by the policy as it stands, and only by a value of its own kind: "$10" is not explained by the 10% credit bonus. A value restated as it already is ("other orders keep 30") is not a change, and a change order left with no change at all is refused.
    - If one is not, the harness asks the policy owner to restate the numbers, and their answer overrides.

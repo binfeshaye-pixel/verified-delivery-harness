@@ -801,7 +801,9 @@ def claims(root, led, gates):
          "probes in the image, the publication) |",
          "| Every release commit names its issue and its run, and matches a ledger `deploy` row. | RELEASES.md and "
          "`ledger/*.jsonl` (`commit`); the commits themselves are in each product's repository "
-         "(`https://github.com/binfeshaye-pixel/<client>`, not in this one: `closes #n`, `run:`; coded builds also "
+         "(RELEASES.md gives each one's repository: `binfeshaye-pixel/<client>` before attempt 5, "
+         "`verified-delivery-products/<client>` from attempt 5; not in this one. Messages name the issue as `closes #n` "
+         "or, with the App, `issue: <org>/<repo>#n`, and the run as `run:`; coded builds also "
          "`ledger:` with the stage id, template builds `order:`), and each release's mold is in `molds/`. The "
          "Friday product of record is attempt 5's (run 01a28f5c): the GitHub App had created "
          "`verified-delivery-products/larkspur-pantry-app` earlier that day, when the student published the earlier "
@@ -1214,9 +1216,8 @@ def claims(root, led, gates):
         unj.append(f"`{rel}` ({', '.join(g['requirements_unjudged'])}; commit {str(g.get('commit'))[:7]})")
     if unj:
         gaps.append("A release can pass its gate with a requirement no check judged, when the arbiter set that "
-                    "requirement's only check aside (`harness/agent_gate.py`, `requirements_unjudged`; DESIGN.md's "
-                    "'a release needs every requirement covered' means covered by a written check, not that each "
-                    "was judged). Released this way, in the root records and the rehearsals: " + "; ".join(unj) + ".")
+                    "requirement's only check aside (`harness/agent_gate.py`, `requirements_unjudged`; DESIGN.md says so under "
+                    "'Where the checks live'). Released this way, in the root records and the rehearsals: " + "; ".join(unj) + ".")
     # every Sim Hours run of this endpoint (as listed in the saved scores file) should have records somewhere here
     scores_f = os.path.join(root, "rehearsals", "simhours_endpoint_runs_2026-12-19.json")
     if os.path.exists(scores_f):

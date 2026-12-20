@@ -3,7 +3,8 @@
 For one built version (a snapshot of the product repo's `app/` package) it runs:
   1. smoke       the package imports, App() starts, an unknown delivery kind is answered without a crash
   2. checks      every examiner check in a fresh ScriptedWorld; checks that move money run twice (pass^2)
-  3. once-only   every check that passed has its deliveries sent again under new request ids: no new writes allowed
+  3. once-only   every check that passed has its deliveries sent again under new request ids: no write may repeat
+                 an earlier side effect, and none may move money
   4. mutants     planted code bugs (harness/mutate.py); the gate fails if no check catches any of them. The share
                  caught is recorded; below HARNESS_MUTANT_MIN (0.75) factory._strengthen adds checks for the survivors
 The verdict (and which planted bugs were caught) is written to runs/gate/<product>-v<version>.json.

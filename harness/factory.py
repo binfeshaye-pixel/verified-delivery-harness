@@ -9,8 +9,9 @@ Coding track (any other client, e.g. Larkspur Pantry):
   analyse   discover.py    model-driven discovery and source audit, mold with sources
   examine   examiner.py    checks written from the mold on a different model, kept outside the product repo
   implement builder.py     a coding harness (Claude Code) writes the app as the OS user `builder`
-  evaluate  agent_gate.py  checks in a scripted world, pass^2, re-sends, planted bugs, regression pack; then
-                           repairs from failure reports, the arbiter, and the strengthening pass
+  evaluate  agent_gate.py  checks in a scripted world, pass^2, re-sends, planted bugs, regression pack; a failed
+                           gate gets repairs from failure reports, then the arbiter; a passed gate that catches
+                           too few planted bugs gets the strengthening pass
   deploy    deploy_app     load the snapshot, smoke-test, switch traffic (blue-green), push the release
 Every stage run is written to ledger/<product>.jsonl.
 """

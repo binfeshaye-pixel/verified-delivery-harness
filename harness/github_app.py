@@ -5,7 +5,8 @@ organisation, opens a GitHub issue when an order or change is planned, closes it
 when that release is live (left open when only a fallback was released), and pushes commits and release tags with a
 short-lived installation token.
 
-Configuration (all four needed; otherwise the App is off and the harness behaves as before):
+Configuration (ID, KEY and ORG needed; otherwise the App is off and the harness behaves as before; SIGNER is
+optional outside the image):
   HARNESS_GITHUB_APP_ID          the App's numeric id
   HARNESS_GITHUB_APP_KEY         path of the App's private key (.pem)
   HARNESS_GITHUB_ORG             the organisation the App is installed on

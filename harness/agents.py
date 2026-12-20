@@ -12,7 +12,8 @@ Which backend serves which stage is decided by harness/routing.json (see `route(
 
 Where the model comes from (first available wins):
   1. Sim Hours' metered service: SIMHOURS_MODEL_ANTHROPIC_BASE_URL / SIMHOURS_MODEL_OPENAI_BASE_URL +
-     SIMHOURS_MODEL_API_KEY (sandbox), or the order's `model_gateway`
+     SIMHOURS_MODEL_API_KEY (sandbox), or the order's `model_gateway` (only if HARNESS_ORDER_GATEWAY=on; off by
+     default)
   2. ANTHROPIC_API_KEY / OPENAI_API_KEY
   3. a locally logged-in Claude Code CLI (`claude -p`) - used for development runs on this machine
 """

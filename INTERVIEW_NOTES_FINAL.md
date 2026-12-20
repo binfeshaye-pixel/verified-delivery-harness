@@ -13,7 +13,7 @@ Two interviews. Final 1 is about Friday's run (done). Final 3 is about the code.
 - **The question that taught something:** in `conversations/<product>/<order>.jsonl`, find an answer that set a rule the order text never stated (a number, an exception, who approves). Find the requirement in the mold that cites it (persona and question number).
 - **The change-over:** in `ledger/<product>.jsonl`, the change order's rows (analyse, change, examine, evaluate, deploy) with their times; in `deliveries/`, the deliveries answered `deferred` during the change and served by the new version afterwards.
 
-### Answer shapes (fill in the brackets after the run)
+### Answer shapes (pre-run template, kept as written)
 
 **The miss.**
 "On delivery [id], the app [did what], but the right result was [what]. The reason is [the rule was missing from the mold / the check did not cover it / the app read the field wrongly]. To prevent it, I would [ask this question in discovery / add a check that sends exactly this case / read this field from the record]. That works because [the gate would then refuse any version that gets this case wrong / the rule would be in the mold the builder works from]."

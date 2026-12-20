@@ -2,6 +2,9 @@ __pycache__/
 *.pyc
 /data/
 /deployments/
+# records copied out of the container (`docker cp ... /tmp/work`): world tokens and webhook secrets; the
+# rehearsals keep cleaned copies under rehearsals/*/work/, which stay tracked
+/work/
 # each product is its own git repository, made by the harness (the rehearsals keep theirs as bundles under
 # rehearsals/*/products/, which are tracked)
 /products/

@@ -8,14 +8,14 @@ Pure Python standard library (3.10+), with no dependencies.
 
 ## Start here
 
-**What it does, in one line:** a client's order comes in; the harness asks the client's people questions, writes down the rules (the *mold*), has a coding agent build the app, tests it with checks the coding agent never sees, releases it, serves live requests, and ships a change order while requests keep arriving.
+**What it does, in one line:** a client's order comes in; the harness asks the client's people questions, writes down the rules (the *mold*), builds the app (a coding agent for a new client; a gated template for Halden Trail), tests it with checks written separately (on the coding track the agent cannot read them, with the exceptions in CLAIMS.md), releases it, serves live requests, and ships a change order while requests keep arriving.
 
 **Which section to read:**
 
 | You want to | Read |
 |---|---|
 | understand the design | [DESIGN.md](DESIGN.md), then [DESIGN_DETAILS.md](DESIGN_DETAILS.md) for every detail |
-| run the harness the way the graded Friday runs were served | "Run it for Friday (Docker)" below |
+| run the harness the way the graded Friday runs were served | "Run it for Friday (Docker, ...)" below |
 | rehearse without Sim Hours | "Rehearse locally" and "Any other client: the coding-harness track" below |
 | run the tests | "Tests" below |
 | change the code | "Contributing" below |
@@ -125,6 +125,8 @@ Tests: `python -B tools/github_app_check.py` (needs `openssl` on PATH, as in Git
 hanging included).
 
 ## Rehearse locally (no Sim Hours needed)
+
+Needs Python 3.10 or newer and `git` on PATH (every release is a commit in the product repository).
 
 ```powershell
 $env:HARNESS_ALLOW_HTTP_WORLD="1"; $env:SIMHOURS_SECRET="devsecret"; $env:PORT="48731"; python -m harness.server   # window 1
@@ -258,10 +260,10 @@ Useful settings:
 | `harness/shapes.py`, `harness/store.py`, `harness/llm.py` | Record shapes read from the world; the SQLite state (`data/harness.db`); plain model calls |
 | `molds/` | Copies of each run's mold (the written rules, each with its source); `molds/README.md` explains them |
 | `runs/` | Gate results (`runs/gate/`), coding-session transcripts per run (`runs/<run>/builder/`), world call traces |
-| `rehearsals/` | One folder per rehearsal or graded run, each with a README saying what was run and what it showed |
+| `rehearsals/` | One folder per rehearsal or graded run, each with a README saying what was run and what it showed (a few hold one data file and a short README) |
 | `deployments/` | Loaded copies of each released version (written by the harness; not in git) |
 | `INTERVIEW_NOTES.md`, `INTERVIEW_NOTES_FINAL.md` | One worked example per rubric row (Friday run of record, then the earlier Halden notes); the spoken answers for the interviews |
-| `start.ps1`, `Dockerfile` | Starts the front door on Windows (template track); the Linux image used for the Friday runs |
+| `start.ps1`, `Dockerfile` | Starts the front door on Windows (either track, chosen by `-Builder`); the Linux image used for the Friday runs |
 
 ## Tests
 
@@ -277,6 +279,12 @@ All are offline: no model is called and no Sim Hours world is used. Each exits w
 | `python -B tools/github_app_check.py` | the GitHub App steps against a fake GitHub | `git` and `openssl` on PATH (Git Bash or the Linux image) |
 | `python tools/isolation_check.py /tmp/isocheck` | the coding agent cannot read the checks or records | Linux with the `builder` user: run it inside the Docker image |
 
+To run all six that need no Linux at once (Git Bash):
+
+```bash
+for t in regression_pack_check discovery_audit_check strengthen_check blind_fixes_check guide_fixes_check github_app_check; do python -B tools/$t.py || echo "FAILED: $t"; done
+```
+
 The holdout checks for the Halden desk run inside the gate on every build (see "Rehearse locally").
 
 ## Contributing
@@ -285,21 +293,21 @@ This is a course project; changes are made by the student (see "Who made what").
 
 1. Clone it and use Python 3.10 or newer. There is nothing to install for the harness itself.
 2. Make the change, then run the tests above. A change to the gate, the factory or discovery should keep all of them passing.
-3. If you changed what the records say (ledger, deliveries, RELEASES.md) or `tools/report.py`, run `python tools/report.py` to write RESULTS.md and CLAIMS.md again. Do not edit those two files by hand.
+3. If you changed what the records say (`ledger/`, `deliveries/`, `runs/gate/`, `examiner/`, RELEASES.md), `harness/routing.json` or `tools/report.py`, run `python tools/report.py` to write RESULTS.md and CLAIMS.md again. Do not edit those two files by hand.
 4. If you change which model or coding harness runs a stage, add an entry to the `history` list in `harness/routing.json` saying what changed and why (a change of which account pays, with no model change, goes in `configuration`).
-5. Never commit `data/`, `work/`, `deployments/`, world tokens, webhook secrets, GitHub tokens or the App's private key. Before a commit, search the staged changes for `sk-ant-`, `whsec_`, `ghp_`, `ghs_`, `github_pat_` and `PRIVATE KEY`.
+5. Never commit `data/`, `work/` (ignored at the root), `deployments/`, world tokens, webhook secrets, GitHub tokens or the App's private key. Before a commit, search the staged changes for `sk-ant-`, `whsec_`, `ghp_`, `ghs_`, `github_pat_` and `PRIVATE KEY`.
 6. Write a commit message that says what changed and why. Commits made with Claude Code keep its `Co-Authored-By` line.
 
 ## Who made what
 
 | Who | What |
 |---|---|
-| The student | The design direction, and accepting or rejecting each proposed change; running the graded Sim Hours runs and choosing the run of record; ordering the review rounds; the hand-made interventions in Larkspur run 01a28a24: commit `4c342bb`, the `report_change_live` calls made by hand, and the ledger row added for traceability (CLAIMS.md, Gaps) |
-| Claude Code with Claude Opus 5.5 (a coding assistant) | Wrote the harness code, the tests and these documents at the student's direction. Every commit here is authored by the student's project account `binfeshaye-pixel` and carries Claude Opus 5.5's `Co-Authored-By` line (check with `git log`). The first commit, `cf47568`, bundles the work up to the Halden interim (2026-12-16) in one commit |
-| Review rounds ("Council"/"BlenCouncil": Claude Opus, Gemini, GPT, reading only) | Found many of the defects fixed in later commits. Three series, each named in its commit messages: the interim rounds ("Council R1", for example `3d840eb`), the Final 3 rounds R1 to R9 (`63007b2` to `4319a13`), and the last rounds 1 to 3 (`8a14589`, `93e779b`, `a4fc9c4`); "Round 2/3 review fixes" (`4c71b0b`, `6d6017f`) are earlier 12-20 rounds |
-| Independent test agents | Wrote scenarios and fake worlds from the brief without seeing the code: the blind test of 2026-12-15 (`rehearsals/blind-test-2026-12-15/`), the blind tests of 2026-12-19 by GPT 6.2 Sol and Gemini Hydrogen (their reproductions are `tools/blind_fixes_check.py`), and the Riverside Tool Library client (`rehearsals/tool-library-2026-12-15/`) |
+| The student | The design direction, and accepting or rejecting each proposed change; running the graded Sim Hours runs and choosing the run of record; ordering the review rounds; the hand-made interventions in Larkspur run 01a28a24, made outside the harness in the student's own Claude Code assistant session: commit `4c342bb` (in the `larkspur-pantry-app` product repository, not this one), the `report_change_live` calls, and the ledger row added for traceability (CLAIMS.md, Gaps) |
+| Claude Code with Claude Opus 5.5 (a coding assistant) | Wrote the harness code, the tests and these documents at the student's direction. Every commit here is authored by the student's project account `binfeshaye-pixel` (also called the bot account in this README) and carries Claude Opus 5.5's `Co-Authored-By` line (check with `git log`). The first commit, `cf47568`, bundles the work up to the Halden interim (2026-12-16) in one commit |
+| Review rounds ("Council"/"BlenCouncil": Claude Opus, Gemini, GPT, reading only) | Found many of the defects fixed in later commits. The series, named in the commit messages: the interim rounds R1 to R22 (mostly bundled in `cf47568`; later ones such as `3d840eb`, "Council R1"); the Final 3 rounds R1 to R9 (`63007b2` to `4319a13`); the 12-20 review fixes `e75d001`, `4c71b0b` ("Round 2") and `6d6017f` ("Round 3"); the last code rounds 1 to 3 (`8a14589`, `93e779b`, `a4fc9c4`); and the documentation rounds (`91b2dbe`, `529af2f` and the commit after it). Every series used the same three reviewers |
+| Independent test agents | Worked from the brief without seeing the code. 2026-12-15: one agent wrote tickets and their expected outcomes (`rehearsals/blind-test-2026-12-15/`). 2026-12-19: GPT 6.2 Sol and Gemini Hydrogen reported defects with reproductions, kept as `tools/blind_fixes_check.py`. Another agent wrote the Riverside Tool Library client, its world and its expected end state (`rehearsals/tool-library-2026-12-15/`) |
 | The harness's own models at run time (`harness/routing.json`) | Wrote the product apps and their checks: Claude Sonnet in Claude Code builds, changes and repairs; Claude Opus writes the checks and rules as arbiter; Sonnet runs discovery. Codex is registered only as a fallback, and Haiku only as an optional ticket reader. The Halden desk is a hand-written template, built with no model |
-| Product repositories | Commits authored as `delivery-harness[bot]`; pushed with the project's bot account token before Larkspur attempt 5, and by the GitHub App `verified-delivery-harness` from attempt 5 on |
+| Product repositories | Commits authored as `delivery-harness[bot]`; pushed with the bot account's token (`binfeshaye-pixel`) before Larkspur attempt 5, and by the GitHub App `verified-delivery-harness` from attempt 5 on |
 
 **Outside sources.** The Factory contract, the Halden Trail policy and its worked examples come from the course brief. All code here was written for this assignment (with an AI coding assistant); every file under `harness/`, `product_template/`, `checks/`, `testkit/` and `tools/` is our own. No third-party code is copied in. The image installs two third-party coding harnesses as tools, not as code in this repository: Claude Code (`@anthropic-ai/claude-code`) and Codex (`@openai/codex`); the apps in the product repositories are written by them inside the harness. The MCP wire format follows the public MCP specification, and HMAC uses Python's `hmac` (RFC 2104). The GitHub App steps follow GitHub's documentation, not copied code: "Generating a JSON Web Token (JWT) for a GitHub App" (RS256 JWT, `iat` 60 s in the past, at most 10 minutes) and "Authenticating as a GitHub App installation" (`GET /orgs/{org}/installation`, `POST /app/installations/{id}/access_tokens`); the token is given to git as an `http.extraheader` in `GIT_CONFIG_*` variables, the pattern GitHub's `actions/checkout` uses. The signature is made by the `openssl` command-line tool.
 

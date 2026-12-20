@@ -5,7 +5,7 @@
 #                                                     # coding harness
 # -Builder has no default on purpose: forgetting it on Friday would give an unknown client a Halden refund desk.
 # Optional: $env:ANTHROPIC_API_KEY or $env:OPENAI_API_KEY to let a model read tickets
-#           (otherwise deterministic rules do; the Sim Hours model_gateway is used when the order offers one).
+#           (otherwise deterministic rules do; an order's model_gateway is used only if HARNESS_ORDER_GATEWAY=on).
 param(
     [string]$Secret = "",
     # dollars or cents on the world's payments tools. Default: 1 (cents) with -Builder template, because the live
