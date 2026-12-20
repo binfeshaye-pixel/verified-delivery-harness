@@ -1632,8 +1632,13 @@ class Factory:
             raise RuntimeError("the change order changes no requirement, even after asking the client's people; "
                                "nothing was released")
         mold["requirements"] = reqs
-        mold.setdefault("changes", []).append({"order_id": oid, "text": text, "changed": changed,
-                                               "clarifications": clar, "unconfirmed": unconfirmed, "at": _now()})
+        mold.setdefault("changes", []).append({
+            "order_id": oid, "text": text, "changed": changed, "clarifications": clar, "unconfirmed": unconfirmed,
+            # this change's own source check (the top-level source_audit covers version 1's requirements only):
+            # numbers nobody gave are under "unconfirmed", wording nobody said is listed here
+            "source_audit": {"unconfirmed_parts": {r["id"]: r["unconfirmed_parts"] for r in reqs
+                                                   if r.get("id") in changed and r.get("unconfirmed_parts")}},
+            "at": _now()})
         cur = self.live[pid]
         version = str(int(float(cur.split(".")[0])) + 1)
         self.store.put("mold", pid, mold)
@@ -2494,6 +2499,9 @@ class Factory:
                 # every attempt failed (only a coded app gets here: the Halden desk hands the ticket to a person
                 # on its final attempt). Keep the failure visible instead of dropping the request silently.
                 self.log("delivery_gave_up", key=key, attempts=len(delays))
+                # given up is finished for the harness: a restart must not start the retries again (row grading by
+                # Gemini Helium 2026-12-20: the key stayed under "unfinished" and _restore queued it once more)
+                self.store.delete("unfinished", key)
                 self._record_delivery(pid, args, {"request_id": str(args.get("request_id")), "status": "deferred",
                                                   "served_by_version": tried or self.live.get(pid),
                                                   "summary": "gave up after retries; see harness log"}, 0)
@@ -2599,6 +2607,15 @@ class Factory:
                     self._set(oid, state="live", stage="live", note=f"version {self.live.get(pid)} live")
                     self.store.delete("change_savepoint", oid)
                     self.log("change_restored_live", order_id=oid, product_id=pid, version=self.live.get(pid))
+                    # its report to Sim Hours was never started (it is stored only after the order is marked live):
+                    # owe it now, with the commit from the ledger's deploy row (row grading by GPT 6.2 Sol,
+                    # 2026-12-20: a stop in that window lost the change-live report)
+                    rel = None if self.store.get("report_pending", oid) else self._deployed_release(pid, self.live.get(pid))
+                    if rel:
+                        self.store.put("report_pending", oid, {"release": rel})
+                    elif not self.store.get("report_pending", oid):
+                        self.log("change_report_unsendable", order_id=oid, product_id=pid,
+                                 reason="no ledger deploy row for the live version")
                     continue
                 if saved:
                     self._rollback_change(o, saved)
@@ -2619,6 +2636,22 @@ class Factory:
                 self._report_change_async(o, rec["release"])
             else:
                 self.store.delete("report_pending", oid)
+
+    def _deployed_release(self, pid, version):
+        """A deployed version's release (version and commit) from the ledger's last deploy row for it."""
+        row = None
+        try:
+            with open(os.path.join(self.root, "ledger", f"{pid}.jsonl"), encoding="utf-8") as f:
+                for line in f:
+                    try:
+                        r = json.loads(line)
+                    except ValueError:
+                        continue
+                    if r.get("stage") == "deploy" and str(r.get("version")) == str(version) and r.get("commit"):
+                        row = r
+        except OSError:
+            return None
+        return {"product_id": pid, "version": str(version), "commit_sha": row["commit"]} if row else None
 
     def _restore_live(self):
         for pid, live in self.store.items("live"):

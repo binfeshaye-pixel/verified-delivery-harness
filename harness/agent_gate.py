@@ -221,8 +221,10 @@ def run_gate(snap_dir, checks_doc, n_mutants=12, dropped_by_arbiter=()):
         failures.append(f"most checks are malformed ({len(invalid)}/{len(checks)}): the examiner must rewrite them")
     # coverage as the gate actually judged it: a requirement whose every check was set aside (malformed, or
     # dropped by the arbiter) was not tested by this gate, whatever the examiner's coverage map says
-    judged = {r for res in results for c in checks if c["id"] == res["id"] for r in c.get("requirements") or []}
-    cited = {r for c in checks_doc.get("checks", []) for r in c.get("requirements") or []}
+    # read the way the per-check lines above read it ("covers" first): row grading by Gemini Helium, 2026-12-20
+    judged = {r for res in results for c in checks if c["id"] == res["id"]
+              for r in c.get("covers") or c.get("requirements") or []}
+    cited = {r for c in checks_doc.get("checks", []) for r in c.get("covers") or c.get("requirements") or []}
     return {"passed": not failures, "failures": failures, "results": results, "invalid_checks": invalid,
             # a requirement the examiner wrote no check for is untested too (2026-12-19 blind test: a gate
             # passed with the changed rule listed as uncovered and reported nothing unjudged)
@@ -320,9 +322,18 @@ def _symptom(p):
                 f"{m.group(2)})")
     if p.startswith("delivery status"):
         return "the delivery's answer status is not what the requirement implies"
-    if "expect" in p.lower() or "want" in p.lower():
-        return "the app's behaviour does not meet the requirement (details are kept from the builder)"
-    return p
+    m = re.match(r"(\S+) ended with (\[.*?\]); the final state should match", p, re.S)
+    if m:
+        # the app's own last write is shown, never the state the check wanted. Until 2026-12-20 this line went to
+        # the builder whole, with the expected ticket status in it (row grading by GPT 6.2 Sol): 63 lines in 11
+        # repair sessions of Larkspur attempts 3 to 6, all disclosed in CLAIMS.md
+        return f"{m.group(1)} ended with {m.group(2)}, which is not the final state the requirement implies"
+    if re.match(r"[^:]{1,60}: (raised \w|handle\(\) returned \w)", p) or p.startswith((
+            "App() failed:", "re-sending the same request", "money call(s) without an idempotency key")):
+        return p    # the app's own error, or its own repeated or unkeyed calls: nothing the check expected
+    # any other line is withheld: a new kind of problem line must never reach the builder with its expectation in
+    # it (the line above was new in 94bbefd and passed straight through)
+    return "the app's behaviour does not meet the requirement (details are kept from the builder)"
 
 
 def failure_report(checks_doc, verdict, mold):

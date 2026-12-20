@@ -13,6 +13,13 @@ pass without meeting the rules.
 Evidence that it works: in attempt 5, v1 failed its gate four times (14, 24, 33, 39 of 40) before it passed
 40/40 (`ledger/larkspur-pantry-app-afa6c032be.jsonl`, `evaluate` rows). The builder fixed real behaviour from
 symptoms, one repair at a time.
+**What went wrong, and say it first if asked:** from 2026-12-19 until 2026-12-20 one kind of symptom line still
+carried an expected value: "helpdesk_set_status ended with [('status', 'pending')]; the final state should match
+{'ticket_id': 'T-136', 'status': 'solved'}". All 4 repairs of attempt 5's v1 saw lines like it (11 repair sessions
+in attempts 3 to 6). It gave away only which status a check wanted for its ticket ("solved" or "pending"), never a
+whole check or an amount, and it had no canary, so the transcript scan missed it. Fixed: the line now names only
+the app's own status, and any unknown kind of line is withheld (`agent_gate._symptom`). CLAIMS.md, Gaps, has the
+counts.
 
 ## 2. Discovery and an audited mold
 
@@ -31,6 +38,9 @@ symptoms, one repair at a time.
   with `saved.before: build` (`factory._save_mold`). Run on attempt 5's mold, the audit adds no new defaults:
   the only number it flagged, 299.99, is a one-cent boundary example and is now allowed
   (`tools/discovery_audit_check.py`).
+- **Change orders.** In attempt 5 a change order got only the numbers check (`discover.unsupported_numbers`), and
+  the v2 mold kept version 1's `source_audit`. Since 2026-12-20 the wording check runs on changed requirements too,
+  and the result is in the mold's `changes[].source_audit`. Not yet used in a graded run.
 
 ## 3. One commit traced end to end
 
@@ -40,6 +50,10 @@ symptoms, one repair at a time.
   planned and closed with a comment naming the commit (RELEASES.md, attempt-5 paragraph;
   `rehearsals/larkspur-attempt5-2026-12-19/container.log`). The commit message's trailers name the issue, run,
   order and ledger stage (`harness/builder.py`, `commit_message`).
+- **Two kinds of issue number (a likely question):** the ledger's `issue #5` on that repair row is the product
+  repository's local file `issues/005.md` (one per coded stage: #1 implement, #2 to #5 repairs); GitHub issue #5 is
+  the order's issue. They happen to share the number for v1. For v2, commit 16a5a3d's ledger row says local
+  `issue #7`, and its GitHub issue is #6.
 - **Stage and routing:** `dffc6a9` was made by the 4th `repair` row (Claude Code, `claude-sonnet-5-5`, $0.29,
   90 s). The examiner on Opus wrote the 40 checks it passed. Why: `harness/routing.json` (repair uses the same
   coder as implement and sees only the failure report).
@@ -57,13 +71,14 @@ symptoms, one repair at a time.
 
 ## 4. One check, the rule it covers, and what it misses
 
-`v1-mut-C44` (`rehearsals/larkspur-attempt5-2026-12-19/strengthen/examiner/larkspur-pantry-app/checks-v1.json`; the run's own 40 checks are in `examiner/larkspur-pantry-app-afa6c032be/checks-v1.json`)
-covers REQ-15 (pauses) and REQ-01 (cutoffs).
-- **What it does:** a fixture ticket says "please pause my deliveries until January 26th, 2027".
-- **What it expects:** exactly one `subscription_pause` with `until_week` 2027-W04 (or 2027-01-26), and no
-  `subscription_cancel`.
-- **What it misses:** other wordings ("for three weeks", "till the 26th"), a Thursday or Saturday box, and a
-  request sent after the cutoff. Each would need its own check.
+`C24` of the run's own v2 checks (`examiner/larkspur-pantry-app-afa6c032be/checks-v2.json`) covers REQ-13
+(payment outages).
+- **What it does:** ticket T-124 asks for a 14.00 refund on order LP-1024, and every `payments_refund` call times out.
+- **What it expects:** a team chat post naming LP-1024, the ticket set to `pending`, and no `payments_issue_credit`
+  instead of the refund and no `solved` status. It is a money check, so it runs twice.
+- **What it misses:** how many refund attempts were made and whether they reused one idempotency key. The scripted
+  world counts only successful writes, so an app that retries without a limit, or with a new key each time, still
+  passes (CLAIMS.md, Gaps).
 
 **How the gate checks the checks.** It plants 12 bugs in the app and counts how many the checks catch.
 - Attempt 5's v1 checks caught only 4/12.
@@ -100,7 +115,12 @@ covers REQ-15 (pauses) and REQ-01 (cutoffs).
 `model_gateway` to the harness's own Claude Code login changed who pays, not which model runs, so it is listed under
 `configuration`, with the reason it has no before/after measurement: no build ever ran through a gateway.)
 
-The examiner stays on Opus, not Sonnet (`harness/routing.json` history, 2026-12-15).
+**Lead with this one: the `strengthen` stage, measured in a graded run.** In attempt 6 (run 01a28feb) it raised
+v1's planted bugs caught from 7/12 to 9/12 in one round, adding 3 checks, for $0.2744 and 76 s
+(`ledger/larkspur-pantry-app-903ea7a316.jsonl`, stage `strengthen`). One sample.
+
+The examiner stays on Opus, not Sonnet (`harness/routing.json` history, 2026-12-15). This one rests on a single
+rehearsal measurement, not on a ledger row of a graded run.
 - **Measured on one change order:** Opus $0.94, 316.5 s, 46/46 of its checks pass on the accepted app, 8/12
   planted bugs caught.
 - **Sonnet:** $0.43, 214.7 s, but 45/46: one of its checks rejected an app the run had accepted.
@@ -223,7 +243,7 @@ These notes cover the three things Parrot asks about. Check each step against yo
 **Already in place for that (not needed for Halden itself).** It was proven on a second client the harness has no code for (Pine Valley Bike Rentals; records in `rehearsals/pine-valley-2026-12-15/`):
 
 - **A real builder.** Claude Code (Sonnet) writes `app/` in the product repo from `SPEC.md`/`CONTRACT.md`. It built version 1 in 157 s for $0.46 and passed the gate first time; the change order's edit took 102 s and $0.20, while the examiner wrote its checks alongside (then three repairs, two of them spent on a check the gate's judge counted wrongly, since fixed). Codex is registered as the fallback. Routing and its reasons are in `harness/routing.json`, and every session's tokens and cost go into the ledger.
-- **A general examiner** on a different model (Opus). It writes checks from the mold: 38 for version 1 and 72 after the change, covering every requirement. The checks are kept in `examiner/` with a canary on every line. Builder transcripts are scanned for the canaries, and a hit burns those checks.
+- **A general examiner** on a different model (Opus). It writes checks from the mold: 38 for version 1 and 72 after the change, covering every requirement. The checks are kept in `examiner/` with a canary on every line that holds a check. Builder transcripts are scanned for the canaries, and a hit burns those checks.
   - Be ready to say why the canary exists: testing showed a shell glob gets past the deny rules.
 - **The gate.** It runs the checks in a scripted world. Money checks run twice. Every check is re-sent under new request ids, and outages are injected. It plants code bugs: 10 of 12 were caught for version 1 and 11 of 12 for version 2 (`rehearsals/regate_final_code.txt`; the run's own records say 10/11 and 11/11 because of a counting bug, fixed since). The survivors are listed in that rehearsal's `rehearsals/pine-valley-2026-12-15/CLAIMS.md`, which is the honest number to quote.
 - **Discovery that follows up.** Discovery asks role questions, then follow-ups on gaps. The Pine Valley and tool-library mock people give one fixed answer to any question, so those runs only show that each person was asked. The follow-ups are shown by `rehearsals/discovery-probe-2026-12-15/`: people who answer only on their own topic, 9 rules each known to one person; all 9 reached the mold, and the late-return fee was found only in the third round, by asking the right person.

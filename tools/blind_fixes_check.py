@@ -1,4 +1,5 @@
-"""Re-runs the 2026-12-19 blind-test reproductions (GPT 6.2 Sol, Gemini Hydrogen) against the harness.
+"""Re-runs the 2026-12-19 blind-test reproductions (GPT 6.2 Sol, Gemini Hydrogen) against the harness, plus the
+2026-12-20 row-grading findings (expected status in the repair report, given-up delivery, change-order mold).
 
 Local, mock worlds only; no model is called.   python -B tools/blind_fixes_check.py   (exit 1 on any failure)
 """
@@ -10,7 +11,7 @@ sys.path.insert(0, os.getcwd())
 os.environ["HARNESS_CHANGE_HOLD_S"] = "900"
 from harness import discover, agents, server
 from harness.factory import Factory
-from harness.agent_gate import run_check, run_gate
+from harness.agent_gate import run_check, run_gate, failure_report, public_summary, _symptom
 from harness.discovery import _answer_text, MAX_QUESTIONS
 from harness.discover import probe, QUESTION_CAP
 import harness.discover as D
@@ -112,6 +113,20 @@ ok("clean app passes", run_check(SimpleNamespace(App=Good), c1, kinds)["passed"]
 ok("unexpected cancellation fails the check", not run_check(SimpleNamespace(App=Bad), c1, kinds)["passed"])
 ok("solved stays solved passes", run_check(SimpleNamespace(App=Solve), c2, kinds)["passed"])
 ok("solved then reopened fails", not run_check(SimpleNamespace(App=Flip), c2, kinds)["passed"])
+# row grading 2026-12-20 (GPT 6.2 Sol): the final-state line carried the expected status to the builder. The app
+# leaves the ticket "open"; the check wants "pending"; neither the repair report nor the gate summary may say "pending"
+class Open(Base):
+    def act(self): self.world.call("helpdesk_set_status", {"ticket_id": "T-x", "status": "open"})
+c3 = {"id": "p", "steps": steps, "expect": {"calls": [{"tool": "helpdesk_set_status",
+                                                       "args": {"ticket_id": "T-x", "status": "pending"}}]}}
+r3 = run_check(SimpleNamespace(App=Open), c3, kinds)
+v3 = {"passed": False, "failures": [], "results": [{**r3, "money": False}], "total": 1, "passed_count": 0}
+shown = json.dumps(failure_report({"checks": [c3]}, v3, {"requirements": []})) + json.dumps(public_summary(v3))
+ok("final-state line raised", any("final state" in p for p in r3["problems"]), r3["problems"])
+ok("expected status kept from the builder", "pending" not in shown and "should match" not in shown, shown[:300])
+ok("app's own final state still shown", "ended with [('status', 'open')]" in shown)
+ok("unknown problem line withheld", _symptom("a new line: the record should be {'status': 'x'}").startswith("the app's"))
+ok("app's own error passes", _symptom("step 1 (ticket.created): raised KeyError: 'id'").endswith("KeyError: 'id'"))
 chk = {"steps": steps}
 with tempfile.TemporaryDirectory() as root:
     pkg = pathlib.Path(root, "app"); pkg.mkdir()
@@ -215,6 +230,51 @@ with tempfile.TemporaryDirectory() as root:
     while not fac2.store.get("delivery", f"{pid}:T-held") and time.time() - t < 10: time.sleep(0.2)
     d = fac2.store.get("delivery", f"{pid}:T-held") or {}
     ok("held ticket served by the new version", d.get("served_by_version") == "3", d)
+    close(fac2)
+
+# ---- 7. row grading 2026-12-20 (Gemini Helium): a delivery the harness gave up on is no longer "unfinished",
+# so a restart does not start its retries again
+with tempfile.TemporaryDirectory() as temp:
+    fac = Factory(temp); pid, key = "p", "p:T-stuck"
+    fac.RETRY_DELAYS = (0.01, 0.01)
+    fac.live[pid] = "1"; fac.deployments[(pid, "1")] = object()
+    fac._serve = lambda desk, version, args: {"status": "deferred", "retry": True, "summary": "still failing"}
+    fac._world_down = lambda p: False
+    fac._version_for = lambda *a: "1"
+    args = {"request_id": "T-stuck", "kind": "ticket.created", "payload": {"ticket_id": "T-stuck"}}
+    fac.store.put("unfinished", key, {"pid": pid, "args": args, "at": time.time()})
+    fac._retry_later(pid, key, args)
+    t = time.time()
+    while key in fac.retrying and time.time() - t < 10: time.sleep(0.05)
+    recs = [json.loads(l) for p in pathlib.Path(temp, "deliveries").glob("*.jsonl") for l in p.read_text().splitlines()]
+    ok("given-up delivery recorded as deferred", [r["status"] for r in recs] == ["deferred"], recs)
+    ok("given-up delivery not left unfinished", fac.store.get("unfinished", key) is None)
+    close(fac)
+
+# ---- 8. row grading 2026-12-20 (GPT 6.2 Sol): a stop after a change switched but before it was marked live still
+# owes Sim Hours the change-live report; the restart sends it with the commit from the ledger's deploy row
+with tempfile.TemporaryDirectory() as root:
+    snaps = {}
+    for v in ("1", "2"):
+        d = pathlib.Path(root, f"snap{v}", "app"); d.mkdir(parents=True); (d / "__init__.py").write_text(APP)
+        snaps[v] = str(d.parent)
+    pid, w = "lark", {"world": {"mcp_url": "http://127.0.0.1:9/mcp"}, "product_id": "lark", "run_id": "r"}
+    fac = Factory(root)
+    fac.store.put("world", pid, {"order": w})
+    fac.deploy_app(pid, "1", snaps["1"], fac._world(w))
+    fac.store.put("order", "ch2", {"order_id": "ch2", "kind": "change", "product_id": pid, "state": "building",
+                                   "stage": "build", "received_at": time.time(), "track": "agent"})
+    fac.store.put("change_savepoint", "ch2", {"live": "1"})
+    fac.deploy_app(pid, "2", snaps["2"], fac._world(w), switch_vnow="2026-12-18T12:00:00Z")
+    fac.ledger(pid, order_id="ch2", stage="deploy", version="2", commit="abc1234", outcome="live")
+    close(fac)
+    sent = []
+    with patch.object(Factory, "_report_change_async", lambda self, o, rel, ctx=None: sent.append((o["order_id"], rel))), \
+            patch.object(Factory, "_run_order", lambda self, oid: None):
+        fac2 = Factory(root)
+    ok("switched change marked live after restart", (fac2.store.get("order", "ch2") or {}).get("state") == "live")
+    ok("its change-live report is sent after restart", [(o, r.get("version"), r.get("commit_sha")) for o, r in sent]
+       == [("ch2", "2", "abc1234")], sent)
     close(fac2)
 
 print("\nRESULT", sum(R.values()), "/", len(R))

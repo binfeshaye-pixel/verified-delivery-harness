@@ -1,4 +1,5 @@
-"""Offline checks for the source audit run before the build (discover.audit_sources) and the mold saved then
+"""Offline checks for the source audit run before the build (discover.audit_sources), its wording check on a change
+order's changed requirements (discover.analyse_change), and the mold saved before the build
 (factory._save_mold). No model, no world.
 
 Run: python tools/discovery_audit_check.py   (exit 0 = all pass)
@@ -145,6 +146,28 @@ def main():
           asked == want, (len(asked), len(want)))
     check("known questions: the file lives where the builder may not read (checks/)",
           os.path.normpath(discover.KNOWN_DIR).endswith(os.path.join("checks", "questions")))
+
+    # a change order's changed requirements get the wording check too (row grading by Gemini Helium, 2026-12-20)
+    old = {"requirements": [{"id": "R1", "text": "Refunds of 300.00 or more need Aoife.", "default": False,
+                             "source": {"persona_id": "aoife", "question": 1}, "unconfirmed_parts": ["stale"]},
+                            {"id": "R2", "text": "Cutoff Sunday 18:00.", "default": False,
+                             "source": {"persona_id": "declan", "question": 2}}], "people": []}
+    reading = {"changed": [{"id": "R1", "text": "Refunds of 50.00 or more need Tomas. Never reply on a merged "
+                                                "ticket.", "params": {}}], "removed": [], "unclear": []}
+    real_cj = discover.complete_json
+    discover.complete_json = lambda *a, **k: (copy.deepcopy(reading), [])
+    try:
+        new_reqs, changed, _, _, unresolved = discover.analyse_change(
+            copy.deepcopy(old), "From today refunds of 50.00 or more need Tomas instead of Aoife.", None,
+            lambda p, q: None, None, "change-1")
+    finally:
+        discover.complete_json = real_cj
+    r1 = next(r for r in new_reqs if r["id"] == "R1")
+    check("change order: wording nobody said in the changed requirement is flagged, the stale flag dropped",
+          changed == ["R1"] and r1.get("unconfirmed_parts") == ["Never reply on a merged ticket"] and not unresolved,
+          (changed, r1.get("unconfirmed_parts"), unresolved))
+    check("change order: an unchanged requirement is left as it was",
+          next(r for r in new_reqs if r["id"] == "R2") == old["requirements"][1])
 
     print(f"\n{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

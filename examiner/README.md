@@ -19,7 +19,7 @@ whether it equals the run's own copy in `rehearsals/`. The ledger rows were left
 | same | 01a28a24, 01a28987 (attempts 2 and 1) | f262e1934a, 2626a26770 | `rehearsals/larkspur-attempt2-2026-12-18/work/examiner/`, `rehearsals/larkspur-attempt1-2026-12-18/work/examiner/` | - |
 | `examiner/contract-check-shop-app/...` | contract checks 2026-12-16 | 2bf9543833 (checks, gates), e2ebf1e390 (`gate-v1-a2.json`) | `examiner/contract-check-shop-app/` (mixed, left as is) | - |
 
-The gate summaries without expected values are in `runs/gate/<product id>-vN.json`, one per product id.
+The gate summaries without expected values are in `runs/gate/<product id>-vN.json`, one per product id (except the final-status lines in some of `runs/gate/attempts/` from 2026-12-19, which carried the expected ticket status; CLAIMS.md, Gaps).
 
 ## sha256 of the copied files (first 16 hex digits) against the run's own copy
 

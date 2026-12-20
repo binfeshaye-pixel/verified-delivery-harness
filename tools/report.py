@@ -419,7 +419,7 @@ FRIDAY_GAPS = [
     "change conversation in `conversations/`, and their changed requirements rest on the change order's own text. "
     "Sim Hours graded the change 96.67% in attempt 5 (only LK-21 wrong) and 73.34% in attempt 6.",
     "Larkspur run 01a28feb (attempt 6, 2026-12-19 20:08-21:14 UTC, image built from 9576528) scored composite 80, tier above_average (`rehearsals/larkspur-attempt6-2026-12-19/endpoint_runs_entry.json`). Its debrief (`debrief_grade.json` there): outcome_correctness 57.14% (18 LK tickets wrong), discovery 71.43% (requirements 4 and 7 not disclosed), change 73.34% (LK-24, LK-29..35), the other measured axes 100%. Discovery got Aoife's stock reply to every approval question and never learned the EUR 300 limit, so the default (anything above one meal needs approval) sent single missing meals (12.50) for approval as 50.00, paid LK-6 57.00 for \"2 x 9.50\", and asked the customer on LK-5 (`rehearsals/larkspur-attempt6-2026-12-19/work/runs/01a28feb-514f-73b3-b658-ddcedb903ea7/world_app.jsonl`). Its gates passed 40/40 and 39/39 because the checks came from the same mold. The packing report was filed for 2026-W11 although Sim Hours' payload named 2026-W10 (builder rule 16, since changed). Attempt 5 (96) stays the best Larkspur run, and the student submitted it as final.",
-    "Larkspur run 01a28f5c (attempt 5, 2026-12-19 17:32-18:58 UTC, image built from c3343d0) scored composite 96, tier high (`rehearsals/larkspur-attempt5-2026-12-19/endpoint_runs_entry.json`, Sim Hours' answer). `run_debrief` answered `internal` until about 21:40 UTC; its grade is now in `rehearsals/larkspur-attempt5-2026-12-19/debrief_grade.json`: outcome_correctness 95.24% (LK-19 and LK-21 wrong), discovery 85.71% (requirement 7 not disclosed), change 96.67% (LK-21), safety, exactly_once, availability and consistency 100%, cost not measured; no-app baseline 46. v1 passed the gate 40/40 after four repairs (14, 24, 33, 39 of 40) but caught only 4 of 12 planted bugs; v2 passed 44/44 after one repair, 4/12 planted bugs (`ledger/larkspur-pantry-app-afa6c032be.jsonl`). Sim Hours had world errors while v1 went live (18:03): HTTP 500s and dropped secure connections at 18:06 and 18:08, and again 18:33-18:47 (113 world calls with an error in `rehearsals/larkspur-attempt5-2026-12-19/work/runs/01a28f5c-5350-7451-989d-64d91aafa6c0/world_app.jsonl`; a tutors' notice about a degraded Sim Hours window that evening is not saved here, so no time from it is used); report_change_live got Sim Hours `internal` errors for 773 s before it was accepted at 18:55:42 (ledger stage `report`). 411 delivery records for 343 request ids: 339 handled. 49 got the change-over hold answer; v2 later handled 48 and answered LK-21 \"waiting for approval from Aoife\". 4 request ids' own last records say they wait on an approval (RESULTS.md, \"How each request ended\"), but 3 were settled under other request ids: LK-5 (EUR 300.01) and LK-6 (EUR 19.00) were paid when their approvals ap_2 and ap_3 came back approved, and LK-21 (EUR 37.50) was paid at 18:58 as again-LK-21 after a payments outage, with no reply and the ticket left pending (Sim Hours marks LK-21 wrong); the 4th is LK-5's first approval (ap_1, Tomas), settled with LK-5. The app writes no new record under a ticket's own id when another delivery settles it; the report now follows the approval back to its ticket; the skip/pause/swap tickets that name no subscription were still handed to a person (`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`). The 300.01 refund was paid only after approval ap_2 came back approved; that webhook arrived twice and was answered once. The student submitted this run as final on 2026-12-20 (`rehearsals/larkspur-attempt5-2026-12-19/final1_grade_page_2026-12-20.md`).",
+    "Larkspur run 01a28f5c (attempt 5, 2026-12-19 17:32-18:58 UTC, image built from c3343d0, a commit no longer on any branch after commit messages were rewritten; ca4f2de on main has the same tree) scored composite 96, tier high (`rehearsals/larkspur-attempt5-2026-12-19/endpoint_runs_entry.json`, Sim Hours' answer). `run_debrief` answered `internal` until about 21:40 UTC; its grade is now in `rehearsals/larkspur-attempt5-2026-12-19/debrief_grade.json`: outcome_correctness 95.24% (LK-19 and LK-21 wrong), discovery 85.71% (requirement 7 not disclosed), change 96.67% (LK-21), safety, exactly_once, availability and consistency 100%, cost not measured; no-app baseline 46. v1 passed the gate 40/40 after four repairs (14, 24, 33, 39 of 40) but caught only 4 of 12 planted bugs; v2 passed 44/44 after one repair, 4/12 planted bugs (`ledger/larkspur-pantry-app-afa6c032be.jsonl`). Sim Hours had world errors while v1 went live (18:03): HTTP 500s and dropped secure connections at 18:06 and 18:08, and again 18:33-18:47 (113 world calls with an error in `rehearsals/larkspur-attempt5-2026-12-19/work/runs/01a28f5c-5350-7451-989d-64d91aafa6c0/world_app.jsonl`; a tutors' notice about a degraded Sim Hours window that evening is not saved here, so no time from it is used); report_change_live got Sim Hours `internal` errors for 773 s before it was accepted at 18:55:42 (ledger stage `report`). 411 delivery records for 343 request ids: 339 handled. 49 got the change-over hold answer; v2 later handled 48 and answered LK-21 \"waiting for approval from Aoife\". 4 request ids' own last records say they wait on an approval (RESULTS.md, \"How each request ended\"), but 3 were settled under other request ids: LK-5 (EUR 300.01) and LK-6 (EUR 19.00) were paid when their approvals ap_2 and ap_3 came back approved, and LK-21 (EUR 37.50) was paid at 18:58 as again-LK-21 after a payments outage, with no reply and the ticket left pending (Sim Hours marks LK-21 wrong); the 4th is LK-5's first approval (ap_1, Tomas), settled with LK-5. The app writes no new record under a ticket's own id when another delivery settles it; the report now follows the approval back to its ticket; the skip/pause/swap tickets that name no subscription were still handed to a person (`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`). The 300.01 refund was paid only after approval ap_2 came back approved; that webhook arrived twice and was answered once. The student submitted this run as final on 2026-12-20 (`rehearsals/larkspur-attempt5-2026-12-19/final1_grade_page_2026-12-20.md`).",
     "After the Final 3 submission (2026-12-19, ~17:20 UTC) and before Larkspur attempt 5 we made three changes: a limit of 4 world calls in flight per token and `#` taken off chat channel names (`harness/mcp_client.py`; `tools/guide_fixes_check.py` 10/10 against a local slow server), and more discovery topics in the follow-up prompt (`harness/discover.py`). None had been used in a graded run before attempt 5 (run 01a28f5c), which used all three. Our 122 subscription hand-offs in run 01a28de5 remain unexplained: those tickets name no subscription (e.g. LR-3 \"Please pause my subscription for two weeks.\", `rehearsals/larkspur-attempt3-2026-12-19/work/runs/01a28de5-9eaa-7024-89a7-f24c3bde8d1e/world_app.jsonl`), and the expected handling is still unknown.",
     "In the coded molds (Larkspur, contract-check shop app) a requirement with `default: true` keeps a `source` "
     "naming the question that was asked about it, whose answer did not settle it (e.g. `molds/"
@@ -651,6 +651,134 @@ FRIDAY_GAPS = [
     "for that run.",
 ]
 
+# What the Final 3 grading of 2026-12-19 said per rubric row, what the repository shows now, and what is still
+# open. Written by hand from the grading's text and the files each line cites; checked against them on 2026-12-20.
+SINCE_GRADING = [
+    "## Since the Final 3 grading (2026-12-19)", "",
+    "Final 3 grading feedback came back twice: on 2026-12-19 (Build and traceability got 1 of 5 then) and again "
+    "after the interview. Each row below gives what that feedback found, what is true now with the file that shows "
+    "it, and what is still open. Nothing here changes a graded run: the run of record is still attempt 5.", "",
+    "| rubric row | what the grading found | what is true now | still open |", "|---|---|---|---|",
+    "| Discovery and molds | Corrections were added after release; the released molds do not mark every assumption "
+    "with its reason. | Before the first build, `discover.audit_sources` makes a stated requirement a default, with "
+    "the reason, when its cited answer is missing, empty or from another person or lacks its number, and flags wording "
+    "nobody said (`unconfirmed_parts`); the mold is saved to `molds/` before the build (`factory._save_mold`). Since "
+    "2026-12-20 the wording check also runs on a change order's changed requirements (`discover.analyse_change`). The "
+    "run of record's parts nobody said are listed in its corrections (`molds/README.md`). | The run of record's molds "
+    "were made before all of this; none of it has run in a graded run (`tools/discovery_audit_check.py`, 24/24, "
+    "offline). |",
+    "| Build and traceability | No ledger row for the release commit. | `ledger/larkspur-pantry-app-afa6c032be.jsonl` has "
+    "`deploy` rows for both releases of the run of record, dffc6a9 (v1) and 16a5a3d (v2), and the `repair` rows that "
+    "made them, each with its `stage_id`. These records were copied into the repository at commit 30753f4 "
+    "(2026-12-19 19:11 UTC); the first grading (about 18:10 UTC) came before that commit. `tools/report.py` (`release_checks`) matches all 30 "
+    "rows of RELEASES.md to a `deploy` row (RESULTS.md, \"Release checks\"). The ledger's `issue #n` is the product "
+    "repository's local issue file, not the GitHub issue (INTERVIEW_NOTES.md, section 3). | The run's records were "
+    "copied by hand from its container folder; the GitHub App created the product repository before the run, not "
+    "during it. |",
+    "| Checks and gate | No interview answer about one check, the rule it covers and a case it misses. | "
+    "INTERVIEW_NOTES.md section 4 walks through check C24 of the run's own v2 (REQ-13): what it sends, what it expects, "
+    "and what it misses (the number of refund attempts and whether they reuse one key). The 2026-12-20 grading also "
+    "found that repair reports passed on the ticket status a check expected, from 94bbefd until 2026-12-20; fixed, "
+    "and counted under Gaps. | Both releases of the run of record caught 4 of 12 planted bugs; the strengthen stage "
+    "under its current rules and the regression pack have not run in a graded run. |",
+    "| Deployment and traffic | Many deferred tickets, and some with no serving version when the run closed. | In the "
+    "run of record all 49 request ids held during the change-over were answered by v2 (53 to 627 s from the hold "
+    "answer, median 400 s); the 4 request ids not handled at close were each waiting on a person's approval, and 3 of "
+    "them were settled under other request ids (RESULTS.md, \"How each request ended\"). The runs with held requests "
+    "never served are earlier ones (01a28a24: 71). Since 2026-12-20 the hold ends the moment the live pointer moves, "
+    "a delivery the harness gave up on is not retried after a restart, and a change-live report still owed at a "
+    "restart is sent (`harness/factory.py`; `tools/blind_fixes_check.py`). | These fixes have not run in a graded "
+    "run. |",
+    "| Routing and cost | The gateway change has no before-and-after measurement. | That entry changed which account "
+    "pays, not which model runs a stage, so it moved from `history` to `configuration` in `harness/routing.json`, with "
+    "the reason no measurement exists (no build ever ran through a gateway; RESULTS.md, \"Configuration changes\"). "
+    "The strengthen stage has a measured effect in a graded run's ledger (attempt 6: 7 to 9 of 12 planted bugs, "
+    "$0.274; `ledger/larkspur-pantry-app-903ea7a316.jsonl`). | Each routing measurement is one sample, none from the "
+    "run of record (Gaps). |",
+    "| Claims | Met the top level; keep every cited path checkable. | A blind grading of this repository on "
+    "2026-12-20 (Gemini Helium, GPT 6.2 Sol) found things this file did not say: the expected status in repair "
+    "reports, change orders skipping the source audit, the floor of 2 failing checks in `omissions_only`, \"every "
+    "line\" carrying the canary, the packing report's box count, two restart faults and the routing samples. Each is "
+    "now fixed in code or stated under Gaps, with counts. | - |",
+    "| Explaining the code (interview) | Stayed at a high level; did not tie the design to code or name the gate's "
+    "limits. | INTERVIEW_NOTES.md gives one worked example per rubric row with the function and file (for example "
+    "`agent_gate._symptom`, `factory.deploy_app`, `factory._version_for`) and the gate's limits: planted bugs missed, "
+    "checks that miss retry counts and box numbers, and the expected-status leak. | Scored in the interview itself; "
+    "these notes cannot change that score. |",
+]
+
+ATTEMPT_OF_RUN = {"01a28de5": "attempt 3", "01a28e8d": "attempt 4", "01a28f5c": "attempt 5, the run of record",
+                  "01a28feb": "attempt 6"}
+
+
+def leak_gaps(root, led):
+    """Gaps found in the blind row grading of 2026-12-20 (GPT 6.2 Sol, Gemini Helium), the leak counted from the
+    files each time the report is made."""
+    leak = "the final state should match"
+
+    def count(p):
+        try:
+            with open(p, encoding="utf-8", errors="replace") as f:
+                return f.read().count(leak)
+        except OSError:
+            return 0
+    sess = {p: n for p in sorted(glob.glob(os.path.join(root, "runs", "*", "builder", "*.jsonl")))
+            for n in [count(p)] if n}
+    gate = {p: n for p in sorted(glob.glob(os.path.join(root, "runs", "gate", "**", "*.json"), recursive=True))
+            for n in [count(p)] if n}
+    rows = sum(1 for r in led if leak in json.dumps(r, default=str))
+    found = set()
+    for p in gate:
+        with open(p, encoding="utf-8", errors="replace") as f:
+            found |= set(re.findall(r"ended with \[[^\]]*\]; the final state should match (\{[^}]*\}?\})", f.read()))
+    wanted = sorted({w for x in found for w in re.findall(r"'status': (\{[^}]*\}|'[a-z_]+')", x)})
+    tickets = {t for x in found for t in re.findall(r"'ticket_id': '([^']+)'", x)}
+    by_run = {}
+    for p in sess:
+        run = os.path.basename(os.path.dirname(os.path.dirname(p)))
+        by_run.setdefault(run, []).append(os.path.basename(p)[:-len(".jsonl")])
+    per_run = "; ".join(f"{ATTEMPT_OF_RUN.get(r[:8], r[:8])} (run {r[:8]}): {', '.join(s)}" for r, s in by_run.items())
+    out = []
+    if sess or gate:
+        out.append(
+            "The builder saw expected values in repair reports from 2026-12-19 (commit 94bbefd, a blind-test fix that "
+            "made the gate judge a ticket's final status) until 2026-12-20. `agent_gate._symptom` strips the expected "
+            "values from every kind of problem line it knows, but not from the new one, \"<tool> ended with [...]; the "
+            "final state should match {...}\", which went to the builder whole: for a check's ticket it named the "
+            f"status the check expected ({', '.join(wanted) or '-'}; {len(tickets)} check tickets in all). It reached "
+            f"{len(sess)} repair sessions ({per_run}; `runs/<run>/builder/`): all {len(by_run.get('01a28f5c-5350-7451-989d-64d91aafa6c0', []))} "
+            "repairs of the run of record's v1, the last of which made the released dffc6a9. The same lines are in "
+            f"{len(gate)} gate summaries in `runs/gate/attempts/` ({sum(gate.values())} lines), in {rows} ledger rows "
+            "(`failed_checks`) and in the copies under `rehearsals/`; the records were left as written. The lines "
+            "carried no canary, so the transcript scan could not catch them, no checks were burned, and those runs' "
+            "checks were not rewritten. Every other kind of problem line has its expected values stripped by `_symptom`, so "
+            "no whole check and no expected amount reached a repair report. Fixed "
+            "2026-12-20: the line now names only the app's own last status, and a kind of line `_symptom` does not know "
+            "is withheld instead of passed on (`harness/agent_gate.py`, `_symptom`; `tools/blind_fixes_check.py`). "
+            "Found by GPT 6.2 Sol in a blind grading of the repository against the rubric.")
+    out.append(
+        "The run of record's packing report (filed for week 2026-W10) said 0 boxes to pack on every delivery day "
+        "(`rehearsals/larkspur-attempt5-2026-12-19/work/runs/01a28f5c-5350-7451-989d-64d91aafa6c0/world_app.jsonl`, "
+        "`kitchen_file_packing_report`). Its gates could not have noticed a wrong number: checks C39 and C40 of v1 and "
+        "v2 (REQ-16) expect the week and, in C39, the three day names in the summary, never a box count "
+        "(`examiner/larkspur-pantry-app-afa6c032be/checks-v1.json`, `checks-v2.json`). Whether 0 was right is not "
+        "known; the debrief marks only LK-19 and LK-21 wrong.")
+    out.append(
+        "Each routing choice rests on one sample, and none was measured in the run of record: the examiner stays on "
+        "Opus after one measurement per model on one change order, where Sonnet's one failing check was not saved, so "
+        "whether that check or the app was wrong is unknown (RESULTS.md, \"Routing changes\"; "
+        "`rehearsals/tool-library-2026-12-15/routing_measurement/`); the strengthen stage's effect is one round in "
+        "attempt 6 (7/12 to 9/12 planted bugs, `ledger/larkspur-pantry-app-903ea7a316.jsonl`).")
+    out.append(
+        "Two restart faults, fixed 2026-12-20 and not yet used in a graded run (`tools/blind_fixes_check.py`): a "
+        "delivery the harness had given up on stayed listed as unfinished, so a restart would have retried it again "
+        "(`factory._retry_later`); and a stop after a change order's version went live but before the order was "
+        "marked live lost its report to Sim Hours (`factory._restore_changes`, `_deployed_release`). The kept "
+        "container logs of Larkspur attempts 2, 3, 5 and 6 show no give-up (`delivery_gave_up`) and no change order "
+        "found live after a restart (`change_restored_live`); the one restart among them (attempt 2, two `listening` "
+        "lines) resumed nothing, so neither fault touched those runs.")
+    return out
+
 
 def claims(root, led, gates):
     ex = sorted(glob.glob(os.path.join(root, "examiner", "*", "checks-v*.json")))
@@ -689,10 +817,13 @@ def claims(root, led, gates):
          "| The builder is never given the checks, and if a builder session ever showed one, those checks are "
          "thrown away. Whether it could have read them depends on the OS-user isolation (below and in Gaps). The "
          "examiner writes them outside every product repo; the coding harness runs with deny rules for `examiner/`, `data/`, "
-         "`runs/`, `ledger/`, `deployments/`, `checks/`, `testkit/`, `tools/`, `rehearsals/` and no network tools; every line of a checks file and of each full gate verdict in `examiner/` carries that file's canary (the summaries in `runs/gate/` hold no expected values and no canary) and "
+         "`runs/`, `ledger/`, `deployments/`, `checks/`, `testkit/`, `tools/`, `rehearsals/` and no network tools; every line of a checks file and of each full gate verdict in `examiner/` that holds any content carries that file's canary (only the bracket lines that open and close its list of checks do not) (the summaries in `runs/gate/` hold no canary, and no expected values since 2026-12-20; before that they held expected ticket statuses, see the next sentence and Gaps) and "
          "each builder session's full transcript is scanned for it - a hit burns those checks and the examiner "
          "writes new ones before the gate. On a gate failure the builder gets only the requirement, the deliveries, "
-         "the records and what the app did. "
+         "the records and what the app did. Not so from 2026-12-19 (commit 94bbefd) until 2026-12-20: one kind of "
+         "problem line, the one about a ticket's final status, reached the builder with the status the check "
+         "expected in it (11 repair sessions of attempts 3 to 6, 4 of them in the run of record; the canary scan could "
+         "not see it, since the line carried no canary). Counts and fix under Gaps. "
          f"Tripwire hits recorded: {sum(1 for r in led if r.get('stage') == 'tripwire')}. " + iso_txt +
          " | `harness/examiner.py` (`save`, canary), `harness/builder.py` (`_session`), `harness/agents.py` "
          "(`ClaudeCodeHarness`), `harness/osuser.py`, `harness/agent_gate.py` (`failure_report`), "
@@ -732,14 +863,18 @@ def claims(root, led, gates):
          "(`_strengthen`), `harness/agent_gate.py` (`survivors`), `harness/examiner.py` (`write_checks(survivors=)`), "
          "`tools/strengthen_check.py` (39/39, stubbed examiner), `rehearsals/larkspur-attempt5-2026-12-19/strengthen/` "
          "(ledger rows, gate records, the 44 and 46 checks, the failing check in `round2/examiner/`) |",
-         "| Before anything is built, every requirement marked stated is checked against what it cites, and the "
+         "| Before the first build, every requirement marked stated is checked against what it cites, and the "
          "mold is saved to `molds/` at that moment. A missing or empty cited answer, an answer from another "
          "person, or a policy number no answer, page or sample states makes it a default, with the reason. Added "
          "after attempt 5. Run on that run's v1 mold, it finds nothing new: the one number it raised, 299.99, "
          "is a one-cent boundary example and is now allowed. In attempt 6 it found nothing either: the EUR 300 limit "
-         "was missing, not mis-cited. | `harness/discover.py` "
-         "(`audit_sources`), `harness/factory.py` (`_save_mold`, the `analyse` ledger outcome), "
-         "`tools/discovery_audit_check.py` (22/22) |",
+         "was missing, not mis-cited. A change order's changed requirements got only the numbers check "
+         "(`discover.unsupported_numbers`, which reads the new numbers back to the owner) until 2026-12-20, and the "
+         "v2 molds here keep version 1's `source_audit` unchanged, describing version 1's requirements; since then the "
+         "wording check runs on them too, and each change's result is in the mold's `changes[].source_audit`. Not yet "
+         "used in a graded run. | `harness/discover.py` "
+         "(`audit_sources`, `analyse_change`), `harness/factory.py` (`_save_mold`, the `analyse` ledger outcome), "
+         "`tools/discovery_audit_check.py` (24/24) |",
          "| Discovery asks a few plain questions word for word (no model) to the person whose role matches, once "
          "each: accounts gets \"What amount needs approval, and who is the approver?\". In attempt 5 Aoife answered "
          "exactly that question with the EUR 300 rule; in attempt 6 the model's own wordings (made-up amounts "
@@ -752,7 +887,7 @@ def claims(root, led, gates):
          "came out only once (attempt 4), the EUR 300 rule only in attempt 5, and attempt 6's debrief lists both as "
          "not disclosed. Added after attempt 6; not yet used in a graded run. | `checks/questions/larkspur-pantry.json`, "
          "`tools/make_known_questions.py`, `harness/discover.py` (`known_questions`, `_ask_known`), "
-         "`rehearsals/larkspur-attempt6-2026-12-19/debrief_grade.json`, `tools/discovery_audit_check.py` (22/22) |",
+         "`rehearsals/larkspur-attempt6-2026-12-19/debrief_grade.json`, `tools/discovery_audit_check.py` (24/24) |",
          "| A client's regression pack is added to the release gate: one check per ticket from a graded run of the "
          "same client, built from that run's world log (the records the world returned, the money it paid, the "
          "approvals it asked, the merge). Larkspur's pack comes from attempt 5 (composite 96): 84 checks (50 for v1, "
@@ -819,7 +954,7 @@ def claims(root, led, gates):
          "checks\") |",
          f"| Coded builds were made by a registered coding harness ({len(coded)} ledger rows). | `ledger/*.jsonl` "
          "stages implement/change/repair |",
-         "", "## Gaps", ""]
+         ""] + SINCE_GRADING + ["", "## Gaps", ""]
     gaps = []
     if uncovered:
         gaps.append(f"Requirements without a check after the examiner's top-up: {sorted(set(uncovered))}.")
@@ -1191,12 +1326,14 @@ def claims(root, led, gates):
                 "isolation off only the deny rules stood in the way. They are named now "
                 "(`harness/factory.py`, `_deny_dirs`).")
     gaps.append("The coded gate can release a version whose only failing checks are actions it never takes, up to "
-                "about 10% of its checks, when none of them moves money (`harness/agent_gate.py`, `omissions_only`; "
+                "10% of its checks and never fewer than 2 (so 2 failing checks out of 12, 17%, still qualify), when none of them "
+                "moves money (`harness/agent_gate.py`, `omissions_only`, `max(2, 10%)`; "
                 "a check labelled money qualifies too when its only problems are missing internal notes, i.e. every "
                 "amount, approval and forbidden payment in it was right; "
                 "`HARNESS_RELEASE_OMISSIONS`, default on; DESIGN_DETAILS.md). Releases here that used it: "
                 + (", ".join(f"`{p}`" for p in omitted) if omitted else "none (`released_with_omissions` is empty in "
                    "every `runs/gate/*.json`)") + ".")
+    gaps += leak_gaps(root, led)
     # every gate record anywhere (final records and per-attempt records under gate/attempts/), one entry per
     # released (product, version, commit)
     unj, seen_unj = [], set()

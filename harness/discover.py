@@ -431,6 +431,7 @@ to a person, ask the customer, do nothing). Return
     unconf = {r["id"]: r["unconfirmed_parts"] for r in reqs if r.get("unconfirmed_parts")}
     if unconf:
         log("source_audit_parts", parts=unconf)
+    # version 1's requirements only: each change order's own check is in the mold's changes[].source_audit
     mold["source_audit"] = {"when": "before the build", "made_default": audit,
                             "defaults": [r["id"] for r in reqs if r.get("default")],
                             "unconfirmed_parts": unconf}
@@ -754,4 +755,20 @@ Apply the clarifications; the last one corrects the numbers. Return the same JSO
                     reqs, changed = apply(obj)
             guessed = unsupported_numbers(mold, text, clar, list(reqs.values()), changed)
     unresolved += guessed
+    # the source audit's wording check on each changed requirement too, against the change order and the answers
+    # (row grading by Gemini Helium, 2026-12-20: a change order got only the numbers check above, and its mold
+    # kept version 1's audit). The old wording counts as said (it was checked when it was written); a part flagged
+    # then stays flagged while the new wording still contains it
+    said = " ".join([str(text)] + [str(c.get("answer") or "") for c in clar])
+    before = {q.get("id"): q for q in mold["requirements"]}
+    for rid in changed:
+        r = reqs.get(rid)
+        if r is None:
+            continue
+        o = before.get(rid) or {}
+        kept = [p for p in r.pop("unconfirmed_parts", None) or [] if p in str(r.get("text"))]
+        new = [] if r.get("default") else unconfirmed_parts(r.get("text"), f"{said} {o.get('text') or ''}")
+        parts = kept + [p for p in new if p not in kept]
+        if parts:
+            r["unconfirmed_parts"] = parts
     return list(reqs.values()), changed, clar, usages, unresolved
