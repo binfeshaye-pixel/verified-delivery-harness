@@ -1,10 +1,17 @@
 """The delivery harness: orders -> discovery -> mold -> build -> gate -> deploy -> live traffic -> change.
 
-Stages and where they run:
+Two tracks. Template track (Halden Trail, no model):
   analyse   discovery.py   ask the client's people, write the mold                 (harness code + people)
   implement build_version  render the product repo from the template + mold, commit (harness code; no model)
   evaluate  gate.py        holdout checks in checks/, outside the product repo      (examiner, not the builder)
   deploy    deploy_version load that commit's code as its own module, health-check, switch traffic
+Coding track (any other client, e.g. Larkspur Pantry):
+  analyse   discover.py    model-driven discovery and source audit, mold with sources
+  examine   examiner.py    checks written from the mold on a different model, kept outside the product repo
+  implement builder.py     a coding harness (Claude Code) writes the app as the OS user `builder`
+  evaluate  agent_gate.py  checks in a scripted world, pass^2, re-sends, planted bugs, regression pack; then
+                           repairs from failure reports, the arbiter, and the strengthening pass
+  deploy    deploy_app     load the snapshot, smoke-test, switch traffic (blue-green), push the release
 Every stage run is written to ledger/<product>.jsonl.
 """
 import glob

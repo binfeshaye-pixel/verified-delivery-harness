@@ -2,8 +2,8 @@
 
   round 1    questions written for each person from their role and the client's request
   round 2+   the analyst model reads every answer so far, lists what is still unknown or contradictory and
-             who would know, and asks follow-ups (at most HARNESS_FOLLOWUPS, default 40, over up to four rounds;
-             60 questions in all)
+             who would know, and asks follow-ups (at most HARNESS_FOLLOWUPS, default 40, at most 10 a round, over up
+             to eight rounds; stops after two rounds in a row with no new question; 60 questions in all)
   probe      read-only tools are called on the practice copy to learn the real shape of the records
   mold       requirements, each with the answer it came from (persona + question); anything nobody said is a
              default, marked `default: true` with the reason it was chosen; decisions with their reasons
@@ -330,7 +330,7 @@ words (no "and"-lists of topics: a bundled question gets a person's general answ
     _ask_known(fw, conv, oid, people, qa, log, order.get("client_name"))
     _ask_plain(fw, conv, oid, people, qa, log)
 
-    # rounds 2-3: follow-ups on what is still unknown
+    # rounds 2-9: follow-ups on what is still unknown
     # Halden (2026-12-16): its people said "ask me about a specific one" and named topics; 16 of 17 hidden rules
     # took about 50 questions. The total stays under the question cap the template track uses.
     budget = min(int(os.environ.get("HARNESS_FOLLOWUPS", "40")), QUESTION_CAP - len(qa))

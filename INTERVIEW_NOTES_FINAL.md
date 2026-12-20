@@ -6,6 +6,8 @@ Two interviews. Final 1 is about Friday's run, so parts of it can only be filled
 
 ## Final 1 (after Friday's run): one miss, one question that taught the harness something, the change-over
 
+*Written before the run as a guide for finding the material, and kept as it was. The interview is done; the filled-in examples from the run of record are in `INTERVIEW_NOTES.md`.*
+
 ### How to find the material (after the run)
 - **The miss:** in the Sim Hours debrief, take the first wrong outcome with its delivery id. Find that request id in `deliveries/<run>.jsonl` (version that served it, status) and in the world calls; read the requirement it touches in the mold (`molds/` or the product repo's `mold.json`).
 - **The question that taught something:** in `conversations/<product>/<order>.jsonl`, find an answer that set a rule the order text never stated (a number, an exception, who approves). Find the requirement in the mold that cites it (persona and question number).

@@ -491,7 +491,7 @@ FRIDAY_GAPS = [
     "(composite 13, discovery 6 of 7: `rehearsals/larkspur-attempt4-2026-12-19/run_end_grade.json`, Sim Hours' "
     "answer verbatim). Its four commits (`ledger/larkspur-pantry-app-346f49924c.jsonl`: "
     "9c02f9887f, d4b5782bf3, 11d8d1bb9f, 25df642f98) were never pushed, so they cannot be checked in the product "
-    "repository. Fixed in 892cd39: the report names the call the app made, and 5 repairs are allowed "
+    "repository. Fixed in 892cd39: the report names the call the app made, and 5 repairs are allowed (7 since 2026-12-20) "
     "(`rehearsals/larkspur-attempt4-2026-12-19/README.md`). No version went live, so the run has no "
     "`deliveries/` file; its coding transcripts are in `runs/01a28e8d-b098-738e-ba4f-bf775a346f49/builder/` and its "
     "world log in `rehearsals/larkspur-attempt4-2026-12-19/work/runs/`.",
@@ -540,7 +540,8 @@ FRIDAY_GAPS = [
     "used): the harness creates each product repository with that account's token (`harness/factory.py`, "
     "`_ensure_github_repo`, `user/repos`) and commits as `delivery-harness[bot]`; the same account also hosts this "
     "harness repository, whose commits (author `binfeshaye-pixel`) were made by the student with a coding "
-    "assistant, not by the harness.",
+    "assistant, not by the harness. From Larkspur attempt 5 the GitHub App `verified-delivery-harness` (organisation "
+    "`verified-delivery-products`) creates and pushes the product repositories instead of that account's token.",
     "The Friday run to judge the harness by is 01a28f5c (attempt 5, 2026-12-19 17:32-18:58 UTC): Sim Hours scored it "
     "96, the best of the six graded Larkspur runs (58, 67, 13, 96, 80; one unscored), and it is the run the student "
     "submitted as final (`rehearsals/larkspur-attempt5-2026-12-19/final1_grade_page_2026-12-20.md`). It had no hand-made intervention, and all 7 of its "

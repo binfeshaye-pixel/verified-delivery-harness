@@ -6,13 +6,44 @@ Wednesday's product is the **Halden Trail refund desk**, which applies policy R1
 
 Pure Python standard library (3.10+), with no dependencies.
 
-## Run it for the Wednesday interim
+## Start here
+
+**What it does, in one line:** a client's order comes in; the harness asks the client's people questions, writes down the rules (the *mold*), has a coding agent build the app, tests it with checks the coding agent never sees, releases it, serves live requests, and ships a change order while requests keep arriving.
+
+**Which section to read:**
+
+| You want to | Read |
+|---|---|
+| understand the design | [DESIGN.md](DESIGN.md), then [DESIGN_DETAILS.md](DESIGN_DETAILS.md) for every detail |
+| run the harness the way the graded Friday runs were served | "Run it for Friday (Docker)" below |
+| rehearse without Sim Hours | "Rehearse locally" and "Any other client: the coding-harness track" below |
+| run the tests | "Tests" below |
+| change the code | "Contributing" below |
+| see who made what | "Who made what" at the end |
+
+**Where the evidence is** (the Final 3 submission asks for these records):
+
+| What | Where |
+|---|---|
+| every stage of every order: time, cost, model, result | `ledger/<product>.jsonl` |
+| every question asked to the client's people and its answer | `conversations/<product>/<order>.jsonl` |
+| every live request and its answer (version that served it, status) | `deliveries/<run>.jsonl` |
+| every released version, its commit and gate result | `RELEASES.md`, `runs/gate/<product>-v<n>.json` |
+| totals per stage, order and delivery | `RESULTS.md` (written by `python tools/report.py`) |
+| each claim with its evidence, and the known gaps | `CLAIMS.md`, section "Gaps" (written by `python tools/report.py`) |
+| the written rules (molds) and the examiner's checks | `molds/README.md`, `examiner/README.md` |
+| the graded Friday run of record (Larkspur attempt 5, score 96) | `rehearsals/larkspur-attempt5-2026-12-19/README.md` |
+| one worked example per rubric row, for the interview | `INTERVIEW_NOTES.md` |
+
+## Run it for the Wednesday interim (historical)
+
+*Kept as the steps were used for the Wednesday interim (Halden Trail, template track). For the Friday setup, see "Run it for Friday (Docker)".*
 
 1. **Install a tunnel** (once): `winget install Cloudflare.cloudflared`. Python 3 and `git` must be on PATH too (every release is a commit in the product repository; `winget install Git.Git` if `git --version` fails).
 2. **Start the front door without a secret**: `.\start.ps1 -Builder template`. It serves `http://127.0.0.1:48731/mcp` and builds every order with the gated Halden template (no model), so the contract check finishes in seconds whatever client name it uses. For Friday's unknown client start it with `-Builder auto` (Halden Trail → template, anyone else → coding harness). `-Builder` has no default, so it cannot be forgotten.
 3. **Expose it** in a second window: `cloudflared tunnel --url http://127.0.0.1:48731`. Copy the `https://….trycloudflare.com` address. Keep this window open all week, because a quick tunnel gets a new URL each time it restarts. If it does restart, update the harness URL in Sim Hours (My agents → Harness) before the next run. If Sim Hours then shows a new registration secret, restart the server with it (`.\start.ps1 -Builder template -Secret "<new secret>"`; on Friday `-Builder auto`).
 4. **Register in Sim Hours**: Practice → My agents → Endpoints → New endpoint, contract **factory**, transport **HTTPS**, URL `https://….trycloudflare.com/mcp`. Sim Hours shows the **`whsec_…` signing secret once**, so copy it. The `describe` check passes because the server is still in dev mode.
-5. **Restart with the secret**: Ctrl+C, then `.\start.ps1 -Builder template -Secret "<secret>"` (on Friday `-Builder auto`). If the first server is somehow still running, the new one stops with "port ... is in use" instead of starting beside it. From now on every call must carry valid Standard Webhooks headers (`webhook-id`, `webhook-timestamp`, `webhook-signature: v1,<base64 HMAC-SHA256 of "id.timestamp.body">` keyed with the `whsec_` secret, under 5 minutes old); a repeated `webhook-id` gets its first answer again. (The brief's older `Bearer` + `X-SimHours-Signature` scheme is still accepted.) Releases name `webhook_url` = `https://<the tunnel host Sim Hours called>/webhook/<product_id>`, so `approval.decided` reaches the desk whether the world POSTs it there or sends it through `deliver`; set `HARNESS_PUBLIC_URL` to pin it. State lives in `data/harness.db`: after a restart the live version comes back, and every answered request id, approval plan and money key is kept, so nothing is paid twice. A build or change order still in progress, the previous version and background outage retries are kept only in memory, so don't restart during a build or a change-over.
+5. **Restart with the secret**: Ctrl+C, then `.\start.ps1 -Builder template -Secret "<secret>"` (on Friday `-Builder auto`). If the first server is somehow still running, the new one stops with "port ... is in use" instead of starting beside it. From now on every call must carry valid Standard Webhooks headers (`webhook-id`, `webhook-timestamp`, `webhook-signature: v1,<base64 HMAC-SHA256 of "id.timestamp.body">` keyed with the `whsec_` secret, under 5 minutes old); a repeated `webhook-id` gets its first answer again. (The brief's older `Bearer` + `X-SimHours-Signature` scheme is still accepted.) Releases name `webhook_url` = `https://<the tunnel host Sim Hours called>/webhook/<product_id>`, so `approval.decided` reaches the desk whether the world POSTs it there or sends it through `deliver`; set `HARNESS_PUBLIC_URL` to pin it. State lives in `data/harness.db`: after a restart every answered request id, approval plan and money key is kept, so nothing is paid twice. The restart also brings back the live version and the earlier versions (a request from before a change is still served by the version it belongs to), starts an interrupted change order again, and retries deliveries that were still waiting (`harness/factory.py`, `_restore`). A first build that was still running is not resumed, so don't restart during a first build.
 6. **Run the contract check scenario** (5 minutes, as often as you like; this is the factory-contract-check *scenario*, which has a real world. The **Check contract** button instead sends a synthetic `world.mcp_url`: the harness answers it without touching any world, so it leaves no world traces). Then open `runs/<run_id>/world_tools.json` (the world's real tool schemas) and `runs/<run_id>/world_*.jsonl` (every world call and its answer). If any argument name or result shape differs from what the app expects, fix the alias table in `harness/mcp_client.py` or the field lookups in `product_template/refund_desk/desk.py`. **Money units:** the live page says Halden Trail 2.0.0 amounts are US cents, so `-Builder template` starts with `-MoneyCents 1` (`HARNESS_MONEY_CENTS=1`): bare amounts are read and written as cents. Check it in `world_tools.json` and in the first `payments_get_order` answer (the $420 tent should read `42000`). If the world turns out to speak dollars, restart with `-MoneyCents 0`; `-MoneyCents auto` reads the tool descriptions and integer types instead. As a backstop, the desk hands a ticket to a person when amounts look like cents read as dollars (a line above $1,500, shipping above $150, or an all-whole-number order with an amount of 1,000 or more), but that guard cannot catch items under $10, so set the unit, don't rely on it. Also check `payments_refund` in `world_tools.json` for how a shipping refund is made (a `line_id` of `shipping`, a separate flag, or not at all): if it differs, E4's declined-replacement refund of $51.95 would pay the $45 and hand the $6.95 to a person.
 7. **Play Halden Trail** (up to 3 runs) and **mark the run** you submit. Treat the first run as a probe: the contract check may not expose the Halden tools.
 8. **After every run, check the traces before playing again:**
@@ -26,7 +57,7 @@ Pushing releases to GitHub: `.\start.ps1 -Builder auto -Secret <whsec> -GitRemot
 
 **Who reads tickets.** By default the keyword rules read tickets. They are what the gate checks, so the graded run behaves the way it was tested.
 
-- `HARNESS_TICKET_LLM=on` also lets a model read tickets. It uses the order's `model_gateway`, or `ANTHROPIC_API_KEY`/`OPENAI_API_KEY`. Even then the model only fills what the rules left unknown, and it can only add a hand-off or the safety flags. Two readings can pay more. It can turn a change of mind into a defect, which is replacement-first, but if the replacement is declined or out of stock refunds the shipping fee and waives the label fee (R3/R5). It can also read a defect message as declining the replacement (`declines_replacement`), which skips the replacement and pays that same refund at once.
+- `HARNESS_TICKET_LLM=on` also lets a model read tickets. It uses `ANTHROPIC_API_KEY`/`OPENAI_API_KEY`, or the order's `model_gateway` only if `HARNESS_ORDER_GATEWAY=on`. Even then the model only fills what the rules left unknown, and it can only add a hand-off or the safety flags. Two readings can pay more. It can turn a change of mind into a defect, which is replacement-first, but if the replacement is declined or out of stock refunds the shipping fee and waives the label fee (R3/R5). It can also read a defect message as declining the replacement (`declines_replacement`), which skips the replacement and pays that same refund at once.
 - A model, when available, also helps parse the change order (it only fills fields the rules missed).
 
 ## Run it for Friday (Docker, the way the Larkspur runs were served)
@@ -117,11 +148,11 @@ You don't run the holdout checks by hand. The gate runs them on every build and 
 
 ## Sandbox image (Final 2)
 
-`docker build --platform linux/amd64 -t verified-delivery-harness .` The entrypoint serves the front door on `$PORT`, keeps every record under `SIMHOURS_WORKDIR`, pushes each release to `SIMHOURS_GIT_REMOTE`, and points the coding harnesses at `SIMHOURS_MODEL_*` within `SIMHOURS_BUDGET_USD`. It was built and passed the Halden mock shift from outside the container, and the coding agent's separate OS user (`builder`, `harness/osuser.py`) was checked there with a stand-in agent: it could not read the checks or any harness record (`rehearsals/container-2026-12-15/`, which also says what those runs did not cover).
+`docker build --platform linux/amd64 -t verified-delivery-harness .` The entrypoint serves the front door on `$PORT`, keeps every record under `SIMHOURS_WORKDIR`, pushes each release to `SIMHOURS_GIT_REMOTE`, and points the coding harnesses at `SIMHOURS_MODEL_*` within `SIMHOURS_BUDGET_USD` (Final 2 setup; the Friday runs used a Claude Code login token instead, see above). It was built and passed the Halden mock shift from outside the container, and the coding agent's separate OS user (`builder`, `harness/osuser.py`) was checked there with a stand-in agent: it could not read the checks or any harness record (`rehearsals/container-2026-12-15/`, which also says what those runs did not cover).
 
 ## Any other client: the coding-harness track
 
-For a client without a template, the harness runs the whole factory with models and a coding harness: discovery (Sonnet) → examiner checks (Opus, kept outside the product repo) → Claude Code writes the app in the product repo → gate (checks, pass^2, re-sends, planted bugs) → repairs from failure reports → deploy. See DESIGN.md (two pages) and DESIGN_DETAILS.md, "Coding-harness track".
+For a client without a template, the harness runs the whole factory with models and a coding harness: discovery (Sonnet) → examiner checks (Opus, kept outside the product repo) → Claude Code writes the app in the product repo → gate (checks, pass^2, re-sends, planted bugs) → repairs from failure reports → deploy. See DESIGN.md and DESIGN_DETAILS.md, "Coding-harness track".
 
 **Registered harnesses and models** (`harness/routing.json`, also reported by `describe`):
 
@@ -133,9 +164,9 @@ For a client without a template, the harness runs the whole factory with models 
 
 Models come from the first available source:
 
-1. Sim Hours' metered service: `SIMHOURS_MODEL_*_BASE_URL` with `SIMHOURS_MODEL_API_KEY`, or the order's `model_gateway`
+1. Sim Hours' metered service: `SIMHOURS_MODEL_*_BASE_URL` with `SIMHOURS_MODEL_API_KEY`, or the order's `model_gateway` (only if `HARNESS_ORDER_GATEWAY=on`; off by default)
 2. `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`
-3. A logged-in `claude` CLI, for local development
+3. A logged-in `claude` CLI or a `CLAUDE_CODE_OAUTH_TOKEN` (the Friday runs used this)
 
 Rehearse it:
 
@@ -144,7 +175,7 @@ $env:HARNESS_ALLOW_HTTP_WORLD="1"; $env:SIMHOURS_SECRET="devsecret"; $env:PORT="
 python tools/mock_client2.py --door http://127.0.0.1:48731/mcp --secret devsecret      # window 2
 ```
 
-This spends real model usage: a full build plus a change order.
+This spends real model usage: a full build plus a change order. A coded build runs the coding agent as a separate OS user (`builder`, Linux only, as in the Docker image). Outside the image, set `$env:HARNESS_ALLOW_NO_ISOLATION="1"` in window 1 too, or the build is refused; the agent can then read the checks, so such a run is a rehearsal only.
 
 **Last result (2026-12-15).** Every record is in `rehearsals/pine-valley-2026-12-15/`.
 
@@ -163,6 +194,7 @@ Useful settings:
 | Setting | Default | What it does |
 |---|---|---|
 | `HARNESS_BUILDER` | not set | `agent` or `template` forces a track |
+| `HARNESS_ORDER_GATEWAY` | off | `on` uses the order's `model_gateway` for model calls (and its budget); off, the harness uses its own Claude Code login |
 | `HARNESS_BUILD_BUDGET_USD` | 6 | Spending cap per coding session |
 | `SIMHOURS_BUDGET_USD` | not set | Kill switch for the whole harness (keeps 15% for live traffic) |
 | `HARNESS_RUN_BUDGET_USD` | 25 | Kill switch per Sim Hours run: model calls and coding sessions for one run's orders stop at this spend (live deliveries are not counted against it); 0 turns it off |
@@ -195,7 +227,7 @@ Useful settings:
 
 | Path | What it is |
 |---|---|
-| `DESIGN.md`, `DESIGN_DETAILS.md` | The two-page design, and its appendix with the full detail |
+| `DESIGN.md`, `DESIGN_DETAILS.md` | The short design, and its appendix with the full detail |
 | `harness/server.py` | Front door: MCP JSON-RPC over HTTP, Standard Webhooks verification (and the brief's Bearer + HMAC), `/webhook/<product>` for world events, tools `describe` / `submit_order` / `order_status` / `deliver` |
 | `harness/factory.py` | Orders and stages: analyse → implement → evaluate → deploy. Also the traffic channel (`deliver`), blue-green switch, ledger and releases |
 | `harness/discovery.py` | Asks each person role-specific questions, logs them to `conversations/`, writes the mold (each value has a source or is marked `default`) |
@@ -213,9 +245,56 @@ Useful settings:
 | `examiner/<product id>/` | The examiner's checks per version (one folder per product instance; `examiner/README.md` maps older runs). The coding harness is denied access |
 | `testkit/fake_world2.py`, `tools/mock_client2.py` | Second rehearsal client (Pine Valley Bike Rentals) |
 | `tools/report.py` | Writes RESULTS.md and CLAIMS.md from the records |
-| `products/<id>/` | Product repo made by the harness: mold, policy, code, issues, one commit per release (`closes #n`, run id) |
+| `products/<client>-refund-desk/`, `products/<client>-app/` | Product repositories made by the harness (template track, coding track): mold, code, issues, one commit per release (run id, issue). One repository per client; each Sim Hours run is its own product instance in it (DESIGN_DETAILS.md, "Product instances per run"). The Larkspur repositories live on GitHub only (RELEASES.md) |
 | `ledger/`, `conversations/`, `deliveries/`, `RELEASES.md` | Records the Final 3 submission asks for, written by the harness at its root (or `SIMHOURS_WORKDIR` in the image). They hold the Sim Hours contract checks and the graded Halden Trail runs (2026-12-16, written here directly) and the graded Larkspur Pantry runs (2026-12-18/19, copied from the container as above); `python tools/report.py` writes RESULTS.md and CLAIMS.md from them |
+| `harness/github_app.py` | The harness's GitHub App identity: JWT, installation token, repositories, issues, tags |
+| `harness/regression.py`, `checks/packs/`, `checks/questions/` | Regression packs (earlier runs' real tickets replayed in the gate) and the questions that drew each rule before |
+| `harness/osuser.py` | Runs the coding agent as the separate OS user `builder`, so it cannot read the checks or the records |
+| `harness/shapes.py`, `harness/store.py`, `harness/llm.py` | Record shapes read from the world; the SQLite state (`data/harness.db`); plain model calls |
+| `molds/` | Copies of each run's mold (the written rules, each with its source); `molds/README.md` explains them |
+| `runs/` | Gate results (`runs/gate/`), coding-session transcripts per run (`runs/<run>/builder/`), world call traces |
+| `rehearsals/` | One folder per rehearsal or graded run, each with a README saying what was run and what it showed |
+| `deployments/` | Loaded copies of each released version (written by the harness; not in git) |
+| `INTERVIEW_NOTES.md`, `INTERVIEW_NOTES_FINAL.md` | One worked example per rubric row (Friday run of record, then the earlier Halden notes); the spoken answers for the interviews |
+| `start.ps1`, `Dockerfile` | Starts the front door on Windows (template track); the Linux image used for the Friday runs |
 
-## Credits
+## Tests
 
-All code here was written for this assignment (with an AI coding assistant); every file under `harness/`, `product_template/`, `checks/`, `testkit/` and `tools/` is our own. No third-party code is copied in. The image installs two third-party coding harnesses as tools, not as code in this repository: Claude Code (`@anthropic-ai/claude-code`) and Codex (`@openai/codex`); the apps in the product repositories are written by them inside the harness. The MCP wire format follows the public MCP specification, and HMAC uses Python's `hmac` (RFC 2104). The GitHub App steps follow GitHub's documentation, not copied code: "Generating a JSON Web Token (JWT) for a GitHub App" (RS256 JWT, `iat` 60 s in the past, at most 10 minutes) and "Authenticating as a GitHub App installation" (`GET /orgs/{org}/installation`, `POST /app/installations/{id}/access_tokens`); the token is given to git as an `http.extraheader` in `GIT_CONFIG_*` variables, the pattern GitHub's `actions/checkout` uses. The signature is made by the `openssl` command-line tool.
+All are offline: no model is called and no Sim Hours world is used. Each exits with code 1 on any failure.
+
+| Command | What it checks | Needs |
+|---|---|---|
+| `python -B tools/regression_pack_check.py` | regression packs and how the gate uses them | nothing (with copies of attempt 5 and 6's apps as arguments, it also replays them) |
+| `python -B tools/discovery_audit_check.py` | the source audit before a build, and the saved mold | nothing |
+| `python -B tools/strengthen_check.py` | the gate's strengthening pass (checks written for planted bugs that survived) | nothing |
+| `python -B tools/blind_fixes_check.py` | the defects found by the blind tests stay fixed | nothing |
+| `python -B tools/guide_fixes_check.py` | the world-call limit and the channel names | nothing |
+| `python -B tools/github_app_check.py` | the GitHub App steps against a fake GitHub | `openssl` on PATH (Git Bash or the Linux image) |
+| `python tools/isolation_check.py /tmp/isocheck` | the coding agent cannot read the checks or records | Linux with the `builder` user: run it inside the Docker image |
+
+The holdout checks for the Halden desk run inside the gate on every build (see "Rehearse locally").
+
+## Contributing
+
+This is a course project; changes are made by the student (see "Who made what"). To change it:
+
+1. Clone it and use Python 3.10 or newer. There is nothing to install for the harness itself.
+2. Make the change, then run the tests above. A change to the gate, the factory or discovery should keep all of them passing.
+3. If you changed what the records say (ledger, deliveries, RELEASES.md) or `tools/report.py`, run `python tools/report.py` to write RESULTS.md and CLAIMS.md again. Do not edit those two files by hand.
+4. If you change which model or coding harness runs a stage, add an entry to the `history` list in `harness/routing.json` saying what changed and why.
+5. Never commit `data/`, `work/`, `deployments/`, world tokens, webhook secrets, GitHub tokens or the App's private key. Before a commit, search the staged changes for `sk-ant-`, `whsec_`, `ghp_`, `ghs_`, `github_pat_` and `PRIVATE KEY`.
+6. Write a commit message that says what changed and why. Commits made with Claude Code keep its `Co-Authored-By` line.
+
+## Who made what
+
+| Who | What |
+|---|---|
+| The student | The design and every decision in it; running the graded Sim Hours runs and choosing the run of record; ordering and accepting the review rounds; the one hand-written product commit, `4c342bb` in Larkspur run 01a28a24 (CLAIMS.md, Gaps) |
+| Claude Code with Claude Opus 5.5 (a coding assistant) | Wrote the harness code, the tests and these documents at the student's direction: all 85 commits here carry its `Co-Authored-By` line. The first commit, `cf47568`, bundles the work up to the Halden interim (2026-12-16) in one commit |
+| Review rounds ("BlenCouncil": Claude Opus, Gemini, GPT, reading only) | Found many of the defects fixed in later commits; the commit messages name the round |
+| The harness's own models at run time (`harness/routing.json`) | Wrote the product apps and their checks: Claude Sonnet in Claude Code builds, changes and repairs; Claude Opus writes the checks and rules as arbiter; Sonnet runs discovery. The Halden desk is a hand-written template, built with no model |
+| Product repositories | Commits authored as `delivery-harness[bot]`; pushed with the project's bot account token before Larkspur attempt 5, and by the GitHub App `verified-delivery-harness` from attempt 5 on |
+
+**Outside sources.** All code here was written for this assignment (with an AI coding assistant); every file under `harness/`, `product_template/`, `checks/`, `testkit/` and `tools/` is our own. No third-party code is copied in. The image installs two third-party coding harnesses as tools, not as code in this repository: Claude Code (`@anthropic-ai/claude-code`) and Codex (`@openai/codex`); the apps in the product repositories are written by them inside the harness. The MCP wire format follows the public MCP specification, and HMAC uses Python's `hmac` (RFC 2104). The GitHub App steps follow GitHub's documentation, not copied code: "Generating a JSON Web Token (JWT) for a GitHub App" (RS256 JWT, `iat` 60 s in the past, at most 10 minutes) and "Authenticating as a GitHub App installation" (`GET /orgs/{org}/installation`, `POST /app/installations/{id}/access_tokens`); the token is given to git as an `http.extraheader` in `GIT_CONFIG_*` variables, the pattern GitHub's `actions/checkout` uses. The signature is made by the `openssl` command-line tool.
+
+**Use.** Written for the TRP2 course; no open-source license is given, so it is shared for review and teaching only.
