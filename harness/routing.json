@@ -9,7 +9,7 @@
     "examine": {
       "model": "opus",
       "openai_model": "gpt",
-      "reason": "The examiner writes the checks that gate every release. It runs on a different model from the builder so the checks do not share the builder's blind spots, and on the strongest model because a wrong check either blocks a good release or passes a bad one."
+      "reason": "The examiner writes the checks that gate every release. It runs on a different model from the builder so the checks do not share the builder's blind spots (on the OpenAI-only fallback both are GPT models; CLAIMS.md, Gaps), and on the strongest model because a wrong check either blocks a good release or passes a bad one."
     },
     "strengthen": {
       "model": "opus",

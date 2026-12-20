@@ -128,8 +128,10 @@ hanging included).
 
 Needs Python 3.10 or newer and `git` on PATH (every release is a commit in the product repository).
 
+Set `HARNESS_ROOT` to a folder under `work/` (ignored by git) so the rehearsal's records do not mix with the graded evidence in this checkout; `python tools/report.py --root <that folder>` reports on them.
+
 ```powershell
-$env:HARNESS_ALLOW_HTTP_WORLD="1"; $env:SIMHOURS_SECRET="devsecret"; $env:PORT="48731"; python -m harness.server   # window 1
+$env:HARNESS_ROOT="work\rehearsal"; $env:HARNESS_ALLOW_HTTP_WORLD="1"; $env:SIMHOURS_SECRET="devsecret"; $env:PORT="48731"; python -m harness.server   # window 1
 python tools/mock_simhours.py --door http://127.0.0.1:48731/mcp --secret devsecret   # window 2
 ```
 
@@ -144,7 +146,7 @@ The mock plays a full shift against a fake world:
 - post-change tickets
 - end-of-run re-sends under new ids
 
-Then it scores the world's end state. Latest result, with the live contract's signing, cents and webhook approvals: `rehearsals/live-contract-2026-12-15/` (16/16 tickets in all five modes, including cents pinned as `start.ps1 -Builder template` starts it; gate 188/188 for v1 and 191/191 for v2, 9/9 and 11/11 planted bugs caught). On the current code (after review round 22, 209 holdout cases): gate 222/222 for v1 and 225/225 for v2, mock run 16/16 (`rehearsals/simhours-contract-check-2026-12-16/evidence/`). After graded Halden attempt 1, which showed the real world's data shapes (`rehearsals/simhours-halden-attempt1-2026-12-16/`), the gate also replays that run's 39 real tickets against the real tool schemas: 223/223 for v1 and 226/226 for v2. Earlier result (`rehearsals/halden-mock-2026-12-15/`): **16/16 tickets right, 67/67 deliveries answered (66 request ids: 24 tickets, 4 approval events and 38 heartbeats, plus one deliberate retry of an earlier id, answered with its first answer; none missed or late), re-sends moved no money**, the gate passed 136/136 checks for v1 and 139/139 for v2 and caught every planted bug (9/9, 11/11), and the change was live 9.5 s after the order, and a ticket sent during the change-over was decided under the new policy.
+Then it scores the world's end state. Latest result, with the live contract's signing, cents and webhook approvals: `rehearsals/live-contract-2026-12-15/` (16/16 tickets in all five modes, including cents pinned as `start.ps1 -Builder template` starts it; gate 188/188 for v1 and 191/191 for v2, 9/9 and 11/11 planted bugs caught). On the current code (after review round 22, 209 holdout cases): gate 222/222 for v1 and 225/225 for v2, mock run 16/16 (`rehearsals/simhours-contract-check-2026-12-16/evidence/`). After graded Halden attempt 1, which showed the real world's data shapes (`rehearsals/simhours-halden-attempt1-2026-12-16/`), the gate also replays that run's 39 real tickets against the real tool schemas (one gate check made of 213 assertions): 223/223 for v1 and 226/226 for v2. Earlier result (`rehearsals/halden-mock-2026-12-15/`): **16/16 tickets right, 67/67 deliveries answered (66 request ids: 24 tickets, 4 approval events and 38 heartbeats, plus one deliberate retry of an earlier id, answered with its first answer; none missed or late), re-sends moved no money**, the gate passed 136/136 checks for v1 and 139/139 for v2 and caught every planted bug (9/9, 11/11), and the change was live 9.5 s after the order, and a ticket sent during the change-over was decided under the new policy.
 
 Two earlier blind tests by independent agents (each built its own fake world with different data shapes and wrote its own tickets from the brief) were not kept as files, so they are not evidence here; what remains of them is the defects they found, each fixed and kept as a `B-*` regression case in `checks/halden_holdout.py`. A third blind test is kept in full in `rehearsals/blind-test-2026-12-15/`. An agent that had not seen the code wrote 153 scenarios (294 runs) from the brief. They matched 246 runs before the fixes (scored with the `#` stripped from the old records' approval channel, as the live channel name is now written; 197 as the old records stand) and 276 after. It found that messages which were not return requests, and withdrawals ("I'll keep it", including while waiting for approval), could be refunded, and that R7 was missed when the part is named before "missing". The README there explains the 18 runs that still differ.
 
@@ -163,7 +165,7 @@ For a client without a template, the harness runs the whole factory with models 
 - Claude Code (`claude-sonnet-5-5`) for implement, change and repair
 - Codex (`gpt-5`) as the fallback when only an OpenAI-compatible endpoint exists
 - `claude-sonnet-5-5` for analyse
-- `claude-opus-5-5` for examine and the arbiter
+- `claude-opus-5-5` for examine, strengthen (checks for planted bugs that survived) and the arbiter
 - `claude-haiku-5-5` for optional runtime text reading
 
 Models come from the first available source:
@@ -175,7 +177,7 @@ Models come from the first available source:
 Rehearse it:
 
 ```powershell
-$env:HARNESS_ALLOW_HTTP_WORLD="1"; $env:SIMHOURS_SECRET="devsecret"; $env:PORT="48731"; python -m harness.server        # window 1
+$env:HARNESS_ROOT="work\rehearsal2"; $env:HARNESS_ALLOW_HTTP_WORLD="1"; $env:SIMHOURS_SECRET="devsecret"; $env:PORT="48731"; python -m harness.server        # window 1
 python tools/mock_client2.py --door http://127.0.0.1:48731/mcp --secret devsecret      # window 2
 ```
 
@@ -267,7 +269,7 @@ Useful settings:
 
 ## Tests
 
-All are offline: no model is called and no Sim Hours world is used. Each exits with code 1 on any failure.
+All are offline: no model is called and no Sim Hours world is used. Each exits with a non-zero code on any failure.
 
 | Command | What it checks | Needs |
 |---|---|---|
@@ -277,12 +279,13 @@ All are offline: no model is called and no Sim Hours world is used. Each exits w
 | `python -B tools/blind_fixes_check.py` | the defects found by the blind tests stay fixed | nothing |
 | `python -B tools/guide_fixes_check.py` | the world-call limit and the channel names | nothing |
 | `python -B tools/github_app_check.py` | the GitHub App steps against a fake GitHub | `git` and `openssl` on PATH (Git Bash or the Linux image) |
+| `python -B -m checks.halden2_replay` | the 39 tickets of the live Halden run against the real tool schemas (213 assertions) | nothing |
 | `python tools/isolation_check.py /tmp/isocheck` | the coding agent cannot read the checks or records | Linux with the `builder` user: run it inside the Docker image |
 
-To run all six that need no Linux at once (Git Bash):
+To run all that need no Linux at once (Git Bash; the last line says `any failure: 0` when all pass):
 
 ```bash
-for t in regression_pack_check discovery_audit_check strengthen_check blind_fixes_check guide_fixes_check github_app_check; do python -B tools/$t.py || echo "FAILED: $t"; done
+fail=0; for t in regression_pack_check discovery_audit_check strengthen_check blind_fixes_check guide_fixes_check github_app_check; do python -B tools/$t.py || { echo "FAILED: $t"; fail=1; }; done; python -B -m checks.halden2_replay || fail=1; echo "any failure: $fail"
 ```
 
 The holdout checks for the Halden desk run inside the gate on every build (see "Rehearse locally").
@@ -304,11 +307,11 @@ This is a course project; changes are made by the student (see "Who made what").
 |---|---|
 | The student | The design direction, and accepting or rejecting each proposed change; running the graded Sim Hours runs and choosing the run of record; ordering the review rounds; the hand-made interventions in Larkspur run 01a28a24, made outside the harness in the student's own Claude Code assistant session: commit `4c342bb` (in the `larkspur-pantry-app` product repository, not this one), the `report_change_live` calls, and the ledger row added for traceability (CLAIMS.md, Gaps) |
 | Claude Code with Claude Opus 5.5 (a coding assistant) | Wrote the harness code, the tests and these documents at the student's direction. Every commit here is authored by the student's project account `binfeshaye-pixel` (also called the bot account in this README) and carries Claude Opus 5.5's `Co-Authored-By` line (check with `git log`). The first commit, `cf47568`, bundles the work up to the Halden interim (2026-12-16) in one commit |
-| Review rounds ("Council"/"BlenCouncil": Claude Opus, Gemini, GPT, reading only) | Found many of the defects fixed in later commits. The series, named in the commit messages: the interim rounds R1 to R22 (mostly bundled in `cf47568`; later ones such as `3d840eb`, "Council R1"); the Final 3 rounds R1 to R9 (`63007b2` to `4319a13`); the 12-20 review fixes `e75d001`, `4c71b0b` ("Round 2") and `6d6017f` ("Round 3"); the last code rounds 1 to 3 (`8a14589`, `93e779b`, `a4fc9c4`); and the documentation rounds (`91b2dbe`, `529af2f` and the commit after it). Every series used the same three reviewers |
-| Independent test agents | Worked from the brief without seeing the code. 2026-12-15: one agent wrote tickets and their expected outcomes (`rehearsals/blind-test-2026-12-15/`). 2026-12-19: GPT 6.2 Sol and Gemini Hydrogen reported defects with reproductions, kept as `tools/blind_fixes_check.py`. Another agent wrote the Riverside Tool Library client, its world and its expected end state (`rehearsals/tool-library-2026-12-15/`) |
-| The harness's own models at run time (`harness/routing.json`) | Wrote the product apps and their checks: Claude Sonnet in Claude Code builds, changes and repairs; Claude Opus writes the checks and rules as arbiter; Sonnet runs discovery. Codex is registered only as a fallback, and Haiku only as an optional ticket reader. The Halden desk is a hand-written template, built with no model |
+| Review rounds ("Council"/"BlenCouncil": Claude Opus, Gemini, GPT, reading only) | Found many of the defects fixed in later commits. The series: the interim rounds R1 to R22 (bundled in `cf47568`; numbered in DESIGN_DETAILS.md, "Decisions"; round 20 was a blind-test batch); the Friday-prep "Council R1" (`42c00be`, `3d840eb`, `f867458`); the review of Larkspur attempt 2 by GPT 6.2 Sol and Gemini 4 Hydrogen (`rehearsals/larkspur-attempt2-2026-12-18/FIX_LIST.md`, fixed in `589ed5e`); the Final 3 rounds R1 to R9 (`63007b2` to `4319a13`); the 12-20 review fixes `e75d001`, `4c71b0b` ("Round 2") and `6d6017f` ("Round 3"); the last code rounds 1 to 3 (`8a14589`, `93e779b`, `a4fc9c4`); and the documentation rounds (`91b2dbe`, `529af2f` and the commit after it). Each series was read by Claude Opus, Gemini and GPT unless its commit or fix list names fewer |
+| Independent test agents | Worked from the brief without seeing the code. 2026-12-15: one agent wrote tickets and their expected outcomes (`rehearsals/blind-test-2026-12-15/`). 2026-12-19: GPT 6.2 Sol and Gemini Hydrogen reported defects with reproductions, kept as `tools/blind_fixes_check.py`. Separate agents wrote the Riverside Tool Library client (`rehearsals/tool-library-2026-12-15/`) and the vet clinic client (`rehearsals/unseen-client-2026-12-17/`), each with its world and its expected end state |
+| The harness's own models at run time (`harness/routing.json`) | Wrote the product apps and their checks: Claude Sonnet in Claude Code builds, changes and repairs; Claude Opus writes the checks, adds checks in the strengthening pass and rules as arbiter; Sonnet runs discovery. Codex is registered only as a fallback, and Haiku only as an optional ticket reader. The Halden desk is a hand-written template, built with no model |
 | Product repositories | Commits authored as `delivery-harness[bot]`; pushed with the bot account's token (`binfeshaye-pixel`) before Larkspur attempt 5, and by the GitHub App `verified-delivery-harness` from attempt 5 on |
 
-**Outside sources.** The Factory contract, the Halden Trail policy and its worked examples come from the course brief. All code here was written for this assignment (with an AI coding assistant); every file under `harness/`, `product_template/`, `checks/`, `testkit/` and `tools/` is our own. No third-party code is copied in. The image installs two third-party coding harnesses as tools, not as code in this repository: Claude Code (`@anthropic-ai/claude-code`) and Codex (`@openai/codex`); the apps in the product repositories are written by them inside the harness. The MCP wire format follows the public MCP specification, and HMAC uses Python's `hmac` (RFC 2104). The GitHub App steps follow GitHub's documentation, not copied code: "Generating a JSON Web Token (JWT) for a GitHub App" (RS256 JWT, `iat` 60 s in the past, at most 10 minutes) and "Authenticating as a GitHub App installation" (`GET /orgs/{org}/installation`, `POST /app/installations/{id}/access_tokens`); the token is given to git as an `http.extraheader` in `GIT_CONFIG_*` variables, the pattern GitHub's `actions/checkout` uses. The signature is made by the `openssl` command-line tool.
+**Outside sources.** The Factory contract, the Halden Trail policy and its worked examples come from the course brief. All code here was written for this assignment (with an AI coding assistant); every file under `harness/`, `product_template/`, `checks/`, `testkit/` and `tools/` was written by the student with Claude Code (see the table above). No third-party code is copied in. The image installs two third-party coding harnesses as tools, not as code in this repository: Claude Code (`@anthropic-ai/claude-code`) and Codex (`@openai/codex`); the apps in the product repositories are written by them inside the harness. The MCP wire format follows the public MCP specification, and HMAC uses Python's `hmac` (RFC 2104). The GitHub App steps follow GitHub's documentation, not copied code: "Generating a JSON Web Token (JWT) for a GitHub App" (RS256 JWT, `iat` 60 s in the past, at most 10 minutes) and "Authenticating as a GitHub App installation" (`GET /orgs/{org}/installation`, `POST /app/installations/{id}/access_tokens`); the token is given to git as an `http.extraheader` in `GIT_CONFIG_*` variables, the pattern GitHub's `actions/checkout` uses. The signature is made by the `openssl` command-line tool.
 
 **Use.** Written for the TRP2 course; no open-source license is given, so it is shared for review and teaching only.

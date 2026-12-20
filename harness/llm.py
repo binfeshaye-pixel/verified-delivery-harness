@@ -1,7 +1,8 @@
 """Optional model access (stdlib only).
 
 Order of preference:
-  1. the metered model_gateway Sim Hours passes in submit_order (or SIMHOURS_MODEL_* env in the sandbox)
+  1. the metered model_gateway Sim Hours passes in submit_order (only if HARNESS_ORDER_GATEWAY=on), or
+     SIMHOURS_MODEL_* env in the sandbox
   2. ANTHROPIC_API_KEY / OPENAI_API_KEY (+ OPENAI_BASE_URL) in the environment
   3. no model: callers fall back to deterministic heuristics
 
@@ -17,7 +18,7 @@ import urllib.error
 import urllib.request
 
 ANTHROPIC_MODEL = os.environ.get("HARNESS_ANTHROPIC_MODEL", "claude-haiku-5-5")
-OPENAI_MODEL = os.environ.get("HARNESS_OPENAI_MODEL", "gpt-4o-mini")
+OPENAI_MODEL = os.environ.get("HARNESS_OPENAI_MODEL", "gpt-5-mini")   # routing.json runtime: gpt-mini
 
 
 class LLM:

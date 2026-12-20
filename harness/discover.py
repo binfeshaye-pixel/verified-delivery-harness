@@ -1,6 +1,8 @@
 """Discovery for any client: ask each person what they know, follow up on gaps, and write the mold.
 
-  round 1    questions written for each person from their role and the client's request
+  round 1    questions written for each person from their role and the client's request, then each person's
+             suggested questions word for word, the questions that drew rules from this client before
+             (checks/questions/, HARNESS_KNOWN_QUESTIONS) and a few plain questions (PLAIN_QUESTIONS)
   round 2+   the analyst model reads every answer so far, lists what is still unknown or contradictory and
              who would know, and asks follow-ups (at most HARNESS_FOLLOWUPS, default 40, at most 10 a round, over up
              to eight rounds; stops when the analyst lists nothing more, or after two rounds in a row with no new
@@ -8,6 +10,8 @@
   probe      read-only tools are called on the practice copy to learn the real shape of the records
   mold       requirements, each with the answer it came from (persona + question); anything nobody said is a
              default, marked `default: true` with the reason it was chosen; decisions with their reasons
+  audit      before the build, audit_sources (no model) checks every stated requirement against the answer, page
+             or change order it cites; one without support becomes a default, with the reason
 
 Every question and answer is appended to conversations/<product>/<order>.jsonl as it happens.
 Without a model, the role question bank in discovery.py is used and each answer becomes a requirement.
