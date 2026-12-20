@@ -1,6 +1,6 @@
 # Interview prep for the Final (Parrot)
 
-Two interviews. Final 1 is about Friday's run, so parts of it can only be filled in after the run. Final 3 is about the code and can be prepared now. Each spoken answer is short, about one minute, and the numbers are written in words so they can be read aloud. Check every answer against the repository before the interview: where an answer contradicts the files, the row takes the lower score.
+Two interviews. Final 1 is about Friday's run (done). Final 3 is about the code. Each spoken answer is short, about one minute, and the numbers are written in words so they can be read aloud. Check every answer against the repository before the interview: where an answer contradicts the files, the row takes the lower score.
 
 ---
 

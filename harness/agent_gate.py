@@ -3,7 +3,7 @@
 For one built version (a snapshot of the product repo's `app/` package) it runs:
   1. smoke       the package imports, App() starts, an unknown delivery kind is answered without a crash
   2. checks      every examiner check in a fresh ScriptedWorld; checks that move money run twice (pass^2)
-  3. once-only   every check's deliveries are sent again under new request ids: no new writes allowed
+  3. once-only   every check that passed has its deliveries sent again under new request ids: no new writes allowed
   4. mutants     planted code bugs (harness/mutate.py); the gate fails if no check catches any of them. The share
                  caught is recorded; below HARNESS_MUTANT_MIN (0.75) factory._strengthen adds checks for the survivors
 The verdict (and which planted bugs were caught) is written to runs/gate/<product>-v<version>.json.
@@ -263,8 +263,8 @@ def omissions_only(verdict, max_share=0.1):
     each problem is "expected ... x <tool> ..., got 0" for a tool the app did not call at all in that check, or
     an internal note tool (a note it wrote elsewhere in the check is not the one required) (no wrong amount, no forbidden or extra write, no wrong status, no repeated side effect), the app imports and
     answers, and at most `max_share` of the checks (and at least 2) fail. A money check (one that moves or
-    issues value) never qualifies, nor does a missing call to a money tool (refund, charge, credit, payment,
-    deposit, invoice, payout): a refund owed and never paid is wrong money. Otherwise []. Such an app does less
+    issues value) never qualifies, nor does a missing call to a money tool (scripted_world.MONEY_TOOL: refund,
+    charge, credit, pay, fee, voucher and more): a refund owed and never paid is wrong money. Otherwise []. Such an app does less
     than asked but never gets money wrong; see factory._agent_build_gate_deploy. The one exception to "a money
     check never qualifies": a money check whose only problems are missing internal notes (its amounts, approvals
     and forbidden payments were all right; vet clinic run 6 refused a whole change order over two such checks)."""

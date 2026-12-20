@@ -574,11 +574,13 @@ FRIDAY_GAPS = [
     "permissions on this organisation, for an hour. Outside the image (local runs) the key is protected only by "
     "the file's permissions and the builder's deny rules. Commits are still authored as `delivery-harness[bot]` "
     "with a no-reply address, not linked to the App's GitHub bot user.",
-    "In every run so far, issues were files: each build, change order and gate failure was written by the harness "
+    "In every run before Larkspur attempt 5, issues were files: each build, change order and gate failure was written by the harness "
     "as `issues/NNN.md` in the product repository and committed with the code (`harness/factory.py`, "
     "`build_version`; `harness/builder.py`, `new_issue`), and every commit names it (`closes #n`, `run:`). The "
-    "GitHub issues for those orders were opened afterwards (above). With the App on, a run opens a GitHub issue "
-    "per order when it is planned and its commits name it (`issue: <org>/<repo>#n`); the files are still written.",
+    "GitHub issues for those orders were opened afterwards (above). From attempt 5 the App was on: the run opens a GitHub issue "
+    "per order when it is planned (attempt 5: issue #5 opened during the run and closed with `dffc6a9`, "
+    "`rehearsals/larkspur-attempt5-2026-12-19/container.log`) and its commits name it (`issue: <org>/<repo>#n`); "
+    "the files are still written.",
     "Larkspur run 01a28a24 (2026-12-18) had hand-made interventions; run 01a28de5 (2026-12-19) had none. "
     "(1) Commit `4c342bb` on `main` of `larkspur-pantry-app` (17:53 UTC, \"v1 hotfix: read the customer text from "
     "the helpdesk response...\") was written by hand during the run, not by a coding harness, and committed with "
