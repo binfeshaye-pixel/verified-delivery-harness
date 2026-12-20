@@ -21,7 +21,7 @@ Every question and answer is logged to `conversations/<product>/<order>.jsonl`.
 |---|---|---|
 | route | rule in `routing.json` | Halden has a hand-written, gated template (cheaper, more reliable); every other client gets a coded build |
 | analyse | Sonnet | Reading answers must not miss a stated rule; runs once per order |
-| examine | Opus | Writes the checks that gate every release; a different model from the builder so they do not share blind spots. Measured: Sonnet was half the cost but wrote a check that rejected an accepted app, so it stays on Opus (`rehearsals/tool-library-2026-12-15/routing_measurement/`) |
+| examine | Opus | Writes the checks that gate every release; a different model from the builder so they do not share blind spots (on the Anthropic route; on the OpenAI-only fallback all are GPT models, CLAIMS.md, Gaps). Measured: Sonnet was half the cost but wrote a check that rejected an accepted app, so it stays on Opus (`rehearsals/tool-library-2026-12-15/routing_measurement/`) |
 | implement, change, repair | Claude Code with Sonnet (Codex if only an OpenAI endpoint exists) | A multi-file task needs a harness that edits and runs its own tests |
 | evaluate | no model (`harness/agent_gate.py`, `harness/gate.py`) | Deterministic |
 | arbiter | Opus | Rules on a check that keeps failing, from the requirements alone |

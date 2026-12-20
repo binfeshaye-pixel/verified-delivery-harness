@@ -49,7 +49,7 @@ Larkspur run 01a28f5c (attempt 5, 2026-12-19 evening, Sim Hours composite 96) is
 Larkspur run 01a28feb (attempt 6, 2026-12-19 night, composite 80) worked the same way: the App pushed to the branch `larkspur-pantry-app-903ea7a316`, tagged `-v1`/`-v2`, and opened and closed issues #7 and #8 (`rehearsals/larkspur-attempt6-2026-12-19/container.log`). Its rows were copied from `rehearsals/larkspur-attempt6-2026-12-19/work/RELEASES.md`.
 
 Not a release: commit `4c342bbf8e944c82815663ddba8fdb0643a41246` on `main` of `larkspur-pantry-app` (2026-12-18
-17:53:55 UTC, run 01a28a24) is a hot fix written by hand during the run, not by a coding harness and not gated. The
+17:53:55 UTC, run 01a28a24) is a hot fix made outside the harness during the run, in the student's Claude Code assistant session (not by the harness's coding stage), and not gated. The
 running v1 was patched to it and the harness restarted at 17:54, so v1's deliveries after that ran this commit
 rather than 23f5631, and v2 (448344d) was built on top of it. It has a ledger row marked `stage: manual-hotfix`,
 `harness: person`, added by hand on 2026-12-19 (`ledger/larkspur-pantry-app-f262e1934a.jsonl`).

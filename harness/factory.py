@@ -3,7 +3,7 @@
 Two tracks. Template track (Halden Trail, no model):
   analyse   discovery.py   ask the client's people, write the mold                 (harness code + people)
   implement build_version  render the product repo from the template + mold, commit (harness code; no model)
-  evaluate  gate.py        holdout checks in checks/, outside the product repo      (examiner, not the builder)
+  evaluate  gate.py        template regression and policy checks in checks/, outside the product repo
   deploy    deploy_version load that commit's code as its own module, health-check, switch traffic
 Coding track (any other client, e.g. Larkspur Pantry):
   analyse   discover.py    model-driven discovery and source audit, mold with sources

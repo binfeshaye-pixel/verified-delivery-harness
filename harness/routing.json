@@ -14,7 +14,7 @@
     "strengthen": {
       "model": "opus",
       "openai_model": "gpt",
-      "reason": "When the gate passes but its checks catch fewer planted bugs than HARNESS_MUTANT_MIN (75%), the examiner is shown the surviving bugs and writes extra checks from the requirements (factory._strengthen). It is the examiner's job, so the examiner's model: never the builder's, so the new checks do not share the builder's blind spots. It runs once per version, for up to HARNESS_STRENGTHEN_ROUNDS rounds (default 2)."
+      "reason": "When the gate passes but its checks catch fewer planted bugs than HARNESS_MUTANT_MIN (75%), the examiner is shown the surviving bugs and writes extra checks from the requirements (factory._strengthen). It is the examiner's job, so the examiner's model: never the builder's on the Anthropic route (on the OpenAI-only fallback all are GPT models; CLAIMS.md, Gaps), so the new checks do not share the builder's blind spots. It runs once per version, for up to HARNESS_STRENGTHEN_ROUNDS rounds (default 2)."
     },
     "implement": {
       "harnesses": [

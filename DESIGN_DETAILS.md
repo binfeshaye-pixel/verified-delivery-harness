@@ -24,7 +24,7 @@ If the gate fails on a policy read from the answers, the harness rebuilds from t
 |---|---|---|
 | analyse | discovery, plus the change parser (regex first, model only for missing fields) | Rules come from people. Tested patterns are repeatable |
 | implement | template builder: copies `product_template/refund_desk` and writes `mold.json`/`policy.json` into the product repo, opens an issue, commits `vN: … (closes #n)` with the run id | The refund desk's decisions are deterministic code. Only the policy differs between versions |
-| evaluate | holdout examiner (`harness/gate.py` + `checks/`) | Kept away from the builder |
+| evaluate | holdout examiner (`harness/gate.py` + `checks/`) | Template regression and policy checks; the template itself was written in this repository and fixed against them (CLAIMS.md) |
 | deploy | in-process blue-green: loads that commit's code snapshot as its own module, health-checks it, swaps the live pointer | Fast switch, nothing dropped |
 
 Every stage run goes to `ledger/<product>.jsonl` with product, stage, harness, model, tokens, cost, time, outcome and commit.
