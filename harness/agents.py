@@ -8,14 +8,15 @@ Every call returns a Usage record (harness, model, tokens in/out, cost in USD, s
 backend itself reports (Claude Code's `total_cost_usd`, a gateway's cost field) or, when it reports none, tokens
 x the price table in HARNESS_PRICES_JSON; with neither, cost is None and the ledger says "unpriced".
 
-Which backend serves which stage is decided by harness/routing.json (see `route()`), never inline.
+Which backend serves which stage is decided by harness/routing.json (see `model_for()` and `harness_for()`), never inline.
 
 Where the model comes from (first available wins):
   1. Sim Hours' metered service: SIMHOURS_MODEL_ANTHROPIC_BASE_URL / SIMHOURS_MODEL_OPENAI_BASE_URL +
      SIMHOURS_MODEL_API_KEY (sandbox), or the order's `model_gateway` (only if HARNESS_ORDER_GATEWAY=on; off by
      default)
   2. ANTHROPIC_API_KEY / OPENAI_API_KEY
-  3. a locally logged-in Claude Code CLI (`claude -p`) - used for development runs on this machine
+  3. Claude Code's own login (`claude -p`): a logged-in CLI, or CLAUDE_CODE_OAUTH_TOKEN as in the image (what the
+     graded Friday runs used)
 """
 import json
 import os

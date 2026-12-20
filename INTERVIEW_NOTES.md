@@ -22,7 +22,7 @@ symptoms, one repair at a time.
 - **Stated example.** REQ-06 cites Aoife's answer to question 13: "Refunds of €300.00 or more need my approval
   in #accounts before money moves." In the mold that is `threshold_minor: 30000`, `inclusive: true`. Live, the
   €300.01 refund (LK-5) was paid only after approval ap_2 came back approved. The €299.99 one (LK-4) was paid
-  at once (`deliveries/01a28f5c-...jsonl`).
+  at once (`deliveries/01a28f5c-5350-7451-989d-64d91aafa6c0.jsonl`).
 - **Unstated example.** REQ-10 is the refund window. The policy page `changes` says "contact us within 7 days",
   but nobody confirmed it, so it is a default with a reason.
 - **What changed after the Final 3 review.** Before any code is written, `discover.audit_sources` now checks

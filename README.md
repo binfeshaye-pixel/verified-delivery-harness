@@ -70,23 +70,30 @@ releases are pushed to one GitHub repository per client: since Larkspur attempt 
 (`verified-delivery-harness`, organisation `verified-delivery-products`), before that under the student's bot
 account token (CLAIMS.md).
 
-The first command set below is the setup before attempt 5 (releases pushed with the bot account's token). From attempt 5 on, add the GitHub App settings shown in the next section and point `PRODUCT_GIT_REMOTE_BASE` at the App's organisation.
+The commands below are the setup of attempt 5, the run of record (releases pushed by the GitHub App; the next section explains the App and its key). Fill in the three variables first.
 
 ```bash
 docker build --platform linux/amd64 -t verified-delivery-harness .
-# secrets come from the shell environment (never on the command line): the whsec_ endpoint secret,
-# `claude setup-token`'s token and the bot account's GitHub token
-export SIMHOURS_SECRET=... CLAUDE_CODE_OAUTH_TOKEN=... HARNESS_GITHUB_TOKEN=...
+# secrets come from the shell environment, never the command line: the whsec_ endpoint secret and
+# `claude setup-token`'s token
+export SIMHOURS_SECRET=... CLAUDE_CODE_OAUTH_TOKEN=...
+APP_ID="the App's numeric id"; ORG="the App's organisation"; KEY_FILE="path of the App's .pem key"
 docker run -d --name friday-harness -p 48731:8080 -e SIMHOURS_SECRET -e CLAUDE_CODE_OAUTH_TOKEN \
-  -e HARNESS_GITHUB_TOKEN -e PRODUCT_GIT_REMOTE_BASE=https://github.com/<bot-account> \
-  -e SIMHOURS_WORKDIR=/tmp/work verified-delivery-harness
-cloudflared tunnel --url http://127.0.0.1:48731      # then set the endpoint URL in Sim Hours to <tunnel>/mcp
+  -e HARNESS_GITHUB_APP_ID="$APP_ID" -e HARNESS_GITHUB_ORG="$ORG" \
+  -e PRODUCT_GIT_REMOTE_BASE="https://github.com/$ORG" -e SIMHOURS_WORKDIR=/tmp/work verified-delivery-harness
+docker cp "$KEY_FILE" friday-harness:/opt/ghapp/key.pem
+docker exec -u root friday-harness sh -c 'chown ghsigner:ghsigner /opt/ghapp/key.pem && chmod 0400 /opt/ghapp/key.pem'
+cloudflared tunnel --url http://127.0.0.1:48731      # then set the endpoint URL in Sim Hours to the tunnel's address + /mcp
 ```
+
+Before attempt 5 the runs used the bot account's token instead of the App: leave out the App settings and the key
+steps, `export HARNESS_GITHUB_TOKEN=...`, and pass `-e HARNESS_GITHUB_TOKEN -e PRODUCT_GIT_REMOTE_BASE="https://github.com/$BOT_ACCOUNT"`.
 
 Check before a graded run: the startup log line `listening` shows `"isolation": {"on": true}`; a signed `describe`
 answers 200 and an unsigned one 401. After the run, copy the records out (`docker cp friday-harness:/tmp/work
 <dir>`), drop `work/data` (world tokens, webhook secrets) and `work/products`, and merge `ledger/`,
-`conversations/`, `deliveries/`, `runs/gate/` and `runs/<run>/builder/` into the repository root, append the run's
+`conversations/`, `deliveries/`, `molds/`, `examiner/<product id>/`, `runs/gate/` and `runs/<run>/builder/` into
+the repository root (`examiner/README.md` maps older runs that shared one folder), append the run's
 RELEASES.md rows, then `python tools/report.py`. Each graded Larkspur run is kept whole under
 `rehearsals/larkspur-attempt*/` (README, container log, records).
 
@@ -104,14 +111,8 @@ minutes, and the whole push has a 60 s deadline (then the commit names the issue
 
 The private key stays out of reach of the apps the harness builds, which run inside the harness's process: in the
 image only the user `ghsigner` can read it, and the harness may run one command as that user, the openssl
-signature of the App's JWT (Dockerfile). Copy the key in after the container starts, never into the image:
-
-```bash
-docker run -d --name friday-harness ... -e HARNESS_GITHUB_APP_ID=<app id> -e HARNESS_GITHUB_ORG=<org> \
-  -e PRODUCT_GIT_REMOTE_BASE=https://github.com/<org> ... verified-delivery-harness
-docker cp <path>/<app>.private-key.pem friday-harness:/opt/ghapp/key.pem
-docker exec -u root friday-harness sh -c 'chown ghsigner:ghsigner /opt/ghapp/key.pem && chmod 0400 /opt/ghapp/key.pem'
-```
+signature of the App's JWT (Dockerfile). The key is copied in after the container starts, never into the image
+(the `docker cp` and `docker exec` lines above).
 
 Publishing what earlier runs made, and the checks after the runs (both as the App; running them again creates
 nothing twice; commits are pushed unchanged, so RELEASES.md's ids stay valid):
@@ -181,7 +182,7 @@ $env:HARNESS_ROOT="work\rehearsal2"; $env:HARNESS_ALLOW_HTTP_WORLD="1"; $env:SIM
 python tools/mock_client2.py --door http://127.0.0.1:48731/mcp --secret devsecret      # window 2
 ```
 
-This spends real model usage: a full build plus a change order. A coded build runs the coding agent as a separate OS user (`builder`, Linux only, as in the Docker image). Outside the image, set `$env:HARNESS_ALLOW_NO_ISOLATION="1"` in window 1 too, or the build is refused; the agent can then read the checks, so such a run is a rehearsal only.
+This spends real model usage: a full build plus a change order. It needs the `claude` command-line tool, logged in or with `CLAUDE_CODE_OAUTH_TOKEN` set (or `codex` with an OpenAI key). A coded build runs the coding agent as a separate OS user (`builder`, Linux only, as in the Docker image). Outside the image, set `$env:HARNESS_ALLOW_NO_ISOLATION="1"` in window 1 too, or the build is refused; the agent can then read the checks, so such a run is a rehearsal only.
 
 **Last result (2026-12-15).** Every record is in `rehearsals/pine-valley-2026-12-15/`.
 
@@ -200,7 +201,8 @@ Useful settings:
 | Setting | Default | What it does |
 |---|---|---|
 | `HARNESS_BUILDER` | not set | `agent` or `template` forces a track |
-| `HARNESS_ORDER_GATEWAY` | off | `on` lets the harness use the model gateway an order brings (`model_gateway`, and its budget); off, that gateway is ignored and models come from the other sources in the list above |
+| `HARNESS_TICKET_LLM` | off | `on` lets a model read Halden tickets where the keyword rules left a field unknown (see "Who reads tickets") |
+| `HARNESS_ORDER_GATEWAY` | off | `on` lets the harness send model calls to the gateway an order brings (`model_gateway`); off, models come from the other sources in the list above. Either way a budget stated in the order's `model_gateway` still caps the run's spending (`agents.Spend.set_run_cap`) |
 | `HARNESS_BUILD_BUDGET_USD` | 6 | Spending cap per coding session |
 | `SIMHOURS_BUDGET_USD` | not set | Kill switch for the whole harness (keeps a share back for live traffic: 15% when `HARNESS_TICKET_LLM=on`, else 2%) |
 | `HARNESS_RUN_BUDGET_USD` | 25 | Kill switch per Sim Hours run: model calls and coding sessions for one run's orders stop at this spend (live deliveries are not counted against it); 0 turns it off |
@@ -296,7 +298,7 @@ This is a course project; changes are made by the student (see "Who made what").
 
 1. Clone it and use Python 3.10 or newer. There is nothing to install for the harness itself.
 2. Make the change, then run the tests above. A change to the gate, the factory or discovery should keep all of them passing.
-3. If you changed what the records say (`ledger/`, `deliveries/`, `runs/gate/`, `examiner/`, RELEASES.md), `harness/routing.json` or `tools/report.py`, run `python tools/report.py` to write RESULTS.md and CLAIMS.md again. Do not edit those two files by hand.
+3. If you changed what the records say (`ledger/`, `deliveries/`, `runs/gate/`, `examiner/`, RELEASES.md), `harness/routing.json` or `tools/report.py`, run `python tools/report.py` to write RESULTS.md and CLAIMS.md again. Do not edit those two files by hand: to change a claim or a gap, edit its text in `tools/report.py`.
 4. If you change which model or coding harness runs a stage, add an entry to the `history` list in `harness/routing.json` saying what changed and why (a change of which account pays, with no model change, goes in `configuration`).
 5. Never commit `data/`, `work/` (ignored at the root), `deployments/`, world tokens, webhook secrets, GitHub tokens or the App's private key. Before a commit, search the staged changes for `sk-ant-`, `whsec_`, `ghp_`, `ghs_`, `github_pat_` and `PRIVATE KEY`.
 6. Write a commit message that says what changed and why. Commits made with Claude Code keep its `Co-Authored-By` line.
@@ -307,11 +309,11 @@ This is a course project; changes are made by the student (see "Who made what").
 |---|---|
 | The student | The design direction, and accepting or rejecting each proposed change; running the graded Sim Hours runs and choosing the run of record; ordering the review rounds; the hand-made interventions in Larkspur run 01a28a24, made outside the harness in the student's own Claude Code assistant session: commit `4c342bb` (in the `larkspur-pantry-app` product repository, not this one), the `report_change_live` calls, and the ledger row added for traceability (CLAIMS.md, Gaps) |
 | Claude Code with Claude Opus 5.5 (a coding assistant) | Wrote the harness code, the tests and these documents at the student's direction. Every commit here is authored by the student's project account `binfeshaye-pixel` (also called the bot account in this README) and carries Claude Opus 5.5's `Co-Authored-By` line (check with `git log`). The first commit, `cf47568`, bundles the work up to the Halden interim (2026-12-16) in one commit |
-| Review rounds ("Council"/"BlenCouncil": Claude Opus, Gemini, GPT, reading only) | Found many of the defects fixed in later commits. The series: the interim rounds 1 to 22 (bundled in `cf47568`; rounds 19 to 22 are named in DESIGN_DETAILS.md, earlier rounds are not recorded separately; round 20 was a blind-test batch); the Friday-prep "Council R1" (`42c00be`, `3d840eb`, `f867458`); the review of Larkspur attempt 2 by GPT 6.2 Sol and Gemini Hydrogen (`rehearsals/larkspur-attempt2-2026-12-18/FIX_LIST.md`, fixed in `589ed5e`); the Final 3 rounds R1 to R9 (`63007b2` to `4319a13`); the 12-20 review fixes `e75d001`, `4c71b0b` ("Round 2") and `6d6017f` ("Round 3"); the last code rounds 1 to 3 (`8a14589`, `93e779b`, `a4fc9c4`); and the documentation rounds (`91b2dbe` and the "Docs round N fixes" commits after it). Each series was read by Claude Opus, Gemini and GPT unless its commit or fix list names fewer; the commit messages do not name the reviewers of every round |
+| Review rounds ("Council"/"BlenCouncil": Claude Opus, Gemini, GPT, reading only) | Found many of the defects fixed in later commits. The series: the interim rounds 1 to 22 (bundled in `cf47568`; rounds 19 to 22 are named in DESIGN_DETAILS.md, earlier rounds are not recorded separately; round 20 was a blind-test batch); the Friday-prep "Council R1" (`42c00be`, `3d840eb`, `f867458`); the review of Larkspur attempt 2 by GPT 6.2 Sol and Gemini Hydrogen ("Gemini 4 Hydrogen" in `rehearsals/larkspur-attempt2-2026-12-18/FIX_LIST.md`, fixed in `589ed5e`); the Final 3 rounds R1 to R9 (`63007b2` to `4319a13`); the 12-20 review fixes `e75d001`, `4c71b0b` ("Round 2") and `6d6017f` ("Round 3"); the last code rounds 1 to 3 (`8a14589`, `93e779b`, `a4fc9c4`); and the documentation rounds (`91b2dbe` and the "Docs round N fixes" commits after it). Where a commit or fix list names the reviewers, they are named here; for the other rounds the reviewers are not recorded in this repository (they were Claude Opus, Gemini and GPT reading only, as the student ran them) |
 | Independent test agents | Worked from the brief without seeing the code. 2026-12-15/16: one agent wrote batches 1 to 3 of tickets and their expected outcomes, and a second blind tester wrote batch 4 (`rehearsals/blind-test-2026-12-15/`). 2026-12-19: GPT 6.2 Sol and Gemini Hydrogen reported defects with reproductions, kept as `tools/blind_fixes_check.py`. Separate agents wrote the Riverside Tool Library client (`rehearsals/tool-library-2026-12-15/`) and the vet clinic client (`rehearsals/unseen-client-2026-12-17/`), each with its world and its expected end state |
-| The harness's own models at run time (`harness/routing.json`) | Wrote the product apps and their checks: Claude Sonnet in Claude Code builds, changes and repairs; Claude Opus writes the checks, adds checks in the strengthening pass and rules as arbiter; Sonnet runs discovery. Codex is registered only as a fallback, and Haiku only as an optional ticket reader. The Halden desk is a hand-written template, built with no model |
+| The harness's own models at run time (`harness/routing.json`) | Wrote the product apps and their checks: Claude Sonnet in Claude Code builds, changes and repairs; Claude Opus writes the checks, adds checks in the strengthening pass and rules as arbiter; Sonnet runs discovery. Codex is registered only as a fallback, and Haiku only as an optional ticket reader. The Halden desk is a fixed template (written by the coding assistant at the student's direction), built with no model at run time |
 | Product repositories | Commits authored as `delivery-harness[bot]`; pushed with the bot account's token (`binfeshaye-pixel`) before Larkspur attempt 5, and by the GitHub App `verified-delivery-harness` from attempt 5 on |
 
-**Outside sources.** The Factory contract, the Halden Trail policy and its worked examples come from the course brief. All code here was written for this assignment (with an AI coding assistant); every file under `harness/`, `product_template/`, `checks/`, `testkit/` and `tools/` is source code written by Claude Code at the student's direction (see the table above); recorded data in them (captured world answers, replay cases, regression packs) comes from the runs named in each file. No third-party code is copied in. The image installs two third-party coding harnesses as tools, not as code in this repository: Claude Code (`@anthropic-ai/claude-code`) and Codex (`@openai/codex`); the apps in the product repositories are written by them inside the harness. The MCP wire format follows the public MCP specification, and HMAC uses Python's `hmac` (RFC 2104). The GitHub App steps follow GitHub's documentation, not copied code: "Generating a JSON Web Token (JWT) for a GitHub App" (RS256 JWT, `iat` 60 s in the past, at most 10 minutes) and "Authenticating as a GitHub App installation" (`GET /orgs/{org}/installation`, `POST /app/installations/{id}/access_tokens`); the token is given to git as an `http.extraheader` in `GIT_CONFIG_*` variables, the pattern GitHub's `actions/checkout` uses. The signature is made by the `openssl` command-line tool.
+**Outside sources.** The Factory contract, the Halden Trail policy and its worked examples come from the course brief. All code here was written for this assignment (with an AI coding assistant); every file under `harness/`, `product_template/`, `checks/`, `testkit/` and `tools/` the source code in those directories was written by Claude Code at the student's direction (see the table above); recorded data in them (captured world answers, replay cases, regression packs) comes from the runs named in each file. No third-party code is copied in. The image installs two third-party coding harnesses as tools, not as code in this repository: Claude Code (`@anthropic-ai/claude-code`) and Codex (`@openai/codex`); the apps in the product repositories are written by them inside the harness. The MCP wire format follows the public MCP specification, and HMAC uses Python's `hmac` (RFC 2104). The GitHub App steps follow GitHub's documentation, not copied code: "Generating a JSON Web Token (JWT) for a GitHub App" (RS256 JWT, `iat` 60 s in the past, at most 10 minutes) and "Authenticating as a GitHub App installation" (`GET /orgs/{org}/installation`, `POST /app/installations/{id}/access_tokens`); the token is given to git as an `http.extraheader` in `GIT_CONFIG_*` variables, the pattern GitHub's `actions/checkout` uses. The signature is made by the `openssl` command-line tool.
 
 **Use.** Written for the TRP2 course; no open-source license is given, so it is shared for review and teaching only.

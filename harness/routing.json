@@ -58,7 +58,7 @@
     "arbiter": {
       "model": "opus",
       "openai_model": "gpt",
-      "reason": "Decides whether a persistently failing check contradicts the mold (check wrong) or not (app wrong). Same family as the examiner, never the builder."
+      "reason": "Decides whether a persistently failing check contradicts the mold (check wrong) or not (app wrong). Same family as the examiner, never the builder's on the Anthropic route (on the OpenAI-only fallback all are GPT models; CLAIMS.md, Gaps)."
     },
     "runtime": {
       "model": "haiku",

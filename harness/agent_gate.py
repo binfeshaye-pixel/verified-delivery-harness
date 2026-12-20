@@ -7,11 +7,11 @@ For one built version (a snapshot of the product repo's `app/` package) it runs:
                  an earlier side effect, and none may move money
   4. mutants     planted code bugs (harness/mutate.py); the gate fails if no check catches any of them. The share
                  caught is recorded; below HARNESS_MUTANT_MIN (0.75) factory._strengthen adds checks for the survivors
-The verdict (and which planted bugs were caught) is written to runs/gate/<product>-v<version>.json.
+The verdict (and which planted bugs were caught) is returned; factory.py writes it to runs/gate/<product>-v<version>.json.
 
 The builder is never given the checks: it only ever gets `failure_report()` - the requirement, the deliveries it
 was sent and what the app did - not the expected outcome. (Whether it could read them anyway depends on the OS-user
-isolation in harness/osuser.py; see CLAIMS.)
+isolation in harness/osuser.py; see CLAIMS.md.)
 """
 import importlib.util
 import os

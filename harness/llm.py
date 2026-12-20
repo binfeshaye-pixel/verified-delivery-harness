@@ -5,6 +5,7 @@ Order of preference:
      SIMHOURS_MODEL_* env in the sandbox
   2. ANTHROPIC_API_KEY / OPENAI_API_KEY (+ OPENAI_BASE_URL) in the environment
   3. no model: callers fall back to deterministic heuristics
+HARNESS_NO_LLM=1 turns models off; HARNESS_ANTHROPIC_MODEL / HARNESS_OPENAI_MODEL override the model ids.
 
 Models are only ever asked to *extract facts* or *parse a change order* into JSON.
 Money amounts are never taken from a model; the policy engine computes them in code.

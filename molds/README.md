@@ -126,8 +126,8 @@ not in `conversations/`: for
 ## Change orders with a conversation but no mold
 
 `conversations/contract-check-shop-app-2bf9543833/check-change-1.jsonl` and
-`conversations/contract-check-shop-app-e2ebf1e390/check-change-1.jsonl` have no `mold-v2.json`: a mold is saved here when
-a version is released, and neither change was. In run 01a27efd (2bf9543833) version 2 failed its gate 38/47 before and
+`conversations/contract-check-shop-app-e2ebf1e390/check-change-1.jsonl` have no `mold-v2.json`: at the time a mold was saved here only
+when a version was released, and neither change was (since 2026-12-20 the coded track saves its mold before the build). In run 01a27efd (2bf9543833) version 2 failed its gate 38/47 before and
 after its one repair; in run 01a27eea (e2ebf1e390) the ledger ends with the change session, before any check was
 written (`ledger/contract-check-shop-app-2bf9543833.jsonl`, `ledger/contract-check-shop-app-e2ebf1e390.jsonl`).
 
