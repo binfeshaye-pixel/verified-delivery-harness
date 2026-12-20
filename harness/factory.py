@@ -12,7 +12,8 @@ Coding track (any other client, e.g. Larkspur Pantry):
   evaluate  agent_gate.py  checks in a scripted world, pass^2, re-sends, planted bugs, regression pack; a failed
                            gate gets repairs from failure reports, then the arbiter; a passed gate that catches
                            too few planted bugs gets the strengthening pass
-  deploy    deploy_app     load the snapshot, smoke-test, switch traffic (blue-green), push the release
+  release   _push          push the gated commit and its tag (best effort), then
+  deploy    deploy_app     load the snapshot, smoke-test, switch traffic (blue-green)
 Every stage run is written to ledger/<product>.jsonl.
 """
 import glob

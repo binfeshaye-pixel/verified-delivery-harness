@@ -1,7 +1,8 @@
 # Larkspur Pantry, graded attempt 5 (2026-12-19)
 
 - Run `01a28f5c-5350-7451-989d-64d91aafa6c0`, started 17:32:02 UTC, closed 18:58:44 UTC. Harness image built from
-  commit c3343d0 with the GitHub App signer (container `friday-harness`, isolation on). Score: **96 (high)**
+  commit c3343d0 (no longer on a branch: commit messages were edited on 2026-12-19; `ca4f2de` has the identical
+  file tree) with the GitHub App signer (container `friday-harness`, isolation on). Score: **96 (high)**
   (`endpoint_runs_entry.json`). Not marked final at the time; the student submitted it as final on 2026-12-20 (`final1_grade_page_2026-12-20.md`). `run_debrief` answered `internal` until about 21:40 UTC; the grade is now in
   `debrief_grade.json`: only LK-19 and LK-21 were wrong, and discovery requirement 7 was not disclosed.
 - Discovery 56 questions (`work/conversations/`). v1: gate 14 -> 24 -> 33 -> 39 -> 40/40 (4 repairs), live 18:03 UTC,

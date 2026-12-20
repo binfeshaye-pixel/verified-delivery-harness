@@ -35,7 +35,7 @@ Written by the harness at each release.
 | larkspur-pantry-app-903ea7a316 | 1 | 644ea92ba90c9a752c36930019810bdbdc957ab0 | 2026-12-19 20:34:13 | 01a28feb-514f-73b3-b658-ddcedb903ea7 | larkspur-order-1 |
 | larkspur-pantry-app-903ea7a316 | 2 | c2b3ff508f279de1090a1b5c2afe156fa7b3c84c | 2026-12-19 20:57:22 | 01a28feb-514f-73b3-b658-ddcedb903ea7 | larkspur-change-1 |
 
-Where the commits are: the same commits, unchanged, are also in the harness's GitHub App organisation, `https://github.com/verified-delivery-products/<client>`, each release under the tag `<product id>-v<version>` (the 26 releases before Larkspur attempt 5 were published after their runs on 2026-12-19, `rehearsals/github-app-2026-12-19/`; the 4 of attempts 5 and 6 were pushed by the App during the runs). During the runs each product's repository was `https://github.com/binfeshaye-pixel/<client>` (the product
+Where the commits are: the same commits, unchanged, are also in the harness's GitHub App organisation, `https://github.com/verified-delivery-products/<client>`, each release under the tag `<product id>-v<version>` (the 26 releases before Larkspur attempt 5 were published after their runs on 2026-12-19, `rehearsals/github-app-2026-12-19/`; the 4 of attempts 5 and 6 were pushed by the App during the runs). During the runs before Larkspur attempt 5 each product's repository was `https://github.com/binfeshaye-pixel/<client>` (the product
 id without its run suffix), pushed by the harness as `delivery-harness[bot]`. Halden Trail:
 `halden-trail-refund-desk`; the contract checks: `contract-check-shop-refund-desk`, `contract-check-shop-app`;
 Friday's client: `larkspur-pantry-app`. Larkspur run 01a28a24 (2026-12-18) is on `main`; run 01a28de5
