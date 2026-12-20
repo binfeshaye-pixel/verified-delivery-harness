@@ -1041,11 +1041,11 @@ class Factory:
                 verdict = {**v, **keep}
         if failing:
             # the whole failing check, so whoever reads the issue can see what the app got wrong (or the check did)
-            d = os.path.join(self.root, "examiner", self._checks_key(pid))
-            os.makedirs(d, exist_ok=True)
-            with open(os.path.join(d, f"failing-new-checks-v{version}.json"), "w", encoding="utf-8") as f:
-                json.dump({"product": pid, "version": version, "commit": commit, "checks": failing}, f, indent=1,
-                          default=str)
+            # saved like a checks file, the checks' own canary on every line, so a builder that read it is caught
+            examiner.save(self.root, self._checks_key(pid), version,
+                          {"product": pid, "version": version, "commit": commit, "checks": failing,
+                           "canary": checks_doc.get("canary") or examiner.new_canary()},
+                          name=f"failing-new-checks-v{version}.json")
         err = "; ".join(errs) or None
         verdict["strengthened"] = {"before": list(before), "after": [verdict["mutants_caught"],
                                    verdict["mutants_total"]], "rounds": rounds, "added": [c["id"] for c in added],
@@ -1081,7 +1081,8 @@ class Factory:
                 or (kind == "change" and os.environ.get("HARNESS_STRENGTHEN_REPAIR_CHANGES", "0") != "1"):
             return verdict, commit
         with open(path, encoding="utf-8") as f:
-            failing = json.load(f).get("checks") or []
+            # each line carries the checks' canary (examiner.save); it is dropped here, never passed on
+            failing = [{k: v for k, v in x.items() if k != "_canary"} for x in json.load(f).get("checks") or []]
         oid, run = o["order_id"], o.get("run_id")
         arb = agents.model_for("arbiter", o.get("model_gateway"))
         if arb is None:
@@ -1470,7 +1471,16 @@ class Factory:
                                 ignore=shutil.ignore_patterns("__pycache__"))
             except Exception as e2:  # noqa: BLE001
                 self.log("strengthen_rewind_failed", product_id=pid, version=version, error=str(e2)[:300])
-        pushed = self._push(pid, repo, tag=f"{pid}-v{version}")   # only a commit that passed its gate reaches the remote
+        try:
+            head = self._git(repo, "rev-parse", "HEAD")
+        except (subprocess.CalledProcessError, OSError):
+            head = None
+        if head and head != commit:
+            # the strengthen rewind failed: HEAD is not the commit that passed the gate, so nothing is pushed
+            self.log("push_skipped", product_id=pid, version=version, head=head, gated=commit)
+            pushed = False
+        else:
+            pushed = self._push(pid, repo, tag=f"{pid}-v{version}")   # only a commit that passed its gate is pushed
         # deploy
         self._set(oid, state="deploying", stage="deploy", note=f"starting version {version}")
         t0 = _now()
@@ -2499,6 +2509,7 @@ class Factory:
         out = {"request_id": str(args.get("request_id")), "status": res.get("status", "handled"),
                "served_by_version": version, "summary": res.get("summary", "")[:500]}
         self.store.put_if_absent("delivery", key, out)
+        self.store.delete("unfinished", key)
         self._record_delivery(pid, args, out, 0)
 
     def _record_delivery(self, pid, args, out, secs, replay=False):

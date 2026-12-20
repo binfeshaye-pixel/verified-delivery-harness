@@ -18,6 +18,12 @@ from harness import agent_gate, agents, builder, examiner, github_app  # noqa: E
 from strengthen_replay import Replay  # noqa: E402
 
 CALLS = {"examiner": 0, "survivors": []}
+_REAL_SAVE = examiner.save
+
+
+def _save_stub(root, base, version, doc, name=None):
+    """The checks file itself is not written; a named record (failing-new-checks) is, the real way."""
+    return _REAL_SAVE(root, base, version, doc, name=name) if name else os.path.join(root, "checks.json")
 
 
 def verdict(caught, total=12):
@@ -36,7 +42,7 @@ def stub(write_raises=False, regate_passes=True, regate_caught=9):
                  "unobservable": [{"planted_bug": "compare at desk.py:12", "why": "no rule"}],
                  "tool_kinds": {"x_tool": "read"}}, [])
     examiner.write_checks = write_checks
-    examiner.save = lambda root, base, version, doc: os.path.join(root, "checks.json")
+    examiner.save = _save_stub
     agents.model_for = lambda stage, gw=None: "stub-backend"
     agent_gate.load_app = lambda snap, name: object()
     agent_gate.run_check = lambda mod, c, kinds: ({"passed": True} if c["title"] == "good"
@@ -172,6 +178,10 @@ def main():
     check("8 a failing new check is saved whole (with its expectations) under examiner/",
           saved.get("checks") and saved["checks"][0]["check"]["title"] == "bad"
           and saved["checks"][0]["problems"] == ["expected handled"], str(saved)[:200])
+    lines = open(fp, encoding="utf-8").read().splitlines() if os.path.exists(fp) else []
+    entries = [ln for ln in lines if ln.lstrip().startswith("{")]
+    check("8 the failing-new-checks file carries a canary on every line (the tripwire sees it)",
+          entries and all("chk-canary-" in ln for ln in entries), str(lines[:3])[:200])
     src = open(os.path.join(HERE, "harness", "factory.py"), encoding="utf-8").read()
     check("8 the issue text names failing new checks (so the issue stays open)",
           "Checks written after the gate fail on this release" in src)
@@ -202,7 +212,7 @@ def main():
             log["arb"] += 1
             return {"verdict": ruling, "reason": "r"}, []
         examiner.arbitrate = arbitrate
-        examiner.save = lambda root, base, version, doc: os.path.join(root, "checks.json")
+        examiner.save = _save_stub
         agents.model_for = lambda stage, gw=None: "stub"
         agents.harness_for = lambda stage, gw=None: type("C", (), {"name": "stub-coder", "model": "m"})()
 

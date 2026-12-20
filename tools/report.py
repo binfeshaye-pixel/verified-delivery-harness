@@ -109,6 +109,30 @@ def _world_app(root, run):
     return None
 
 
+def _same_tickets(root, run_a, run_b):
+    """How many LK tickets got the same first `helpdesk_get_ticket` answer in two runs' world logs: (same, both)."""
+    def first(run):
+        out, p = {}, _world_app(root, run)
+        if not p:
+            return out
+        with open(p, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                if r.get("tool") != "helpdesk_get_ticket":
+                    continue
+                res = json.dumps(r.get("result") or r.get("response"), sort_keys=True)
+                m = re.search(r'"id": "(LK-\d+)"', res)
+                if m and m.group(1) not in out:
+                    out[m.group(1)] = res
+        return out
+    a, b = first(run_a), first(run_b)
+    both = [t for t in a if t in b]
+    return sum(1 for t in both if a[t] == b[t]), len(both)
+
+
 def _settled_later(root, run, open_ids, last):
     """For request ids still open at run close, the later record under another request id that settled them: the
     approval webhook that paid the ticket, or the ticket sent again as `again-<id>`. Returns {request id: how}."""
@@ -248,22 +272,34 @@ def results(root):
             for rid, why in open_:
                 reasons.setdefault(why[:80].replace("|", "/"), []).append(rid)
             settled = _settled_later(root, run, [rid for rid, _ in open_], last)
+            # how long a held request waited: its first hold answer to its last record from a version
+            waits = []
+            for rid in held:
+                hs = [d.get("ts") or 0 for d in recs if d["request_id"] == rid and not d.get("served_by_version")
+                      and (d.get("summary") or "").startswith("a change order is being applied")]
+                fin = [d.get("ts") or 0 for d in recs if d["request_id"] == rid and d.get("served_by_version")]
+                if hs and fin:
+                    waits.append(max(fin) - min(hs))
+            wait_txt = (f"{min(waits):,.0f} / {statistics.median(waits):,.0f} / {max(waits):,.0f}" if waits else "-")
             ended.append(f"| {run} | {len(held)} | "
                          + (", ".join(f"{n} by v{v}" if v != "none" else f"{n} never served" for v, n in sorted(later.items()))
                             or "-")
-                         + f" | {len(open_)} | "
+                         + f" | {wait_txt} | {len(open_)} | "
                          + ("; ".join(f"{why or '(no reason)'}: {', '.join(ids[:6])}{' …' if len(ids) > 6 else ''}"
                                       for why, ids in sorted(reasons.items())) or "-") + " | "
                          + ("; ".join(f"{rid}: {how}" for rid, how in sorted(settled.items())) or "-") + " |")
         if ended:
             L += ["", "### How each request ended", "",
-                  "| run | held during a change-over | then answered | not handled at run close | reason (request ids) "
-                  "| settled under another request id |",
-                  "|---|---|---|---|---|---|"] + ended
+                  "| run | held during a change-over | then answered | held: hold to final answer, s (min / median / max) "
+                  "| not handled at run close | reason (request ids) | settled under another request id |",
+                  "|---|---|---|---|---|---|---|"] + ended
             L += ["", "`held during a change-over` counts request ids that got the hold answer (\"a change order is being "
                       "applied\", no serving version) while a change was building; `then answered` says which version "
-                      "answered them afterwards (from their last record). `not handled at run close` lists each request "
-                      "id whose last record is deferred or rejected, with the app's own reason. A ticket waiting on an "
+                      "answered them afterwards (from their last record); `hold to final answer` runs from a held request's "
+                      "first hold answer to its last record from a version (the change order to the switch is a "
+                      "different, shorter-starting measure: DESIGN.md). `not handled at run close` counts each "
+                      "request id whose last record is deferred or rejected and lists up to six per reason, with the "
+                      "app's own reason. A ticket waiting on an "
                       "approval is settled when the approval's own delivery (`webhook-approval.decided-<id>-...`) "
                       "pays it, and a ticket sent again comes as `again-<id>`: neither writes a new record under the "
                       "first request id, so `settled under another request id` names the record that did, found by "
@@ -365,7 +401,10 @@ FRIDAY_GAPS = [
     "after the run; no graded run has used them. The ledger's `issue #n` for coded stages is the product repository's "
     "local issue file (`issues/00n.md`); the GitHub issue numbers of the run of record (#5, #6) are in that "
     "container.log, events `github_issue_*`.",
-    "Three records of the run of record rest on a hand step, not on the harness: (1) its checks were copied on "
+    "Every record of the Friday runs in this repository was copied by hand from that run's container folder "
+    "(`rehearsals/<attempt>/work/`) into `ledger/`, `deliveries/`, `conversations/`, `molds/`, `runs/` and the "
+    "Larkspur rows of RELEASES.md (README.md; RELEASES.md says so for its rows); the harness wrote them, the copy is "
+    "a hand step. Three records of the run of record rest on more than a copy: (1) its checks were copied on "
     "2026-12-20 from the run's own folder (`rehearsals/larkspur-attempt5-2026-12-19/work/examiner/larkspur-pantry-app/`) "
     "to `examiner/larkspur-pantry-app-afa6c032be/`; a checks file names no product or commit inside, so "
     "`examiner/README.md` gives each file's sha256, equal to the rehearsal copy's; (2) its final submission is "
@@ -382,7 +421,9 @@ FRIDAY_GAPS = [
     "After the Final 3 submission (2026-12-19, ~17:20 UTC) and before Larkspur attempt 5 we made three changes: a limit of 4 world calls in flight per token and `#` taken off chat channel names (`harness/mcp_client.py`; `tools/guide_fixes_check.py` 10/10 against a local slow server), and more discovery topics in the follow-up prompt (`harness/discover.py`). None had been used in a graded run before attempt 5 (run 01a28f5c), which used all three. Our 122 subscription hand-offs in run 01a28de5 remain unexplained: those tickets name no subscription (e.g. LR-3 \"Please pause my subscription for two weeks.\", `rehearsals/larkspur-attempt3-2026-12-19/work/runs/01a28de5-9eaa-7024-89a7-f24c3bde8d1e/world_app.jsonl`), and the expected handling is still unknown.",
     "In the coded molds (Larkspur, contract-check shop app) a requirement with `default: true` keeps a `source` "
     "naming the question that was asked about it, whose answer did not settle it (e.g. `molds/"
-    "larkspur-pantry-app-de8d1e9868/mold-v1.json` REQ-16 cites Roisin's question 1, answered with small talk); "
+    "larkspur-pantry-app-de8d1e9868/mold-v1.json` REQ-16 cites Roisin's question 1, answered with small talk, and "
+    "its reason, \"Stated in the brief.\", is wrong too: the Larkspur request does not say it, the rule comes from "
+    "the harness's own build contract, `harness/builder.py` CONTRACT rule 4, per `mold-v1.corrections.json`); "
     "what it rests on is its `reason` (every default has one, e.g. REQ-11's EUR 30 limit: \"Nobody stated the "
     "limit; the boundary probe 29.99/30.00/30.01 was unanswered\"). A stated requirement can also carry more than "
     "its person said: every coded requirement marked stated was compared with its source by hand (attempt 4's mold "
@@ -633,6 +674,7 @@ def claims(root, led, gates):
                    "Their transcripts (`runs/*/builder/`) show no tool call naming `examiner/`, `runs/` or `ledger/` "
                    "and no canary line (checked 2026-12-19); a coded build without the separate user is now refused "
                    "(`harness/factory.py`, `_agent_build_gate_deploy`).")
+    same_t = _same_tickets(root, "01a28f5c-5350-7451-989d-64d91aafa6c0", "01a28feb-514f-73b3-b658-ddcedb903ea7")
     L = ["# Claims", "", "Each claim names the file that shows it. Generated by `tools/report.py`; gaps are listed "
          "at the end, not hidden. Times are UTC unless marked; dates in file names and in notes written after the "
          "graded runs (2026-12-20) are the student's local date, East Africa Time (UTC+3), so work dated 2026-12-20 "
@@ -672,7 +714,7 @@ def claims(root, led, gates):
          "below the bar is marked `weak_checks` with its issue left open. A change order is strengthened only when "
          "HARNESS_STRENGTHEN_CHANGES is not 0; attempt 6's container had it at 0, so its v2 went out at 6/12 unmarked; "
          "since 2026-12-19 23:30 UTC a release below the bar that was not strengthened is marked `weak_checks` too "
-         "(`not_strengthened` says why; `tools/strengthen_check.py` 38/38). Every release below the bar without the "
+         "(`not_strengthened` says why; `tools/strengthen_check.py` 39/39). Every release below the bar without the "
          "mark is listed under Gaps. Used in graded Larkspur attempt 6 (run "
          "01a28feb) on v1: 7/12 -> 9/12 planted bugs caught in one round, 3 checks added, $0.274, 76 s "
          "(`ledger/larkspur-pantry-app-903ea7a316.jsonl`, stage `strengthen`). Before that, replayed "
@@ -682,7 +724,7 @@ def claims(root, led, gates):
          "the released app because the app was wrong: a skip for a named week skipped the next box. Such checks "
          "are now saved whole and named in the issue. | `harness/factory.py` "
          "(`_strengthen`), `harness/agent_gate.py` (`survivors`), `harness/examiner.py` (`write_checks(survivors=)`), "
-         "`tools/strengthen_check.py` (38/38, stubbed examiner), `rehearsals/larkspur-attempt5-2026-12-19/strengthen/` "
+         "`tools/strengthen_check.py` (39/39, stubbed examiner), `rehearsals/larkspur-attempt5-2026-12-19/strengthen/` "
          "(ledger rows, gate records, the 44 and 46 checks, the failing check in `round2/examiner/`) |",
          "| Before anything is built, every requirement marked stated is checked against what it cites, and the "
          "mold is saved to `molds/` at that moment. A missing or empty cited answer, an answer from another "
@@ -715,13 +757,14 @@ def claims(root, led, gates):
          "(`rehearsals/larkspur-attempt5-2026-12-19/debrief_grade.json`) marks only LK-19 and LK-21 wrong: LK-19 is "
          "left out; LK-21 stays, because it failed on a payment outage and the pack expects what attempt 6 did "
          "with it, which was graded right. "
-         "The world sends the same tickets each run (39 of 40 LK tickets identical in attempts 5 and 6). Attempt 5's "
+         f"The world sends the same tickets each run ({same_t[0]} of {same_t[1]} LK tickets got the same first `helpdesk_get_ticket` "
+         "answer in attempts 5 and 6, computed by `tools/report.py` from both runs' `world_app.jsonl`). Attempt 5's "
          "apps pass all 78 made from its tickets and fail the 5 outage copies, as LK-21 failed live (and the LK-19 guess); "
          "attempt 6's (composite 80) fail 15 of 50 and 10 of 34 (`rehearsals/larkspur-pack-rehearsal-2026-12-20/"
          "pack_check_with_apps.txt`), "
          "the cases its own gate passed; its "
-         "debrief marks 18 tickets wrong, 16 of them in the pack (LK-19 is not; LK-12 is a hand-off the pack "
-         "expects paid). The "
+         "debrief marks 18 tickets wrong: 16 have a pack check made from attempt 5's handling, LK-19 has only "
+         "the hand-written guess, and LK-12 is a hand-off the pack expects paid. The "
          "arbiter never rules on a pack check; when only pack checks still fail after 4 repairs (2 for a change "
          "order) the version is released anyway, with them named in the ledger, the release notes and the open "
          "issue. Added after attempt 6; not yet used in a graded run. | `checks/packs/larkspur-pantry.json`, "
@@ -732,7 +775,8 @@ def claims(root, led, gates):
          "still failing after 2 repairs, and the version was released with them named), "
          "`rehearsals/larkspur-attempt6-2026-12-19/README.md` |",
          "| How each request ended is in RESULTS.md (\"How each request ended\"), from `deliveries/`: in attempt 5 "
-         "(run 01a28f5c), 343 request ids, 339 handled. 49 got the change-over hold answer; v2 later handled 48 of them and answered the 49th, LK-21, "
+         "(run 01a28f5c), 343 request ids, 339 handled. 49 got the change-over hold answer and waited 53 to 627 s "
+         "(median 400 s) from that answer to v2's (RESULTS.md, column \"hold to final answer\"); v2 handled 48 of them and answered the 49th, LK-21, "
          "\"waiting for approval from Aoife\" (it was paid as again-LK-21, below). 4 request ids' own last records wait on a person's approval (Aoife or Tomás); 3 of them were settled "
          "under other request ids (LK-5 and LK-6 paid when their approvals came back, LK-21 paid as again-LK-21), "
          "and the 4th is LK-5's first approval (column \"settled under another request id\"). | "
@@ -1106,6 +1150,16 @@ def claims(root, led, gates):
                 "the time the delivery was first held, so `HARNESS_CHANGE_HOLD_S` (900 s) counted again from the "
                 "restart. It now passes the stored time (`harness/factory.py`, `_restore`, `_retry_later(started=)`); "
                 "no graded run restarted during a change-over, and none has used the fix.")
+    gaps.append("The regression pack (`checks/packs/larkspur-pantry.json`, `checks/packs/extra/`) and the Halden checks "
+                "in `checks/` carry no canary, and the canary scan reads only `examiner/` (`factory._canaries`): a "
+                "builder session that read a pack check would not be caught by the tripwire. `checks/` is in the "
+                "deny rules and closed to the OS user, but the top-level notes (INTERVIEW_NOTES.md, "
+                "INTERVIEW_NOTES_FINAL.md) quote some checks' expected values and are outside both; they matter only "
+                "with OS-user isolation off. The pack has not been used in a graded run.")
+    gaps.append("Attempt 6 filed its packing report for 2026-W11 when the delivery's payload named 2026-W10, and its "
+                "gates did not notice: v1's check C40 sends no week in the payload, and v2's v2-gap-C08 and v2-gap-C09 "
+                "send a week that agrees with the delivery's date, so no check tests which wins when they differ "
+                "(`examiner/larkspur-pantry-app-903ea7a316/checks-v1.json`, `checks-v2.json`).")
     gaps.append("The gate's re-send pass (`harness/agent_gate.py`, `run_check`) fails a check when a re-sent delivery "
                 "repeats a write it already made (same tool, same arguments apart from message text) or moves any "
                 "money. A new write that is not money (a second reply with other details, a different status) is not "

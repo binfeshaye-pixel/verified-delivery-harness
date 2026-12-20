@@ -606,6 +606,8 @@ def audit_sources(reqs, qa, samples=None, view=None, request_text=""):
             continue
         src = r.get("source") if isinstance(r.get("source"), dict) else {}
         why = []
+        if not any(k in src for k in ("question", "page", "change_order")):
+            why.append("cites no question, policy page or change order")
         if "question" in src:
             a = by_n.get(str(src.get("question")))
             if not a:

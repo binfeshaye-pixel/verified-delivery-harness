@@ -4,8 +4,9 @@ release gate beside the examiner's checks.
 The examiner writes checks from this run's mold, so a mold that missed a rule passes a gate built on the same
 mistake. Larkspur attempt 6 (2026-12-19): discovery got stock replies, missed the EUR 300 approval limit, and the
 app sent EUR 12.50 refunds for approval as EUR 50.00; its gate passed 40/40. The same world sends the same tickets
-every run (39 of 40 LK tickets identical between attempts 5 and 6), so attempt 5's handling of each ticket
-(composite 96) is a check: attempt 6's v1 fails 12 of 45 of them and v2 9 of 32.
+every run (all 40 LK tickets got the same first helpdesk_get_ticket answer in attempts 5 and 6; CLAIMS.md), so
+attempt 5's handling of each ticket (composite 96) is a check: attempt 6's v1 fails 15 of 50 of them and v2 10 of 34
+(rehearsals/larkspur-pack-rehearsal-2026-12-20/pack_check_with_apps.txt).
 
 A pack is used only for its own client (`client` in the pack, compared without case). Checks tagged
 `"version": "2"` were decided after a change order, so they are used only when this run's change order has the
