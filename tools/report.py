@@ -793,6 +793,10 @@ def claims(root, led, gates):
         uncovered += d.get("uncovered") or []
     caught = sum(g.get("mutants_caught", 0) for _, g in gates)
     planted = sum(g.get("mutants_total", 0) for _, g in gates)
+    # coded builds and template builds are counted apart: a planted bug in a template build changes a policy value, not code
+    in_code = [g for p, g in gates if "-app-" in os.path.basename(p)]
+    code_caught = sum(g.get("mutants_caught", 0) for g in in_code)
+    code_planted = sum(g.get("mutants_total", 0) for g in in_code)
     coded = [r for r in led if r.get("stage") in ("implement", "change", "repair")
              and any(h in str(r.get("harness")) for h in ("claude-code", "codex"))]
     iso_off = [r for r in coded if r.get("isolation") != "os-user"]
@@ -841,10 +845,13 @@ def claims(root, led, gates):
          "money check: 23 in v1, 26 in v2), `resent` and the requirements each check covers: "
          "`rehearsals/larkspur-attempt3-2026-12-19/work/regate/*.json`. Gate records written before Larkspur attempt 4 "
          "(run 01a28e8d, 2026-12-19 afternoon) do not carry the per-check lines; `runs/gate/larkspur-pantry-app-346f49924c-v1.json` and its attempts do |",
-         f"| Planted bugs are caught: {caught}/{planted} across the {len(gates)} gate records in `runs/gate/` (the last "
-         f"gate attempt of each version: {sum(1 for _, g in gates if g.get('passed'))} released, "
+         f"| Planted bugs: where a model wrote the code, the checks caught {code_caught} of {code_planted}, so "
+         f"{code_planted - code_caught} got through. Builds from our own template caught {caught - code_caught} of "
+         f"{planted - code_planted}, but those bugs only change policy values, not code, so the two are not added up "
+         f"(corrected 2026-12-23: this line used to give the sum, {caught}/{planted}). Counted over the {len(gates)} gate "
+         f"records in `runs/gate/` (the last gate attempt of each version: {sum(1 for _, g in gates if g.get('passed'))} released, "
          f"{sum(1 for _, g in gates if not g.get('passed'))} refused, which planted no bugs and count 0/0; every earlier "
-         "attempt is in `runs/gate/attempts/`). | `runs/gate/*.json` (`mutants`) |",
+         "attempt is in `runs/gate/attempts/`). | `runs/gate/*.json` (`mutants_caught`, `mutants_total`; coded builds have `-app-` in the name) |",
          "| A gate that passes while its checks catch fewer than 75% of the planted bugs gets more checks before the "
          "push: the examiner (Opus, routing stage `strengthen`) sees each surviving bug and the code around it and "
          "writes checks from the requirements; only checks the released app passes are added, and a release still "
